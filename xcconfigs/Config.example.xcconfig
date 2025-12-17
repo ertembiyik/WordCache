@@ -1,0 +1,4 @@
+#include "Common.xcconfig"
+
+BUNDLE_DISPLAY_NAME=
+BUNDLE_NAME=
