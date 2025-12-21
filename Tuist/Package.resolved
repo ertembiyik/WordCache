@@ -1,5 +1,5 @@
 {
-  "originHash" : "0387d3835b4e973d790eae9eafffa6511cc0041f30697fd8871f85ba3e2c1a92",
+  "originHash" : "cdebf52b5506b1a644849cf81c25509397d029c832c086fde3e474942734b958",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -35,6 +35,15 @@
       "state" : {
         "revision" : "71aa979d3ff033224c810f69f9a6292ac36202e1",
         "version" : "1.4.3"
+      }
+    },
+    {
+      "identity" : "pow",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/EmergeTools/Pow",
+      "state" : {
+        "revision" : "a504eb6d144bcf49f4f33029a2795345cb39e6b4",
+        "version" : "1.0.5"
       }
     },
     {

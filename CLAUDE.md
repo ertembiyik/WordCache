@@ -1,22 +1,12 @@
-This file provides guidance to Claude Code (claude.ai/code) when working with
-code in this repository.
+# Agents instructions
 
-# Project description
+## Project description
 
-We are creating the next generation of automation through an AI agents execution
-environment. We believe that instead of complex programming, users simply
-describe what they want accomplished, and our platform handles the rest. A
-declarative approach. Anyone can create AI agents by connecting their existing
-applications via tools and assembling a workflow. These agents run automatically
-based on schedules or triggers, and can be easily shared. Our iOS app makes it
-seamless to share content with your agents and trigger workflows on-the-go. We
-serve both consumers looking to automate personal tasks and businesses needing
-regular automation. It's a platform designed for rapid experimentation—launch
-small automation ideas, see what works, and iterate quickly.
+WordCache solves the problem of “I looked up a word and immediately forgot it” by turning lookups into reusable learning material. You enter a word, WordCache translates it and saves it as a card locally, then helps you review and retain it later using a fast swipe-based practice flow. It’s offline-first and open-source, so your vocabulary stays private and works without an account or internet.
 
-# Build & Development Commands
+## Build & Development Commands
 
-## Project Setup
+### Project Setup
 
 ```bash
 # Initial setup (installs SwiftLint and pre-commit hooks)
@@ -32,39 +22,26 @@ tuist generate
 tuist edit
 ```
 
-### Build Commands
-
-```bash
-# Build the project
-tuist build
-
-# Clean build artifacts
-tuist clean
-
-# Warm cache for faster builds
-tuist cache
-```
-
 ### Code Quality
 
 ```bash
 # Run SwiftLint
-swiftlint ./Bluerage/ --fix --strict
+swiftlint ./WorldCache/ --fix --strict
 
 # Analyze with SwiftLint (includes more thorough checks)
-swiftlint analyze ./Bluerage/
+swiftlint analyze ./WorldCache/
 ```
 
-## Testing
+### Testing
 
 ```bash
 # Run tests
 tuist test
 ```
 
-# Coding Style Guide
+## Coding Style Guide
 
-## General Principles
+### General Principles
 
 - **Explicit over implicit**: Always prefer explicit code that clearly shows
   intent

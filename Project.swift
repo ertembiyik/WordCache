@@ -8,7 +8,7 @@ let project = Project(
       destinations: [.iPhone, .iPad],
       product: .app,
       bundleId: "$(BUNDLE_ID)",
-      deploymentTargets: .iOS("17.0"),
+      deploymentTargets: .iOS("18.0"),
       infoPlist: .extendingDefault(
         with: [
           "ITSAppUsesNonExemptEncryption": false,
@@ -45,6 +45,8 @@ let project = Project(
         .external(name: "FactoryKit"),
         .external(name: "Shimmer"),
         .external(name: "NavigatorUI"),
+        .external(name: "SQLiteData"),
+        .external(name: "Pow"),
       ],
       settings: .settings(
         base: .init()
