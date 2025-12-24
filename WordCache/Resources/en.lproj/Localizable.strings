@@ -1,0 +1,17 @@
+// MARK: - Common
+
+"common_empty" = "Empty";
+"common_error" = "Error";
+"common_issue_happened" = "An issue happened";
+"common_loaded" = "Loaded";
+"common_loading" = "Loading";
+"common_ok" = "OK";
+"common_open" = "Open";
+"common_refresh" = "Refresh";
+"common_cancel" = "Cancel";
+"common_no_description" = "No description";
+
+// MARK: - New Word Screen
+"new_word_screen_foreign_word" = "Foreign word";
+"new_word_screen_translation" = "Translation";
+

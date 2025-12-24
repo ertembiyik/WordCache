@@ -47,6 +47,7 @@ let project = Project(
         .external(name: "NavigatorUI"),
         .external(name: "SQLiteData"),
         .external(name: "Pow"),
+        .external(name: "UniversalGlass"),
       ],
       settings: .settings(
         base: .init()
@@ -89,5 +90,11 @@ let project = Project(
     "xcconfigs/Debug.xcconfig",
     "xcconfigs/Release.xcconfig",
   ],
-  resourceSynthesizers: .default
+  resourceSynthesizers: [
+    .strings(),
+    .assets(),
+    .plists(),
+    .fonts(),
+    .json()
+]
 )

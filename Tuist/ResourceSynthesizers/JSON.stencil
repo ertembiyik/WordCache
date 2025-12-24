@@ -1,0 +1,29 @@
+// Generated using SwiftGen — DO NOT EDIT
+// swiftlint:disable all
+
+{% set access %}{% if param.publicAccess %}public{% else %}internal{% endif %}{% endset %}
+
+import Foundation
+
+{{access}} enum LanguageFlags {
+
+  /// Dictionary keyed by `Locale.Language(identifier:)` (e.g. "en", "tr", "ru").
+  {{access}} static let all: [String: String] = [
+  {%- for file in files -%}
+
+    {# If SwiftGen wraps JSON as { "data": <payload>, "metadata": ... }, unwrap "data". #}
+    {%- if file.document.data -%}
+      {%- for langId, entry in file.document.data -%}
+        "{{ langId }}": "{{ entry.flag }}",
+      {%- endfor -%}
+    {%- else -%}
+      {%- for langId, entry in file.document -%}
+        {%- if langId != "metadata" and langId != "data" -%}
+        "{{ langId }}": "{{ entry.flag }}",
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+  {%- endfor -%}
+  ]
+}

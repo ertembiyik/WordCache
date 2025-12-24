@@ -1,5 +1,5 @@
 {
-  "originHash" : "cdebf52b5506b1a644849cf81c25509397d029c832c086fde3e474942734b958",
+  "originHash" : "51e2b815444fb3770a9f5b7faeb7d4dbbf04d4c7852eea55e3c015f9b310fee3",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -161,6 +161,15 @@
       "state" : {
         "revision" : "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
         "version" : "1.5.1"
+      }
+    },
+    {
+      "identity" : "universalglass",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Aeastr/UniversalGlass",
+      "state" : {
+        "revision" : "bb27ffe16a33c9e48d65111331ce4cfb519e0e92",
+        "version" : "1.0.0"
       }
     },
     {

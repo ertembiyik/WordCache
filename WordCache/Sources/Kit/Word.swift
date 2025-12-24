@@ -6,13 +6,21 @@ struct Word: Identifiable {
 
     @Column(primaryKey: true)
     var id: UUID = UUID()
+
     var term = ""
+
     var translation = ""
-    var sourceLanguage: WordLanguage
-    var targetLanguage: WordLanguage
+
+    var sourceLanguage: Locale.Language
+
+    var targetLanguage: Locale.Language
+
     var progress = 0.0
+
     var isLearning = true
+
     var createdAt: TimeInterval = Date().timeIntervalSince1970
+    
     var updatedAt: TimeInterval = Date().timeIntervalSince1970
 
     var createdAtDate: Date {

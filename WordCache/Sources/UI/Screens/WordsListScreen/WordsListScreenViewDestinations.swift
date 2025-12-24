@@ -3,12 +3,12 @@ import NavigatorUI
 
 enum WordsListScreenViewDestinations: NavigationDestination {
 
-    case new(source: WordLanguage, target: WordLanguage)
+    case new(source: Locale.Language, target: Locale.Language, supportedLanguages: [Locale.Language])
 
     var body: some View {
         switch self {
-        case .new(let source, let target):
-            NewWordScreenView(sourceLanguage: source, targetLanguage: target)
+        case .new(let source, let target, let supportedLanguages):
+            NewWordScreenView(sourceLanguage: source, targetLanguage: target, supportedLanguages: supportedLanguages)
         }
     }
 

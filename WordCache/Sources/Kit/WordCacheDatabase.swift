@@ -36,6 +36,19 @@ enum WordCacheDatabase {
             .execute(db)
         }
 
+        migrator.registerMigration("Add app settings") { db in
+            try #sql(
+                """
+                CREATE TABLE "appSettings" (
+                  "id" TEXT PRIMARY KEY NOT NULL,
+                  "selectedLanguageIdentifier" TEXT NOT NULL,
+                  "defaultTranslationLanguageIdentifier" TEXT NOT NULL
+                ) STRICT
+                """
+            )
+            .execute(db)
+        }
+
         return migrator
     }
 

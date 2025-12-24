@@ -1,0 +1,11 @@
+// MARK: - Common
+
+"common_empty" = "Тут пусто";
+"common_error" = "Ошибка";
+"common_issue_happened" = "Произошла ошибка";
+"common_loaded" = "Загружено";
+"common_loading" = "Загрузка";
+"common_ok" = "OK";
+"common_open" = "Открыть";
+"common_refresh" = "Обновить";
+"common_cancel" = "Отмена";

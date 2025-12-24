@@ -10,27 +10,33 @@ final class EmitterView: UIView {
         super.layer as! CAEmitterLayer
     }
 
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        layer.emitterPosition = .init(x: bounds.size.width / 2,
-                                      y: bounds.size.height / 2)
-        layer.emitterSize = bounds.size
+    private let color: UIColor
+
+    init(color: UIColor) {
+        self.color = color
+
+        super.init(frame: .zero)
+
+        self.registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (emitterView: EmitterView, _) in
+            emitterView.setUp()
+        }
     }
     
-}
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    override func layoutSubviews() {
+        super.layoutSubviews()
 
-/// Based on [InvisibleInkDustNode.swift](https://github.com/TelegramMessenger/Telegram-iOS/blob/930d1fcc46e39830e6d590986a6a838c3ff49e27/submodules/InvisibleInkDustNode/Sources/InvisibleInkDustNode.swift#L97-L109)
-struct SpoilerView: UIViewRepresentable {
+        self.layer.emitterPosition = .init(x: bounds.size.width / 2,
+                                      y: bounds.size.height / 2)
+        self.layer.emitterSize = bounds.size
+    }
 
-    var isOn: Bool
-
-    var color: UIColor
-
-    func makeUIView(context: Context) -> EmitterView {
-        let emitterView = EmitterView()
-
+    func setUp() {
         let emitterCell = CAEmitterCell()
-        emitterCell.contents = UIImage(named: "textSpeckle_Normal")?.cgImage
+        emitterCell.contents = WordCacheAsset.Assets.textSpeckleNormal.image.cgImage
         emitterCell.color = self.color.cgColor
         emitterCell.contentsScale = 1.2
         emitterCell.emissionRange = .pi * 2
@@ -40,8 +46,22 @@ struct SpoilerView: UIViewRepresentable {
         emitterCell.alphaRange = 1
         emitterCell.birthRate = 500
 
-        emitterView.layer.emitterShape = .rectangle
-        emitterView.layer.emitterCells = [emitterCell]
+        self.layer.emitterShape = .rectangle
+        self.layer.emitterCells = [emitterCell]
+    }
+
+}
+
+struct SpoilerView: UIViewRepresentable {
+
+    var isOn: Bool
+
+    var color: UIColor
+
+    func makeUIView(context: Context) -> EmitterView {
+        let emitterView = EmitterView(color: self.color)
+
+        emitterView.setUp()
 
         return emitterView
     }
@@ -50,8 +70,10 @@ struct SpoilerView: UIViewRepresentable {
         if self.isOn {
             uiView.layer.beginTime = CACurrentMediaTime()
         }
+
         uiView.layer.birthRate = self.isOn ? 1 : 0
     }
+
 }
 
 struct SpoilerModifier: ViewModifier {
@@ -80,4 +102,5 @@ extension View {
             .modifier(SpoilerModifier(isOn: isOn))
             .animation(.default, value: isOn)
     }
+
 }
