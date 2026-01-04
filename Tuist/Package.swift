@@ -20,6 +20,7 @@ let package = Package(
         .package(url: "https://github.com/hmlongco/Navigator", from: "1.4.3"),
         .package(url: "https://github.com/pointfreeco/sqlite-data", from: "1.4.0"),
         .package(url: "https://github.com/EmergeTools/Pow", from: "1.0.0"),
-        .package(url: "https://github.com/Aeastr/UniversalGlass", from: "1.0.0")
+        .package(url: "https://github.com/Aeastr/UniversalGlass", from: "1.0.0"),
+        .package(url: "https://github.com/siteline/swiftui-introspect", from: "26.0.0")
     ]
 )

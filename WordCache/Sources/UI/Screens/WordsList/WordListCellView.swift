@@ -22,7 +22,7 @@ struct WordListCellView: View {
                     .foregroundStyle(.primary)
 
                 Text(self.word.translation)
-                    .font(.system(size: 13, weight: .regular, design: .rounded))
+                    .font(.system(size: 14, weight: .regular, design: .rounded))
                     .multilineTextAlignment(.leading)
                     .lineLimit(2)
                     .foregroundStyle(.tertiary)

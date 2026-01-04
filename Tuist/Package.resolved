@@ -1,5 +1,5 @@
 {
-  "originHash" : "51e2b815444fb3770a9f5b7faeb7d4dbbf04d4c7852eea55e3c015f9b310fee3",
+  "originHash" : "a6522ac7be90daba039efe4a94ad9a308399f55f52d2fffd2393e066890525d0",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -152,6 +152,15 @@
       "state" : {
         "revision" : "4799286537280063c85a32f09884cfbca301b1a1",
         "version" : "602.0.0"
+      }
+    },
+    {
+      "identity" : "swiftui-introspect",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/siteline/swiftui-introspect",
+      "state" : {
+        "revision" : "a08b87f96b41055577721a6e397562b21ad52454",
+        "version" : "26.0.0"
       }
     },
     {

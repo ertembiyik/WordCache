@@ -32,6 +32,8 @@ struct NewWordScreenView: View {
 
     @State private var isSwapped = false
 
+    @State private var isTranslating = false
+
     @Dependency(\.defaultDatabase) private var database
 
     private let supportedLanguages: [Locale.Language]
@@ -74,7 +76,6 @@ struct NewWordScreenView: View {
 
                         self.triggerTranslation()
                     }
-
 
                     Button {
                         HapticsManager.shared.triggerSelectionFeedback()
@@ -121,6 +122,16 @@ struct NewWordScreenView: View {
                 Spacer()
             }
             .translationTask(self.configuration) { session in
+                withAnimation {
+                    self.isTranslating = true
+                }
+
+                defer {
+                    withAnimation {
+                        self.isTranslating = false
+                    }
+                }
+
                 do {
                     self.invalidTextField = nil
 
@@ -213,6 +224,7 @@ struct NewWordScreenView: View {
 
                         navigator.dismiss()
                     }
+                    .isLoading(self.isTranslating)
                     .disabled(self.sourceText.isEmpty || self.targetText.isEmpty)
                     .padding(.horizontal, 20)
                     .containerRelativeFrame(.horizontal, alignment: .center) { len, _ in
@@ -231,6 +243,7 @@ struct NewWordScreenView: View {
     private func triggerTranslation() {
         self.configuration = .init(source: self.sourceLanguage, target: self.targetLanguage)
     }
+
 }
 
 private struct LanguageInputRow: View {
@@ -267,4 +280,5 @@ private struct LanguageInputRow: View {
                       value: self.isInvalid,
                       isEnabled: self.isInvalid)
     }
+    
 }

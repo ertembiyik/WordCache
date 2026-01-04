@@ -1,7 +1,7 @@
 import SwiftUI
 import NavigatorUI
 
-enum WordsListScreenViewDestinations: NavigationDestination {
+enum RootTabScreenViewDestinations: NavigationDestination {
 
     case new(source: Locale.Language, target: Locale.Language, supportedLanguages: [Locale.Language])
 

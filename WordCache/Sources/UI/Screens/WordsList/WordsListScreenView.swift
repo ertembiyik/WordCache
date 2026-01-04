@@ -4,18 +4,17 @@ import SQLiteData
 import CoreMotion
 import Translation
 import Dependencies
+import SwiftUIIntrospect
 
 struct WordsListScreenView: View {
 
-    @State private var selectedLanguage = Locale.Language(identifier: Locale.LanguageCode.english.identifier)
+    @Binding var selectedLanguage: Locale.Language
 
-    @State private var defaultTranslationLanguage = Locale.Language(identifier: Locale.LanguageCode.russian.identifier)
+    @Binding var defaultTranslationLanguage: Locale.Language
 
-    @FetchAll
-    private var words: [Word]
+    let supportedLanguages: [Locale.Language]
 
-    @FetchOne(AppSettings.find(AppSettings.primaryKey))
-    private var appSettings: AppSettings?
+    @State @FetchAll var words: [Word] = []
 
     @State private var isTranslationSpoilerOn = true
 
@@ -23,32 +22,19 @@ struct WordsListScreenView: View {
 
     @State private var motionManager = CMMotionManager()
 
-    @State private var supportedLanguages: [Locale.Language] = []
-
     @State private var error: Error?
 
     @Dependency(\.defaultDatabase) private var database
 
-    private let languageAvailability = LanguageAvailability()
-
     var body: some View {
         ManagedNavigationStack { navigator in
-            List(self.words) { word in
-                WordListCellView(word: word, isTranslationSpoilerOn: self.isTranslationSpoilerOn)
-            }
-            .navigationDestinationAutoReceive(WordsListScreenViewDestinations.self)
-            .safeAreaInset(edge: .bottom) {
-                ActionButton(title: "Add new Word") {
-                    HapticsManager.shared.triggerSelectionFeedback()
-
-                    navigator.navigate(to: WordsListScreenViewDestinations.new(
-                        source: self.selectedLanguage,
-                        target: self.defaultTranslationLanguage,
-                        supportedLanguages: self.supportedLanguages)
-                    )
+            List {
+                ForEach(self.words) { word in
+                    WordListCellView(word: word, isTranslationSpoilerOn: self.isTranslationSpoilerOn)
                 }
-                .disabled(self.supportedLanguages.isEmpty)
-                .padding(.horizontal, 20)
+                .onDelete { indexSet in
+                    self.deleteItems(offsets: indexSet)
+                }
             }
             .overlay {
                 ContentUnavailableView("No words yet",
@@ -62,7 +48,8 @@ struct WordsListScreenView: View {
                         ForEach(self.supportedLanguages) { language in
                             Button {
                                 do {
-                                    try self.persistAppSettings(selected: language, translation: self.defaultTranslationLanguage)
+                                    try self.persistAppSettings(selected: language,
+                                                                translation: self.defaultTranslationLanguage)
 
                                     self.selectedLanguage = language
                                 } catch {
@@ -87,29 +74,9 @@ struct WordsListScreenView: View {
             }
             .navigationTitle("\(self.selectedLanguage.displayName) \(LanguageFlags.all[self.selectedLanguage.id] ?? "🏳️")")
             .toolbarTitleDisplayMode(.inlineLarge)
-            .onAppear {
-                self.startFlipDetection()
-            }
-            .onDisappear {
-                self.stopFlipDetection()
-            }
-            .errorAlert(error: self.$error)
-            .task(id: self.defaultTranslationLanguage) {
-                self.supportedLanguages = await self.languageAvailability.supportedLanguages.sorted(by: { lhs, rhs in
-                    lhs.fullDisplayName < rhs.fullDisplayName
-                }).filter { $0.id != self.defaultTranslationLanguage.id }
-            }
-            .onChange(of: self.appSettings) {
-                guard let appSettings else {
-                    return
-                }
-
-                self.selectedLanguage = appSettings.selectedLanguage
-                self.defaultTranslationLanguage = appSettings.defaultTranslationLanguage
-            }
-            .task(id: self.selectedLanguage) {
+            .task(id: self.selectedLanguage.id) {
                 do {
-                    try await self.$words.load(
+                    try await self.$words.wrappedValue.load(
                         Word
                             .where(\.isLearning)
                             .and(Word.where { $0.sourceLanguage.eq(self.selectedLanguage) })
@@ -119,6 +86,13 @@ struct WordsListScreenView: View {
                     self.error = error
                 }
             }
+            .onAppear {
+                self.startFlipDetection()
+            }
+            .onDisappear {
+                self.stopFlipDetection()
+            }
+            .errorAlert(error: self.$error)
         }
     }
 
@@ -170,6 +144,16 @@ struct WordsListScreenView: View {
                             defaultTranslationLanguageIdentifier: translation.id)
             }
             .execute(db)
+        }
+    }
+
+    private func deleteItems(offsets: IndexSet) {
+        do {
+            try self.database.write { db in
+                try Word.where { $0.id.in(offsets.map { self.words[$0].id }) }.delete().execute(db)
+            }
+        } catch {
+            self.error = error
         }
     }
 

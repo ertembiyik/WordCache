@@ -7,9 +7,7 @@ import FactoryKit
 struct WordCacheApp: App {
 
     private let navigator: Navigator = {
-        let configuration: NavigationConfiguration = .init(
-            verbosity: .info
-        )
+        let configuration = NavigationConfiguration(verbosity: .error)
 
         return Navigator(configuration: configuration)
     }()
@@ -26,7 +24,7 @@ struct WordCacheApp: App {
 
     var body: some Scene {
         WindowGroup {
-            WordsListScreenView()
+            RootTabScreenView()
                 .navigationRoot(self.navigator)
         }
         .windowResizability(.contentMinSize)

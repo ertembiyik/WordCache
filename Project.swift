@@ -8,7 +8,7 @@ let project = Project(
       destinations: [.iPhone, .iPad],
       product: .app,
       bundleId: "$(BUNDLE_ID)",
-      deploymentTargets: .iOS("18.0"),
+      deploymentTargets: .iOS("26.0"),
       infoPlist: .extendingDefault(
         with: [
           "ITSAppUsesNonExemptEncryption": false,
@@ -48,6 +48,7 @@ let project = Project(
         .external(name: "SQLiteData"),
         .external(name: "Pow"),
         .external(name: "UniversalGlass"),
+        .external(name: "SwiftUIIntrospect"),
       ],
       settings: .settings(
         base: .init()
