@@ -90,7 +90,7 @@ struct NewWordScreenView: View {
                         Image(systemName: "arrow.swap")
                             .font(.system(size: 18, design: .rounded))
                             .foregroundStyle(.foreground)
-                            .changeEffect(.spin(axis: (1, 0, 0)), value: self.isSwapped)
+                            .rotation3DEffect(.degrees(self.isSwapped ? 180 : 0), axis: (x: 1, y: 0, z: 0))
                     }
                     .buttonStyle(.universalGlass())
 

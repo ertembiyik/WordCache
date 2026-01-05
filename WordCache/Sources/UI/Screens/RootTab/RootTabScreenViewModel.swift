@@ -40,14 +40,17 @@ final class RootTabScreenViewModel {
     var defaultTranslationLanguage = Locale.Language(identifier: Locale.LanguageCode.russian.identifier)
 
     @ObservationIgnored
-    let tabBarDelegateProxy = TabBarDelegateProxy()
-
     private(set) var supportedLanguages: [Locale.Language] = []
+
+    @ObservationIgnored
+    let tabBarDelegateProxy = TabBarDelegateProxy()
 
     @ObservationIgnored
     private let languageAvailability = LanguageAvailability()
 
     init() {
+        print("hello")
+
         self.tabBarDelegateProxy.shouldSelectIndex = { [weak self] index in
             HapticsManager.shared.triggerSelectionFeedback()
 

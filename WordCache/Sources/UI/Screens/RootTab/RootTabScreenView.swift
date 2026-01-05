@@ -20,7 +20,9 @@ struct RootTabScreenView: View {
             Tab(RootTabItem.learn.title,
                 systemImage: RootTabItem.learn.iconSystemName,
                 value: RootTabItem.learn) {
-                LearnScreenView()
+                LearnScreenView(selectedLanguage: self.$viewModel.selectedLanguage,
+                                defaultTranslationLanguage: self.$viewModel.defaultTranslationLanguage,
+                                supportedLanguages: self.viewModel.supportedLanguages)
             }
 
             Tab(RootTabItem.new.title,
@@ -41,7 +43,8 @@ struct RootTabScreenView: View {
         .navigate(trigger: self.$viewModel.showsAddNewWordSheet,
                   destination: RootTabScreenViewDestinations.new(source: self.viewModel.selectedLanguage,
                                                                  target: self.viewModel.defaultTranslationLanguage,
-                                                                 supportedLanguages: self.viewModel.supportedLanguages))
+                                                                 supportedLanguages: self.viewModel.supportedLanguages)
+        )
     }
 }
 
