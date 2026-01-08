@@ -6,6 +6,8 @@ struct LanguageSelectionToolbarView: View {
 
     @Dependency(\.defaultDatabase) private var database
 
+    @State @FetchOne(AppSettings.find(AppSettings.primaryKey)) private var appSettings: AppSettings?
+
     @Binding private var selectedLanguage: Locale.Language
     @Binding private var defaultTranslationLanguage: Locale.Language
     @Binding private var error: Error?
@@ -63,11 +65,18 @@ struct LanguageSelectionToolbarView: View {
         selected: Locale.Language,
         translation: Locale.Language
     ) throws {
+        let maxSwipeSessionCards = self.appSettings?.maxSwipeSessionCards
+            ?? AppSettings.defaultMaxSwipeSessionCards
+        let swipesToLearn = self.appSettings?.swipesToLearn
+            ?? AppSettings.defaultSwipesToLearn
+
         try self.database.write { db in
             try AppSettings.upsert {
                 AppSettings(
                     selectedLanguageIdentifier: selected.id,
-                    defaultTranslationLanguageIdentifier: translation.id
+                    defaultTranslationLanguageIdentifier: translation.id,
+                    maxSwipeSessionCards: maxSwipeSessionCards,
+                    swipesToLearn: swipesToLearn
                 )
             }
             .execute(db)

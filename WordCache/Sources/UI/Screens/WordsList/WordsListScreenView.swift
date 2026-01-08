@@ -16,6 +16,8 @@ struct WordsListScreenView: View {
 
     @State @FetchAll private var archivedWords: [Word] = []
 
+    @State private var showsSettingsModal = false
+
     @State private var isTranslationSpoilerOn = true
 
     @State private var wasFaceDown = false
@@ -27,12 +29,12 @@ struct WordsListScreenView: View {
     @Dependency(\.defaultDatabase) private var database
 
     var body: some View {
-        ManagedNavigationStack { _ in
+        ManagedNavigationStack { navigator in
             List {
                 if !self.archivedWords.isEmpty {
                     Section {
-                        NavigationLink {
-                            ArchivedWordsScreenView(selectedLanguage: self.selectedLanguage)
+                        Button {
+                            navigator.navigate(to: WordsListScreenDestinations.archive(selectedLanguage: self.selectedLanguage))
                         } label: {
                             HStack {
                                 Text("Archived words")
@@ -55,6 +57,7 @@ struct WordsListScreenView: View {
                     self.deleteItems(offsets: indexSet)
                 }
             }
+            .scrollIndicators(.hidden)
             .overlay {
                 ContentUnavailableView("No words yet",
                                        systemImage: "doc.append",
@@ -62,13 +65,23 @@ struct WordsListScreenView: View {
                     .opacity(self.words.isEmpty && self.archivedWords.isEmpty ? 1 : 0)
             }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem {
                     LanguageSelectionToolbarView(
                         selectedLanguage: self.$selectedLanguage,
                         defaultTranslationLanguage: self.$defaultTranslationLanguage,
                         supportedLanguages: self.supportedLanguages,
                         error: self.$error
                     )
+                }
+
+                ToolbarSpacer(.fixed)
+
+                ToolbarItem {
+                    Button {
+                        navigator.navigate(to: WordsListScreenDestinations.settings)
+                    } label: {
+                        Image(systemName: "gear")
+                    }
                 }
             }
             .navigationTitle("\(self.selectedLanguage.displayName) \(LanguageFlags.all[self.selectedLanguage.id] ?? "🏳️")")
@@ -83,6 +96,7 @@ struct WordsListScreenView: View {
                 self.stopFlipDetection()
             }
             .errorAlert(error: self.$error)
+            .navigationAutoReceive(WordsListScreenDestinations.self)
         }
     }
 

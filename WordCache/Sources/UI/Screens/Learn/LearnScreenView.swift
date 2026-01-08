@@ -76,6 +76,8 @@ struct LearnScreenView: View {
 
     @State @FetchAll private var words: [Word] = []
 
+    @State @FetchOne(AppSettings.find(AppSettings.primaryKey)) private var appSettings: AppSettings?
+
     @State private var error: Error?
 
     @State private var sessionWords: [Word] = []
@@ -90,14 +92,10 @@ struct LearnScreenView: View {
 
     @State private var hasAppeared = false
 
-    private let learningStepsRequired = 5
-
-    private let sessionLimit = 10
-
     @Dependency(\.defaultDatabase) private var database
 
     var body: some View {
-        ManagedNavigationStack { _ in
+        ManagedNavigationStack { navigator in
             VStack(spacing: 0) {
                 if self.words.isEmpty {
                     ContentUnavailableView(
@@ -132,13 +130,23 @@ struct LearnScreenView: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem {
                     LanguageSelectionToolbarView(
                         selectedLanguage: self.$selectedLanguage,
                         defaultTranslationLanguage: self.$defaultTranslationLanguage,
                         supportedLanguages: self.supportedLanguages,
                         error: self.$error
                     )
+                }
+
+                ToolbarSpacer(.fixed)
+
+                ToolbarItem {
+                    Button {
+                        navigator.navigate(to: LearnScreenDestinations.settings)
+                    } label: {
+                        Image(systemName: "gear")
+                    }
                 }
             }
             .navigationTitle(
@@ -149,6 +157,7 @@ struct LearnScreenView: View {
                 await self.loadWords()
             }
             .errorAlert(error: self.$error)
+            .navigationAutoReceive(LearnScreenDestinations.self)
         }
     }
 
@@ -288,7 +297,15 @@ struct LearnScreenView: View {
     }
 
     private var progressStep: Double {
-        1.0 / Double(self.learningStepsRequired)
+        1.0 / Double(max(self.learningStepsRequired, 1))
+    }
+
+    private var learningStepsRequired: Int {
+        self.appSettings?.swipesToLearn ?? AppSettings.defaultSwipesToLearn
+    }
+
+    private var sessionLimit: Int {
+        self.appSettings?.maxSwipeSessionCards ?? AppSettings.defaultMaxSwipeSessionCards
     }
 
 }

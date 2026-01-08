@@ -36,6 +36,7 @@ struct ArchivedWordsScreenView: View {
                     }
             }
         }
+        .scrollIndicators(.hidden)
         .navigationTitle("Archived")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: self.selectedLanguage.id) {

@@ -49,6 +49,24 @@ enum WordCacheDatabase {
             .execute(db)
         }
 
+        migrator.registerMigration("Add learning settings") { db in
+            try #sql(
+                """
+                ALTER TABLE "appSettings"
+                ADD COLUMN "maxSwipeSessionCards" INTEGER NOT NULL DEFAULT 10
+                """
+            )
+            .execute(db)
+
+            try #sql(
+                """
+                ALTER TABLE "appSettings"
+                ADD COLUMN "swipesToLearn" INTEGER NOT NULL DEFAULT 5
+                """
+            )
+            .execute(db)
+        }
+
         return migrator
     }
 
