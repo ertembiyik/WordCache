@@ -1,7 +1,6 @@
 import SwiftUI
 import SQLiteData
 import NavigatorUI
-import SwiftUIIntrospect
 
 struct RootTabScreenView: View {
 
@@ -31,9 +30,9 @@ struct RootTabScreenView: View {
                 Color.clear
             }
         }
-        .introspect(.tabView, on: .iOS(.v26)) { tabBarController in
-            tabBarController.delegate = self.viewModel.tabBarDelegateProxy
-        }
+        .onChange(of: self.viewModel.selectedTab, { oldValue, newValue in
+            self.handleTabChange(oldValue: oldValue, newValue: newValue)
+        })
         .task {
             await self.viewModel.appSettingsObserveTask.value
         }
@@ -45,6 +44,16 @@ struct RootTabScreenView: View {
                                                                  target: self.viewModel.defaultTranslationLanguage,
                                                                  supportedLanguages: self.viewModel.supportedLanguages)
         )
+    }
+
+    private func handleTabChange(oldValue: RootTabItem, newValue: RootTabItem) {
+        HapticsManager.shared.triggerSelectionFeedback()
+        guard newValue == .new else {
+            return
+        }
+
+        self.viewModel.selectedTab = oldValue
+        self.viewModel.showsAddNewWordSheet = true
     }
 }
 

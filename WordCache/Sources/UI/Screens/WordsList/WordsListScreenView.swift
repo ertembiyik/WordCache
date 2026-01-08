@@ -14,7 +14,7 @@ struct WordsListScreenView: View {
 
     let supportedLanguages: [Locale.Language]
 
-    @State @FetchAll var words: [Word] = []
+    @State @FetchAll private var words: [Word] = []
 
     @State private var isTranslationSpoilerOn = true
 
@@ -27,7 +27,7 @@ struct WordsListScreenView: View {
     @Dependency(\.defaultDatabase) private var database
 
     var body: some View {
-        ManagedNavigationStack { navigator in
+        ManagedNavigationStack { _ in
             List {
                 ForEach(self.words) { word in
                     WordListCellView(word: word, isTranslationSpoilerOn: self.isTranslationSpoilerOn)
@@ -47,14 +47,7 @@ struct WordsListScreenView: View {
                     Menu {
                         ForEach(self.supportedLanguages) { language in
                             Button {
-                                do {
-                                    try self.persistAppSettings(selected: language,
-                                                                translation: self.defaultTranslationLanguage)
-
-                                    self.selectedLanguage = language
-                                } catch {
-                                    self.error = error
-                                }
+                                self.handleLanguageSelection(language)
                             } label: {
                                 HStack {
                                     Text("\(language.fullDisplayName) \(LanguageFlags.all[language.id] ?? "🏳️")")
@@ -75,16 +68,7 @@ struct WordsListScreenView: View {
             .navigationTitle("\(self.selectedLanguage.displayName) \(LanguageFlags.all[self.selectedLanguage.id] ?? "🏳️")")
             .toolbarTitleDisplayMode(.inlineLarge)
             .task(id: self.selectedLanguage.id) {
-                do {
-                    try await self.$words.wrappedValue.load(
-                        Word
-                            .where(\.isLearning)
-                            .and(Word.where { $0.sourceLanguage.eq(self.selectedLanguage) })
-                            .order { $0.createdAt.desc() }
-                    )
-                } catch {
-                    self.error = error
-                }
+                await self.loadWords()
             }
             .onAppear {
                 self.startFlipDetection()
@@ -93,6 +77,30 @@ struct WordsListScreenView: View {
                 self.stopFlipDetection()
             }
             .errorAlert(error: self.$error)
+        }
+    }
+
+    private func handleLanguageSelection(_ language: Locale.Language) {
+        do {
+            try self.persistAppSettings(selected: language,
+                                        translation: self.defaultTranslationLanguage)
+
+            self.selectedLanguage = language
+        } catch {
+            self.error = error
+        }
+    }
+
+    private func loadWords() async {
+        do {
+            try await self.$words.wrappedValue.load(
+                Word
+                    .where(\.isLearning)
+                    .and(Word.where { $0.sourceLanguage.eq(self.selectedLanguage) })
+                    .order { $0.createdAt.desc() }
+            )
+        } catch {
+            self.error = error
         }
     }
 

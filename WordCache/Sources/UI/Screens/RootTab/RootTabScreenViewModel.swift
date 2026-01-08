@@ -4,6 +4,7 @@ import Translation
 import SQLiteData
 
 @Observable
+@MainActor
 final class RootTabScreenViewModel {
 
     @ObservationIgnored
@@ -43,26 +44,7 @@ final class RootTabScreenViewModel {
     private(set) var supportedLanguages: [Locale.Language] = []
 
     @ObservationIgnored
-    let tabBarDelegateProxy = TabBarDelegateProxy()
-
-    @ObservationIgnored
     private let languageAvailability = LanguageAvailability()
-
-    init() {
-        print("hello")
-
-        self.tabBarDelegateProxy.shouldSelectIndex = { [weak self] index in
-            HapticsManager.shared.triggerSelectionFeedback()
-
-            guard index != RootTabItem.new.rawValue else {
-                self?.showsAddNewWordSheet = true
-
-                return false
-            }
-
-            return true
-        }
-    }
 
     func reloadAvailableLanguages() async {
         self.supportedLanguages = await self.languageAvailability.supportedLanguages.sorted(by: { lhs, rhs in

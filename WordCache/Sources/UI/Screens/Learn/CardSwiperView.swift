@@ -16,7 +16,7 @@ struct CardSwiperView<Content: Identifiable, ContentView: View>: View {
         private let index: Int
         private let onCardSwiped: ((SwipeDirection) -> Void)?
         private let onCardDragged: ((SwipeDirection, Int, CGSize) -> Void)? // New callback
-        private let content: () -> ContentView
+        private let content: ContentView
         private let initialOffsetY: CGFloat
         private let initialRotationAngle: Double
         private let zIndex: Double
@@ -25,26 +25,22 @@ struct CardSwiperView<Content: Identifiable, ContentView: View>: View {
         init(index: Int,
              onCardSwiped: ((SwipeDirection) -> Void)? = nil,
              onCardDragged: ((SwipeDirection, Int, CGSize) -> Void)? = nil,
-             @ViewBuilder content: @escaping () -> ContentView,
+             @ViewBuilder content: () -> ContentView,
              initialOffsetY: CGFloat,
              initialRotationAngle: Double,
              zIndex: Double) {
             self.index = index
             self.onCardSwiped = onCardSwiped
             self.onCardDragged = onCardDragged
-            self.content = content
+            self.content = content()
             self.initialOffsetY = initialOffsetY
             self.initialRotationAngle = initialRotationAngle
             self.zIndex = zIndex
-            self.offset = offset
-            self.overlayColor = overlayColor
-            self.isRemoved = isRemoved
-            self.activeCardIndex = activeCardIndex
         }
 
         var body: some View {
             ZStack {
-                self.content()
+                self.content
                     .frame(width: 320, height: 420)
                     .offset(x: self.offset.width * 1, y: self.offset.height * 0.4)
                     .rotationEffect(.degrees(Double(self.offset.width / 40)))
@@ -76,7 +72,7 @@ struct CardSwiperView<Content: Identifiable, ContentView: View>: View {
             .opacity(self.isRemoved ? 0 : 1)
         }
 
-        func handleCardDragging(_ offset: CGSize) {
+        private func handleCardDragging(_ offset: CGSize) {
             var swipeDirection: SwipeDirection = .left
 
             switch (offset.width, offset.height) {
@@ -95,7 +91,7 @@ struct CardSwiperView<Content: Identifiable, ContentView: View>: View {
             self.onCardDragged?(swipeDirection, self.index, offset) // Trigger the new callback
         }
 
-        func handleSwipe(offsetWidth: CGFloat, offsetHeight: CGFloat) {
+        private func handleSwipe(offsetWidth: CGFloat, offsetHeight: CGFloat) {
             var swipeDirection: SwipeDirection = .left
 
             switch (offsetWidth, offsetHeight) {

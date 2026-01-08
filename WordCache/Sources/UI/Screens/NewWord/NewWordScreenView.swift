@@ -12,9 +12,9 @@ struct NewWordScreenView: View {
         case target
     }
 
-    @State var sourceLanguage: Locale.Language
+    @State private var sourceLanguage: Locale.Language
 
-    @State var targetLanguage: Locale.Language
+    @State private var targetLanguage: Locale.Language
 
     @State private var sourceText: String = ""
 
@@ -41,9 +41,8 @@ struct NewWordScreenView: View {
     init(sourceLanguage: Locale.Language,
          targetLanguage: Locale.Language,
          supportedLanguages: [Locale.Language]) {
-        self.sourceLanguage = sourceLanguage
-        self.targetLanguage = targetLanguage
-
+        self._sourceLanguage = State(initialValue: sourceLanguage)
+        self._targetLanguage = State(initialValue: targetLanguage)
         self.supportedLanguages = supportedLanguages
     }
 
@@ -62,30 +61,11 @@ struct NewWordScreenView: View {
                         placeholder: self.isSwapped ? WordCacheStrings.newWordScreenTranslation : WordCacheStrings.newWordScreenForeignWord,
                         supportedLanguages: self.supportedLanguages
                     ) {
-                        self.invalidTextField = nil
-
-                        guard !self.sourceText.isEmpty else {
-                            HapticsManager.shared.triggerNotificationFeedback(type: .error)
-
-                            withAnimation {
-                                self.invalidTextField = .source
-                            }
-
-                            return
-                        }
-
-                        self.triggerTranslation()
+                        self.handleSourceCommit()
                     }
 
                     Button {
-                        HapticsManager.shared.triggerSelectionFeedback()
-
-                        withAnimation {
-                            self.isSwapped.toggle()
-
-                            swap(&self.sourceLanguage, &self.targetLanguage)
-                            swap(&self.sourceText, &self.targetText)
-                        }
+                        self.handleSwapButtonTap()
                     } label: {
                         Image(systemName: "arrow.swap")
                             .font(.system(size: 18, design: .rounded))
@@ -103,17 +83,7 @@ struct NewWordScreenView: View {
                         placeholder: self.isSwapped ? WordCacheStrings.newWordScreenForeignWord : WordCacheStrings.newWordScreenTranslation,
                         supportedLanguages: self.supportedLanguages
                     ) {
-                        self.invalidTextField = nil
-
-                        guard !self.targetText.isEmpty else {
-                            HapticsManager.shared.triggerNotificationFeedback(type: .error)
-
-                            withAnimation {
-                                self.invalidTextField = .target
-                            }
-
-                            return
-                        }
+                        self.handleTargetCommit()
                     }
                 }
                 .padding(.vertical, 20)
@@ -122,43 +92,14 @@ struct NewWordScreenView: View {
                 Spacer()
             }
             .translationTask(self.configuration) { session in
-                withAnimation {
-                    self.isTranslating = true
-                }
-
-                defer {
-                    withAnimation {
-                        self.isTranslating = false
-                    }
-                }
-
-                do {
-                    self.invalidTextField = nil
-
-                    let response = try await session.translate(self.sourceText)
-
-                    self.targetText = response.targetText
-                } catch {
-                    HapticsManager.shared.triggerNotificationFeedback(type: .error)
-
-                    withAnimation {
-                        self.invalidTextField = .source
-                    }
-
-                    self.error = error
-                }
+                await self.performTranslation(session: session)
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
                         ForEach(self.supportedLanguages) { language in
                             Button {
-                                if self.isSwapped {
-                                    self.targetLanguage = language
-                                } else {
-                                    self.sourceLanguage = language
-                                }
-
+                                self.handleLanguageSelection(language)
                             } label: {
                                 HStack {
                                     Text("\(language.fullDisplayName) \(LanguageFlags.all[language.id] ?? "🏳️")")
@@ -201,28 +142,7 @@ struct NewWordScreenView: View {
                     Spacer()
 
                     ActionButton(title: "Add new Word") {
-                        HapticsManager.shared.triggerNotificationFeedback(type: .success)
-
-                        do {
-                            try self.database.write { db in
-                                try Word.insert {
-                                    Word(term: self.isSwapped ? self.targetText : self.sourceText,
-                                         translation:self.isSwapped ? self.sourceText : self.targetText,
-                                         sourceLanguage: self.isSwapped ? self.targetLanguage : self.sourceLanguage,
-                                         targetLanguage: self.isSwapped ? self.sourceLanguage : self.targetLanguage,
-                                         progress: 0,
-                                         isLearning: true)
-                                }.execute(db)
-                            }
-                        } catch {
-                            HapticsManager.shared.triggerNotificationFeedback(type: .error)
-
-                            self.error = error
-
-                            print("Error: \(error)")
-                        }
-
-                        navigator.dismiss()
+                        self.handleAddNewWord(dismiss: navigator.dismiss)
                     }
                     .isLoading(self.isTranslating)
                     .disabled(self.sourceText.isEmpty || self.targetText.isEmpty)
@@ -242,6 +162,108 @@ struct NewWordScreenView: View {
 
     private func triggerTranslation() {
         self.configuration = .init(source: self.sourceLanguage, target: self.targetLanguage)
+    }
+
+    private func handleSourceCommit() {
+        self.invalidTextField = nil
+
+        guard !self.sourceText.isEmpty else {
+            HapticsManager.shared.triggerNotificationFeedback(type: .error)
+
+            withAnimation {
+                self.invalidTextField = .source
+            }
+
+            return
+        }
+
+        self.triggerTranslation()
+    }
+
+    private func handleTargetCommit() {
+        self.invalidTextField = nil
+
+        guard !self.targetText.isEmpty else {
+            HapticsManager.shared.triggerNotificationFeedback(type: .error)
+
+            withAnimation {
+                self.invalidTextField = .target
+            }
+
+            return
+        }
+    }
+
+    private func handleSwapButtonTap() {
+        HapticsManager.shared.triggerSelectionFeedback()
+
+        withAnimation {
+            self.isSwapped.toggle()
+
+            swap(&self.sourceLanguage, &self.targetLanguage)
+            swap(&self.sourceText, &self.targetText)
+        }
+    }
+
+    private func handleLanguageSelection(_ language: Locale.Language) {
+        if self.isSwapped {
+            self.targetLanguage = language
+        } else {
+            self.sourceLanguage = language
+        }
+    }
+
+    private func performTranslation(session: TranslationSession) async {
+        withAnimation {
+            self.isTranslating = true
+        }
+
+        defer {
+            withAnimation {
+                self.isTranslating = false
+            }
+        }
+
+        do {
+            self.invalidTextField = nil
+
+            let response = try await session.translate(self.sourceText)
+
+            self.targetText = response.targetText
+        } catch {
+            HapticsManager.shared.triggerNotificationFeedback(type: .error)
+
+            withAnimation {
+                self.invalidTextField = .source
+            }
+
+            self.error = error
+        }
+    }
+
+    private func handleAddNewWord(dismiss: @MainActor @escaping () -> Bool) {
+        HapticsManager.shared.triggerNotificationFeedback(type: .success)
+
+        do {
+            try self.database.write { db in
+                try Word.insert {
+                    Word(term: self.isSwapped ? self.targetText : self.sourceText,
+                         translation: self.isSwapped ? self.sourceText : self.targetText,
+                         sourceLanguage: self.isSwapped ? self.targetLanguage : self.sourceLanguage,
+                         targetLanguage: self.isSwapped ? self.sourceLanguage : self.targetLanguage,
+                         progress: 0,
+                         isLearning: true)
+                }.execute(db)
+            }
+        } catch {
+            HapticsManager.shared.triggerNotificationFeedback(type: .error)
+
+            self.error = error
+
+            print("Error: \(error)")
+        }
+
+        _ = dismiss()
     }
 
 }

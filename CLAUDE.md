@@ -593,7 +593,7 @@ override func viewDidLayoutSubviews() {
 - **PostHog**: Analytics
 - **Sentry**: Observing
 - **Clerk**: Authentication
-- **Navigator**: Navigator
+- **NavigatorUI**: Navigation
 
 ### Resources & Styling
 

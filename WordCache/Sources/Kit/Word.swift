@@ -2,7 +2,7 @@ import Foundation
 import SQLiteData
 
 @Table("words")
-struct Word: Identifiable {
+struct Word: Identifiable, Hashable {
 
     @Column(primaryKey: true)
     var id: UUID = UUID()

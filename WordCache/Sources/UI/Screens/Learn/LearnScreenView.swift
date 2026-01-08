@@ -18,23 +18,29 @@ struct LearnScreenView: View {
             KeyframeAnimator(initialValue: self.progress,
                              trigger: self.isFlipped) { progress in
                 ZStack {
-                    if progress <= 0.5 {
-                        CardSideView(text: self.word.term)
-                    } else {
-                        CardSideView(text: self.word.translation)
-                            .rotation3DEffect(.degrees(180), axis: (0, 1, 0))
-                    }
+                    let isFrontVisible = progress <= 0.5
+
+                    CardSideView(text: self.word.term)
+                        .opacity(isFrontVisible ? 1 : 0)
+
+                    CardSideView(text: self.word.translation)
+                        .rotation3DEffect(.degrees(180), axis: (0, 1, 0))
+                        .opacity(isFrontVisible ? 0 : 1)
                 }
                 .rotation3DEffect(.degrees(progress * 180), axis: (0, 1, 0), perspective: 0.8)
                 .onTapGesture {
-                    withAnimation {
-                        self.progress = self.isFlipped ? 1.0 : 0
-                        self.isFlipped.toggle()
-                    }
+                    self.handleCardTap()
                 }
             } keyframes: { value in
-                LinearKeyframe(abs(value - 1), duration: 0.4, timingCurve: .easeInOut)
+                SpringKeyframe(abs(value - 1), duration: 0.6, spring: .bouncy)
             }
+        }
+
+        private func handleCardTap() {
+            HapticsManager.shared.triggerSelectionFeedback()
+
+            self.progress = self.isFlipped ? 1.0 : 0
+            self.isFlipped.toggle()
         }
     }
 
@@ -43,26 +49,22 @@ struct LearnScreenView: View {
         let text: String
 
         var body: some View {
-            ZStack {
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color(.systemGray6))
-                    .containerRelativeFrame(
-                        [.horizontal, .vertical],
-                        alignment: .center
-                    ) { length, _ in
-                        return length - 20 * 2
-                    }
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16)
-                            .stroke(.white.opacity(0.1), lineWidth: 2)
-                    )
-
-                Text(self.text)
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.01)
-                    .font(.system(size: 44, weight: .bold, design: .rounded))
-                    .foregroundColor(.primary)
-            }
+            RoundedRectangle(cornerRadius: 20)
+                .fill(UIColor.secondarySystemGroupedBackground.swiftUI)
+                .containerRelativeFrame([.horizontal, .vertical], alignment: .center) { length, _ in
+                    return length - 20 * 2
+                }
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
+                        .strokeBorder(.separator.opacity(0.5), lineWidth: 2)
+                )
+                .overlay {
+                    Text(self.text)
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.01)
+                        .font(.system(size: 44, weight: .bold, design: .rounded))
+                        .foregroundColor(.primary)
+                }
         }
 
     }
@@ -73,30 +75,21 @@ struct LearnScreenView: View {
 
     let supportedLanguages: [Locale.Language]
 
-    @State @FetchAll var words: [Word] = []
+    @State @FetchAll private var words: [Word] = []
 
     @State private var error: Error?
 
     @Dependency(\.defaultDatabase) private var database
 
     var body: some View {
-        ManagedNavigationStack { navigator in
-            CardSwiperView<Word, CardContentView>(
-                cards: self.words,
-                viewProvider: { word in
-                    CardContentView(word: word)
-                },
-                onCardSwiped: { swipeDirection, index in
-                    print("onCardSwiped: \(swipeDirection), index: \(index)")
-                },
-                onCardDragged: { swipeDirection, index, size in
-                    print(
-                        "onCardDragged: \(swipeDirection), index: \(index), size: \(size)"
-                    )
-                },
-                initialOffsetY: 5,
-                initialRotationAngle: 0.5
-            )
+        ManagedNavigationStack { _ in
+            CardSwipeView(items: self.words, content: { word, _, _ in
+                CardContentView(word: word)
+            })
+            .onThresholdPassed {
+                self.handleThresholdPassed()
+            }
+            .padding(.bottom, 20)
             .overlay {
                 ContentUnavailableView(
                     "No words yet",
@@ -112,17 +105,7 @@ struct LearnScreenView: View {
                     Menu {
                         ForEach(self.supportedLanguages) { language in
                             Button {
-                                do {
-                                    try self.persistAppSettings(
-                                        selected: language,
-                                        translation: self
-                                            .defaultTranslationLanguage
-                                    )
-
-                                    self.selectedLanguage = language
-                                } catch {
-                                    self.error = error
-                                }
+                                self.handleLanguageSelection(language)
                             } label: {
                                 HStack {
                                     Text(
@@ -147,22 +130,43 @@ struct LearnScreenView: View {
             )
             .toolbarTitleDisplayMode(.inlineLarge)
             .task(id: self.selectedLanguage.id) {
-                do {
-                    try await self.$words.wrappedValue.load(
-                        Word
-                            .where(\.isLearning)
-                            .and(
-                                Word.where {
-                                    $0.sourceLanguage.eq(self.selectedLanguage)
-                                }
-                            )
-                            .order { $0.createdAt.desc() }
-                    )
-                } catch {
-                    self.error = error
-                }
+                await self.loadWords()
             }
             .errorAlert(error: self.$error)
+        }
+    }
+
+    private func handleThresholdPassed() {
+        HapticsManager.shared.triggerSelectionFeedback()
+    }
+
+    private func handleLanguageSelection(_ language: Locale.Language) {
+        do {
+            try self.persistAppSettings(
+                selected: language,
+                translation: self.defaultTranslationLanguage
+            )
+
+            self.selectedLanguage = language
+        } catch {
+            self.error = error
+        }
+    }
+
+    private func loadWords() async {
+        do {
+            try await self.$words.wrappedValue.load(
+                Word
+                    .where(\.isLearning)
+                    .and(
+                        Word.where {
+                            $0.sourceLanguage.eq(self.selectedLanguage)
+                        }
+                    )
+                    .order { $0.createdAt.desc() }
+            )
+        } catch {
+            self.error = error
         }
     }
 
