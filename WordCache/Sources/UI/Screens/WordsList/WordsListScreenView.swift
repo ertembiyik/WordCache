@@ -2,9 +2,7 @@ import SwiftUI
 import NavigatorUI
 import SQLiteData
 import CoreMotion
-import Translation
 import Dependencies
-import SwiftUIIntrospect
 
 struct WordsListScreenView: View {
 
@@ -44,25 +42,12 @@ struct WordsListScreenView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        ForEach(self.supportedLanguages) { language in
-                            Button {
-                                self.handleLanguageSelection(language)
-                            } label: {
-                                HStack {
-                                    Text("\(language.fullDisplayName) \(LanguageFlags.all[language.id] ?? "🏳️")")
-
-                                    Spacer()
-
-                                    if self.selectedLanguage.id == language.id {
-                                        Image(systemName: "checkmark")
-                                    }
-                                }
-                            }
-                        }
-                    } label: {
-                        Image(systemName: "globe")
-                    }
+                    LanguageSelectionToolbarView(
+                        selectedLanguage: self.$selectedLanguage,
+                        defaultTranslationLanguage: self.$defaultTranslationLanguage,
+                        supportedLanguages: self.supportedLanguages,
+                        error: self.$error
+                    )
                 }
             }
             .navigationTitle("\(self.selectedLanguage.displayName) \(LanguageFlags.all[self.selectedLanguage.id] ?? "🏳️")")
@@ -77,17 +62,6 @@ struct WordsListScreenView: View {
                 self.stopFlipDetection()
             }
             .errorAlert(error: self.$error)
-        }
-    }
-
-    private func handleLanguageSelection(_ language: Locale.Language) {
-        do {
-            try self.persistAppSettings(selected: language,
-                                        translation: self.defaultTranslationLanguage)
-
-            self.selectedLanguage = language
-        } catch {
-            self.error = error
         }
     }
 
@@ -142,16 +116,6 @@ struct WordsListScreenView: View {
     private func stopFlipDetection() {
         if self.motionManager.isDeviceMotionActive {
             self.motionManager.stopDeviceMotionUpdates()
-        }
-    }
-
-    private func persistAppSettings(selected: Locale.Language, translation: Locale.Language) throws {
-        try self.database.write { db in
-            try AppSettings.upsert {
-                AppSettings(selectedLanguageIdentifier: selected.id,
-                            defaultTranslationLanguageIdentifier: translation.id)
-            }
-            .execute(db)
         }
     }
 

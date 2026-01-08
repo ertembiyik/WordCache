@@ -1,8 +1,6 @@
-import Dependencies
 import NavigatorUI
 import SQLiteData
 import SwiftUI
-import SwiftUIIntrospect
 
 struct LearnScreenView: View {
 
@@ -79,8 +77,6 @@ struct LearnScreenView: View {
 
     @State private var error: Error?
 
-    @Dependency(\.defaultDatabase) private var database
-
     var body: some View {
         ManagedNavigationStack { _ in
             CardSwipeView(items: self.words, content: { word, _, _ in
@@ -102,27 +98,12 @@ struct LearnScreenView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        ForEach(self.supportedLanguages) { language in
-                            Button {
-                                self.handleLanguageSelection(language)
-                            } label: {
-                                HStack {
-                                    Text(
-                                        "\(language.fullDisplayName) \(LanguageFlags.all[language.id] ?? "🏳️")"
-                                    )
-
-                                    Spacer()
-
-                                    if self.selectedLanguage.id == language.id {
-                                        Image(systemName: "checkmark")
-                                    }
-                                }
-                            }
-                        }
-                    } label: {
-                        Image(systemName: "globe")
-                    }
+                    LanguageSelectionToolbarView(
+                        selectedLanguage: self.$selectedLanguage,
+                        defaultTranslationLanguage: self.$defaultTranslationLanguage,
+                        supportedLanguages: self.supportedLanguages,
+                        error: self.$error
+                    )
                 }
             }
             .navigationTitle(
@@ -140,19 +121,6 @@ struct LearnScreenView: View {
         HapticsManager.shared.triggerSelectionFeedback()
     }
 
-    private func handleLanguageSelection(_ language: Locale.Language) {
-        do {
-            try self.persistAppSettings(
-                selected: language,
-                translation: self.defaultTranslationLanguage
-            )
-
-            self.selectedLanguage = language
-        } catch {
-            self.error = error
-        }
-    }
-
     private func loadWords() async {
         do {
             try await self.$words.wrappedValue.load(
@@ -167,21 +135,6 @@ struct LearnScreenView: View {
             )
         } catch {
             self.error = error
-        }
-    }
-
-    private func persistAppSettings(
-        selected: Locale.Language,
-        translation: Locale.Language
-    ) throws {
-        try self.database.write { db in
-            try AppSettings.upsert {
-                AppSettings(
-                    selectedLanguageIdentifier: selected.id,
-                    defaultTranslationLanguageIdentifier: translation.id
-                )
-            }
-            .execute(db)
         }
     }
 
