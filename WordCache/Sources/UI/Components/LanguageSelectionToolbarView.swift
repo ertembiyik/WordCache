@@ -35,8 +35,9 @@ struct LanguageSelectionToolbarView: View {
 
                         Spacer()
 
-                        Image(systemName: "checkmark")
-                            .opacity(self.selectedLanguage.id == language.id ? 1 : 0)
+                        if self.selectedLanguage.id == language.id {
+                            Image(systemName: "checkmark")
+                        }
                     }
                 }
             }

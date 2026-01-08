@@ -3,7 +3,9 @@ import SwiftUI
 struct ProgressRingView: View {
 
     private let progress: Double
+
     private let size: CGFloat
+
     private let lineWidth: CGFloat
 
     init(progress: Double, size: CGFloat = 36, lineWidth: CGFloat = 4) {
@@ -28,9 +30,10 @@ struct ProgressRingView: View {
                 .frame(width: self.size, height: self.size)
 
             Text("\(self.progressPercent)%")
-                .font(.caption2)
-                .fontWeight(.semibold)
+                .minimumScaleFactor(0.01)
+                .font(.system(size: self.size * 0.27, weight: .semibold, design: .rounded))
                 .foregroundStyle(self.progressColor)
+                .padding(2)
         }
         .accessibilityLabel("Progress")
         .accessibilityValue("\(self.progressPercent) percent")

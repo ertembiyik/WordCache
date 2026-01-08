@@ -14,6 +14,8 @@ struct WordsListScreenView: View {
 
     @State @FetchAll private var words: [Word] = []
 
+    @State @FetchAll private var archivedWords: [Word] = []
+
     @State private var isTranslationSpoilerOn = true
 
     @State private var wasFaceDown = false
@@ -27,6 +29,25 @@ struct WordsListScreenView: View {
     var body: some View {
         ManagedNavigationStack { _ in
             List {
+                if !self.archivedWords.isEmpty {
+                    Section {
+                        NavigationLink {
+                            ArchivedWordsScreenView(selectedLanguage: self.selectedLanguage)
+                        } label: {
+                            HStack {
+                                Text("Archived words")
+                                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+
+                                Spacer()
+
+                                Text("\(self.archivedWords.count)")
+                                    .font(.system(size: 14, weight: .regular, design: .rounded))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+
                 ForEach(self.words) { word in
                     WordListCellView(word: word, isTranslationSpoilerOn: self.isTranslationSpoilerOn)
                 }
@@ -38,7 +59,7 @@ struct WordsListScreenView: View {
                 ContentUnavailableView("No words yet",
                                        systemImage: "doc.append",
                                        description: Text("Try adding a word by tapping a button below"))
-                    .opacity(self.words.isEmpty ? 1 : 0)
+                    .opacity(self.words.isEmpty && self.archivedWords.isEmpty ? 1 : 0)
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -72,6 +93,13 @@ struct WordsListScreenView: View {
                     .where(\.isLearning)
                     .and(Word.where { $0.sourceLanguage.eq(self.selectedLanguage) })
                     .order { $0.createdAt.desc() }
+            )
+
+            try await self.$archivedWords.wrappedValue.load(
+                Word
+                    .where { $0.isLearning.eq(false) }
+                    .and(Word.where { $0.sourceLanguage.eq(self.selectedLanguage) })
+                    .order { $0.updatedAt.desc() }
             )
         } catch {
             self.error = error

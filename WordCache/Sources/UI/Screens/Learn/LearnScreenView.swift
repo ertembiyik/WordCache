@@ -1,3 +1,4 @@
+import Dependencies
 import NavigatorUI
 import SQLiteData
 import SwiftUI
@@ -77,24 +78,58 @@ struct LearnScreenView: View {
 
     @State private var error: Error?
 
+    @State private var sessionWords: [Word] = []
+
+    @State private var sessionScore = 0
+
+    @State private var sessionTotal = 0
+
+    @State private var isSessionComplete = false
+
+    @State private var sessionMessage = ""
+
+    @State private var hasAppeared = false
+
+    private let learningStepsRequired = 5
+
+    private let sessionLimit = 10
+
+    @Dependency(\.defaultDatabase) private var database
+
     var body: some View {
         ManagedNavigationStack { _ in
-            CardSwipeView(items: self.words, content: { word, _, _ in
-                CardContentView(word: word)
-            })
-            .onThresholdPassed {
-                self.handleThresholdPassed()
-            }
-            .padding(.bottom, 20)
-            .overlay {
-                ContentUnavailableView(
-                    "No words yet",
-                    systemImage: "doc.append",
-                    description: Text(
-                        "Try adding a word by tapping a button below"
+            VStack(spacing: 0) {
+                if self.words.isEmpty {
+                    ContentUnavailableView(
+                        "No words yet",
+                        systemImage: "doc.append",
+                        description: Text(
+                            "Try adding a word by tapping a button below"
+                        )
                     )
-                )
-                .opacity(self.words.isEmpty ? 1 : 0)
+                } else if self.isSessionComplete {
+                    LearnSessionSummaryView(
+                        score: self.sessionScore,
+                        total: self.sessionTotal,
+                        message: self.sessionMessage
+                    ) {
+                        self.startNewSession(with: self.words)
+                    }
+                } else {
+                    CardSwipeView(items: self.sessionWords, content: { word, _, _ in
+                        CardContentView(word: word)
+                    })
+                    .onSwipeEnd { word, direction in
+                        self.handleSwipeEnd(word: word, direction: direction)
+                    }
+                    .onNoMoreCardsLeft {
+                        self.finishSession()
+                    }
+                    .onThresholdPassed {
+                        self.handleThresholdPassed()
+                    }
+                    .padding(.bottom, 20)
+                }
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -121,6 +156,103 @@ struct LearnScreenView: View {
         HapticsManager.shared.triggerSelectionFeedback()
     }
 
+    private func handleSwipeEnd(
+        word: Word,
+        direction: CardSwipeView<Word, CardContentView>.CardSwipeDirection
+    ) {
+        guard direction == .right else {
+            return
+        }
+
+        self.sessionScore += 1
+
+        let updatedProgress = min(1.0, word.progress + self.progressStep)
+        let shouldArchive = updatedProgress >= 1.0
+
+        let updatedWord = Word(
+            id: word.id,
+            term: word.term,
+            translation: word.translation,
+            sourceLanguage: word.sourceLanguage,
+            targetLanguage: word.targetLanguage,
+            progress: updatedProgress,
+            isLearning: !shouldArchive,
+            createdAt: word.createdAt,
+            updatedAt: Date().timeIntervalSince1970
+        )
+
+        do {
+            try self.persistWordProgress(updatedWord)
+        } catch {
+            self.error = error
+        }
+    }
+
+    private func startNewSession(with words: [Word]) {
+        let selectedWords = Array(words.shuffled().prefix(self.sessionLimit))
+        self.sessionWords = selectedWords
+        self.sessionTotal = selectedWords.count
+        self.sessionScore = 0
+        self.sessionMessage = ""
+
+        withAnimation {
+            self.isSessionComplete = false
+        }
+    }
+
+    private func finishSession() {
+        guard self.sessionTotal > 0 else {
+            return
+        }
+
+        self.sessionMessage = self.supportMessage(
+            score: self.sessionScore,
+            total: self.sessionTotal
+        )
+
+        withAnimation {
+            self.isSessionComplete = true
+        }
+    }
+
+    private func supportMessage(score: Int, total: Int) -> String {
+        guard total > 0 else {
+            return "Ready when you are."
+        }
+
+        let ratio = Double(score) / Double(total)
+        let messages: [String]
+
+        switch ratio {
+        case 1.0:
+            messages = [
+                "Great job!",
+                "Perfect score!",
+                "Flawless round!"
+            ]
+        case 0.7...:
+            messages = [
+                "Nice work!",
+                "Strong round!",
+                "Keep it going!"
+            ]
+        case 0.4..<0.7:
+            messages = [
+                "Good effort!",
+                "Keep practicing!",
+                "You are getting there!"
+            ]
+        default:
+            messages = [
+                "Study the words, come back and rush it!",
+                "Keep going, you can do it!",
+                "Every round makes you better!"
+            ]
+        }
+
+        return messages.randomElement() ?? "Nice effort!"
+    }
+
     private func loadWords() async {
         do {
             try await self.$words.wrappedValue.load(
@@ -133,9 +265,30 @@ struct LearnScreenView: View {
                     )
                     .order { $0.createdAt.desc() }
             )
+
+            guard !self.hasAppeared else {
+                return
+            }
+
+            self.hasAppeared = true
+
+            self.startNewSession(with: self.words)
         } catch {
             self.error = error
         }
+    }
+
+    private func persistWordProgress(_ word: Word) throws {
+        try self.database.write { db in
+            try Word.upsert {
+                word
+            }
+            .execute(db)
+        }
+    }
+
+    private var progressStep: Double {
+        1.0 / Double(self.learningStepsRequired)
     }
 
 }
