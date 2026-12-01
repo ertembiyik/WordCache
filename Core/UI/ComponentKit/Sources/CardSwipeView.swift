@@ -1,6 +1,7 @@
 public import SwiftUI
 
-/// A stack of cards swiped right or left. Each swiped card flies out on its own, so fast swipes don't cut each other short.
+/// A stack of cards swiped right or left. A card stays the same view from the moment it joins the visible stack until it
+/// has flown off screen: the swipe only animates its geometry, so nothing is swapped, faded or redrawn mid-flight.
 public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View {
 
     public enum CardSwipeDirection: Sendable {
@@ -19,23 +20,21 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         }
     }
 
-    private struct FlyingCard: Identifiable {
-        let item: Item
-        let start: CGPoint
-        let direction: CardSwipeDirection
-
-        var id: Item.ID {
-            self.item.id
-        }
+    private struct Geometry {
+        var offset = CGSize.zero
+        var rotation = Angle.zero
+        var scale: CGFloat = 1
+        var opacity: Double = 1
+        var zIndex: Double = 0
     }
 
     private let items: [Item]
 
     private let content: (Item, _ progress: CGFloat, _ direction: CardSwipeDirection) -> Content
 
-    private var triggerThreshold: CGFloat = 100
+    private let triggerThreshold: CGFloat = 100
 
-    private var visibleCount = 4
+    private let visibleCount = 4
 
     private var onSwipeEnd: ((Item, CardSwipeDirection) -> Void)?
 
@@ -43,11 +42,13 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
 
     private var onNoMoreCardsLeft: (() -> Void)?
 
-    @State private var remaining: [Item]
+    /// Cards on their way off screen, and which way.
+    @State private var flying = [Item.ID: CardSwipeDirection]()
 
-    @State private var flying = [FlyingCard]()
+    /// Cards that have left the screen.
+    @State private var gone = Set<Item.ID>()
 
-    @State private var offset = CGPoint.zero
+    @State private var drag = CGSize.zero
 
     @State private var thresholdPassed = false
 
@@ -57,40 +58,40 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
                 @ViewBuilder content: @escaping (Item, _ progress: CGFloat, _ direction: CardSwipeDirection) -> Content) {
         self.items = items
         self.content = content
-        self._remaining = State(initialValue: items)
     }
 
     public var body: some View {
-        ZStack {
-            ForEach(Array(self.remaining.prefix(self.visibleCount).enumerated()), id: \.element.id) { index, item in
-                let isTop = index == 0
-                self.content(
-                    item,
-                    isTop ? min(abs(self.offset.x) / self.triggerThreshold, 1) : 0,
-                    isTop ? CardSwipeDirection(offset: self.offset.x) : .idle,
-                )
-                .allowsHitTesting(isTop)
-                .modifier(CardSwipeEffect(index: index, offset: self.offset, triggerThreshold: self.triggerThreshold))
-            }
+        let waiting = self.items.filter { self.flying[$0.id] == nil && !self.gone.contains($0.id) }
+        let stacked = Array(waiting.prefix(self.visibleCount))
+        let shown = self.items.filter { item in
+            self.flying[item.id] != nil || stacked.contains { $0.id == item.id }
+        }
 
-            ForEach(self.flying) { card in
-                FlyingCardView(start: card.start, endX: self.flightDistance(card.direction)) {
-                    self.content(card.item, 1, card.direction)
-                } onLanded: {
-                    self.land(card)
-                }
-                .zIndex(5)
-                .allowsHitTesting(false)
+        ZStack {
+            ForEach(shown, id: \.id) { item in
+                let stackIndex = stacked.firstIndex { $0.id == item.id }
+                let flight = self.flying[item.id]
+                let geometry = self.geometry(stackIndex: stackIndex, flight: flight)
+                self.content(item, self.labelProgress(stackIndex: stackIndex, flight: flight), flight ?? (stackIndex == 0
+                        ? CardSwipeDirection(offset: self.drag.width)
+                        : .idle))
+                    .scaleEffect(geometry.scale)
+                    .offset(geometry.offset)
+                    .rotationEffect(geometry.rotation, anchor: .bottom)
+                    .opacity(geometry.opacity)
+                    .zIndex(geometry.zIndex)
+                    .allowsHitTesting(stackIndex == 0)
+                    .transition(.identity)
             }
         }
         .contentShape(.rect)
         .gesture(
             DragGesture(minimumDistance: 4)
                 .onChanged { value in
-                    self.drag(to: value.translation)
+                    self.dragChanged(value.translation)
                 }
                 .onEnded { value in
-                    self.endDrag(translation: value.translation, predicted: value.predictedEndTranslation)
+                    self.dragEnded(translation: value.translation, predicted: value.predictedEndTranslation)
                 }
         )
         .onGeometryChange(for: CGFloat.self) { proxy in
@@ -98,17 +99,56 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         } action: { width in
             self.width = width
         }
-        .onChange(of: self.items) { _, items in
-            self.remaining = items
-            self.flying = []
-            self.offset = .zero
+        .onChange(of: self.items) {
+            self.flying = [:]
+            self.gone = []
+            self.drag = .zero
         }
+    }
+
+    // MARK: Geometry
+
+    /// One geometry for every state, so SwiftUI interpolates any change — lifting the stack, flying out — on the same modifiers.
+    private func geometry(stackIndex: Int?, flight: CardSwipeDirection?) -> Geometry {
+        if let flight {
+            let distance = max(self.width, 400) * 1.5 * (flight == .left ? -1 : 1)
+            return Geometry(offset: CGSize(width: distance, height: 40), rotation: .degrees(distance / 20), zIndex: 10)
+        }
+
+        guard let stackIndex else {
+            return Geometry(opacity: 0)
+        }
+
+        let progress = min(abs(self.drag.width) / self.triggerThreshold, 1)
+        switch stackIndex {
+        case 0:
+            return Geometry(offset: self.drag, rotation: .degrees(self.drag.width / 20), zIndex: 4)
+        case 1:
+            return Geometry(offset: CGSize(width: 0, height: (1 - progress) * 50), scale: 0.9 + progress * 0.1, zIndex: 3)
+        case 2:
+            return Geometry(offset: CGSize(width: 0, height: 110 - progress * 60), scale: 0.8 + progress * 0.1, zIndex: 2)
+        default:
+            return Geometry(
+                offset: CGSize(width: 0, height: 180 - progress * 70),
+                scale: 0.7 + progress * 0.1,
+                opacity: progress,
+                zIndex: 1,
+            )
+        }
+    }
+
+    private func labelProgress(stackIndex: Int?, flight: CardSwipeDirection?) -> CGFloat {
+        if flight != nil {
+            return 1
+        }
+
+        return stackIndex == 0 ? min(abs(self.drag.width) / self.triggerThreshold, 1) : 0
     }
 
     // MARK: Dragging
 
-    private func drag(to translation: CGSize) {
-        self.offset = CGPoint(x: translation.width, y: translation.height)
+    private func dragChanged(_ translation: CGSize) {
+        self.drag = translation
         let passed = abs(translation.width) >= self.triggerThreshold
         if passed != self.thresholdPassed {
             self.thresholdPassed = passed
@@ -118,67 +158,31 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         }
     }
 
-    /// A flick counts even short of the threshold: the predicted end, where the card would coast to, decides.
-    private func endDrag(translation: CGSize, predicted: CGSize) {
+    /// A flick counts even short of the threshold: where the card would coast to decides.
+    private func dragEnded(translation: CGSize, predicted: CGSize) {
         self.thresholdPassed = false
         let decisive = abs(translation.width) >= self.triggerThreshold ? translation.width : predicted.width
-        guard abs(decisive) >= self.triggerThreshold * 1.5 || abs(translation.width) >= self.triggerThreshold,
-              let item = self.remaining.first else {
+        // Read from state, not the last render: a fast second swipe can arrive before the stack redraws.
+        let next = self.items.first { self.flying[$0.id] == nil && !self.gone.contains($0.id) }
+        guard abs(decisive) >= self.triggerThreshold, let item = next else {
             withAnimation(.spring(duration: 0.35, bounce: 0.25)) {
-                self.offset = .zero
+                self.drag = .zero
             }
             return
         }
 
         let direction = CardSwipeDirection(offset: decisive)
-        self.flying.append(FlyingCard(item: item, start: self.offset, direction: direction))
-        withAnimation(.spring(duration: 0.35, bounce: 0)) {
-            self.remaining.removeFirst()
-            self.offset = .zero
+        withAnimation(.spring(duration: 0.45, bounce: 0)) {
+            self.flying[item.id] = direction
+            self.drag = .zero
+        } completion: {
+            self.flying[item.id] = nil
+            self.gone.insert(item.id)
+            if self.flying.isEmpty, self.gone.count == self.items.count {
+                self.onNoMoreCardsLeft?()
+            }
         }
         self.onSwipeEnd?(item, direction)
-    }
-
-    private func flightDistance(_ direction: CardSwipeDirection) -> CGFloat {
-        let distance = max(self.width, 400) * 1.5
-        return direction == .left ? -distance : distance
-    }
-
-    private func land(_ card: FlyingCard) {
-        self.flying.removeAll { $0.id == card.id }
-        if self.remaining.isEmpty, self.flying.isEmpty {
-            self.onNoMoreCardsLeft?()
-        }
-    }
-
-}
-
-/// A swiped card coasting off screen from where the finger let go.
-private struct FlyingCardView<Content: View>: View {
-
-    let start: CGPoint
-
-    let endX: CGFloat
-
-    @ViewBuilder let content: () -> Content
-
-    let onLanded: () -> Void
-
-    @State private var position: CGPoint?
-
-    var body: some View {
-        let position = self.position ?? self.start
-        self.content()
-            .offset(x: position.x, y: position.y)
-            .rotationEffect(.degrees(Double(position.x) / 20), anchor: .bottom)
-            .onAppear {
-                self.position = self.start
-                withAnimation(.spring(duration: 0.4, bounce: 0)) {
-                    self.position = CGPoint(x: self.endX, y: self.start.y + 40)
-                } completion: {
-                    self.onLanded()
-                }
-            }
     }
 
 }

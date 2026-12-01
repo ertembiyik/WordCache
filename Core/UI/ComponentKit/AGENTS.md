@@ -9,5 +9,7 @@
 
 ## Rules
 
+- `CardSwipeView` keeps each card the same view from joining the visible stack until it has flown off; swipes animate one shared geometry (no transitions, no copies), and the next card is read from state at release so fast swipes never repeat a card.
+
 - Settings icons must look like app icons, never bare glyphs.
 - No bundled third-party art: the spoiler's speckle is drawn in code.

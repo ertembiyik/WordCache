@@ -10,8 +10,6 @@
 "learn.know" = "Know";
 /* Label on a card swiped left: the person is still learning the word. */
 "learn.stillLearning" = "Still learning";
-/* VoiceOver label of the session progress bar. %1$d cards answered of %2$d. */
-"learn.progress" = "%1$d of %2$d done";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "Play next game";
 /* Shown when no word is due. */
@@ -36,5 +34,3 @@
 "learn.message.low1" = "Study the words, come back and rush it!";
 "learn.message.low2" = "Keep going, you can do it!";
 "learn.message.low3" = "Every round makes you better!";
-/* VoiceOver label of the score ring after a session. %1$d words remembered of %2$d. */
-"learn.summary.score" = "%1$d of %2$d remembered";

@@ -25,15 +25,12 @@ final class LearnModel {
         let words: [Word]
         var score = 0
         var answered = 0
-        var missed = [Word]()
     }
 
     struct Summary {
         let score: Int
         let total: Int
         let message: String
-        let missed: [Word]
-        let nextReviewAt: Date?
     }
 
     private(set) var phase = Phase.loading
@@ -74,8 +71,6 @@ final class LearnModel {
         session.answered += 1
         if grade == .remembered {
             session.score += 1
-        } else {
-            session.missed.append(word)
         }
         self.phase = .session(session)
 
@@ -98,18 +93,10 @@ final class LearnModel {
         }
         self.savingGrades = []
 
-        let nextReviewAt: Date?
-        do {
-            nextReviewAt = try await self.vocabulary.stats().nextReviewAt
-        } catch {
-            nextReviewAt = nil
-        }
         self.phase = .summary(Summary(
             score: session.score,
             total: session.words.count,
             message: Self.message(score: session.score, total: session.words.count),
-            missed: session.missed,
-            nextReviewAt: nextReviewAt,
         ))
         await self.reminders.reschedule()
     }

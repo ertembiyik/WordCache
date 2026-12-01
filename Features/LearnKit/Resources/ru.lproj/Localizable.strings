@@ -10,8 +10,6 @@
 "learn.know" = "Знаю";
 /* Label on a card swiped left: the person is still learning the word. */
 "learn.stillLearning" = "Ещё учу";
-/* VoiceOver label of the session progress bar. %1$d cards answered of %2$d. */
-"learn.progress" = "Пройдено %1$d из %2$d";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "Следующая игра";
 /* Shown when no word is due. */
@@ -36,5 +34,3 @@
 "learn.message.low1" = "Повторите слова и возвращайтесь!";
 "learn.message.low2" = "Продолжайте, у вас получится!";
 "learn.message.low3" = "Каждый раунд делает вас лучше!";
-/* VoiceOver label of the score ring after a session. %1$d words remembered of %2$d. */
-"learn.summary.score" = "Запомнено %1$d из %2$d";
