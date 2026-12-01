@@ -10,7 +10,7 @@ struct WordDatabaseTests {
     @Test
     func `A database from before spaced repetition keeps its words and settings`() throws {
         let database = try DatabaseQueue()
-        var old = WordDatabase.migrator()
+        let old = WordDatabase.migrator()
         try old.migrate(database, upTo: "Add learning settings")
         try database.write { db in
             try db.execute(sql: """
