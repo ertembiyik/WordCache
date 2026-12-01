@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+#MISE description="Build the Debug app, sign it with an installed development profile and install it on a connected iPhone"
+set -euo pipefail
+
+cd "$MISE_PROJECT_ROOT"
+
+# Signs with an installed development profile of the configured team (Local.xcconfig, else Common.xcconfig) whose App
+# ID matches the dev bundle id or is a wildcard (WordCache needs no capabilities). PROFILE=<path> picks one; DEVICE=<udid> a phone.
+setting() { sed -n "s/^$1 *= *//p" xcconfigs/Local.xcconfig 2>/dev/null | tail -1; }
+bundle_id="$(setting BUNDLE_ID)"
+bundle_id="${bundle_id:-$(sed -n 's/^BUNDLE_ID *= *//p' xcconfigs/Debug.xcconfig)}"
+team="$(setting DEVELOPMENT_TEAM)"
+team="${team:-$(sed -n 's/^DEVELOPMENT_TEAM *= *//p' xcconfigs/Common.xcconfig)}"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+profile="${PROFILE:-$(python3 - "$bundle_id" "$team" <<'PY'
+import glob, hashlib, os, plistlib, subprocess, sys
+bundle, team = sys.argv[1], sys.argv[2]
+identities = subprocess.run(["security", "find-identity", "-v", "-p", "codesigning"], capture_output=True, text=True).stdout
+paths = glob.glob(os.path.expanduser("~/Library/Developer/Xcode/UserData/Provisioning Profiles/*.mobileprovision"))
+paths += glob.glob(os.path.expanduser("~/Library/MobileDevice/Provisioning Profiles/*.mobileprovision"))
+best = None
+for path in paths:
+    decoded = subprocess.run(["security", "cms", "-D", "-i", path], capture_output=True).stdout
+    if not decoded:
+        continue
+    profile = plistlib.loads(decoded)
+    entitlements = profile.get("Entitlements", {})
+    if team not in profile.get("TeamIdentifier", []) or not entitlements.get("get-task-allow"):
+        continue
+    app_id = entitlements.get("application-identifier", "").split(".", 1)[-1]
+    if app_id not in (bundle, "*"):
+        continue
+    if not any(hashlib.sha1(cert).hexdigest().upper() in identities for cert in profile.get("DeveloperCertificates", [])):
+        continue
+    rank = (app_id == bundle, profile["ExpirationDate"])
+    if best is None or rank > best[0]:
+        best = (rank, path)
+print(best[1] if best else "")
+PY
+)}"
+if [[ -z "$profile" ]]; then
+    echo "No installed development profile of team $team for $bundle_id (or a wildcard) with its certificate in the keychain." >&2
+    echo "Open the project in Xcode once with your team in xcconfigs/Local.xcconfig, or pass PROFILE=<path>." >&2
+    exit 1
+fi
+
+device="${DEVICE:-}"
+if [[ -z "$device" ]]; then
+    xcrun devicectl list devices --json-output "$work/devices.json" >/dev/null
+    connected="$(python3 - "$work/devices.json" <<'PY'
+import json, sys
+for device in json.load(open(sys.argv[1]))["result"]["devices"]:
+    hardware = device.get("hardwareProperties", {})
+    # "disconnected" is reachable (cable or network): devicectl opens the tunnel on install.
+    if hardware.get("deviceType") == "iPhone" and hardware.get("reality") == "physical" \
+            and device.get("deviceProperties", {}).get("developerModeStatus") == "enabled" \
+            and device.get("connectionProperties", {}).get("tunnelState") in ("connected", "disconnected"):
+        print(hardware["udid"], device.get("deviceProperties", {}).get("name", ""), sep="\t")
+PY
+)"
+    if [[ "$(grep -c . <<< "$connected" || true)" != 1 ]]; then
+        echo "Connect one iPhone with Developer Mode on, or set DEVICE=<udid>. Reachable now:" >&2
+        echo "${connected:-  none}" >&2
+        exit 1
+    fi
+    device="${connected%%$'\t'*}"
+fi
+
+security cms -D -i "$profile" > "$work/profile.plist"
+buddy() { /usr/libexec/PlistBuddy -c "$1" "$2"; }
+identity="$(python3 -c 'import hashlib, plistlib, subprocess, sys
+identities = subprocess.run(["security", "find-identity", "-v", "-p", "codesigning"], capture_output=True, text=True).stdout
+certs = plistlib.load(open(sys.argv[1], "rb"))["DeveloperCertificates"]
+print(next(h for h in (hashlib.sha1(c).hexdigest().upper() for c in certs) if h in identities))' "$work/profile.plist")"
+
+cat > "$work/app.entitlements" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>application-identifier</key><string>$team.$bundle_id</string>
+<key>com.apple.developer.team-identifier</key><string>$team</string>
+<key>get-task-allow</key><true/>
+</dict></plist>
+PLIST
+
+derived="${DERIVED_DATA:-${TMPDIR:-/tmp}/wordcache-device}"
+if [[ -z "${SKIP_BUILD:-}" ]]; then
+    tuist generate --no-open >/dev/null
+    xcodebuild -workspace WordCache.xcworkspace -scheme WordCache -configuration Debug \
+        -destination 'generic/platform=iOS' -derivedDataPath "$derived" \
+        COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO -quiet build
+fi
+app="${APP:-$derived/Build/Products/Debug-iphoneos/WordCache.app}"
+
+cp "$profile" "$app/embedded.mobileprovision"
+for nested in "$app"/Frameworks/*.framework "$app"/*.dylib; do
+    [[ -e "$nested" ]] && codesign --force --sign "$identity" --timestamp=none "$nested"
+done
+codesign --force --sign "$identity" --timestamp=none --entitlements "$work/app.entitlements" "$app"
+codesign --verify --deep --strict "$app"
+xcrun devicectl device install app --device "$device" "$app"

@@ -22,6 +22,8 @@ mise run ios:test                          # the WordCache scheme's tests on a s
 mise run ios:test -- -only-testing:LearningKitTests
 ```
 
+`mise run ios:install-device` builds Debug and installs it on the one connected iPhone (`DEVICE=<udid>` picks one), signed with an installed development profile of the configured team for the dev bundle id or a wildcard (`PROFILE=<path>` picks one). `-seedSampleWords` (Debug only) fills an empty database with German words at every stage.
+
 `ios:run` uses the booted simulator (`SIMULATOR=<udid>` when several are booted) and boots one when none is.
 `ios:test` and CI pick their simulator with `mise run -q ios:simulator-id`: an iPhone on the selected Xcode's iOS
 runtime. The `WordCache` scheme tests `WordModelKitTests`, `LearningKitTests`, `SpeechKitTests` and
@@ -95,7 +97,7 @@ Access → Integrations, role App Manager or higher): `ASC_KEY_ID` and `ASC_ISSU
 | `ASC_KEY_ID` | The App Store Connect API key's id |
 | `ASC_ISSUER_ID` | The App Store Connect issuer id |
 | `ASC_PRIVATE_KEY` | The key's `.p8` file, its full text |
-| `CI_SIGNING_P12` | A base64 `.p12` of an Apple Development certificate and its key, for team 6W4CVHXR5L |
+| `CI_SIGNING_P12` | A base64 `.p12` of an Apple Development certificate and its key, for team MD55Y22MQS |
 | `CI_SIGNING_P12_PASSWORD` | That `.p12`'s password |
 
 The repository itself holds no secrets.

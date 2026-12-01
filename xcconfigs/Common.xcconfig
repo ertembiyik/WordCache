@@ -1,7 +1,7 @@
 // Shared by every configuration of the app target. Module targets get their Swift settings from
 // Tuist/ProjectDescriptionHelpers/Settings.swift.
 ASSETCATALOG_COMPILER_APPICON_NAME = $(APP_ICON_ASSET_NAME)
-DEVELOPMENT_TEAM = 6W4CVHXR5L
+DEVELOPMENT_TEAM = MD55Y22MQS
 CODE_SIGN_STYLE = Automatic
 // Overridden by `mise run ios:release` with the tag's version and the upload time.
 MARKETING_VERSION = 1.0
