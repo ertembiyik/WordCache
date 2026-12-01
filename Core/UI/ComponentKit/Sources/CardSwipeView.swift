@@ -48,6 +48,8 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
 
     private var onNoMoreCardsLeft: (() -> Void)?
 
+    private var onTap: ((Item) -> Void)?
+
     /// Cards on their way off screen, and which way.
     @State private var flying = [Item.ID: Flight]()
 
@@ -55,7 +57,7 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     @State private var gone = Set<Item.ID>()
 
     /// The live drag; SwiftUI resets it when the gesture ends or is cancelled, so a card can never be left stranded.
-    @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.35, bounce: 0.25))) private var drag = CGSize.zero
+    @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.3, bounce: 0))) private var drag = CGSize.zero
 
     @State private var thresholdPassed = false
 
@@ -92,7 +94,8 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         }
         .contentShape(.rect)
         .gesture(
-            DragGesture(minimumDistance: 4)
+            // One gesture from the first touch: a child tap gesture would make the drag wait until the tap fails.
+            DragGesture(minimumDistance: 0)
                 .updating(self.$drag) { value, drag, _ in
                     drag = value.translation
                 }
@@ -171,9 +174,17 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     /// A flick counts even short of the threshold: where the card would coast to decides.
     private func dragEnded(translation: CGSize, predicted: CGSize, velocity: CGSize) {
         self.thresholdPassed = false
-        let decisive = abs(translation.width) >= self.triggerThreshold ? translation.width : predicted.width
-        // Read from state, not the last render: a fast second swipe can arrive before the stack redraws.
         let next = self.items.first { self.flying[$0.id] == nil && !self.gone.contains($0.id) }
+        if hypot(translation.width, translation.height) < Self.tapSlop,
+           hypot(predicted.width, predicted.height) < Self.tapSlop * 3 {
+            if let next {
+                self.onTap?(next)
+            }
+            return
+        }
+
+        let decisive = abs(translation.width) >= self.triggerThreshold ? translation.width : predicted.width
+        // `next` comes from state, not the last render: a fast second swipe can arrive before the stack redraws.
         guard abs(decisive) >= self.triggerThreshold, let item = next else {
             return
         }
@@ -208,6 +219,11 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         return (Flight(direction: direction, end: CGSize(width: endX, height: endY)), animation)
     }
 
+    /// Points a touch may move and still count as a tap.
+    private static var tapSlop: CGFloat {
+        10
+    }
+
     /// Points per second: a slow release still leaves briskly.
     private static var minimumFlightSpeed: CGFloat {
         1000
@@ -225,6 +241,13 @@ extension CardSwipeView {
     public func onNoMoreCardsLeft(_ action: @escaping () -> Void) -> CardSwipeView {
         var copy = self
         copy.onNoMoreCardsLeft = action
+        return copy
+    }
+
+    /// A tap on the top card (the stack's own gesture tells taps from swipes, so the card needs none).
+    public func onTap(_ action: @escaping (Item) -> Void) -> CardSwipeView {
+        var copy = self
+        copy.onTap = action
         return copy
     }
 

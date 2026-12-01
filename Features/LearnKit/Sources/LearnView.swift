@@ -14,6 +14,9 @@ public struct LearnView: View {
 
     @State private var languages = [Locale.Language]()
 
+    /// Cards turned to their translation.
+    @State private var flippedIDs = Set<Word.ID>()
+
     @Injected(\Container.vocabulary) private var vocabulary
 
     private let onOpenSettings: () -> Void
@@ -56,7 +59,17 @@ public struct LearnView: View {
 
         case .session(let session):
             CardSwipeView(items: session.words) { word, progress, direction in
-                CardContentView(word: word, dragProgress: progress, dragDirection: direction)
+                CardContentView(
+                    word: word,
+                    dragProgress: progress,
+                    dragDirection: direction,
+                    isFlipped: self.flippedIDs.contains(word.id),
+                ) {
+                    self.flip(word)
+                }
+            }
+            .onTap { word in
+                self.flip(word)
             }
             .onSwipeEnd { word, direction in
                 self.model.grade(word, direction == .right ? .remembered : .forgot)
@@ -70,6 +83,9 @@ public struct LearnView: View {
                 }
             }
             .padding(.bottom, 20)
+            .onChange(of: session.id, initial: true) {
+                self.flippedIDs = []
+            }
             .id(session.id)
             .onChange(of: self.model.topWordID(in: session), initial: true) { _, _ in
                 self.speakTopWord(in: session)
@@ -93,6 +109,13 @@ public struct LearnView: View {
             } catch {
                 self.model.error = error
             }
+        }
+    }
+
+    private func flip(_ word: Word) {
+        Haptics.selection()
+        if self.flippedIDs.remove(word.id) == nil {
+            self.flippedIDs.insert(word.id)
         }
     }
 

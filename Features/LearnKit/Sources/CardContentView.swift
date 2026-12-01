@@ -12,12 +12,13 @@ struct CardContentView: View {
 
     let dragDirection: CardSwipeView<Word, CardContentView>.CardSwipeDirection
 
-    @State private var progress = 0.0
+    /// Owned by the screen: the stack's gesture reports taps, so the card has no gesture of its own.
+    let isFlipped: Bool
 
-    @State private var isFlipped = false
+    let onFlip: () -> Void
 
     var body: some View {
-        KeyframeAnimator(initialValue: self.progress, trigger: self.isFlipped) { progress in
+        KeyframeAnimator(initialValue: self.isFlipped ? 1.0 : 0.0, trigger: self.isFlipped) { progress in
             ZStack {
                 let isFrontVisible = progress <= 0.5
 
@@ -32,24 +33,13 @@ struct CardContentView: View {
             .overlay {
                 SwipeLabel(progress: self.dragProgress, direction: self.dragDirection)
             }
-            .onTapGesture {
-                self.flip()
-            }
-        } keyframes: { value in
-            SpringKeyframe(abs(value - 1), duration: 0.6, spring: .bouncy)
+        } keyframes: { _ in
+            SpringKeyframe(self.isFlipped ? 1.0 : 0.0, duration: 0.6, spring: .bouncy)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(self.isFlipped ? self.word.translation : self.word.term)
         .accessibilityHint(LearnKitStrings.Learn.cardHint)
-        .accessibilityAction(named: LearnKitStrings.Learn.flip) {
-            self.flip()
-        }
-    }
-
-    private func flip() {
-        Haptics.selection()
-        self.progress = self.isFlipped ? 1 : 0
-        self.isFlipped.toggle()
+        .accessibilityAction(named: LearnKitStrings.Learn.flip, self.onFlip)
     }
 
 }
