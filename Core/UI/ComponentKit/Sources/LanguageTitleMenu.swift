@@ -22,17 +22,12 @@ public struct LanguageTitleMenu: ToolbarContent {
                     EmptyView()
                 }
             } label: {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(self.selection.titleWithFlag)
-                        .font(.largeTitle.bold())
-                        .foregroundStyle(.primary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                    Image(systemName: "chevron.down")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                }
-                .fixedSize()
+                Text(self.selection.titleWithFlag)
+                    .font(.largeTitle.bold())
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .fixedSize()
             }
             .accessibilityLabel(ComponentKitStrings.LanguageMenu.accessibilityLabel)
             .accessibilityValue(self.selection.displayName)
