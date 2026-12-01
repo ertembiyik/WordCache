@@ -6,7 +6,7 @@ cd "$MISE_PROJECT_ROOT"
 
 # Signs with an installed development profile of the configured team (Local.xcconfig, else Common.xcconfig) whose App
 # ID matches the dev bundle id or is a wildcard (WordCache needs no capabilities). PROFILE=<path> picks one; DEVICE=<udid> a phone.
-setting() { sed -n "s/^$1 *= *//p" xcconfigs/Local.xcconfig 2>/dev/null | tail -1; }
+setting() { [[ -f xcconfigs/Local.xcconfig ]] && sed -n "s/^$1 *= *//p" xcconfigs/Local.xcconfig | tail -1 || true; }
 bundle_id="$(setting BUNDLE_ID)"
 bundle_id="${bundle_id:-$(sed -n 's/^BUNDLE_ID *= *//p' xcconfigs/Debug.xcconfig)}"
 team="$(setting DEVELOPMENT_TEAM)"
