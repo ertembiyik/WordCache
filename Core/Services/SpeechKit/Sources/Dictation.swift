@@ -4,7 +4,7 @@ import OSLog
 import Speech
 import WordModelKit
 
-/// One press of the microphone: listens on-device with Apple's dictation model and reports the words as they firm up.
+/// One press of the microphone: listens on device (`Transcriber` picks Apple's model) and reports the words as they firm up.
 @MainActor
 public final class Dictation {
 
@@ -78,32 +78,21 @@ public final class Dictation {
     private func run(updates: AsyncThrowingStream<Update, any Error>.Continuation) async throws {
         try await Self.requestPermissions()
 
-        guard let locale = await DictationTranscriber.supportedLocale(equivalentTo: self.language.locale) else {
-            throw DictationError.unsupportedLanguage(self.language)
-        }
+        let transcriber = try await Transcriber.make(for: self.language)
 
-        let preset = DictationTranscriber.Preset.phrase
-        let transcriber = DictationTranscriber(
-            locale: locale,
-            contentHints: preset.contentHints,
-            transcriptionOptions: [],
-            reportingOptions: [.volatileResults],
-            attributeOptions: preset.attributeOptions,
-        )
-
-        if let request = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) {
+        if let request = try await AssetInventory.assetInstallationRequest(supporting: [transcriber.module]) {
             updates.yield(.preparing)
             try await request.downloadAndInstall()
         }
 
         let context = AnalysisContext()
         context.contextualStrings[.general] = self.contextualStrings
-        let analyzer = SpeechAnalyzer(modules: [transcriber], options: nil)
+        let analyzer = SpeechAnalyzer(modules: [transcriber.module], options: nil)
         try await analyzer.setContext(context)
         self.analyzer = analyzer
 
-        guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [transcriber]) else {
-            Logger.speech.notice("No analyzer audio format for \(locale.identifier, privacy: .public)")
+        guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [transcriber.module]) else {
+            Logger.speech.notice("No analyzer audio format for \(transcriber.locale.identifier, privacy: .public)")
             throw DictationError.noAudioInput
         }
 
@@ -112,13 +101,12 @@ public final class Dictation {
         self.resultsTask = Task {
             var finalText = ""
             do {
-                for try await result in transcriber.results {
-                    let text = String(result.text.characters)
-                    if result.isFinal {
-                        finalText += text
+                for try await piece in transcriber.results {
+                    if piece.isFinal {
+                        finalText += piece.text
                         updates.yield(.transcript(finalText))
                     } else {
-                        updates.yield(.transcript(finalText + text))
+                        updates.yield(.transcript(finalText + piece.text))
                     }
                 }
                 updates.finish()
