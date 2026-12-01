@@ -1,6 +1,6 @@
 public import SwiftUI
 
-/// The one filled capsule button: glass tinted with the label colour.
+/// The one filled capsule button: glass tinted with the label colour, 52 pt tall (the HIG's large size).
 public struct PrimaryButtonStyle: ButtonStyle {
 
     @Environment(\.colorScheme) private var colorScheme
@@ -13,10 +13,11 @@ public struct PrimaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.system(.body, design: .rounded, weight: .semibold))
             .foregroundStyle(Color(uiColor: .systemBackground))
-            .padding(.vertical, 15)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, minHeight: 52)
             .glassEffect(.regular.tint(self.tint).interactive(), in: .capsule)
             .contentShape(.capsule)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.spring(duration: 0.16, bounce: 0), value: configuration.isPressed)
     }
 
     private var tint: Color {

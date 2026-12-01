@@ -101,7 +101,7 @@ public struct CaptureView: View {
                     }
                 }
             }
-            .overlay(alignment: .bottom) {
+            .safeAreaInset(edge: .bottom, spacing: 0) {
                 HStack(spacing: 12) {
                     HoldToSpeakButton(listening: self.model.listening) {
                         self.focusedField = nil
@@ -126,7 +126,8 @@ public struct CaptureView: View {
                     .disabled(!self.model.canAdd)
                 }
                 .padding(.horizontal, 20)
-                .ignoresSafeArea(.keyboard)
+                .padding(.top, 12)
+                .padding(.bottom, 16)
             }
             .task {
                 self.languages = await SupportedLanguages.load()

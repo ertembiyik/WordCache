@@ -23,7 +23,7 @@ public struct LanguageTitleMenu: ToolbarContent {
                 }
             } label: {
                 Text(self.selection.titleWithFlag)
-                    .font(.largeTitle.bold())
+                    .font(.title.bold())
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
