@@ -36,3 +36,5 @@
 "learn.message.low1" = "Повторите слова и возвращайтесь!";
 "learn.message.low2" = "Продолжайте, у вас получится!";
 "learn.message.low3" = "Каждый раунд делает вас лучше!";
+/* VoiceOver label of the score ring after a session. %1$d words remembered of %2$d. */
+"learn.summary.score" = "Запомнено %1$d из %2$d";
