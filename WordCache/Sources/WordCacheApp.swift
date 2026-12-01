@@ -1,5 +1,4 @@
 import AppIntents
-import FactoryKit
 import SQLiteData
 import SwiftUI
 import WordModelKit
@@ -12,15 +11,17 @@ struct WordCacheApp: App {
     @State private var navigation = AppNavigation()
 
     init() {
-        let database = Container.shared.database()
         prepareDependencies {
-            $0.defaultDatabase = database
+            // swiftlint:disable:next force_try
+            try! $0.bootstrapDatabase()
         }
         let navigation = self.navigation
         AppDependencyManager.shared.add(dependency: navigation)
         WordCacheShortcuts.updateAppShortcutParameters()
         #if DEBUG
-        SampleWords.seedIfRequested()
+        Task {
+            await SampleWords.seedIfRequested()
+        }
         #endif
     }
 

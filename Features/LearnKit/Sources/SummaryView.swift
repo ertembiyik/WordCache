@@ -67,7 +67,9 @@ struct SummaryView: View {
                 ? LearnKitStrings.Learn.Summary.done
                 : LearnKitStrings.Learn.Summary
                     .reviewAgain) {
-                self.model.reviewForgottenAgain()
+                Task {
+                    await self.model.reviewForgottenAgain()
+                }
             }
             .buttonStyle(.primary)
             .padding(.horizontal, 20)

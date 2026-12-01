@@ -1,16 +1,20 @@
 import CustomDump
+import Dependencies
+import DependenciesTestSupport
 import Foundation
 import SQLiteData
 import Testing
 @testable import WordModelKit
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.timeLimit(.minutes(1)), .dependencies { try $0.bootstrapDatabase() })
 struct WordDatabaseTests {
+
+    @Dependency(\.defaultDatabase) private var database
 
     @Test
     func `A database from before spaced repetition keeps its words and settings`() throws {
         let database = try DatabaseQueue()
-        let old = WordDatabase.migrator()
+        let old = Schema.migrator()
         try old.migrate(database, upTo: "Add learning settings")
         try database.write { db in
             try db.execute(sql: """
@@ -24,7 +28,7 @@ struct WordDatabaseTests {
                 """)
         }
 
-        try WordDatabase.migrator().migrate(database)
+        try Schema.migrator().migrate(database)
 
         let words = try database.read { db in try Word.order(by: \.term).fetchAll(db) }
         expectNoDifference(words.map(\.term), ["Hund", "Katze"])
@@ -41,8 +45,7 @@ struct WordDatabaseTests {
 
     @Test
     func `A new database has its settings row`() throws {
-        let database = try WordDatabase.make()
-        let settings = try database.read { db in try AppSettings.find().fetchOne(db) }
+        let settings = try self.database.read { db in try AppSettings.find().fetchOne(db) }
         #expect(settings != nil)
     }
 
@@ -71,6 +74,36 @@ struct WordDatabaseTests {
         expectNoDifference(Locale.Language(identifier: "en").flag, "🇺🇸")
         expectNoDifference(Locale.Language(identifier: "pt-BR").flag, "🇧🇷")
         expectNoDifference(Locale.Language(identifier: "ja").flag, "🇯🇵")
+    }
+
+    @Test
+    func `The SQL stage filter matches each word's stage`() throws {
+        let german = Locale.Language(identifier: "de")
+        let english = Locale.Language(identifier: "en")
+        let now = Date(timeIntervalSince1970: 0)
+        let memories = [
+            Memory(dueAt: now),
+            Memory(state: .learning, dueAt: now, stability: 1),
+            Memory(state: .relearning, dueAt: now, stability: 40),
+            Memory(state: .review, dueAt: now, stability: 5),
+            Memory(state: .review, dueAt: now, stability: 21),
+        ]
+        let words = memories.map { Word(
+            term: "w",
+            translation: "t",
+            sourceLanguage: german,
+            targetLanguage: english,
+            createdAt: now,
+            memory: $0,
+        ) }
+        try self.database.write { db in
+            try Word.insert { words }.execute(db)
+        }
+
+        for stage in Stage.allCases {
+            let ids = try self.database.read { db in try Word.active(in: german, stage: stage).fetchAll(db).map(\.id) }
+            expectNoDifference(Set(ids), Set(words.filter { $0.stage == stage }.map(\.id)), "\(stage)")
+        }
     }
 
 }

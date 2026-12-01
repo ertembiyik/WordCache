@@ -7,13 +7,17 @@ public import SwiftUI
 import WordModelKit
 
 /// Every word of the selected language, filtered by stage. Tap a word to hear it; turn the phone face down and up to reveal translations.
+/// Reloads the request when the language or the stage filter changes.
+private struct WordsTaskID: Hashable {
+    let language: Locale.Language?
+    let stage: Stage?
+}
+
 public struct WordsView: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
-    @FetchAll private var words: [Word]
-
-    @FetchOne private var archivedCount = 0
+    @Fetch private var response = WordsRequest.Value()
 
     @State private var stage: Stage?
 
@@ -34,31 +38,29 @@ public struct WordsView: View {
     public init(onAddWord: @escaping () -> Void, onOpenSettings: @escaping () -> Void) {
         self.onAddWord = onAddWord
         self.onOpenSettings = onOpenSettings
-        self._words = FetchAll(Word.none)
-        self._archivedCount = FetchOne(wrappedValue: 0, Word.none.count())
     }
 
     public var body: some View {
         NavigationStack {
             List {
-                if !self.words.isEmpty {
-                    StagePicker(words: self.words, selection: self.$stage)
+                if self.response.counts.values.contains(where: { $0 > 0 }) {
+                    StagePicker(counts: self.response.counts, selection: self.$stage)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
                 }
 
-                if self.archivedCount > 0, let language = self.settings?.selectedLanguage {
+                if self.response.archivedCount > 0, let language = self.settings?.selectedLanguage {
                     NavigationLink {
                         ArchivedWordsView(language: language)
                     } label: {
                         LabeledContent(WordsKitStrings.Words.archived) {
-                            Text(self.archivedCount, format: .number)
+                            Text(self.response.archivedCount, format: .number)
                         }
                     }
                 }
 
                 Section {
-                    ForEach(self.visibleWords) { word in
+                    ForEach(self.response.words) { word in
                         WordRow(word: word, isTranslationHidden: self.isTranslationHidden) {
                             self.pronouncer.speak(word.term, language: word.sourceLanguage)
                         }
@@ -80,7 +82,7 @@ public struct WordsView: View {
                 }
             }
             .overlay {
-                if self.words.isEmpty, self.archivedCount == 0 {
+                if self.response.counts.values.allSatisfy({ $0 == 0 }), self.response.archivedCount == 0 {
                     ContentUnavailableView {
                         Label(WordsKitStrings.Words.Empty.title, systemImage: "character.book.closed")
                     } description: {
@@ -102,7 +104,7 @@ public struct WordsView: View {
                     Button(WordsKitStrings.Words.settings, systemImage: "gear", action: self.onOpenSettings)
                 }
             }
-            .task(id: self.settings?.selectedLanguage) {
+            .task(id: WordsTaskID(language: self.settings?.selectedLanguage, stage: self.stage)) {
                 await self.load()
             }
             .task {
@@ -116,14 +118,6 @@ public struct WordsView: View {
             }
             .errorAlert(self.$error)
         }
-    }
-
-    private var visibleWords: [Word] {
-        guard let stage = self.stage else {
-            return self.words
-        }
-
-        return self.words.filter { $0.stage == stage }
     }
 
     private var languageBinding: Binding<Locale.Language> {
@@ -143,8 +137,7 @@ public struct WordsView: View {
         }
 
         do {
-            try await self.$words.load(Word.active(in: language).order { $0.createdAt.desc() })
-            try await self.$archivedCount.load(Word.archived(in: language).count())
+            try await self.$response.load(WordsRequest(language: language, stage: self.stage), animation: .default)
         } catch {
             self.error = error
         }

@@ -5,10 +5,12 @@ let project = moduleProject(
     name: "WordModelKit",
     dependencies: [
         .external(name: "SQLiteData"),
+        .external(name: "Dependencies"),
         .external(name: "FactoryKit"),
     ],
     hasTests: true,
     testDependencies: [
-        .external(name: "CustomDump")
+        .external(name: "DependenciesTestSupport"),
+        .external(name: "CustomDump"),
     ],
 )

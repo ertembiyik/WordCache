@@ -1,11 +1,16 @@
 import CustomDump
+import Dependencies
+import DependenciesTestSupport
 import Foundation
+import SQLiteData
 import Testing
 import WordModelKit
 @testable import LearningKit
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.timeLimit(.minutes(1)), .dependencies { try $0.bootstrapDatabase() })
 struct LearningTests {
+
+    @Dependency(\.defaultDatabase) private var database
 
     private let start = Date(timeIntervalSince1970: 1_800_000_000)
 
@@ -78,8 +83,8 @@ struct LearningTests {
     }
 
     @Test
-    func `Grading writes the word and its review`() throws {
-        let vocabulary = Vocabulary(database: try WordDatabase.make())
+    func `Grading writes the word and its review`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
         let word = try vocabulary.add(
             term: " Hund ",
             translation: "dog",
@@ -90,14 +95,14 @@ struct LearningTests {
         expectNoDifference(word.term, "Hund")
 
         try vocabulary.updateSettings { $0.selectedLanguage = Locale.Language(identifier: "de") }
-        let first = try vocabulary.sessionPlan(at: self.start)
+        let first = try await vocabulary.sessionPlan(at: self.start)
         expectNoDifference(first.words.map(\.id), [word.id])
 
         let graded = try vocabulary.grade(word, .remembered, at: self.start)
-        let next = try vocabulary.sessionPlan(at: self.start)
+        let next = try await vocabulary.sessionPlan(at: self.start)
         #expect(next.words.isEmpty)
 
-        let later = try vocabulary.sessionPlan(at: graded.memory.dueAt)
+        let later = try await vocabulary.sessionPlan(at: graded.memory.dueAt)
         expectNoDifference(later.words.map(\.id), [word.id])
     }
 

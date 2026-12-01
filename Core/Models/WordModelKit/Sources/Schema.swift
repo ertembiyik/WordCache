@@ -1,12 +1,26 @@
+public import Dependencies
 import Foundation
-public import SQLiteData
+import OSLog
+import SQLiteData
 
-public enum WordDatabase {
+extension DependencyValues {
 
     /// Opens the app's database (in memory under tests and previews), migrates it and makes sure the settings row exists.
-    public static func make(path: String? = nil) throws -> any DatabaseWriter {
-        let database = try defaultDatabase(path: path, configuration: Configuration())
-        try self.migrator().migrate(database)
+    public mutating func bootstrapDatabase() throws {
+        var configuration = Configuration()
+        #if DEBUG
+        configuration.prepareDatabase { [context] db in
+            db.trace(options: .profile) {
+                guard context == .live, !$0.expandedDescription.hasPrefix("--") else {
+                    return
+                }
+
+                Logger.database.debug("\($0.expandedDescription, privacy: .public)")
+            }
+        }
+        #endif
+        let database = try SQLiteData.defaultDatabase(configuration: configuration)
+        try Schema.migrator().migrate(database)
         try database.write { db in
             guard try AppSettings.find().fetchCount(db) == 0 else {
                 return
@@ -14,8 +28,12 @@ public enum WordDatabase {
 
             try AppSettings.insert { AppSettings.default(locale: .current) }.execute(db)
         }
-        return database
+        self.defaultDatabase = database
     }
+
+}
+
+enum Schema {
 
     static func migrator() -> DatabaseMigrator {
         var migrator = DatabaseMigrator()
@@ -23,7 +41,6 @@ public enum WordDatabase {
         #if DEBUG
         migrator.eraseDatabaseOnSchemaChange = true
         #endif
-
         migrator.registerMigration("Create tables") { db in
             try #sql(
                 """

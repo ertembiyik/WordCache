@@ -8,14 +8,14 @@ import WordModelKit
 /// `-seedSampleWords`: fills an empty database with German words at every stage, for screenshots and trying things out.
 enum SampleWords {
 
-    static func seedIfRequested() {
+    static func seedIfRequested() async {
         guard ProcessInfo.processInfo.arguments.contains("-seedSampleWords") else {
             return
         }
 
         let vocabulary = Container.shared.vocabulary()
         do {
-            guard try vocabulary.stats().wordCount == 0 else {
+            guard try await vocabulary.stats().wordCount == 0 else {
                 return
             }
 

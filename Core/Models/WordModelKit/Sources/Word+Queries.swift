@@ -8,6 +8,26 @@ extension Word {
         Self.where { $0.sourceLanguage.eq(language) && !$0.isArchived }
     }
 
+    /// Active words of one stage, as `Memory.stage` defines it, filtered in SQL.
+    public static func active(in language: Locale.Language, stage: Stage) -> Where<Word> {
+        let active = Self.active(in: language)
+        switch stage {
+        case .new:
+            return active.where { $0.memory.state.eq(MemoryState.new) }
+
+        case .learning:
+            return active.where {
+                $0.memory.state.neq(MemoryState.new)
+                    && ($0.memory.state.neq(MemoryState.review) || $0.memory.stability.lt(Memory.masteredStability))
+            }
+
+        case .mastered:
+            return active.where {
+                $0.memory.state.eq(MemoryState.review) && $0.memory.stability.gte(Memory.masteredStability)
+            }
+        }
+    }
+
     public static func archived(in language: Locale.Language) -> Where<Word> {
         Self.where { $0.sourceLanguage.eq(language) && $0.isArchived }
     }

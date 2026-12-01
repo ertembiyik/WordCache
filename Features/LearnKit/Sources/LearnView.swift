@@ -40,7 +40,7 @@ public struct LearnView: View {
                     }
                 }
                 .task(id: self.settings?.selectedLanguage) {
-                    self.model.load()
+                    await self.model.load()
                 }
                 .task {
                     self.languages = await SupportedLanguages.load()

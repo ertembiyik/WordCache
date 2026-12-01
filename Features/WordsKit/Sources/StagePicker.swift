@@ -1,10 +1,10 @@
 import SwiftUI
 import WordModelKit
 
-/// New · Learning · Mastered with counts; a selected stage filters the list, tapping it again shows all.
+/// New · Learning · Mastered with their counts; a selected stage filters the list, tapping it again shows all.
 struct StagePicker: View {
 
-    let words: [Word]
+    let counts: [Stage: Int]
 
     @Binding var selection: Stage?
 
@@ -18,7 +18,7 @@ struct StagePicker: View {
                     }
                 } label: {
                     VStack(spacing: 2) {
-                        Text(self.words.count { $0.stage == stage }, format: .number)
+                        Text(self.counts[stage] ?? 0, format: .number)
                             .font(.system(.title2, design: .rounded, weight: .bold))
                             .contentTransition(.numericText())
                         Text(stage.title)

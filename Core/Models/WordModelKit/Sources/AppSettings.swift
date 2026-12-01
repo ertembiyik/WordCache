@@ -1,7 +1,7 @@
 public import Foundation
 public import SQLiteData
 
-/// The app's one settings row; `WordDatabase` creates it, so it always exists.
+/// The app's one settings row; `bootstrapDatabase()` creates it, so it always exists.
 @Table("appSettings")
 public struct AppSettings: Identifiable, Equatable, Sendable {
 

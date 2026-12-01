@@ -3,9 +3,9 @@
 **Purpose:** the database: tables, migrations, shared queries.
 **Tier:** Models (nonisolated)
 **Project deps:** SQLiteData, FactoryKit
-**Public Factory keys:** `Container.database` (singleton)
+**Public Factory keys:** `Container.database` (reads `@Dependency(\.defaultDatabase)`: the one owner is SQLiteData)
 **Entry points:**
-- `WordDatabase.make(path:)` — opens (in memory under tests and previews), migrates, inserts the settings row.
+- `DependencyValues.bootstrapDatabase()` — opens SQLiteData's `defaultDatabase` (in memory under tests and previews), migrates (`Schema`), inserts the settings row, and traces queries in DEBUG. The app calls it in `prepareDependencies`; tests use the `.dependencies { try $0.bootstrapDatabase() }` trait.
 - `Word` — a saved word; `memory: Memory` is its FSRS state stored inline (`@Selection` column group); `stage` derives New / Learning / Mastered.
 - `Review` — one answer; streaks and today's new-word count read these.
 - `AppSettings` — the single settings row (`AppSettings.find()`), always present.
@@ -18,3 +18,4 @@
 - "Mastered" is FSRS stability ≥ 21 days (`Memory.masteredStability`), Anki's "mature".
 - Never edit an applied migration; the spaced-repetition migration starts old words over as New.
 - Only LearningKit's `Vocabulary` writes; RemindersKit and screens only read.
+- Filter and count in SQL (`Word.active(in:stage:)`), not in memory; a screen whose queries change together reads them in one `FetchKeyRequest`.

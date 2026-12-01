@@ -71,8 +71,8 @@ public struct Vocabulary: Sendable {
     // MARK: Sessions
 
     /// Today's session for the selected language, read in one transaction.
-    public func sessionPlan(at date: Date = Date(), calendar: Calendar = .current) throws -> SessionPlan {
-        try self.database.read { db in
+    public func sessionPlan(at date: Date = Date(), calendar: Calendar = .current) async throws -> SessionPlan {
+        try await self.database.read { db in
             let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
             let language = settings.selectedLanguage
             let due = try Word.due(in: language, by: date).order { $0.memory.dueAt }.fetchAll(db)
@@ -82,8 +82,8 @@ public struct Vocabulary: Sendable {
         }
     }
 
-    public func stats(at date: Date = Date(), calendar: Calendar = .current) throws -> LearningStats {
-        try self.database.read { db in
+    public func stats(at date: Date = Date(), calendar: Calendar = .current) async throws -> LearningStats {
+        try await self.database.read { db in
             let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
             let language = settings.selectedLanguage
             let wordCount = try Word.active(in: language).fetchCount(db)
@@ -105,16 +105,16 @@ public struct Vocabulary: Sendable {
     }
 
     /// The current rows of `ids`, in no particular order.
-    public func words(ids: Set<Word.ID>) throws -> [Word] {
-        try self.database.read { db in
+    public func words(ids: Set<Word.ID>) async throws -> [Word] {
+        try await self.database.read { db in
             try Word.where { $0.id.in(Array(ids)) }.fetchAll(db)
         }
     }
 
     // MARK: Settings
 
-    public func settings() throws -> AppSettings {
-        try self.database.read { db in
+    public func settings() async throws -> AppSettings {
+        try await self.database.read { db in
             try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
         }
     }

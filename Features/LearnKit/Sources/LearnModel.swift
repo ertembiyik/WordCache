@@ -53,11 +53,11 @@ final class LearnModel {
     @ObservationIgnored
     @Injected(\Container.pronouncer) private var pronouncer
 
-    func load() {
+    func load() async {
         do {
-            let plan = try self.vocabulary.sessionPlan()
+            let plan = try await self.vocabulary.sessionPlan()
             if plan.isEmpty {
-                self.phase = .caughtUp(try self.vocabulary.stats())
+                self.phase = .caughtUp(try await self.vocabulary.stats())
             } else {
                 self.phase = .session(Session(words: plan.words))
             }
@@ -93,8 +93,8 @@ final class LearnModel {
         }
 
         do {
-            let stats = try self.vocabulary.stats()
-            let settings = try self.vocabulary.settings()
+            let stats = try await self.vocabulary.stats()
+            let settings = try await self.vocabulary.settings()
             let offersReminders = !settings.remindersEnabled ? await self.reminders.permission() == .notAsked : false
             self.phase = .summary(Summary(
                 remembered: session.remembered,
@@ -110,15 +110,15 @@ final class LearnModel {
     }
 
     /// Practises the words just forgotten once more; FSRS treats it as an early review.
-    func reviewForgottenAgain() {
+    func reviewForgottenAgain() async {
         guard case .summary(let summary) = self.phase, !summary.forgotten.isEmpty else {
-            self.load()
+            await self.load()
             return
         }
 
         do {
             let ids = Set(summary.forgotten.map(\.id))
-            let words = try self.vocabulary.words(ids: ids)
+            let words = try await self.vocabulary.words(ids: ids)
             self.phase = .session(Session(words: words))
         } catch {
             self.error = error

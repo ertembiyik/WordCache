@@ -12,6 +12,7 @@ let project = moduleProject(
     hasTests: true,
     testDependencies: [
         .project(target: "WordModelKit", path: "../../Models/WordModelKit"),
+        .external(name: "DependenciesTestSupport"),
         .external(name: "CustomDump"),
     ],
 )
