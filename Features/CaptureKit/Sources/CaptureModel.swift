@@ -204,6 +204,16 @@ final class CaptureModel {
         }
     }
 
+    /// Return in the translation field: shakes when it's empty.
+    func commitOutput() {
+        guard self.output.trimmed.isEmpty else {
+            return
+        }
+
+        self.failedAttempts += 1
+        Haptics.error()
+    }
+
     // MARK: Saving
 
     func add() {
@@ -223,31 +233,10 @@ final class CaptureModel {
                 targetLanguage: self.translationLanguage,
             )
             Haptics.success()
-            self.input = ""
-            self.output = ""
-            self.hideAddedToast()
         } catch {
             self.error = error
             Haptics.error()
         }
-    }
-
-    private func hideAddedToast() {
-        let id = self.lastAdded?.id
-        Task {
-            try? await Task.sleep(for: .seconds(2))
-            if self.lastAdded?.id == id {
-                self.lastAdded = nil
-            }
-        }
-    }
-
-    func pronounce(_ text: String, language: Locale.Language) {
-        guard !text.trimmed.isEmpty else {
-            return
-        }
-
-        self.pronouncer.speak(text, language: language)
     }
 
 }

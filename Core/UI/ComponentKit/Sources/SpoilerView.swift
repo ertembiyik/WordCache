@@ -34,6 +34,16 @@ final class SpoilerEmitterView: UIView {
 
         self.layer.emitterPosition = CGPoint(x: self.bounds.midX, y: self.bounds.midY)
         self.layer.emitterSize = self.bounds.size
+        self.layer.setValue(Self.birthRate(for: self.bounds.size), forKeyPath: "emitterCells.\(Self.cellName).birthRate")
+    }
+
+    private static let cellName = "speckle"
+
+    /// Particles per square point per second; with a one-second lifetime that's the density on screen at any size.
+    private static let density: CGFloat = 0.35
+
+    private static func birthRate(for size: CGSize) -> Float {
+        Float(min(max(size.width * size.height * Self.density, 0), 100_000))
     }
 
     /// A 2 pt dot; the emitter tints, scales and fades it.
@@ -44,6 +54,7 @@ final class SpoilerEmitterView: UIView {
 
     func setUp() {
         let emitterCell = CAEmitterCell()
+        emitterCell.name = Self.cellName
         emitterCell.contents = Self.speckle.cgImage
         emitterCell.color = self.color.cgColor
         emitterCell.contentsScale = 1.2
@@ -52,7 +63,7 @@ final class SpoilerEmitterView: UIView {
         emitterCell.scale = 0.5
         emitterCell.velocityRange = 20
         emitterCell.alphaRange = 1
-        emitterCell.birthRate = 500
+        emitterCell.birthRate = Self.birthRate(for: self.bounds.size)
 
         self.layer.emitterShape = .rectangle
         self.layer.emitterCells = [emitterCell]

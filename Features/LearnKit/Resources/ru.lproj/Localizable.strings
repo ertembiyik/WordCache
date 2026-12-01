@@ -1,44 +1,32 @@
 /* Toolbar button that opens Settings. */
 "learn.settings" = "Настройки";
-/* Position in a practice session. %1$d is the current card, %2$d the number of cards. */
-"learn.progress" = "%1$d / %2$d";
-/* Answer: the person remembered the word. Shown while swiping right and on the ✓ button. */
-"learn.know" = "Знаю";
-/* Answer: the person didn't remember the word. Shown while swiping left and on the ✕ button. */
-"learn.stillLearning" = "Ещё учу";
-/* Badge on a card the person sees for the first time. */
-"learn.newWord" = "Новое";
-/* VoiceOver label of the button that reads the word aloud. */
-"learn.pronounce" = "Произнести";
 /* VoiceOver hint of a flashcard. */
 "learn.cardHint" = "Смахните вправо, если знаете слово, и влево, если ещё учите.";
 /* VoiceOver action that turns the card over. */
 "learn.flip" = "Показать перевод";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
 "learn.nextReview" = "Следующее повторение %1$@";
-/* After a session: score. %1$d words remembered of %2$d. */
-"learn.summary.score" = "%1$d/%2$d";
-/* Section of words forgotten in the session. */
-"learn.summary.needsReview" = "Повторить";
-/* Section of words remembered in the session. */
-"learn.summary.gotIt" = "Запомнил";
-/* Button that practises the forgotten words again. */
-"learn.summary.reviewAgain" = "Повторить ещё раз";
-/* Button that ends the summary when nothing was forgotten. */
-"learn.summary.done" = "Готово";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Следующая игра";
 /* Shown when no word is due. */
 "learn.caughtUp.title" = "Всё повторено";
 /* Title shown when the language has no words. */
-"learn.empty.title" = "Нечего повторять";
+"learn.empty.title" = "Пока нет слов";
 /* Description shown when the language has no words. */
-"learn.empty.description" = "Добавленные слова появятся здесь, когда придёт время их повторить.";
-/* Button that opens the Add Word sheet. */
-"learn.empty.action" = "Добавить слово";
-/* Offer after the first finished session. */
-"learn.reminderOffer.title" = "Не забывайте повторять";
-/* Offer after the first finished session. */
-"learn.reminderOffer.description" = "Одно напоминание в день — и только когда вас ждут слова.";
-/* Button that turns on review reminders. */
-"learn.reminderOffer.accept" = "Напоминать";
-/* Button that declines review reminders. */
-"learn.reminderOffer.decline" = "Не сейчас";
+"learn.empty.description" = "Добавьте слово кнопкой внизу";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Отличная работа!";
+"learn.message.perfect2" = "Идеальный результат!";
+"learn.message.perfect3" = "Без единой ошибки!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Хорошо!";
+"learn.message.good2" = "Сильный раунд!";
+"learn.message.good3" = "Так держать!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "Неплохо!";
+"learn.message.okay2" = "Продолжайте тренироваться!";
+"learn.message.okay3" = "Вы на верном пути!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Повторите слова и возвращайтесь!";
+"learn.message.low2" = "Продолжайте, у вас получится!";
+"learn.message.low3" = "Каждый раунд делает вас лучше!";

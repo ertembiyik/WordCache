@@ -1,44 +1,32 @@
 /* Toolbar button that opens Settings. */
 "learn.settings" = "Settings";
-/* Position in a practice session. %1$d is the current card, %2$d the number of cards. */
-"learn.progress" = "%1$d / %2$d";
-/* Answer: the person remembered the word. Shown while swiping right and on the ✓ button. */
-"learn.know" = "Know";
-/* Answer: the person didn't remember the word. Shown while swiping left and on the ✕ button. */
-"learn.stillLearning" = "Still Learning";
-/* Badge on a card the person sees for the first time. */
-"learn.newWord" = "New";
-/* VoiceOver label of the button that reads the word aloud. */
-"learn.pronounce" = "Pronounce";
 /* VoiceOver hint of a flashcard. */
 "learn.cardHint" = "Swipe right if you know it, left if you're still learning it.";
 /* VoiceOver action that turns the card over. */
 "learn.flip" = "Show Translation";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
 "learn.nextReview" = "Next review %1$@";
-/* After a session: score. %1$d words remembered of %2$d. */
-"learn.summary.score" = "%1$d/%2$d";
-/* Section of words forgotten in the session. */
-"learn.summary.needsReview" = "Needs Review";
-/* Section of words remembered in the session. */
-"learn.summary.gotIt" = "Got It";
-/* Button that practises the forgotten words again. */
-"learn.summary.reviewAgain" = "Review Again";
-/* Button that ends the summary when nothing was forgotten. */
-"learn.summary.done" = "Done";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Play next game";
 /* Shown when no word is due. */
 "learn.caughtUp.title" = "All Caught Up";
 /* Title shown when the language has no words. */
-"learn.empty.title" = "Nothing to Practice";
+"learn.empty.title" = "No words yet";
 /* Description shown when the language has no words. */
-"learn.empty.description" = "Words you add show up here when it's time to review them.";
-/* Button that opens the Add Word sheet. */
-"learn.empty.action" = "Add a Word";
-/* Offer after the first finished session. */
-"learn.reminderOffer.title" = "Remember to Review";
-/* Offer after the first finished session. */
-"learn.reminderOffer.description" = "Get one reminder a day, only when words are waiting for you.";
-/* Button that turns on review reminders. */
-"learn.reminderOffer.accept" = "Remind Me";
-/* Button that declines review reminders. */
-"learn.reminderOffer.decline" = "Not Now";
+"learn.empty.description" = "Try adding a word by tapping a button below";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Great job!";
+"learn.message.perfect2" = "Perfect score!";
+"learn.message.perfect3" = "Flawless round!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Nice work!";
+"learn.message.good2" = "Strong round!";
+"learn.message.good3" = "Keep it going!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "Good effort!";
+"learn.message.okay2" = "Keep practicing!";
+"learn.message.okay3" = "You are getting there!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Study the words, come back and rush it!";
+"learn.message.low2" = "Keep going, you can do it!";
+"learn.message.low3" = "Every round makes you better!";

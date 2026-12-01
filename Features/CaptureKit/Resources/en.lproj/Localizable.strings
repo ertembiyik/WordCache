@@ -1,22 +1,12 @@
 /* Button that saves the word and its translation. */
-"capture.add" = "Add";
+"capture.add" = "Add new Word";
 /* Placeholder of the field for the word being learned. */
-"capture.wordPlaceholder" = "Word";
+"capture.wordPlaceholder" = "Foreign word";
 /* Placeholder of the field for the word's translation. */
 "capture.translationPlaceholder" = "Translation";
-/* Hint under the word field before anything is typed or said. */
-"capture.hint" = "Type a word, or hold the microphone and say it";
-/* Shown while the language's speech model downloads, the first time someone speaks a word. */
-"capture.preparing" = "Getting ready to listen…";
-/* Shown while the microphone is listening. */
-"capture.listening" = "Listening…";
-/* VoiceOver label of the button that reads a word aloud. */
-"capture.pronounce" = "Pronounce";
 /* VoiceOver label of the button that swaps which side is typed: the word or its translation. */
 "capture.swap" = "Swap Languages";
 /* VoiceOver label of the microphone button while idle. */
 "capture.startListening" = "Say a Word";
 /* VoiceOver label of the microphone button while listening. */
 "capture.stopListening" = "Stop Listening";
-/* Toast after a word is saved. %1$@ is the word. */
-"capture.added" = "Added “%1$@”";

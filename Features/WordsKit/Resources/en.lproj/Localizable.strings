@@ -11,11 +11,9 @@
 /* VoiceOver hint of a word row. */
 "words.row.hint" = "Pronounces the word";
 /* Title shown when no words are saved for the language. */
-"words.empty.title" = "No Words Yet";
+"words.empty.title" = "No words yet";
 /* Description shown when no words are saved for the language. */
-"words.empty.description" = "Add a word you just looked up, and WordCache will help you remember it.";
-/* Button shown when no words are saved. */
-"words.empty.action" = "Add a Word";
+"words.empty.description" = "Try adding a word by tapping a button below";
 /* Stage of a word never studied. */
 "stage.new" = "New";
 /* Stage of a word being learned. */

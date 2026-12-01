@@ -2,11 +2,12 @@
 
 **Purpose:** the Learn tab.
 **Tier:** Feature
-**Entry points:** `LearnView(onAddWord:onOpenSettings:)`; `LearnModel` with phases `loading → caughtUp | session → summary`.
+**Entry points:** `LearnView(onOpenSettings:)`; `LearnModel` with phases `loading → caughtUp | session → summary`.
 
 ## Rules
 
-- Swipe right (or ✓) = Know, left (or ✕) = Still Learning; the card tints and labels itself while dragging; tap flips it.
-- "Say Words Aloud" speaks each card as it comes up, following the silent switch.
-- The summary lists Needs Review and Got It, the streak and the next review; Review Again replays only the forgotten words.
-- Reminders are offered once, in the summary, while permission was never asked; never at launch.
+- The design is the maintainer's original: one full-size card that flips on tap, swipe right = know, left = don't, then a score with a message and Play next game. Keep it that simple.
+- Sessions come from `Vocabulary.sessionPlan()` (due words, then new ones); each swipe is an FSRS grade.
+- "Say Words Aloud" speaks the top card as it comes up, following the silent switch.
+- Nothing due: "All Caught Up" with the next review time; no words at all: "No words yet".
+- The title is the language menu (`LanguageTitleMenu`), always large.

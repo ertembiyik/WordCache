@@ -70,19 +70,6 @@ struct LearningTests {
     }
 
     @Test
-    func `A streak counts back from today or yesterday`() throws {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = try #require(TimeZone(identifier: "UTC"))
-        let day: TimeInterval = 86_400
-        let today = self.start
-
-        #expect(Streak.days(reviewDates: [today, today - day, today - 2 * day], now: today, calendar: calendar) == 3)
-        #expect(Streak.days(reviewDates: [today - day, today - 2 * day], now: today, calendar: calendar) == 2)
-        #expect(Streak.days(reviewDates: [today - 2 * day], now: today, calendar: calendar) == 0)
-        #expect(Streak.days(reviewDates: [Date](), now: today, calendar: calendar) == 0)
-    }
-
-    @Test
     func `Grading writes the word and its review`() async throws {
         let vocabulary = Vocabulary(database: self.database)
         let word = try vocabulary.add(

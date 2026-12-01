@@ -1,4 +1,3 @@
-import ComponentKit
 import FactoryKit
 import Foundation
 import LearningKit
@@ -21,23 +20,17 @@ final class LearnModel {
     }
 
     struct Session {
-        /// Identifies the round, so restarting with the same words still resets the card stack.
+        /// Identifies the round, so a new round with the same words still resets the card stack.
         let id = UUID()
         let words: [Word]
-        var remembered = [Word]()
-        var forgotten = [Word]()
-
-        var answered: Int {
-            self.remembered.count + self.forgotten.count
-        }
+        var score = 0
+        var answered = 0
     }
 
     struct Summary {
-        let remembered: [Word]
-        let forgotten: [Word]
-        let stats: LearningStats
-        /// Ask once, after the first finished round, rather than at launch.
-        let offersReminders: Bool
+        let score: Int
+        let total: Int
+        let message: String
     }
 
     private(set) var phase = Phase.loading
@@ -78,11 +71,9 @@ final class LearnModel {
             return
         }
 
-        switch grade {
-        case .remembered:
-            session.remembered.append(word)
-        case .forgot:
-            session.forgotten.append(word)
+        session.answered += 1
+        if grade == .remembered {
+            session.score += 1
         }
         self.phase = .session(session)
     }
@@ -92,69 +83,52 @@ final class LearnModel {
             return
         }
 
-        do {
-            let stats = try await self.vocabulary.stats()
-            let settings = try await self.vocabulary.settings()
-            let offersReminders = !settings.remindersEnabled ? await self.reminders.permission() == .notAsked : false
-            self.phase = .summary(Summary(
-                remembered: session.remembered,
-                forgotten: session.forgotten,
-                stats: stats,
-                offersReminders: offersReminders,
-            ))
-            Haptics.success()
-        } catch {
-            self.error = error
-        }
-        await self.reminders.reschedule()
-    }
-
-    /// Practises the words just forgotten once more; FSRS treats it as an early review.
-    func reviewForgottenAgain() async {
-        guard case .summary(let summary) = self.phase, !summary.forgotten.isEmpty else {
-            await self.load()
-            return
-        }
-
-        do {
-            let ids = Set(summary.forgotten.map(\.id))
-            let words = try await self.vocabulary.words(ids: ids)
-            self.phase = .session(Session(words: words))
-        } catch {
-            self.error = error
-        }
-    }
-
-    func turnOnReminders() async {
-        guard await self.reminders.requestPermission() == .allowed else {
-            self.dismissReminderOffer()
-            return
-        }
-
-        do {
-            try self.vocabulary.updateSettings { $0.remindersEnabled = true }
-        } catch {
-            self.error = error
-        }
-        await self.reminders.reschedule()
-        self.dismissReminderOffer()
-    }
-
-    func dismissReminderOffer() {
-        guard case .summary(let summary) = self.phase else {
-            return
-        }
-
         self.phase = .summary(Summary(
-            remembered: summary.remembered,
-            forgotten: summary.forgotten,
-            stats: summary.stats,
-            offersReminders: false,
+            score: session.score,
+            total: session.words.count,
+            message: Self.message(score: session.score, total: session.words.count),
         ))
+        await self.reminders.reschedule()
     }
 
-    func pronounce(_ word: Word, isAutomatic: Bool) {
-        self.pronouncer.speak(word.term, language: word.sourceLanguage, isAutomatic: isAutomatic)
+    /// The card on top of the stack: the first one not answered yet.
+    func topWord(in session: Session) -> Word? {
+        guard case .session(let current) = self.phase, current.id == session.id, current.answered < current.words.count else {
+            return nil
+        }
+
+        return current.words[current.answered]
+    }
+
+    func topWordID(in session: Session) -> Word.ID? {
+        self.topWord(in: session)?.id
+    }
+
+    func pronounce(_ word: Word) {
+        self.pronouncer.speak(word.term, language: word.sourceLanguage, isAutomatic: true)
+    }
+
+    private static func message(score: Int, total: Int) -> String {
+        let ratio = Double(score) / Double(max(total, 1))
+        let messages: [String] =
+            switch ratio {
+            case 1:
+                [
+                    LearnKitStrings.Learn.Message.perfect1,
+                    LearnKitStrings.Learn.Message.perfect2,
+                    LearnKitStrings.Learn.Message.perfect3,
+                ]
+
+            case 0.7...:
+                [LearnKitStrings.Learn.Message.good1, LearnKitStrings.Learn.Message.good2, LearnKitStrings.Learn.Message.good3]
+
+            case 0.4..<0.7:
+                [LearnKitStrings.Learn.Message.okay1, LearnKitStrings.Learn.Message.okay2, LearnKitStrings.Learn.Message.okay3]
+
+            default:
+                [LearnKitStrings.Learn.Message.low1, LearnKitStrings.Learn.Message.low2, LearnKitStrings.Learn.Message.low3]
+            }
+        return messages.randomElement() ?? LearnKitStrings.Learn.Message.good1
     }
 
 }

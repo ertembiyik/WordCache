@@ -82,7 +82,7 @@ public struct Vocabulary: Sendable {
         }
     }
 
-    public func stats(at date: Date = Date(), calendar: Calendar = .current) async throws -> LearningStats {
+    public func stats() async throws -> LearningStats {
         try await self.database.read { db in
             let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
             let language = settings.selectedLanguage
@@ -91,23 +91,7 @@ public struct Vocabulary: Sendable {
                 .where { $0.memory.state.neq(MemoryState.new) }
                 .select { $0.memory.dueAt.min() }
                 .fetchOne(db) ?? nil
-            let yearAgo = calendar.date(byAdding: .year, value: -1, to: date) ?? date
-            let reviewDates = try Review
-                .where { $0.reviewedAt.gte(Date.SecondsRepresentation(queryOutput: yearAgo)) }
-                .select(\.reviewedAt)
-                .fetchAll(db)
-            return LearningStats(
-                wordCount: wordCount,
-                nextReviewAt: nextReviewAt,
-                streakDays: Streak.days(reviewDates: reviewDates, now: date, calendar: calendar),
-            )
-        }
-    }
-
-    /// The current rows of `ids`, in no particular order.
-    public func words(ids: Set<Word.ID>) async throws -> [Word] {
-        try await self.database.read { db in
-            try Word.where { $0.id.in(Array(ids)) }.fetchAll(db)
+            return LearningStats(wordCount: wordCount, nextReviewAt: nextReviewAt)
         }
     }
 

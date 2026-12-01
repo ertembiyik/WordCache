@@ -5,7 +5,7 @@ import SQLiteData
 public import SwiftUI
 import WordModelKit
 
-/// Today's practice for the selected language: due words, then new ones, one swipe each.
+/// Today's practice for the selected language: due words, then new ones. Swipe right if you know it, left if you don't.
 public struct LearnView: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
@@ -16,36 +16,31 @@ public struct LearnView: View {
 
     @Injected(\Container.vocabulary) private var vocabulary
 
-    private let onAddWord: () -> Void
-
     private let onOpenSettings: () -> Void
 
-    public init(onAddWord: @escaping () -> Void, onOpenSettings: @escaping () -> Void) {
-        self.onAddWord = onAddWord
+    public init(onOpenSettings: @escaping () -> Void) {
         self.onOpenSettings = onOpenSettings
     }
 
     public var body: some View {
         NavigationStack {
-            self.content
-                .navigationTitle(self.settings?.selectedLanguage.titleWithFlag ?? "")
-                .toolbarTitleDisplayMode(.inlineLarge)
-                .toolbar {
-                    ToolbarItem {
-                        LanguageMenu(languages: self.languages, selection: self.languageBinding)
-                    }
-                    ToolbarSpacer(.fixed)
-                    ToolbarItem {
-                        Button(LearnKitStrings.Learn.settings, systemImage: "gear", action: self.onOpenSettings)
-                    }
+            VStack(spacing: 0) {
+                self.content
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(LearnKitStrings.Learn.settings, systemImage: "gear", action: self.onOpenSettings)
                 }
-                .task(id: self.settings?.selectedLanguage) {
-                    await self.model.load()
-                }
-                .task {
-                    self.languages = await SupportedLanguages.load()
-                }
-                .errorAlert(self.$model.error)
+            }
+            .task(id: self.settings?.selectedLanguage) {
+                await self.model.load()
+            }
+            .task {
+                self.languages = await SupportedLanguages.load()
+            }
+            .errorAlert(self.$model.error)
         }
     }
 
@@ -54,19 +49,38 @@ public struct LearnView: View {
         switch self.model.phase {
         case .loading:
             ProgressView()
+                .frame(maxHeight: .infinity)
 
         case .caughtUp(let stats):
-            CaughtUpView(stats: stats, onAddWord: self.onAddWord)
-                .transition(.blurReplace)
+            CaughtUpView(stats: stats)
 
         case .session(let session):
-            SessionView(session: session, speaksAutomatically: self.settings?.speaksAutomatically ?? false, model: self.model)
-                .id(session.id)
-                .transition(.blurReplace)
+            CardSwipeView(items: session.words) { word, _, _ in
+                CardContentView(word: word)
+            }
+            .onSwipeEnd { word, direction in
+                self.model.grade(word, direction == .right ? .remembered : .forgot)
+            }
+            .onThresholdPassed {
+                Haptics.selection()
+            }
+            .onNoMoreCardsLeft {
+                Task {
+                    await self.model.finish()
+                }
+            }
+            .padding(.bottom, 20)
+            .id(session.id)
+            .onChange(of: self.model.topWordID(in: session), initial: true) { _, _ in
+                self.speakTopWord(in: session)
+            }
 
         case .summary(let summary):
-            SummaryView(summary: summary, model: self.model)
-                .transition(.blurReplace)
+            LearnSessionSummaryView(summary: summary) {
+                Task {
+                    await self.model.load()
+                }
+            }
         }
     }
 
@@ -78,6 +92,38 @@ public struct LearnView: View {
                 try self.vocabulary.updateSettings { $0.selectedLanguage = language }
             } catch {
                 self.model.error = error
+            }
+        }
+    }
+
+    private func speakTopWord(in session: LearnModel.Session) {
+        guard self.settings?.speaksAutomatically == true, let word = self.model.topWord(in: session) else {
+            return
+        }
+
+        self.model.pronounce(word)
+    }
+
+}
+
+private struct CaughtUpView: View {
+
+    let stats: LearningStats
+
+    var body: some View {
+        if self.stats.wordCount == 0 {
+            ContentUnavailableView(
+                LearnKitStrings.Learn.Empty.title,
+                systemImage: "doc.append",
+                description: Text(LearnKitStrings.Learn.Empty.description),
+            )
+        } else {
+            ContentUnavailableView {
+                Label(LearnKitStrings.Learn.CaughtUp.title, systemImage: "checkmark.seal")
+            } description: {
+                if let next = self.stats.nextReviewAt {
+                    Text(LearnKitStrings.Learn.nextReview(next.formatted(.relative(presentation: .named))))
+                }
             }
         }
     }

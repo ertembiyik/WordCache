@@ -22,11 +22,11 @@ struct RootView: View {
     var body: some View {
         TabView(selection: self.tabBinding) {
             Tab(WordCacheStrings.Tab.words, systemImage: "list.clipboard", value: AppNavigation.Tab.words) {
-                WordsView(onAddWord: self.openCapture, onOpenSettings: self.openSettings)
+                WordsView(onOpenSettings: self.openSettings)
             }
 
             Tab(WordCacheStrings.Tab.learn, systemImage: "globe.desk", value: AppNavigation.Tab.learn) {
-                LearnView(onAddWord: self.openCapture, onOpenSettings: self.openSettings)
+                LearnView(onOpenSettings: self.openSettings)
             }
 
             Tab(WordCacheStrings.Tab.add, systemImage: "plus", value: AppNavigation.Tab.add, role: self.addTabRole) {

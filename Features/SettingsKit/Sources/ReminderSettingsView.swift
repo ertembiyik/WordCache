@@ -59,6 +59,7 @@ struct ReminderSettingsView: View {
                 .disabled(self.permission == .denied)
             }
         }
+        .softEdges()
         .navigationTitle(SettingsKitStrings.Settings.reminders)
         .navigationBarTitleDisplayMode(.inline)
         .animation(.default, value: self.settings?.remindersEnabled)

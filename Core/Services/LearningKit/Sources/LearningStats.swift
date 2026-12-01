@@ -7,12 +7,9 @@ public struct LearningStats: Equatable, Sendable {
 
     public let nextReviewAt: Date?
 
-    public let streakDays: Int
-
-    public init(wordCount: Int, nextReviewAt: Date?, streakDays: Int) {
+    public init(wordCount: Int, nextReviewAt: Date?) {
         self.wordCount = wordCount
         self.nextReviewAt = nextReviewAt
-        self.streakDays = streakDays
     }
 
 }

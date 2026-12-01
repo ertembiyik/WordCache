@@ -31,12 +31,9 @@ public struct WordsView: View {
 
     @Injected(\Container.pronouncer) private var pronouncer
 
-    private let onAddWord: () -> Void
-
     private let onOpenSettings: () -> Void
 
-    public init(onAddWord: @escaping () -> Void, onOpenSettings: @escaping () -> Void) {
-        self.onAddWord = onAddWord
+    public init(onOpenSettings: @escaping () -> Void) {
         self.onOpenSettings = onOpenSettings
     }
 
@@ -83,24 +80,18 @@ public struct WordsView: View {
             }
             .overlay {
                 if self.response.counts.values.allSatisfy({ $0 == 0 }), self.response.archivedCount == 0 {
-                    ContentUnavailableView {
-                        Label(WordsKitStrings.Words.Empty.title, systemImage: "character.book.closed")
-                    } description: {
-                        Text(WordsKitStrings.Words.Empty.description)
-                    } actions: {
-                        Button(WordsKitStrings.Words.Empty.action, action: self.onAddWord)
-                            .buttonStyle(.glassProminent)
-                    }
+                    ContentUnavailableView(
+                        WordsKitStrings.Words.Empty.title,
+                        systemImage: "doc.append",
+                        description: Text(WordsKitStrings.Words.Empty.description),
+                    )
                 }
             }
-            .navigationTitle(self.settings?.selectedLanguage.titleWithFlag ?? "")
-            .toolbarTitleDisplayMode(.inlineLarge)
+            .softEdges()
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem {
-                    LanguageMenu(languages: self.languages, selection: self.languageBinding)
-                }
-                ToolbarSpacer(.fixed)
-                ToolbarItem {
+                LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
+                ToolbarItem(placement: .topBarTrailing) {
                     Button(WordsKitStrings.Words.settings, systemImage: "gear", action: self.onOpenSettings)
                 }
             }

@@ -44,6 +44,7 @@ struct ArchivedWordsView: View {
                 }
             }
         }
+        .softEdges()
         .navigationTitle(WordsKitStrings.Words.archived)
         .navigationBarTitleDisplayMode(.inline)
         .errorAlert(self.$error)

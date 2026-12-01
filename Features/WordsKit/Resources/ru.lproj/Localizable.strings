@@ -13,9 +13,7 @@
 /* Title shown when no words are saved for the language. */
 "words.empty.title" = "Пока нет слов";
 /* Description shown when no words are saved for the language. */
-"words.empty.description" = "Добавьте слово, которое только что искали, и WordCache поможет его запомнить.";
-/* Button shown when no words are saved. */
-"words.empty.action" = "Добавить слово";
+"words.empty.description" = "Добавьте слово кнопкой внизу";
 /* Stage of a word never studied. */
 "stage.new" = "Новые";
 /* Stage of a word being learned. */

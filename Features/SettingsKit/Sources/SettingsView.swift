@@ -35,6 +35,7 @@ public struct SettingsView: View {
                 }
                 self.aboutSection
             }
+            .softEdges()
             .navigationTitle(SettingsKitStrings.Settings.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
