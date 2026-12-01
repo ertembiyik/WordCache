@@ -1,0 +1,85 @@
+import CustomDump
+import Foundation
+import Testing
+import WordModelKit
+@testable import RemindersKit
+
+@Suite(.timeLimit(.minutes(1)))
+struct ReminderPlanTests {
+
+    private let calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        return calendar
+    }()
+
+    /// Monday 2027-01-04, 08:00 UTC.
+    private let now = Date(timeIntervalSince1970: 1_799_020_800 + 8 * 3600)
+
+    private func settings(weekdays: Weekdays = .all, newWordsPerDay: Int = 0) -> AppSettings {
+        var settings = AppSettings(
+            selectedLanguage: Locale.Language(identifier: "de"),
+            translationLanguage: Locale.Language(identifier: "en"),
+        )
+        settings.remindersEnabled = true
+        settings.reminderMinute = 9 * 60
+        settings.reminderWeekdays = weekdays
+        settings.newWordsPerDay = newWordsPerDay
+        return settings
+    }
+
+    @Test
+    func `Reminders only come on days with words to review`() {
+        let tomorrowNoon = self.now.addingTimeInterval(28 * 3600)
+        let plan = ReminderPlan(
+            settings: self.settings(),
+            dueDates: [self.now, tomorrowNoon],
+            unstudiedCount: 0,
+            now: self.now,
+            calendar: self.calendar,
+        )
+        expectNoDifference(plan.reminders.map(\.wordCount), [1, 1, 2, 2, 2, 2, 2])
+        expectNoDifference(plan.reminders.first?.date, self.now.addingTimeInterval(3600))
+    }
+
+    @Test
+    func `Nothing due and nothing new means no reminders`() {
+        let plan = ReminderPlan(
+            settings: self.settings(),
+            dueDates: [],
+            unstudiedCount: 0,
+            now: self.now,
+            calendar: self.calendar,
+        )
+        #expect(plan.reminders.isEmpty)
+    }
+
+    @Test
+    func `New words count up to the daily allowance, on chosen weekdays only`() {
+        let weekdays = Weekdays(weekday: 2).union(Weekdays(weekday: 4))
+        let plan = ReminderPlan(
+            settings: self.settings(weekdays: weekdays, newWordsPerDay: 5),
+            dueDates: [],
+            unstudiedCount: 12,
+            now: self.now,
+            calendar: self.calendar,
+        )
+        expectNoDifference(plan.reminders.map(\.wordCount), [5, 5])
+        expectNoDifference(plan.reminders.map { self.calendar.component(.weekday, from: $0.date) }, [2, 4])
+    }
+
+    @Test
+    func `Turned off, there are no reminders`() {
+        var settings = self.settings()
+        settings.remindersEnabled = false
+        let plan = ReminderPlan(
+            settings: settings,
+            dueDates: [self.now],
+            unstudiedCount: 3,
+            now: self.now,
+            calendar: self.calendar,
+        )
+        #expect(plan.reminders.isEmpty)
+    }
+
+}

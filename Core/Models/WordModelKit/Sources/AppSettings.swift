@@ -1,0 +1,59 @@
+public import Foundation
+public import SQLiteData
+
+/// The app's one settings row; `WordDatabase` creates it, so it always exists.
+@Table("appSettings")
+public struct AppSettings: Identifiable, Equatable, Sendable {
+
+    public static let id = "main"
+
+    public static let cardsPerSessionRange = 5...50
+
+    public static let newWordsPerDayRange = 0...50
+
+    @Column(primaryKey: true) public let id: String
+
+    /// The language being learned: the Words and Learn tabs show its words.
+    public var selectedLanguage: Locale.Language
+
+    /// The language words are translated into.
+    public var translationLanguage: Locale.Language
+
+    public var cardsPerSession: Int
+
+    public var newWordsPerDay: Int
+
+    public var speaksAutomatically: Bool
+
+    public var remindersEnabled: Bool
+
+    /// Minutes after midnight, local time.
+    public var reminderMinute: Int
+
+    public var reminderWeekdays: Weekdays
+
+    public init(id: String = Self.id,
+                selectedLanguage: Locale.Language,
+                translationLanguage: Locale.Language,
+                cardsPerSession: Int = 20,
+                newWordsPerDay: Int = 10,
+                speaksAutomatically: Bool = true,
+                remindersEnabled: Bool = false,
+                reminderMinute: Int = 19 * 60,
+                reminderWeekdays: Weekdays = .all) {
+        self.id = id
+        self.selectedLanguage = selectedLanguage
+        self.translationLanguage = translationLanguage
+        self.cardsPerSession = cardsPerSession
+        self.newWordsPerDay = newWordsPerDay
+        self.speaksAutomatically = speaksAutomatically
+        self.remindersEnabled = remindersEnabled
+        self.reminderMinute = reminderMinute
+        self.reminderWeekdays = reminderWeekdays
+    }
+
+    public static func find() -> Where<AppSettings> {
+        Self.where { $0.id.eq(Self.id) }
+    }
+
+}

@@ -1,0 +1,22 @@
+/* Button that saves the word and its translation. */
+"capture.add" = "Добавить";
+/* Placeholder of the field for the word being learned. */
+"capture.wordPlaceholder" = "Слово";
+/* Placeholder of the field for the word's translation. */
+"capture.translationPlaceholder" = "Перевод";
+/* Hint under the word field before anything is typed or said. */
+"capture.hint" = "Введите слово или удерживайте микрофон и произнесите его";
+/* Shown while the language's speech model downloads, the first time someone speaks a word. */
+"capture.preparing" = "Готовимся слушать…";
+/* Shown while the microphone is listening. */
+"capture.listening" = "Слушаю…";
+/* VoiceOver label of the button that reads a word aloud. */
+"capture.pronounce" = "Произнести";
+/* VoiceOver label of the button that swaps which side is typed: the word or its translation. */
+"capture.swap" = "Поменять языки";
+/* VoiceOver label of the microphone button while idle. */
+"capture.startListening" = "Произнести слово";
+/* VoiceOver label of the microphone button while listening. */
+"capture.stopListening" = "Остановить";
+/* Toast after a word is saved. %1$@ is the word. */
+"capture.added" = "«%1$@» добавлено";

@@ -1,0 +1,267 @@
+import ComponentKit
+import FactoryKit
+import Foundation
+import LearningKit
+import Observation
+import OSLog
+import SpeechKit
+import Translation
+import UIKit
+import WordModelKit
+
+/// One capture sheet: a word typed or said in one language, translated on-device into the other, saved on Add.
+@MainActor
+@Observable
+final class CaptureModel {
+
+    enum Listening: Equatable {
+        case idle
+        case preparing
+        case listening
+    }
+
+    /// The language of the word being learned and the one it's translated into; `isReversed` types the translation instead.
+    private(set) var learnedLanguage: Locale.Language
+
+    private(set) var translationLanguage: Locale.Language
+
+    private(set) var isReversed = false
+
+    var input = ""
+
+    var output = ""
+
+    private(set) var listening = Listening.idle
+
+    private(set) var isTranslating = false
+
+    /// Set to ask `.translationTask` for a translation; invalidated to ask again with the same languages.
+    var translationRequest: TranslationSession.Configuration?
+
+    private(set) var lastAdded: Word?
+
+    private(set) var failedAttempts = 0
+
+    /// Counts translations that didn't come back, so the view can move to the translation field for typing it in.
+    private(set) var failedTranslations = 0
+
+    var error: any Error?
+
+    @ObservationIgnored
+    @Injected(\Container.vocabulary) private var vocabulary
+
+    @ObservationIgnored
+    @Injected(\Container.pronouncer) private var pronouncer
+
+    @ObservationIgnored private var dictation: Dictation?
+
+    @ObservationIgnored private var dictationTask: Task<Void, Never>?
+
+    init(learnedLanguage: Locale.Language, translationLanguage: Locale.Language) {
+        self.learnedLanguage = learnedLanguage
+        self.translationLanguage = translationLanguage
+    }
+
+    var inputLanguage: Locale.Language {
+        self.isReversed ? self.translationLanguage : self.learnedLanguage
+    }
+
+    var outputLanguage: Locale.Language {
+        self.isReversed ? self.learnedLanguage : self.translationLanguage
+    }
+
+    var canAdd: Bool {
+        !self.input.trimmed.isEmpty && !self.output.trimmed.isEmpty && !self.isTranslating && self.listening == .idle
+    }
+
+    // MARK: Languages
+
+    func selectInputLanguage(_ language: Locale.Language) {
+        if self.isReversed {
+            self.translationLanguage = language
+        } else {
+            self.learnedLanguage = language
+        }
+        if !self.input.trimmed.isEmpty {
+            self.requestTranslation()
+        }
+    }
+
+    func swapDirection() {
+        Haptics.selection()
+        self.isReversed.toggle()
+        swap(&self.input, &self.output)
+    }
+
+    // MARK: Listening
+
+    func startListening() {
+        guard self.listening == .idle else {
+            return
+        }
+
+        Haptics.impact(.light)
+        self.pronouncer.stop()
+        self.input = ""
+        self.output = ""
+        self.listening = .listening
+
+        let dictation = Dictation(language: self.inputLanguage)
+        self.dictation = dictation
+        self.dictationTask = Task {
+            do {
+                for try await update in dictation.start() {
+                    switch update {
+                    case .preparing:
+                        self.listening = .preparing
+                    case .listening:
+                        self.listening = .listening
+                    case .transcript(let text):
+                        self.input = text.trimmed.trimmingCharacters(in: .punctuationCharacters)
+                    }
+                }
+            } catch is CancellationError {
+                return
+            } catch {
+                self.error = error
+                Haptics.error()
+            }
+            self.listening = .idle
+            self.dictation = nil
+            if !self.input.trimmed.isEmpty {
+                self.requestTranslation()
+            }
+        }
+    }
+
+    func stopListening() {
+        guard let dictation = self.dictation else {
+            return
+        }
+
+        Haptics.impact(.light)
+        Task {
+            await dictation.finish()
+        }
+    }
+
+    func cancelListening() {
+        guard let dictation = self.dictation else {
+            return
+        }
+
+        self.dictationTask?.cancel()
+        self.dictation = nil
+        self.listening = .idle
+        self.input = ""
+        Task {
+            await dictation.cancel()
+        }
+    }
+
+    // MARK: Translating
+
+    func requestTranslation() {
+        guard !self.input.trimmed.isEmpty else {
+            self.failedAttempts += 1
+            Haptics.error()
+            return
+        }
+
+        let configuration = TranslationSession.Configuration(source: self.inputLanguage, target: self.outputLanguage)
+        if self.translationRequest?.source == configuration.source, self.translationRequest?.target == configuration.target {
+            self.translationRequest?.invalidate()
+        } else {
+            self.translationRequest = configuration
+        }
+    }
+
+    func translate(using session: sending TranslationSession) async {
+        let text = self.input.trimmed
+        guard !text.isEmpty else {
+            return
+        }
+
+        self.isTranslating = true
+        defer {
+            self.isTranslating = false
+        }
+
+        do {
+            let response = try await session.translate(text)
+            guard text == self.input.trimmed else {
+                return
+            }
+
+            self.output = response.targetText
+        } catch is CancellationError {
+            return
+        } catch {
+            // The system's own sheet already explained why (no download, unsupported pair); typing it in is the way on.
+            Logger.capture.notice("Translation failed: \(error, privacy: .public)")
+            self.failedTranslations += 1
+            Haptics.error()
+        }
+    }
+
+    // MARK: Saving
+
+    func add() {
+        guard self.canAdd else {
+            self.failedAttempts += 1
+            Haptics.error()
+            return
+        }
+
+        let term = self.isReversed ? self.output : self.input
+        let translation = self.isReversed ? self.input : self.output
+        do {
+            self.lastAdded = try self.vocabulary.add(
+                term: term,
+                translation: translation,
+                sourceLanguage: self.learnedLanguage,
+                targetLanguage: self.translationLanguage,
+            )
+            Haptics.success()
+            self.input = ""
+            self.output = ""
+            self.hideAddedToast()
+        } catch {
+            self.error = error
+            Haptics.error()
+        }
+    }
+
+    private func hideAddedToast() {
+        let id = self.lastAdded?.id
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            if self.lastAdded?.id == id {
+                self.lastAdded = nil
+            }
+        }
+    }
+
+    func pronounce(_ text: String, language: Locale.Language) {
+        guard !text.trimmed.isEmpty else {
+            return
+        }
+
+        self.pronouncer.speak(text, language: language)
+    }
+
+}
+
+extension String {
+
+    var trimmed: String {
+        self.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+}
+
+extension Logger {
+
+    static let capture = Logger(subsystem: "com.ertembiyik.WordCache", category: "capture")
+
+}

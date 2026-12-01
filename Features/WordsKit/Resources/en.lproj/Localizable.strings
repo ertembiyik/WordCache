@@ -1,0 +1,24 @@
+/* Row that opens the archived words. */
+"words.archived" = "Archived";
+/* Swipe action that deletes a word. */
+"words.delete" = "Delete";
+/* Swipe action that takes a word out of practice. */
+"words.archive" = "Archive";
+/* Swipe action that brings an archived word back into practice. */
+"words.restore" = "Restore";
+/* Toolbar button that opens Settings. */
+"words.settings" = "Settings";
+/* VoiceOver hint of a word row. */
+"words.row.hint" = "Pronounces the word";
+/* Title shown when no words are saved for the language. */
+"words.empty.title" = "No Words Yet";
+/* Description shown when no words are saved for the language. */
+"words.empty.description" = "Add a word you just looked up, and WordCache will help you remember it.";
+/* Button shown when no words are saved. */
+"words.empty.action" = "Add a Word";
+/* Stage of a word never studied. */
+"stage.new" = "New";
+/* Stage of a word being learned. */
+"stage.learning" = "Learning";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Mastered";

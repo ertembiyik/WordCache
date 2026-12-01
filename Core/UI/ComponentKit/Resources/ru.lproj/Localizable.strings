@@ -1,0 +1,8 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "Что-то пошло не так";
+/* Button that closes an alert. */
+"common.ok" = "OK";
+/* VoiceOver label of the ring showing how close a word is to mastered. */
+"progressRing.accessibilityLabel" = "Освоение";
+/* VoiceOver label of the toolbar button that picks the language being learned. */
+"languageMenu.accessibilityLabel" = "Язык";

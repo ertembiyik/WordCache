@@ -1,0 +1,24 @@
+/* Row that opens the archived words. */
+"words.archived" = "Архив";
+/* Swipe action that deletes a word. */
+"words.delete" = "Удалить";
+/* Swipe action that takes a word out of practice. */
+"words.archive" = "В архив";
+/* Swipe action that brings an archived word back into practice. */
+"words.restore" = "Вернуть";
+/* Toolbar button that opens Settings. */
+"words.settings" = "Настройки";
+/* VoiceOver hint of a word row. */
+"words.row.hint" = "Произносит слово";
+/* Title shown when no words are saved for the language. */
+"words.empty.title" = "Пока нет слов";
+/* Description shown when no words are saved for the language. */
+"words.empty.description" = "Добавьте слово, которое только что искали, и WordCache поможет его запомнить.";
+/* Button shown when no words are saved. */
+"words.empty.action" = "Добавить слово";
+/* Stage of a word never studied. */
+"stage.new" = "Новые";
+/* Stage of a word being learned. */
+"stage.learning" = "Изучаю";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Выучено";

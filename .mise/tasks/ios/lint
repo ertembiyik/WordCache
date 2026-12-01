@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+#MISE description="Run the repo's custom SwiftLint rules, proven against inline fixtures (pass files after -- to limit)"
+set -euo pipefail
+
+cd "$MISE_PROJECT_ROOT"
+
+# SwiftLint exits 0 on an invalid rule configuration (it warns and falls back to the defaults), so this task
+# fails on those warnings itself and proves each rule still fires on the fixtures below.
+
+config=.swiftlint.yml
+
+run_swiftlint() {
+    local output status
+    set +e
+    output=$(swiftlint lint --quiet --config "$config" "$@" 2>&1)
+    status=$?
+    set -e
+    if [ -n "$output" ]; then
+        printf '%s\n' "$output"
+    fi
+    if grep -qE "Invalid configuration|Could not read configuration" <<< "$output"; then
+        echo "SwiftLint could not use $config as written; fix it before linting."
+        return 1
+    fi
+    return "$status"
+}
+
+verify_fixtures() {
+    python3 - "$config" <<'PY'
+import collections
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+config = sys.argv[1]
+# Each case: the rule, the path segment its `included` pattern needs, the line that must fire, the line that must not.
+CASES = [
+    ("print_in_sources", "Sources", 'print("debug")', 'Logger.app.debug("debug")'),
+    ("print_in_sources", "Sources", 'NSLog("debug")', "let printer = Printer()"),
+    ("task_sleep_in_tests", "Tests", "try await Task.sleep(for: .seconds(1))", "await model.load()"),
+    ("task_sleep_in_tests", "Tests", "await Task.yield()", "let task = Task { }"),
+    ("task_sleep_in_tests", "Tests", "try await clock.sleep(for: .seconds(1))", "clock.advance(by: .seconds(1))"),
+    ("no_combine", "Sources", "import Combine", "import Observation"),
+    ("no_combine", "Sources", "var bag = Set<AnyCancellable>()", "var tasks: [Task<Void, Never>] = []"),
+    ("no_published", "Sources", "@Published var name = \"\"", "var name = \"\""),
+    ("no_observable_object", "Sources", "final class Model: ObservableObject { }", "@Observable final class Model { }"),
+    ("no_observable_object", "Sources", "@StateObject var model = Model()", "@State var model = Model()"),
+    ("generated_resource_accessors", "Sources", 'let image = UIImage(named: "icon")', 'let image = UIImage(systemName: "star")'),
+    ("generated_resource_accessors", "Sources", 'let url = Bundle.main.url(forResource: "words", withExtension: "json")', "let url = Bundle.main.bundleURL"),
+]
+
+with tempfile.TemporaryDirectory() as directory:
+    root = pathlib.Path(directory)
+    expected = collections.Counter()
+    files = []
+    for number, (rule, folder, bad, good) in enumerate(CASES):
+        path = root / "Fixture" / folder / f"Case{number}.swift"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"{bad}\n{good}\n")
+        files.append(str(path))
+        expected[(str(path.resolve()), 1, rule)] += 1
+    # --no-cache: a cached result from before a rule edit would hide exactly what this checks.
+    result = subprocess.run(
+        ["swiftlint", "lint", "--quiet", "--no-cache", "--reporter", "json", "--config", config, *files],
+        capture_output=True, text=True,
+    )
+    if "Invalid configuration" in result.stderr or "Could not read configuration" in result.stderr:
+        print(result.stderr.strip())
+        sys.exit(1)
+    found = collections.Counter(
+        (str(pathlib.Path(v["file"]).resolve()), v["line"], v["rule_id"]) for v in json.loads(result.stdout or "[]")
+    )
+    names = {str(pathlib.Path(f).resolve()): pathlib.Path(f).name for f in files}
+    for (path, line, rule), _ in sorted((expected - found).items()):
+        print(f"rule {rule} no longer fires on fixture {names[path]}:{line}")
+    for (path, line, rule), _ in sorted((found - expected).items()):
+        print(f"rule {rule} fires where it must stay silent on fixture {names[path]}:{line}")
+    if expected != found:
+        sys.exit(1)
+    rules = {rule for rule, *_ in CASES}
+    print(f"SwiftLint rules verified against {len(CASES)} fixture cases covering {len(rules)} rules.")
+PY
+}
+
+if [ "$#" -eq 0 ]; then
+    verify_fixtures
+    run_swiftlint
+    exit $?
+fi
+
+swift_files=()
+rules_changed=0
+for file in "$@"; do
+    case "$file" in
+        "$config" | .mise/tasks/ios/lint) rules_changed=1 ;;
+        *.swift) swift_files+=("$file") ;;
+    esac
+done
+
+if [ "$rules_changed" -eq 1 ]; then
+    verify_fixtures
+    run_swiftlint
+    exit $?
+fi
+if [ "${#swift_files[@]}" -eq 0 ]; then
+    exit 0
+fi
+# Explicit paths ignore the config's `excluded` list unless --force-exclude is given.
+run_swiftlint --force-exclude "${swift_files[@]}"

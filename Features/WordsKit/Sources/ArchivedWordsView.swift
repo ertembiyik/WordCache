@@ -1,0 +1,60 @@
+import ComponentKit
+import FactoryKit
+import LearningKit
+import SQLiteData
+import SwiftUI
+import WordModelKit
+
+/// Words taken out of practice. Restoring one starts it over as new.
+struct ArchivedWordsView: View {
+
+    @FetchAll private var words: [Word]
+
+    @State private var error: any Error?
+
+    @Injected(\Container.vocabulary) private var vocabulary
+
+    init(language: Locale.Language) {
+        self._words = FetchAll(Word.archived(in: language).order { $0.updatedAt.desc() })
+    }
+
+    var body: some View {
+        List {
+            ForEach(self.words) { word in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(word.term)
+                        .font(.system(.body, design: .rounded, weight: .semibold))
+                    Text(word.translation)
+                        .font(.system(.subheadline, design: .rounded))
+                        .foregroundStyle(.secondary)
+                }
+                .swipeActions(allowsFullSwipe: false) {
+                    Button(role: .destructive) {
+                        self.perform { try self.vocabulary.delete([word.id]) }
+                    } label: {
+                        Label(WordsKitStrings.Words.delete, systemImage: "trash")
+                    }
+
+                    Button {
+                        self.perform { try self.vocabulary.setArchived(false, ids: [word.id]) }
+                    } label: {
+                        Label(WordsKitStrings.Words.restore, systemImage: "arrow.uturn.backward")
+                    }
+                    .tint(.blue)
+                }
+            }
+        }
+        .navigationTitle(WordsKitStrings.Words.archived)
+        .navigationBarTitleDisplayMode(.inline)
+        .errorAlert(self.$error)
+    }
+
+    private func perform(_ change: () throws -> Void) {
+        do {
+            try change()
+        } catch {
+            self.error = error
+        }
+    }
+
+}

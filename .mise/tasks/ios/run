@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+#MISE description="Build the Debug app, install it on a simulator and launch it (launch arguments after --)"
+set -euo pipefail
+
+cd "$MISE_PROJECT_ROOT"
+
+# The booted simulator, or SIMULATOR=<udid>; with none booted, an iPhone on the selected Xcode's runtime.
+udid="${SIMULATOR:-}"
+if [[ -z "$udid" ]]; then
+    booted="$(xcrun simctl list devices booted -j | python3 -c '
+import json, sys
+for devices in json.load(sys.stdin)["devices"].values():
+    for device in devices:
+        print(device["udid"], device["name"], sep="\t")')"
+    count="$(grep -c . <<< "$booted" || true)"
+    if [[ "$count" -gt 1 ]]; then
+        echo "Several simulators are booted; set SIMULATOR=<udid>:" >&2
+        echo "$booted" >&2
+        exit 1
+    fi
+    if [[ "$count" == 1 ]]; then
+        udid="${booted%%$'\t'*}"
+    else
+        udid="$(mise run -q ios:simulator-id)"
+        xcrun simctl bootstatus "$udid" -b > /dev/null
+        open -a Simulator
+    fi
+fi
+
+[[ -d WordCache.xcworkspace ]] || { tuist install && tuist generate --no-open; }
+derived="${TMPDIR:-/tmp}/wordcache-simulator"
+xcodebuild -workspace WordCache.xcworkspace -scheme WordCache -configuration Debug \
+    -destination "id=$udid" -derivedDataPath "$derived" -quiet build
+app="$derived/Build/Products/Debug-iphonesimulator/WordCache.app"
+# Local.xcconfig may change the bundle id, so read it from the build.
+bundle_id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")"
+xcrun simctl install "$udid" "$app"
+xcrun simctl launch --terminate-running-process "$udid" "$bundle_id" "$@"

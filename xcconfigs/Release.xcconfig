@@ -1,0 +1,5 @@
+#include "Common.xcconfig"
+
+BUNDLE_ID = com.ertembiyik.WordCache
+BUNDLE_DISPLAY_NAME = WordCache
+APP_ICON_ASSET_NAME = AppIcon

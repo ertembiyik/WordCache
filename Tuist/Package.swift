@@ -1,26 +1,43 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 import PackageDescription
 
 #if TUIST
-    import struct ProjectDescription.PackageSettings
+import ProjectDescription
 
-    let packageSettings = PackageSettings(
-        // Customize the product types for specific package product
-        // Default is .staticFramework
-        // productTypes: ["Alamofire": .framework,]
-        productTypes: [:]
-    )
+let packageSettings = PackageSettings(
+    // Shared runtime state (Factory's container, IssueReporting) must exist once per process, so these link as frameworks.
+    productTypes: [
+        "FactoryKit": .framework,
+        "CustomDump": .framework,
+        "IssueReporting": .framework,
+        "XCTestDynamicOverlay": .framework,
+    ],
+    baseSettings: .settings(
+        base: [
+            "ENABLE_MODULE_VERIFIER": "NO",
+            "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+            "SWIFT_EMIT_LOC_STRINGS": "NO",
+            "EXCLUDED_ARCHS[sdk=iphonesimulator*]": "x86_64",
+        ],
+        configurations: [.debug(name: "Debug"), .release(name: "Release")],
+    ),
+)
 #endif
 
 let package = Package(
     name: "WordCache",
     dependencies: [
-        .package(url: "https://github.com/hmlongco/Factory", from: "2.5.3"),
-        .package(url: "https://github.com/markiv/SwiftUI-Shimmer", from: "1.5.1"),
-        .package(url: "https://github.com/hmlongco/Navigator", from: "1.4.3"),
-        .package(url: "https://github.com/pointfreeco/sqlite-data", from: "1.4.0"),
-        .package(url: "https://github.com/EmergeTools/Pow", from: "1.0.0"),
-        .package(url: "https://github.com/Aeastr/UniversalGlass", from: "1.0.0"),
-        .package(url: "https://github.com/siteline/swiftui-introspect", from: "26.0.0")
-    ]
+        .package(url: "https://github.com/hmlongco/Factory", from: "3.5.0"),
+
+        .package(url: "https://github.com/pointfreeco/sqlite-data", from: "1.12.0"),
+        .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.17.1"),
+
+        .package(url: "https://github.com/open-spaced-repetition/swift-fsrs", from: "6.0.0"),
+
+        // Transitive; capped to releases at least two weeks old when last updated. Raise with the next update.
+        .package(url: "https://github.com/groue/GRDB.swift", "7.11.1"..<"7.12.0"),
+        .package(url: "https://github.com/apple/swift-collections", "1.7.6"..<"1.7.7"),
+
+        .package(url: "https://github.com/pointfreeco/swift-custom-dump", from: "1.7.3"),
+    ],
 )

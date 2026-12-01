@@ -1,0 +1,130 @@
+public import Foundation
+public import SQLiteData
+public import WordModelKit
+
+/// The one writer of words, reviews and settings. Screens read the same tables through `@FetchAll` / `@FetchOne`.
+public struct Vocabulary: Sendable {
+
+    private let database: any DatabaseWriter
+
+    private let scheduler: Scheduler
+
+    public init(database: any DatabaseWriter, scheduler: Scheduler = Scheduler()) {
+        self.database = database
+        self.scheduler = scheduler
+    }
+
+    // MARK: Words
+
+    @discardableResult
+    public func add(term: String,
+                    translation: String,
+                    sourceLanguage: Locale.Language,
+                    targetLanguage: Locale.Language,
+                    at date: Date = Date()) throws -> Word {
+        let word = Word(
+            term: term.trimmingCharacters(in: .whitespacesAndNewlines),
+            translation: translation.trimmingCharacters(in: .whitespacesAndNewlines),
+            sourceLanguage: sourceLanguage,
+            targetLanguage: targetLanguage,
+            createdAt: date,
+            updatedAt: date,
+        )
+        try self.database.write { db in
+            try Word.insert { word }.execute(db)
+        }
+        return word
+    }
+
+    public func delete(_ ids: [Word.ID]) throws {
+        try self.database.write { db in
+            try Word.where { $0.id.in(ids) }.delete().execute(db)
+        }
+    }
+
+    /// Archived words leave practice and reminders; restoring one starts it over as new.
+    public func setArchived(_ isArchived: Bool, ids: [Word.ID], at date: Date = Date()) throws {
+        try self.database.write { db in
+            try Word.where { $0.id.in(ids) }
+                .update {
+                    $0.isArchived = isArchived
+                    $0.updatedAt = Date.SecondsRepresentation(queryOutput: date)
+                    if !isArchived {
+                        $0.memory = Memory(dueAt: date)
+                    }
+                }
+                .execute(db)
+        }
+    }
+
+    /// Records an answer and moves the word to its next review.
+    @discardableResult
+    public func grade(_ word: Word, _ grade: Grade, at date: Date = Date()) throws -> Word {
+        let (graded, review) = try self.scheduler.grade(word, grade, at: date)
+        try self.database.write { db in
+            try Word.update(graded).execute(db)
+            try Review.insert { review }.execute(db)
+        }
+        return graded
+    }
+
+    // MARK: Sessions
+
+    /// Today's session for the selected language, read in one transaction.
+    public func sessionPlan(at date: Date = Date(), calendar: Calendar = .current) throws -> SessionPlan {
+        try self.database.read { db in
+            let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
+            let language = settings.selectedLanguage
+            let due = try Word.due(in: language, by: date).order { $0.memory.dueAt }.fetchAll(db)
+            let unstudied = try Word.unstudied(in: language).order { $0.createdAt }.fetchAll(db)
+            let introducedToday = try Review.introductions(since: calendar.startOfDay(for: date)).fetchCount(db)
+            return SessionPlan(due: due, unstudied: unstudied, introducedToday: introducedToday, settings: settings)
+        }
+    }
+
+    public func stats(at date: Date = Date(), calendar: Calendar = .current) throws -> LearningStats {
+        try self.database.read { db in
+            let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
+            let language = settings.selectedLanguage
+            let wordCount = try Word.active(in: language).fetchCount(db)
+            let nextReviewAt = try Word.active(in: language)
+                .where { $0.memory.state.neq(MemoryState.new) }
+                .select { $0.memory.dueAt.min() }
+                .fetchOne(db) ?? nil
+            let yearAgo = calendar.date(byAdding: .year, value: -1, to: date) ?? date
+            let reviewDates = try Review
+                .where { $0.reviewedAt.gte(Date.SecondsRepresentation(queryOutput: yearAgo)) }
+                .select(\.reviewedAt)
+                .fetchAll(db)
+            return LearningStats(
+                wordCount: wordCount,
+                nextReviewAt: nextReviewAt,
+                streakDays: Streak.days(reviewDates: reviewDates, now: date, calendar: calendar),
+            )
+        }
+    }
+
+    /// The current rows of `ids`, in no particular order.
+    public func words(ids: Set<Word.ID>) throws -> [Word] {
+        try self.database.read { db in
+            try Word.where { $0.id.in(Array(ids)) }.fetchAll(db)
+        }
+    }
+
+    // MARK: Settings
+
+    public func settings() throws -> AppSettings {
+        try self.database.read { db in
+            try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
+        }
+    }
+
+    public func updateSettings(_ change: @Sendable (inout AppSettings) -> Void) throws {
+        try self.database.write { db in
+            var settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
+            change(&settings)
+            try AppSettings.upsert { settings }.execute(db)
+        }
+    }
+
+}

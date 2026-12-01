@@ -1,0 +1,84 @@
+import CaptureKit
+import ComponentKit
+import FactoryKit
+import LearnKit
+import RemindersKit
+import SettingsKit
+import SQLiteData
+import SwiftUI
+import WordModelKit
+import WordsKit
+
+struct RootView: View {
+
+    @Bindable var navigation: AppNavigation
+
+    @FetchOne(AppSettings.find()) private var settings: AppSettings?
+
+    @Environment(\.scenePhase) private var scenePhase
+
+    @Injected(\Container.reminders) private var reminders
+
+    var body: some View {
+        TabView(selection: self.tabBinding) {
+            Tab(WordCacheStrings.Tab.words, systemImage: "list.bullet.rectangle", value: AppNavigation.Tab.words) {
+                WordsView(onAddWord: self.openCapture, onOpenSettings: self.openSettings)
+            }
+
+            Tab(WordCacheStrings.Tab.learn, systemImage: "rectangle.on.rectangle.angled", value: AppNavigation.Tab.learn) {
+                LearnView(onAddWord: self.openCapture, onOpenSettings: self.openSettings)
+            }
+
+            Tab(WordCacheStrings.Tab.add, systemImage: "plus", value: AppNavigation.Tab.add, role: .search) {
+                Color.clear
+            }
+        }
+        .sheet(item: self.$navigation.sheet) { sheet in
+            switch sheet {
+            case .capture(let startsListening):
+                if let settings = self.settings {
+                    CaptureView(
+                        learnedLanguage: settings.selectedLanguage,
+                        translationLanguage: settings.translationLanguage,
+                        startsListening: startsListening,
+                    )
+                }
+
+            case .settings:
+                SettingsView()
+            }
+        }
+        .onChange(of: self.scenePhase) { _, phase in
+            guard phase == .background else {
+                return
+            }
+
+            Task {
+                await self.reminders.reschedule()
+            }
+        }
+    }
+
+    /// The + tab is a button: it opens the capture sheet and leaves the current tab selected.
+    private var tabBinding: Binding<AppNavigation.Tab> {
+        Binding {
+            self.navigation.tab
+        } set: { tab in
+            Haptics.selection()
+            if tab == .add {
+                self.openCapture()
+            } else {
+                self.navigation.tab = tab
+            }
+        }
+    }
+
+    private func openCapture() {
+        self.navigation.openCapture(startsListening: false)
+    }
+
+    private func openSettings() {
+        self.navigation.sheet = .settings
+    }
+
+}
