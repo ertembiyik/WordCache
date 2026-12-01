@@ -8,10 +8,33 @@ public final class Pronouncer {
 
     private let synthesizer = AVSpeechSynthesizer()
 
+    private var preparing: Task<Void, Never>?
+
     public init() { }
 
     /// `isAutomatic` speeches follow the silent switch and mix with other audio; a tap on a speaker button doesn't.
+    /// The audio session and voice lookup block for a moment, so they run off the main actor: a card swipe never waits for them.
     public func speak(_ text: String, language: Locale.Language, isAutomatic: Bool = false) {
+        self.stop()
+        self.preparing = Task {
+            let voiceIdentifier = await Self.prepare(language: language, isAutomatic: isAutomatic)
+            guard !Task.isCancelled else {
+                return
+            }
+
+            let utterance = AVSpeechUtterance(string: text)
+            utterance.voice = voiceIdentifier.flatMap(AVSpeechSynthesisVoice.init(identifier:))
+            self.synthesizer.speak(utterance)
+        }
+    }
+
+    public func stop() {
+        self.preparing?.cancel()
+        self.synthesizer.stopSpeaking(at: .immediate)
+    }
+
+    @concurrent
+    private static func prepare(language: Locale.Language, isAutomatic: Bool) async -> String? {
         let session = AVAudioSession.sharedInstance()
         do {
             if isAutomatic {
@@ -23,18 +46,10 @@ public final class Pronouncer {
         } catch {
             Logger.speech.notice("Couldn't set up audio for speaking: \(error, privacy: .public)")
         }
-
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = Self.voice(for: language)
-        self.synthesizer.stopSpeaking(at: .immediate)
-        self.synthesizer.speak(utterance)
+        return Self.voice(for: language)?.identifier
     }
 
-    public func stop() {
-        self.synthesizer.stopSpeaking(at: .immediate)
-    }
-
-    private static func voice(for language: Locale.Language) -> AVSpeechSynthesisVoice? {
+    private nonisolated static func voice(for language: Locale.Language) -> AVSpeechSynthesisVoice? {
         let tag = language.speechTag
         let matching = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == tag }
         if let best = matching.max(by: { $0.quality.rawValue < $1.quality.rawValue }) {

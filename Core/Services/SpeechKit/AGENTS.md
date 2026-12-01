@@ -14,3 +14,4 @@
 
 - Speech-to-text is Apple's `SpeechAnalyzer`: `SpeechTranscriber` first, `DictationTranscriber` where it isn't available. Free, private, no bundled model; Apple downloads the language's assets on first use. A third-party model needs a size, licence and language comparison first.
 - Microphone buffers are converted on the audio thread only (`BufferConverter`).
+- Audio-session setup and voice lookup run off the main actor before speaking; they block for a moment, and a card swipe must never wait for them.

@@ -20,6 +20,12 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         }
     }
 
+    /// A swiped card on its way out: which way, and where it ends up off screen.
+    private struct Flight {
+        let direction: CardSwipeDirection
+        let end: CGSize
+    }
+
     private struct Geometry {
         var offset = CGSize.zero
         var rotation = Angle.zero
@@ -43,12 +49,13 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     private var onNoMoreCardsLeft: (() -> Void)?
 
     /// Cards on their way off screen, and which way.
-    @State private var flying = [Item.ID: CardSwipeDirection]()
+    @State private var flying = [Item.ID: Flight]()
 
     /// Cards that have left the screen.
     @State private var gone = Set<Item.ID>()
 
-    @State private var drag = CGSize.zero
+    /// The live drag; SwiftUI resets it when the gesture ends or is cancelled, so a card can never be left stranded.
+    @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.35, bounce: 0.25))) private var drag = CGSize.zero
 
     @State private var thresholdPassed = false
 
@@ -72,9 +79,8 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
                 let stackIndex = stacked.firstIndex { $0.id == item.id }
                 let flight = self.flying[item.id]
                 let geometry = self.geometry(stackIndex: stackIndex, flight: flight)
-                self.content(item, self.labelProgress(stackIndex: stackIndex, flight: flight), flight ?? (stackIndex == 0
-                        ? CardSwipeDirection(offset: self.drag.width)
-                        : .idle))
+                let direction = flight?.direction ?? (stackIndex == 0 ? CardSwipeDirection(offset: self.drag.width) : .idle)
+                self.content(item, self.labelProgress(stackIndex: stackIndex, flight: flight), direction)
                     .scaleEffect(geometry.scale)
                     .offset(geometry.offset)
                     .rotationEffect(geometry.rotation, anchor: .bottom)
@@ -87,11 +93,18 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         .contentShape(.rect)
         .gesture(
             DragGesture(minimumDistance: 4)
+                .updating(self.$drag) { value, drag, _ in
+                    drag = value.translation
+                }
                 .onChanged { value in
                     self.dragChanged(value.translation)
                 }
                 .onEnded { value in
-                    self.dragEnded(translation: value.translation, predicted: value.predictedEndTranslation)
+                    self.dragEnded(
+                        translation: value.translation,
+                        predicted: value.predictedEndTranslation,
+                        velocity: value.velocity,
+                    )
                 }
         )
         .onGeometryChange(for: CGFloat.self) { proxy in
@@ -102,17 +115,15 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         .onChange(of: self.items) {
             self.flying = [:]
             self.gone = []
-            self.drag = .zero
         }
     }
 
     // MARK: Geometry
 
     /// One geometry for every state, so SwiftUI interpolates any change — lifting the stack, flying out — on the same modifiers.
-    private func geometry(stackIndex: Int?, flight: CardSwipeDirection?) -> Geometry {
+    private func geometry(stackIndex: Int?, flight: Flight?) -> Geometry {
         if let flight {
-            let distance = max(self.width, 400) * 1.5 * (flight == .left ? -1 : 1)
-            return Geometry(offset: CGSize(width: distance, height: 40), rotation: .degrees(distance / 20), zIndex: 10)
+            return Geometry(offset: flight.end, rotation: .degrees(flight.end.width / 20), zIndex: 10)
         }
 
         guard let stackIndex else {
@@ -137,7 +148,7 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         }
     }
 
-    private func labelProgress(stackIndex: Int?, flight: CardSwipeDirection?) -> CGFloat {
+    private func labelProgress(stackIndex: Int?, flight: Flight?) -> CGFloat {
         if flight != nil {
             return 1
         }
@@ -148,7 +159,6 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     // MARK: Dragging
 
     private func dragChanged(_ translation: CGSize) {
-        self.drag = translation
         let passed = abs(translation.width) >= self.triggerThreshold
         if passed != self.thresholdPassed {
             self.thresholdPassed = passed
@@ -159,22 +169,19 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     }
 
     /// A flick counts even short of the threshold: where the card would coast to decides.
-    private func dragEnded(translation: CGSize, predicted: CGSize) {
+    private func dragEnded(translation: CGSize, predicted: CGSize, velocity: CGSize) {
         self.thresholdPassed = false
         let decisive = abs(translation.width) >= self.triggerThreshold ? translation.width : predicted.width
         // Read from state, not the last render: a fast second swipe can arrive before the stack redraws.
         let next = self.items.first { self.flying[$0.id] == nil && !self.gone.contains($0.id) }
         guard abs(decisive) >= self.triggerThreshold, let item = next else {
-            withAnimation(.spring(duration: 0.35, bounce: 0.25)) {
-                self.drag = .zero
-            }
             return
         }
 
         let direction = CardSwipeDirection(offset: decisive)
-        withAnimation(.spring(duration: 0.45, bounce: 0)) {
-            self.flying[item.id] = direction
-            self.drag = .zero
+        let (flight, animation) = self.flight(from: translation, velocity: velocity, direction: direction)
+        withAnimation(animation) {
+            self.flying[item.id] = flight
         } completion: {
             self.flying[item.id] = nil
             self.gone.insert(item.id)
@@ -185,6 +192,26 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         self.onSwipeEnd?(item, direction)
     }
 
+    /// Carries on from the finger: off screen along the swipe's direction, starting at the release speed, then easing out.
+    private func flight(from start: CGSize, velocity: CGSize, direction: CardSwipeDirection) -> (Flight, Animation) {
+        let sign: CGFloat = direction == .left ? -1 : 1
+        let endX = sign * max(self.width, 400) * 1.4
+        let distance = max(abs(endX - start.width), 1)
+        let speed = max(abs(velocity.width), Self.minimumFlightSpeed)
+        let slope = abs(velocity.width) > 1 ? velocity.height / velocity.width : 0
+        let endY = start.height + min(max(slope * (endX - start.width), -400), 400)
+
+        let duration = min(max(distance / speed * 1.4, 0.18), 0.35)
+        // A cubic Bézier's starting slope is y1 / x1; matching it to speed × duration / distance keeps the release speed.
+        let startSlope = speed * duration / distance
+        let animation = Animation.timingCurve(0.25, min(0.25 * startSlope, 1), 0.5, 1, duration: duration)
+        return (Flight(direction: direction, end: CGSize(width: endX, height: endY)), animation)
+    }
+
+    /// Points per second: a slow release still leaves briskly.
+    private static var minimumFlightSpeed: CGFloat {
+        1000
+    }
 }
 
 extension CardSwipeView {
