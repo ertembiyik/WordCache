@@ -21,15 +21,15 @@ struct RootView: View {
 
     var body: some View {
         TabView(selection: self.tabBinding) {
-            Tab(WordCacheStrings.Tab.words, systemImage: "list.bullet.rectangle", value: AppNavigation.Tab.words) {
+            Tab(WordCacheStrings.Tab.words, systemImage: "list.clipboard", value: AppNavigation.Tab.words) {
                 WordsView(onAddWord: self.openCapture, onOpenSettings: self.openSettings)
             }
 
-            Tab(WordCacheStrings.Tab.learn, systemImage: "rectangle.on.rectangle.angled", value: AppNavigation.Tab.learn) {
+            Tab(WordCacheStrings.Tab.learn, systemImage: "globe.desk", value: AppNavigation.Tab.learn) {
                 LearnView(onAddWord: self.openCapture, onOpenSettings: self.openSettings)
             }
 
-            Tab(WordCacheStrings.Tab.add, systemImage: "plus", value: AppNavigation.Tab.add, role: .search) {
+            Tab(WordCacheStrings.Tab.add, systemImage: "plus", value: AppNavigation.Tab.add, role: self.addTabRole) {
                 Color.clear
             }
         }
@@ -70,6 +70,15 @@ struct RootView: View {
             } else {
                 self.navigation.tab = tab
             }
+        }
+    }
+
+    /// The + sits apart from the other tabs: iOS 27 gives `.prominent` that treatment, iOS 26 gives it to `.search`.
+    private var addTabRole: TabRole {
+        if #available(iOS 27, *) {
+            .prominent
+        } else {
+            .search
         }
     }
 

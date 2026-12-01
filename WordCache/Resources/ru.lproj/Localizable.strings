@@ -3,4 +3,4 @@
 /* Tab with today's practice. */
 "tab.learn" = "Учить";
 /* Tab-bar button that opens the Add Word sheet. */
-"tab.add" = "Добавить";
+"tab.add" = "Новое";
