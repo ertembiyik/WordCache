@@ -47,7 +47,7 @@ enum SampleWords {
                 )
                 var reviewedAt = created
                 for _ in 0..<reviews {
-                    word = try vocabulary.grade(word, .remembered, at: reviewedAt)
+                    word = try await vocabulary.grade(word, .remembered, at: reviewedAt)
                     reviewedAt = min(word.memory.dueAt, now)
                 }
             }

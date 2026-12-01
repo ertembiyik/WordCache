@@ -85,7 +85,7 @@ struct LearningTests {
         let first = try await vocabulary.sessionPlan(at: self.start)
         expectNoDifference(first.words.map(\.id), [word.id])
 
-        let graded = try vocabulary.grade(word, .remembered, at: self.start)
+        let graded = try await vocabulary.grade(word, .remembered, at: self.start)
         let next = try await vocabulary.sessionPlan(at: self.start)
         #expect(next.words.isEmpty)
 

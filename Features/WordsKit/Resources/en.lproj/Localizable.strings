@@ -8,8 +8,12 @@
 "words.restore" = "Restore";
 /* Toolbar button that opens Settings. */
 "words.settings" = "Settings";
-/* VoiceOver hint of a word row. */
-"words.row.hint" = "Pronounces the word";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "Reveals the translation";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "Hides the translation";
+/* Context menu action that reads a word aloud. */
+"words.pronounce" = "Pronounce";
 /* Title shown when no words are saved for the language. */
 "words.empty.title" = "No words yet";
 /* Description shown when no words are saved for the language. */

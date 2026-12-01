@@ -8,8 +8,12 @@
 "words.restore" = "Вернуть";
 /* Toolbar button that opens Settings. */
 "words.settings" = "Настройки";
-/* VoiceOver hint of a word row. */
-"words.row.hint" = "Произносит слово";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "Показывает перевод";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "Скрывает перевод";
+/* Context menu action that reads a word aloud. */
+"words.pronounce" = "Произнести";
 /* Title shown when no words are saved for the language. */
 "words.empty.title" = "Пока нет слов";
 /* Description shown when no words are saved for the language. */

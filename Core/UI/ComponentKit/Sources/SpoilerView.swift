@@ -40,7 +40,7 @@ final class SpoilerEmitterView: UIView {
     private static let cellName = "speckle"
 
     /// Particles per square point per second; with a one-second lifetime that's the density on screen at any size.
-    private static let density: CGFloat = 0.35
+    private static let density: CGFloat = 0.15
 
     private static func birthRate(for size: CGSize) -> Float {
         Float(min(max(size.width * size.height * Self.density, 0), 100_000))

@@ -25,6 +25,9 @@ public struct WordsView: View {
 
     @State private var isTranslationHidden = true
 
+    /// Words whose translation a tap revealed while the rest stay hidden.
+    @State private var revealedIDs = Set<Word.ID>()
+
     @State private var error: any Error?
 
     @Injected(\Container.vocabulary) private var vocabulary
@@ -58,8 +61,19 @@ public struct WordsView: View {
 
                 Section {
                     ForEach(self.response.words) { word in
-                        WordRow(word: word, isTranslationHidden: self.isTranslationHidden) {
-                            self.pronouncer.speak(word.term, language: word.sourceLanguage)
+                        WordRow(
+                            word: word,
+                            isTranslationHidden: self.isTranslationHidden && !self.revealedIDs.contains(word.id),
+                        ) {
+                            Haptics.selection()
+                            if self.revealedIDs.remove(word.id) == nil {
+                                self.revealedIDs.insert(word.id)
+                            }
+                        }
+                        .contextMenu {
+                            Button(WordsKitStrings.Words.pronounce, systemImage: "speaker.wave.2") {
+                                self.pronouncer.speak(word.term, language: word.sourceLanguage)
+                            }
                         }
                         .swipeActions(edge: .trailing) {
                             Button(role: .destructive) {
@@ -104,6 +118,7 @@ public struct WordsView: View {
             .onFaceDownAndUp {
                 withAnimation {
                     self.isTranslationHidden.toggle()
+                    self.revealedIDs = []
                 }
                 Haptics.warning()
             }

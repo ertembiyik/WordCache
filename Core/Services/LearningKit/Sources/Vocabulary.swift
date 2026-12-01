@@ -59,9 +59,9 @@ public struct Vocabulary: Sendable {
 
     /// Records an answer and moves the word to its next review.
     @discardableResult
-    public func grade(_ word: Word, _ grade: Grade, at date: Date = Date()) throws -> Word {
+    public func grade(_ word: Word, _ grade: Grade, at date: Date = Date()) async throws -> Word {
         let (graded, review) = try self.scheduler.grade(word, grade, at: date)
-        try self.database.write { db in
+        try await self.database.write { db in
             try Word.update(graded).execute(db)
             try Review.insert { review }.execute(db)
         }

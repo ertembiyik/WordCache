@@ -1,5 +1,6 @@
 public import SwiftUI
 
+/// A stack of cards swiped right or left. Each swiped card flies out on its own, so fast swipes don't cut each other short.
 public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View {
 
     public enum CardSwipeDirection: Sendable {
@@ -10,19 +11,29 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         init(offset: CGFloat) {
             if offset > 0 {
                 self = .right
-            } else if offset == 0 {
-                self = .idle
-            } else {
+            } else if offset < 0 {
                 self = .left
+            } else {
+                self = .idle
             }
         }
     }
 
+    private struct FlyingCard: Identifiable {
+        let item: Item
+        let start: CGPoint
+        let direction: CardSwipeDirection
+
+        var id: Item.ID {
+            self.item.id
+        }
+    }
+
+    private let items: [Item]
+
+    private let content: (Item, _ progress: CGFloat, _ direction: CardSwipeDirection) -> Content
+
     private var triggerThreshold: CGFloat = 100
-
-    private var minimumDistance: CGFloat = 0
-
-    private var animatesOnYAxis = true
 
     private var visibleCount = 4
 
@@ -32,184 +43,147 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
 
     private var onNoMoreCardsLeft: (() -> Void)?
 
-    @State private var screenWidth: CGFloat = 0
+    @State private var remaining: [Item]
 
-    @State private var poppedItem: Item?
-    @State private var poppedOffset = CGPoint.zero
-    @State private var poppedDirection = CardSwipeDirection.idle
-    @State private var lastDirection = CardSwipeDirection.idle
+    @State private var flying = [FlyingCard]()
+
     @State private var offset = CGPoint.zero
+
     @State private var thresholdPassed = false
 
-    private let items: [Item]
-
-    @State private var workingItems: [Item]
-    @Binding private var selectedItem: Item?
-    @Binding private var popTrigger: CardSwipeDirection?
-    private let content: (Item, _ progress: CGFloat, _ direction: CardSwipeDirection) -> Content
-
-    private var visibleItems: [Item] {
-        Array(self.workingItems.prefix(self.visibleCount))
-    }
+    @State private var width: CGFloat = 0
 
     public init(items: [Item],
-                selectedItem: Binding<Item?> = .constant(nil),
-                popTrigger: Binding<CardSwipeDirection?> = .constant(nil),
                 @ViewBuilder content: @escaping (Item, _ progress: CGFloat, _ direction: CardSwipeDirection) -> Content) {
         self.items = items
-        self._workingItems = State(initialValue: items)
-        self._selectedItem = selectedItem
-        self._popTrigger = popTrigger
         self.content = content
+        self._remaining = State(initialValue: items)
     }
 
     public var body: some View {
         ZStack {
-            ForEach(Array(zip(self.visibleItems.indices, self.visibleItems)), id: \.1.id) { index, item in
-                let progress = index == 0 ? min(abs(self.offset.x) / self.triggerThreshold, 1) : 0
-
-                self.content(item, progress, self.lastDirection)
-                    .allowsHitTesting(index == 0)
-                    .modifier(
-                        CardSwipeEffect(
-                            index: index,
-                            offset: self.offset,
-                            triggerThreshold: self.triggerThreshold,
-                        )
-                    )
-            }
-        }
-        .overlay {
-            if let poppedItem {
+            ForEach(Array(self.remaining.prefix(self.visibleCount).enumerated()), id: \.element.id) { index, item in
+                let isTop = index == 0
                 self.content(
-                    poppedItem,
-                    min(abs(self.poppedOffset.x) / self.triggerThreshold, 1),
-                    self.poppedDirection,
+                    item,
+                    isTop ? min(abs(self.offset.x) / self.triggerThreshold, 1) : 0,
+                    isTop ? CardSwipeDirection(offset: self.offset.x) : .idle,
                 )
-                .modifier(
-                    CardSwipeEffect(
-                        index: 0,
-                        offset: self.poppedOffset,
-                        triggerThreshold: self.triggerThreshold,
-                    )
-                )
-                .id(poppedItem.id)
-                .onAppear {
-                    self.animatePoppedItem()
+                .allowsHitTesting(isTop)
+                .modifier(CardSwipeEffect(index: index, offset: self.offset, triggerThreshold: self.triggerThreshold))
+            }
+
+            ForEach(self.flying) { card in
+                FlyingCardView(start: card.start, endX: self.flightDistance(card.direction)) {
+                    self.content(card.item, 1, card.direction)
+                } onLanded: {
+                    self.land(card)
                 }
+                .zIndex(5)
+                .allowsHitTesting(false)
             }
         }
+        .contentShape(.rect)
         .gesture(
-            DragGesture(minimumDistance: self.minimumDistance)
+            DragGesture(minimumDistance: 4)
                 .onChanged { value in
-                    self.onDragChanged(value)
+                    self.drag(to: value.translation)
                 }
                 .onEnded { value in
-                    if abs(value.translation.width) < self.triggerThreshold {
-                        withAnimation(.bouncy) {
-                            self.offset = .zero
-                        }
-                    } else if !self.workingItems.isEmpty {
-                        self.popItem()
-                    }
+                    self.endDrag(translation: value.translation, predicted: value.predictedEndTranslation)
                 }
         )
-        .onAppear {
-            self.selectedItem = self.visibleItems.first
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.size.width
+        } action: { width in
+            self.width = width
         }
-        .onChange(of: self.items) { _, newValue in
-            self.workingItems = newValue
-            self.selectedItem = newValue.first
-        }
-        .onGeometryChange(for: CGSize.self) { proxy in
-            proxy.size
-        } action: { size in
-            self.screenWidth = size.width
-        }
-        .onChange(of: self.popTrigger ?? .idle) { _, newValue in
-            guard newValue != .idle else {
-                return
-            }
-
-            self.lastDirection = newValue
-            self.popItem()
-            self.popTrigger = nil
+        .onChange(of: self.items) { _, items in
+            self.remaining = items
+            self.flying = []
+            self.offset = .zero
         }
     }
 
-    private func onDragChanged(_ value: DragGesture.Value) {
-        let translation = value.translation.width
-        let correction = self.correction(for: translation)
-        let offsetX = translation + correction
-        let offsetY = self.animatesOnYAxis
-            ? value.translation.height
-            : 0
-        self.offset = CGPoint(x: offsetX, y: offsetY)
+    // MARK: Dragging
 
-        let newDirection = CardSwipeDirection(offset: offsetX)
-        if self.lastDirection != newDirection {
-            self.lastDirection = newDirection
-        }
-
-        let thresholdReached = abs(offsetX) >= self.triggerThreshold
-        if thresholdReached != self.thresholdPassed {
-            self.thresholdPassed = thresholdReached
-            if thresholdReached {
+    private func drag(to translation: CGSize) {
+        self.offset = CGPoint(x: translation.width, y: translation.height)
+        let passed = abs(translation.width) >= self.triggerThreshold
+        if passed != self.thresholdPassed {
+            self.thresholdPassed = passed
+            if passed {
                 self.onThresholdPassed?()
             }
         }
     }
 
-    private func correction(for translation: CGFloat) -> CGFloat {
-        if translation >= self.minimumDistance {
-            -self.minimumDistance
-        } else if translation <= -self.minimumDistance {
-            self.minimumDistance
-        } else {
-            -translation
-        }
-    }
-
-    private func animatePoppedItem() {
-        let multiplier: CGFloat = self.poppedDirection == .left ? -1 : 1
-
-        withAnimation(.spring(duration: 0.5)) {
-            self.poppedOffset.x += (self.screenWidth * multiplier)
-        } completion: {
-            self.poppedItem = nil
-            self.poppedOffset = .zero
-
-            if self.workingItems.isEmpty {
-                self.onNoMoreCardsLeft?()
+    /// A flick counts even short of the threshold: the predicted end, where the card would coast to, decides.
+    private func endDrag(translation: CGSize, predicted: CGSize) {
+        self.thresholdPassed = false
+        let decisive = abs(translation.width) >= self.triggerThreshold ? translation.width : predicted.width
+        guard abs(decisive) >= self.triggerThreshold * 1.5 || abs(translation.width) >= self.triggerThreshold,
+              let item = self.remaining.first else {
+            withAnimation(.spring(duration: 0.35, bounce: 0.25)) {
+                self.offset = .zero
             }
-        }
-    }
-
-    private func popItem(notifyCaller: Bool = true) {
-        guard !self.workingItems.isEmpty else {
             return
         }
 
-        self.poppedOffset = self.offset
-        self.poppedDirection = self.lastDirection
-        self.poppedItem = self.workingItems.removeFirst()
-        self.selectedItem = self.workingItems.first
-        if let poppedItem, notifyCaller {
-            self.onSwipeEnd?(poppedItem, self.lastDirection)
+        let direction = CardSwipeDirection(offset: decisive)
+        self.flying.append(FlyingCard(item: item, start: self.offset, direction: direction))
+        withAnimation(.spring(duration: 0.35, bounce: 0)) {
+            self.remaining.removeFirst()
+            self.offset = .zero
         }
-        self.offset = .zero
+        self.onSwipeEnd?(item, direction)
     }
+
+    private func flightDistance(_ direction: CardSwipeDirection) -> CGFloat {
+        let distance = max(self.width, 400) * 1.5
+        return direction == .left ? -distance : distance
+    }
+
+    private func land(_ card: FlyingCard) {
+        self.flying.removeAll { $0.id == card.id }
+        if self.remaining.isEmpty, self.flying.isEmpty {
+            self.onNoMoreCardsLeft?()
+        }
+    }
+
+}
+
+/// A swiped card coasting off screen from where the finger let go.
+private struct FlyingCardView<Content: View>: View {
+
+    let start: CGPoint
+
+    let endX: CGFloat
+
+    @ViewBuilder let content: () -> Content
+
+    let onLanded: () -> Void
+
+    @State private var position: CGPoint?
+
+    var body: some View {
+        let position = self.position ?? self.start
+        self.content()
+            .offset(x: position.x, y: position.y)
+            .rotationEffect(.degrees(Double(position.x) / 20), anchor: .bottom)
+            .onAppear {
+                self.position = self.start
+                withAnimation(.spring(duration: 0.4, bounce: 0)) {
+                    self.position = CGPoint(x: self.endX, y: self.start.y + 40)
+                } completion: {
+                    self.onLanded()
+                }
+            }
+    }
+
 }
 
 extension CardSwipeView {
-
-    public func configure(threshold: CGFloat, minimumDistance: CGFloat, animatesOnYAxis: Bool) -> CardSwipeView {
-        var copy = self
-        copy.triggerThreshold = threshold
-        copy.minimumDistance = minimumDistance
-        copy.animatesOnYAxis = animatesOnYAxis
-        return copy
-    }
 
     public func onSwipeEnd(_ action: @escaping (Item, CardSwipeDirection) -> Void) -> CardSwipeView {
         var copy = self

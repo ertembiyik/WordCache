@@ -7,6 +7,11 @@ struct CardContentView: View {
 
     let word: Word
 
+    /// How far the card is dragged toward an answer, 0...1, and which way.
+    let dragProgress: CGFloat
+
+    let dragDirection: CardSwipeView<Word, CardContentView>.CardSwipeDirection
+
     @State private var progress = 0.0
 
     @State private var isFlipped = false
@@ -24,6 +29,9 @@ struct CardContentView: View {
                     .opacity(isFrontVisible ? 0 : 1)
             }
             .rotation3DEffect(.degrees(progress * 180), axis: (0, 1, 0), perspective: 0.8)
+            .overlay {
+                SwipeLabel(progress: self.dragProgress, direction: self.dragDirection)
+            }
             .onTapGesture {
                 self.flip()
             }
@@ -67,6 +75,42 @@ private struct CardSideView: View {
                     .font(.system(size: 44, weight: .bold, design: .rounded))
                     .foregroundStyle(.primary)
             }
+    }
+
+}
+
+/// "Know" or "Still Learning" in the card's top corner, fading in with the drag.
+private struct SwipeLabel: View {
+
+    let progress: CGFloat
+
+    let direction: CardSwipeView<Word, CardContentView>.CardSwipeDirection
+
+    var body: some View {
+        let style: (text: String, color: Color, alignment: Alignment, angle: Double)? =
+            switch self.direction {
+            case .right:
+                (LearnKitStrings.Learn.know, .green, .topLeading, -12)
+            case .left:
+                (LearnKitStrings.Learn.stillLearning, .orange, .topTrailing, 12)
+            case .idle:
+                nil
+            }
+        if let style, self.progress > 0 {
+            Text(style.text)
+                .font(.system(size: 22, weight: .heavy, design: .rounded))
+                .textCase(.uppercase)
+                .foregroundStyle(style.color)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(style.color, lineWidth: 3))
+                .rotationEffect(.degrees(style.angle))
+                .padding(32)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: style.alignment)
+                .opacity(Double(self.progress))
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
     }
 
 }

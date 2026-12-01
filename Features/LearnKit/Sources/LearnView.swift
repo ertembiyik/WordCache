@@ -55,8 +55,12 @@ public struct LearnView: View {
             CaughtUpView(stats: stats)
 
         case .session(let session):
-            CardSwipeView(items: session.words) { word, _, _ in
-                CardContentView(word: word)
+            SessionProgressBar(answered: session.answered, total: session.words.count)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 12)
+
+            CardSwipeView(items: session.words) { word, progress, direction in
+                CardContentView(word: word, dragProgress: progress, dragDirection: direction)
             }
             .onSwipeEnd { word, direction in
                 self.model.grade(word, direction == .right ? .remembered : .forgot)
@@ -126,6 +130,23 @@ private struct CaughtUpView: View {
                 }
             }
         }
+    }
+
+}
+
+/// A thin bar of how much of the round is done.
+private struct SessionProgressBar: View {
+
+    let answered: Int
+
+    let total: Int
+
+    var body: some View {
+        ProgressView(value: Double(self.answered), total: Double(max(self.total, 1)))
+            .progressViewStyle(.linear)
+            .tint(.primary)
+            .animation(.spring(duration: 0.3, bounce: 0), value: self.answered)
+            .accessibilityLabel(LearnKitStrings.Learn.progress(self.answered, self.total))
     }
 
 }

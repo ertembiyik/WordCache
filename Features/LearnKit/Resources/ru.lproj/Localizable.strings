@@ -6,6 +6,12 @@
 "learn.flip" = "Показать перевод";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
 "learn.nextReview" = "Следующее повторение %1$@";
+/* Label on a card swiped right: the person knows the word. */
+"learn.know" = "Знаю";
+/* Label on a card swiped left: the person is still learning the word. */
+"learn.stillLearning" = "Ещё учу";
+/* VoiceOver label of the session progress bar. %1$d cards answered of %2$d. */
+"learn.progress" = "Пройдено %1$d из %2$d";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "Следующая игра";
 /* Shown when no word is due. */

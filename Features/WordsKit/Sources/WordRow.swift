@@ -2,16 +2,17 @@ import ComponentKit
 import SwiftUI
 import WordModelKit
 
+/// A saved word with its translation under a spoiler; a tap reveals this one translation, and a second tap hides it again.
 struct WordRow: View {
 
     let word: Word
 
     let isTranslationHidden: Bool
 
-    let onPronounce: () -> Void
+    let onToggleReveal: () -> Void
 
     var body: some View {
-        Button(action: self.onPronounce) {
+        Button(action: self.onToggleReveal) {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(self.word.term)
@@ -35,7 +36,7 @@ struct WordRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityHint(WordsKitStrings.Words.Row.hint)
+        .accessibilityHint(self.isTranslationHidden ? WordsKitStrings.Words.Row.revealHint : WordsKitStrings.Words.Row.hideHint)
     }
 
 }

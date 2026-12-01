@@ -37,6 +37,9 @@ final class LearnModel {
 
     var error: any Error?
 
+    /// Answers still being saved; the summary waits for them so reminders count every review.
+    @ObservationIgnored private var savingGrades = [Task<Void, Never>]()
+
     @ObservationIgnored
     @Injected(\Container.vocabulary) private var vocabulary
 
@@ -59,15 +62,9 @@ final class LearnModel {
         }
     }
 
+    /// Counts the answer at once and saves it off the main actor, so the next card never waits for the database.
     func grade(_ word: Word, _ grade: Grade) {
         guard case .session(var session) = self.phase else {
-            return
-        }
-
-        do {
-            try self.vocabulary.grade(word, grade)
-        } catch {
-            self.error = error
             return
         }
 
@@ -76,12 +73,25 @@ final class LearnModel {
             session.score += 1
         }
         self.phase = .session(session)
+
+        self.savingGrades.append(Task {
+            do {
+                try await self.vocabulary.grade(word, grade)
+            } catch {
+                self.error = error
+            }
+        })
     }
 
     func finish() async {
         guard case .session(let session) = self.phase else {
             return
         }
+
+        for task in self.savingGrades {
+            await task.value
+        }
+        self.savingGrades = []
 
         self.phase = .summary(Summary(
             score: session.score,
