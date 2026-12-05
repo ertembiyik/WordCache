@@ -112,19 +112,26 @@ public struct CaptureView: View {
                         self.model.cancelListening()
                     }
 
-                    Button {
-                        self.model.add()
-                    } label: {
-                        if self.model.isTranslating {
-                            ProgressView()
-                                .tint(Color(uiColor: .systemBackground))
-                        } else {
-                            Text(CaptureKitStrings.Capture.add)
+                    if self.model.listening == .idle {
+                        Button {
+                            self.model.add()
+                        } label: {
+                            if self.model.isTranslating {
+                                ProgressView()
+                                    .tint(Color(uiColor: .systemBackground))
+                            } else {
+                                Text(CaptureKitStrings.Capture.add)
+                            }
                         }
+                        .buttonStyle(.primary)
+                        .disabled(!self.model.canAdd)
+                        .transition(.blurReplace)
+                    } else {
+                        VoiceBar(levels: self.model.levels, isPreparing: self.model.listening == .preparing)
+                            .transition(.blurReplace)
                     }
-                    .buttonStyle(.primary)
-                    .disabled(!self.model.canAdd)
                 }
+                .animation(.spring(duration: 0.3, bounce: 0), value: self.model.listening == .idle)
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
                 .padding(.bottom, 16)

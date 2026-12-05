@@ -18,28 +18,44 @@ struct CardContentView: View {
     let onFlip: () -> Void
 
     var body: some View {
-        KeyframeAnimator(initialValue: self.isFlipped ? 1.0 : 0.0, trigger: self.isFlipped) { progress in
-            ZStack {
-                let isFrontVisible = progress <= 0.5
-
-                CardSideView(text: self.word.term)
-                    .opacity(isFrontVisible ? 1 : 0)
-
-                CardSideView(text: self.word.translation)
-                    .rotation3DEffect(.degrees(180), axis: (0, 1, 0))
-                    .opacity(isFrontVisible ? 0 : 1)
-            }
-            .rotation3DEffect(.degrees(progress * 180), axis: (0, 1, 0), perspective: 0.8)
+        FlipView(angle: self.isFlipped ? 180 : 0, front: self.word.term, back: self.word.translation)
+            .animation(.bouncy(duration: 0.6), value: self.isFlipped)
             .overlay {
                 SwipeLabel(progress: self.dragProgress, direction: self.dragDirection)
             }
-        } keyframes: { _ in
-            SpringKeyframe(self.isFlipped ? 1.0 : 0.0, duration: 0.6, spring: .bouncy)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(self.isFlipped ? self.word.translation : self.word.term)
+            .accessibilityHint(LearnKitStrings.Learn.cardHint)
+            .accessibilityAction(named: LearnKitStrings.Learn.flip, self.onFlip)
+    }
+
+}
+
+/// The two faces turned by `angle`; SwiftUI interpolates the angle, so each frame shows whichever face is towards the viewer.
+private struct FlipView: View, Animatable {
+
+    var angle: Double
+
+    let front: String
+
+    let back: String
+
+    var animatableData: Double {
+        get { self.angle }
+        set { self.angle = newValue }
+    }
+
+    var body: some View {
+        let isFrontVisible = self.angle < 90
+        ZStack {
+            CardSideView(text: self.front)
+                .opacity(isFrontVisible ? 1 : 0)
+
+            CardSideView(text: self.back)
+                .rotation3DEffect(.degrees(180), axis: (0, 1, 0))
+                .opacity(isFrontVisible ? 0 : 1)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(self.isFlipped ? self.word.translation : self.word.term)
-        .accessibilityHint(LearnKitStrings.Learn.cardHint)
-        .accessibilityAction(named: LearnKitStrings.Learn.flip, self.onFlip)
+        .rotation3DEffect(.degrees(self.angle), axis: (0, 1, 0), perspective: 0.8)
     }
 
 }

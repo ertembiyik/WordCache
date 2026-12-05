@@ -33,6 +33,11 @@ final class CaptureModel {
 
     private(set) var listening = Listening.idle
 
+    /// The microphone's recent loudness, oldest first, for the voice bar while listening.
+    private(set) var levels = [Float](repeating: 0, count: CaptureModel.levelCount)
+
+    static let levelCount = 28
+
     private(set) var isTranslating = false
 
     /// Set to ask `.translationTask` for a translation; invalidated to ask again with the same languages.
@@ -104,6 +109,7 @@ final class CaptureModel {
         self.pronouncer.stop()
         self.input = ""
         self.output = ""
+        self.levels = [Float](repeating: 0, count: Self.levelCount)
         self.listening = .listening
 
         let dictation = Dictation(language: self.inputLanguage)
@@ -118,6 +124,9 @@ final class CaptureModel {
                         self.listening = .listening
                     case .transcript(let text):
                         self.input = text.trimmed.trimmingCharacters(in: .punctuationCharacters)
+                    case .level(let level):
+                        self.levels.removeFirst()
+                        self.levels.append(level)
                     }
                 }
             } catch is CancellationError {

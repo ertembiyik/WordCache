@@ -14,6 +14,8 @@ public final class Dictation {
         case listening
         /// Everything heard so far, final and tentative text joined.
         case transcript(String)
+        /// The microphone's loudness, 0 (silence) to 1, about every 20 ms while listening.
+        case level(Float)
     }
 
     private let language: Locale.Language
@@ -117,12 +119,16 @@ public final class Dictation {
 
         let (inputs, inputContinuation) = AsyncStream<AnalyzerInput>.makeStream()
         self.inputContinuation = inputContinuation
-        try self.startAudio(format: format, inputs: inputContinuation)
+        try self.startAudio(format: format, inputs: inputContinuation) { level in
+            updates.yield(.level(level))
+        }
         try await analyzer.start(inputSequence: inputs)
         updates.yield(.listening)
     }
 
-    private func startAudio(format: AVAudioFormat, inputs: AsyncStream<AnalyzerInput>.Continuation) throws {
+    private func startAudio(format: AVAudioFormat,
+                            inputs: AsyncStream<AnalyzerInput>.Continuation,
+                            levels: @escaping @Sendable (Float) -> Void) throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker])
         try session.setActive(true, options: .notifyOthersOnDeactivation)
@@ -134,7 +140,7 @@ public final class Dictation {
             throw DictationError.noAudioInput
         }
 
-        Self.installTap(on: input, format: inputFormat, converter: converter, inputs: inputs)
+        Self.installTap(on: input, format: inputFormat, converter: converter, inputs: inputs, levels: levels)
         self.engine.prepare()
         try self.engine.start()
     }
@@ -143,14 +149,31 @@ public final class Dictation {
     private nonisolated static func installTap(on input: AVAudioInputNode,
                                                format: AVAudioFormat,
                                                converter: BufferConverter,
-                                               inputs: AsyncStream<AnalyzerInput>.Continuation) {
-        input.installTap(onBus: 0, bufferSize: 4096, format: format) { buffer, _ in
+                                               inputs: AsyncStream<AnalyzerInput>.Continuation,
+                                               levels: @escaping @Sendable (Float) -> Void) {
+        input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+            levels(Self.level(of: buffer))
             guard let converted = converter.convert(buffer) else {
                 return
             }
 
             inputs.yield(AnalyzerInput(buffer: converted))
         }
+    }
+
+    /// Loudness as the ear hears it: the buffer's RMS in decibels, with -50 dB (a quiet room) as 0 and -10 dB (speech up close) as 1.
+    private nonisolated static func level(of buffer: AVAudioPCMBuffer) -> Float {
+        guard let samples = buffer.floatChannelData?[0], buffer.frameLength > 0 else {
+            return 0
+        }
+
+        let count = Int(buffer.frameLength)
+        var sum: Float = 0
+        for index in 0..<count {
+            sum += samples[index] * samples[index]
+        }
+        let decibels = 20 * log10(max(sqrt(sum / Float(count)), 0.000_01))
+        return min(max((decibels + 50) / 40, 0), 1)
     }
 
     private func stopAudio() {
