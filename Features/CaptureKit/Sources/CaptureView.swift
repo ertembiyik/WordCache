@@ -104,7 +104,6 @@ public struct CaptureView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 HStack(spacing: 12) {
                     HoldToSpeakButton(listening: self.model.listening) {
-                        self.focusedField = nil
                         self.model.startListening()
                     } onFinish: {
                         self.model.stopListening()
