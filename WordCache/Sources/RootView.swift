@@ -43,9 +43,7 @@ struct RootView: View {
     private var tabs: some View {
         TabView(selection: self.tabBinding) {
             Tab(WordCacheStrings.Tab.words, systemImage: "list.clipboard", value: AppNavigation.Tab.words) {
-                WordsView(onOpenSettings: self.openSettings) {
-                    self.navigation.sheet = .statistics
-                }
+                WordsView(onOpenSettings: self.openSettings)
             }
 
             Tab(WordCacheStrings.Tab.learn, systemImage: "globe.desk", value: AppNavigation.Tab.learn) {
@@ -68,10 +66,9 @@ struct RootView: View {
                 }
 
             case .settings:
-                SettingsView()
-
-            case .statistics:
-                StatisticsView()
+                SettingsView {
+                    StatisticsView()
+                }
             }
         }
         .onChange(of: self.scenePhase) { _, phase in

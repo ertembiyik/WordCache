@@ -18,5 +18,3 @@
 "words.empty.title" = "Пока нет слов";
 /* Description shown when no words are saved for the language. */
 "words.empty.description" = "Добавьте слово кнопкой внизу";
-/* Toolbar button that opens the statistics. */
-"words.statistics" = "Статистика";

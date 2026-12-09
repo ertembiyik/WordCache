@@ -2,7 +2,7 @@
 
 **Purpose:** the Words tab.
 **Tier:** Feature
-**Entry points:** `WordsView(onOpenSettings:onOpenStatistics:)`; `WordsRequest` reads the list, stage counts and archive count in one transaction.
+**Entry points:** `WordsView(onOpenSettings:)`; `WordsRequest` reads the list, stage counts and archive count in one transaction.
 
 ## Rules
 

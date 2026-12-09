@@ -1,7 +1,5 @@
 /* Title of the Settings screen. */
 "settings.title" = "Settings";
-/* Header of the settings section about learning. */
-"settings.learning.header" = "Learning";
 /* Settings row: the language new words are translated into. */
 "settings.translateInto" = "Translate Into";
 /* Settings row: how many never-studied words a day's practice introduces. */
@@ -12,13 +10,15 @@
 "settings.reminders" = "Reminders";
 /* Value of the Reminders row when reminders are off. */
 "settings.off" = "Off";
+/* Settings row that opens the statistics. */
+"settings.statistics" = "Statistics";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Replay Introduction";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "Rate WordCache";
-/* Settings row that opens the app's source code on GitHub. */
+/* Link under Settings that opens the app's source code on GitHub. */
 "settings.sourceCode" = "Source Code";
-/* Settings row that opens the privacy policy. */
+/* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "Privacy Policy";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
 "settings.version" = "Version %1$@ (%2$@)";

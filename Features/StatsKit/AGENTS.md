@@ -1,8 +1,8 @@
 # StatsKit
 
-**Purpose:** the statistics sheet: what was added, reviewed and mastered in the selected language.
+**Purpose:** the statistics page, pushed from Settings: what was added, reviewed and mastered in the selected language.
 **Tier:** Feature
-**Entry points:** `StatisticsView()`; `StatisticsRequest` reads the dates and all-time counts in one transaction and hands the dates to LearningKit's `Statistics` to count.
+**Entry points:** `StatisticsView()` (a page for a navigation stack, with no stack of its own); `StatisticsRequest` reads the dates and all-time counts in one transaction and hands the dates to LearningKit's `Statistics` to count.
 
 ## Rules
 

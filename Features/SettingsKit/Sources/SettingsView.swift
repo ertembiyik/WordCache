@@ -7,8 +7,9 @@ import StoreKit
 public import SwiftUI
 import WordModelKit
 
-/// Settings, laid out like the system's: grouped rows with app-icon tiles.
-public struct SettingsView: View {
+/// Settings: short groups of rows with app-icon tiles and no headers (yours, learning, the app), then the links and version.
+/// The statistics page comes from the app, since features don't import each other.
+public struct SettingsView<StatisticsPage: View>: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
@@ -20,20 +21,22 @@ public struct SettingsView: View {
 
     @Environment(\.requestReview) private var requestReview
 
-    @Environment(\.openURL) private var openURL
-
     @Injected(\Container.vocabulary) private var vocabulary
 
-    public init() { }
+    private let statisticsPage: () -> StatisticsPage
+
+    public init(@ViewBuilder statisticsPage: @escaping () -> StatisticsPage) {
+        self.statisticsPage = statisticsPage
+    }
 
     public var body: some View {
         NavigationStack {
             List {
+                self.yoursSection
                 if let settings {
                     self.learningSection(settings)
-                    self.practiceSection(settings)
                 }
-                self.aboutSection
+                self.appSection
             }
             .softEdges()
             .navigationTitle(SettingsKitStrings.Settings.title)
@@ -47,6 +50,9 @@ public struct SettingsView: View {
             }
             .navigationDestination(for: SettingsDestination.self) { destination in
                 switch destination {
+                case .statistics:
+                    self.statisticsPage()
+
                 case .reminders:
                     ReminderSettingsView()
                 }
@@ -55,6 +61,14 @@ public struct SettingsView: View {
                 self.languages = await SupportedLanguages.load()
             }
             .errorAlert(self.$error)
+        }
+    }
+
+    private var yoursSection: some View {
+        Section {
+            NavigationLink(value: SettingsDestination.statistics) {
+                Label(SettingsKitStrings.Settings.statistics, tile: "chart.bar.fill", color: .systemGreen)
+            }
         }
     }
 
@@ -80,13 +94,7 @@ public struct SettingsView: View {
                 value: self.binding(settings, \.cardsPerSession),
                 range: AppSettings.cardsPerSessionRange,
             )
-        } header: {
-            Text(SettingsKitStrings.Settings.Learning.header)
-        }
-    }
 
-    private func practiceSection(_ settings: AppSettings) -> some View {
-        Section {
             NavigationLink(value: SettingsDestination.reminders) {
                 LabeledContent {
                     Text(settings.remindersEnabled
@@ -99,7 +107,7 @@ public struct SettingsView: View {
         }
     }
 
-    private var aboutSection: some View {
+    private var appSection: some View {
         Section {
             Button {
                 self.replayIntroduction()
@@ -112,26 +120,25 @@ public struct SettingsView: View {
             } label: {
                 Label(SettingsKitStrings.Settings.rate, tile: "star.fill", color: .systemYellow)
             }
-
-            ExternalLinkRow(
-                title: SettingsKitStrings.Settings.sourceCode,
-                systemName: "chevron.left.forwardslash.chevron.right",
-                color: .systemGray,
-                url: AppLinks.repository,
-            )
-
-            ExternalLinkRow(
-                title: SettingsKitStrings.Settings.privacyPolicy,
-                systemName: "hand.raised.fill",
-                color: .systemBlue,
-                url: AppLinks.privacyPolicy,
-            )
         } footer: {
-            Text(SettingsKitStrings.Settings.version(Bundle.main.marketingVersion, Bundle.main.buildNumber))
-                .frame(maxWidth: .infinity)
-                .padding(.top, 24)
+            VStack(spacing: 4) {
+                Text(Self.links)
+                Text(SettingsKitStrings.Settings.version(Bundle.main.marketingVersion, Bundle.main.buildNumber))
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 24)
         }
         .tint(.primary)
+    }
+
+    /// "Privacy Policy · Source Code", each a link that opens in the browser.
+    private static var links: AttributedString {
+        var privacy = AttributedString(SettingsKitStrings.Settings.privacyPolicy)
+        privacy.link = AppLinks.privacyPolicy
+        var source = AttributedString(SettingsKitStrings.Settings.sourceCode)
+        source.link = AppLinks.repository
+        return privacy + AttributedString(" · ") + source
     }
 
     /// The app shows the introduction whenever it hasn't been seen, in place of the tabs and this sheet.
@@ -160,5 +167,6 @@ public struct SettingsView: View {
 }
 
 enum SettingsDestination: Hashable {
+    case statistics
     case reminders
 }

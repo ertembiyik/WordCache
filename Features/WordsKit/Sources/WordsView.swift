@@ -36,11 +36,8 @@ public struct WordsView: View {
 
     private let onOpenSettings: () -> Void
 
-    private let onOpenStatistics: () -> Void
-
-    public init(onOpenSettings: @escaping () -> Void, onOpenStatistics: @escaping () -> Void) {
+    public init(onOpenSettings: @escaping () -> Void) {
         self.onOpenSettings = onOpenSettings
-        self.onOpenStatistics = onOpenStatistics
     }
 
     public var body: some View {
@@ -113,9 +110,6 @@ public struct WordsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(WordsKitStrings.Words.statistics, systemImage: "chart.bar.xaxis", action: self.onOpenStatistics)
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(WordsKitStrings.Words.settings, systemImage: "gear", action: self.onOpenSettings)
                 }

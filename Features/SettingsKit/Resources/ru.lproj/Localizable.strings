@@ -1,7 +1,5 @@
 /* Title of the Settings screen. */
 "settings.title" = "Настройки";
-/* Header of the settings section about learning. */
-"settings.learning.header" = "Обучение";
 /* Settings row: the language new words are translated into. */
 "settings.translateInto" = "Переводить на";
 /* Settings row: how many never-studied words a day's practice introduces. */
@@ -12,13 +10,15 @@
 "settings.reminders" = "Напоминания";
 /* Value of the Reminders row when reminders are off. */
 "settings.off" = "Выкл.";
+/* Settings row that opens the statistics. */
+"settings.statistics" = "Статистика";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Пройти знакомство снова";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "Оценить WordCache";
-/* Settings row that opens the app's source code on GitHub. */
+/* Link under Settings that opens the app's source code on GitHub. */
 "settings.sourceCode" = "Исходный код";
-/* Settings row that opens the privacy policy. */
+/* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "Политика конфиденциальности";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
 "settings.version" = "Версия %1$@ (%2$@)";

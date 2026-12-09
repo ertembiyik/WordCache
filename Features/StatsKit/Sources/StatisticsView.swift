@@ -10,7 +10,7 @@ private struct StatisticsTaskID: Hashable {
     let period: Statistics.Period
 }
 
-/// What was added, reviewed and mastered in the selected language over a week, a month or a year.
+/// What was added, reviewed and mastered in the selected language over a week, a month or a year. A page for a navigation stack.
 public struct StatisticsView: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
@@ -23,64 +23,53 @@ public struct StatisticsView: View {
 
     @State private var error: any Error?
 
-    @Environment(\.dismiss) private var dismiss
-
     public init() { }
 
     public var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    Picker(StatsKitStrings.Statistics.Period.label, selection: self.$period) {
-                        ForEach(Statistics.Period.allCases, id: \.self) { period in
-                            Text(period.title)
-                        }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                Picker(StatsKitStrings.Statistics.Period.label, selection: self.$period) {
+                    ForEach(Statistics.Period.allCases, id: \.self) { period in
+                        Text(period.title)
                     }
-                    .pickerStyle(.segmented)
+                }
+                .pickerStyle(.segmented)
 
-                    HStack(spacing: 8) {
-                        ForEach(Statistics.Metric.allCases, id: \.self) { metric in
-                            CountTile(
-                                count: self.response.statistics.total(metric),
-                                title: metric.title,
-                                color: metric.color,
-                                isSelected: self.metric == metric,
-                            ) {
-                                withAnimation(.snappy) {
-                                    self.metric = metric
-                                }
+                HStack(spacing: 8) {
+                    ForEach(Statistics.Metric.allCases, id: \.self) { metric in
+                        CountTile(
+                            count: self.response.statistics.total(metric),
+                            title: metric.title,
+                            color: metric.color,
+                            isSelected: self.metric == metric,
+                        ) {
+                            withAnimation(.snappy) {
+                                self.metric = metric
                             }
                         }
                     }
-
-                    VStack(alignment: .leading, spacing: 16) {
-                        Text(self.period.range)
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(.secondary)
-
-                        StatisticsChart(statistics: self.response.statistics, metric: self.metric)
-                    }
-
-                    AllTimeSection(response: self.response)
                 }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
-            }
-            .softEdges()
-            .navigationTitle(StatsKitStrings.Statistics.title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .close) {
-                        self.dismiss()
-                    }
+
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(self.period.range)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+
+                    StatisticsChart(statistics: self.response.statistics, metric: self.metric)
                 }
+
+                AllTimeSection(response: self.response)
             }
-            .task(id: StatisticsTaskID(language: self.settings?.selectedLanguage, period: self.period)) {
-                await self.load()
-            }
-            .errorAlert(self.$error)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
         }
+        .softEdges()
+        .navigationTitle(StatsKitStrings.Statistics.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: StatisticsTaskID(language: self.settings?.selectedLanguage, period: self.period)) {
+            await self.load()
+        }
+        .errorAlert(self.$error)
     }
 
     private func load() async {
