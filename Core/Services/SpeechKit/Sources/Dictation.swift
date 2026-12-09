@@ -1,3 +1,4 @@
+import Accelerate
 @preconcurrency import AVFoundation
 public import Foundation
 import OSLog
@@ -167,12 +168,8 @@ public final class Dictation {
             return 0
         }
 
-        let count = Int(buffer.frameLength)
-        var sum: Float = 0
-        for index in 0..<count {
-            sum += samples[index] * samples[index]
-        }
-        let decibels = 20 * log10(max(sqrt(sum / Float(count)), 0.000_01))
+        let rms = vDSP.rootMeanSquare(UnsafeBufferPointer(start: samples, count: Int(buffer.frameLength)))
+        let decibels = 20 * log10(max(rms, 0.000_01))
         return min(max((decibels + 50) / 40, 0), 1)
     }
 

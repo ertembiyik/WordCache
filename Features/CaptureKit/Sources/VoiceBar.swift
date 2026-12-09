@@ -4,7 +4,8 @@ import SwiftUI
 /// its dots into bars as they come in on the right.
 struct VoiceBar: View {
 
-    let levels: VoiceLevels
+    /// Read here, not in the sheet, so a new level redraws only the bar.
+    let model: CaptureModel
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -16,23 +17,15 @@ struct VoiceBar: View {
 
     private static let maxHeight: CGFloat = 24
 
+    /// How far from each end the dots fade out.
+    private static let fadeWidth: CGFloat = 18
+
     var body: some View {
+        let levels = self.model.voice
         TimelineView(.animation) { timeline in
             Canvas { context, size in
-                self.draw(in: &context, size: size, date: timeline.date)
+                self.draw(levels, in: &context, size: size, date: timeline.date)
             }
-        }
-        .mask {
-            LinearGradient(
-                stops: [
-                    .init(color: .clear, location: 0),
-                    .init(color: .black, location: 0.06),
-                    .init(color: .black, location: 0.94),
-                    .init(color: .clear, location: 1),
-                ],
-                startPoint: .leading,
-                endPoint: .trailing,
-            )
         }
         .padding(.horizontal, 20)
         .frame(maxWidth: .infinity)
@@ -42,11 +35,11 @@ struct VoiceBar: View {
         .accessibilityLabel(CaptureKitStrings.Capture.listening)
     }
 
-    private func draw(in context: inout GraphicsContext, size: CGSize, date: Date) {
-        let elapsed = date.timeIntervalSince(self.levels.updatedAt) / VoiceLevels.interval
+    private func draw(_ levels: VoiceLevels, in context: inout GraphicsContext, size: CGSize, date: Date) {
+        let elapsed = date.timeIntervalSince(levels.updatedAt) / VoiceLevels.interval
         // How far the newest level has come in from the right edge, 0 to 1; it stops there if the next one is late.
         let step = self.reduceMotion ? 1 : CGFloat(min(max(elapsed, 0), 1))
-        let values = self.levels.values
+        let values = levels.values
         let count = Int(size.width / Self.pitch) + 2
 
         for index in 0..<count {
@@ -55,6 +48,11 @@ struct VoiceBar: View {
             if index == 0 {
                 value *= step
             }
+            let edgeFade = min(x, size.width - x, Self.fadeWidth) / Self.fadeWidth
+            guard edgeFade > 0 else {
+                continue
+            }
+
             let height = Self.dotHeight + value * (Self.maxHeight - Self.dotHeight)
             let rect = CGRect(
                 x: x - Self.barWidth / 2,
@@ -64,7 +62,7 @@ struct VoiceBar: View {
             )
             context.fill(
                 Path(roundedRect: rect, cornerRadius: Self.barWidth / 2),
-                with: .color(.red.opacity(0.45 + 0.55 * min(value * 4, 1))),
+                with: .color(.red.opacity((0.45 + 0.55 * min(value * 4, 1)) * edgeFade)),
             )
         }
     }

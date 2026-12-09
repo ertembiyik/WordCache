@@ -126,7 +126,7 @@ public struct CaptureView: View {
                         .disabled(!self.model.canAdd)
                         .transition(.blurReplace)
                     } else {
-                        VoiceBar(levels: self.model.voice)
+                        VoiceBar(model: self.model)
                             .transition(.blurReplace)
                     }
                 }
