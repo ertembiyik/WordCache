@@ -1,29 +1,72 @@
 import SwiftUI
 
-/// While listening: bars that march left the whole time, so it's clear voice mode is on, and rise with the voice.
+/// While listening: a dotted line that slides left the whole time, so it's clear voice mode is on; the voice raises
+/// its dots into bars as they come in on the right.
 struct VoiceBar: View {
 
-    /// Oldest first; a new bar joins on the right every `CaptureModel.levelInterval`.
-    let levels: [VoiceLevel]
+    let levels: VoiceLevels
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    private static let pitch: CGFloat = 5
+
+    private static let barWidth: CGFloat = 2
+
+    private static let dotHeight: CGFloat = 3
+
+    private static let maxHeight: CGFloat = 24
+
     var body: some View {
-        HStack(spacing: 4) {
-            ForEach(self.levels) { level in
-                Capsule()
-                    .fill(Color.red)
-                    .frame(width: 4, height: 4 + CGFloat(level.value) * 28)
-                    .transition(.opacity)
+        TimelineView(.animation) { timeline in
+            Canvas { context, size in
+                self.draw(in: &context, size: size, date: timeline.date)
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 52)
-        .clipShape(.capsule)
+        .mask {
+            LinearGradient(
+                stops: [
+                    .init(color: .clear, location: 0),
+                    .init(color: .black, location: 0.06),
+                    .init(color: .black, location: 0.94),
+                    .init(color: .clear, location: 1),
+                ],
+                startPoint: .leading,
+                endPoint: .trailing,
+            )
+        }
+        .padding(.horizontal, 20)
+        .frame(maxWidth: .infinity)
+        .frame(height: 52)
         .glassEffect(.regular, in: .capsule)
-        // Linear over exactly one interval: each step picks up where the last ended, so the march never pauses.
-        .animation(self.reduceMotion ? nil : .linear(duration: 0.08), value: self.levels.last?.id)
         .accessibilityElement()
         .accessibilityLabel(CaptureKitStrings.Capture.listening)
+    }
+
+    private func draw(in context: inout GraphicsContext, size: CGSize, date: Date) {
+        let elapsed = date.timeIntervalSince(self.levels.updatedAt) / VoiceLevels.interval
+        // How far the newest level has come in from the right edge, 0 to 1; it stops there if the next one is late.
+        let step = self.reduceMotion ? 1 : CGFloat(min(max(elapsed, 0), 1))
+        let values = self.levels.values
+        let count = Int(size.width / Self.pitch) + 2
+
+        for index in 0..<count {
+            let x = size.width + Self.pitch / 2 - (CGFloat(index) + step) * Self.pitch
+            var value = CGFloat(index < values.count ? values[values.count - 1 - index] : 0)
+            if index == 0 {
+                value *= step
+            }
+            let height = Self.dotHeight + value * (Self.maxHeight - Self.dotHeight)
+            let rect = CGRect(
+                x: x - Self.barWidth / 2,
+                y: (size.height - height) / 2,
+                width: Self.barWidth,
+                height: height,
+            )
+            context.fill(
+                Path(roundedRect: rect, cornerRadius: Self.barWidth / 2),
+                with: .color(.red.opacity(0.45 + 0.55 * min(value * 4, 1))),
+            )
+        }
     }
 
 }

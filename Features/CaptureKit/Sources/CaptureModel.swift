@@ -33,13 +33,9 @@ final class CaptureModel {
 
     private(set) var listening = Listening.idle
 
-    /// The voice bar's bars, oldest first. While listening a new one joins every `levelInterval`, loud or silent, so
+    /// What the voice bar draws. While listening a new level joins every `VoiceLevels.interval`, loud or silent, so
     /// the bar keeps moving from the moment voice mode starts.
-    private(set) var levels = CaptureModel.silentLevels(from: 0)
-
-    static let levelCount = 28
-
-    static let levelInterval = Duration.milliseconds(80)
+    private(set) var voice = VoiceLevels()
 
     private(set) var isTranslating = false
 
@@ -159,24 +155,19 @@ final class CaptureModel {
 
     private func startLevels() {
         self.loudestSinceTick = 0
-        self.levels = Self.silentLevels(from: (self.levels.last?.id ?? 0) + 1)
+        self.voice = VoiceLevels()
         self.levelTask?.cancel()
         self.levelTask = Task {
             while !Task.isCancelled {
-                try? await Task.sleep(for: Self.levelInterval)
-                guard !Task.isCancelled, let last = self.levels.last else {
+                try? await Task.sleep(for: .seconds(VoiceLevels.interval))
+                guard !Task.isCancelled else {
                     return
                 }
 
-                self.levels.removeFirst()
-                self.levels.append(VoiceLevel(id: last.id + 1, value: self.loudestSinceTick))
+                self.voice.append(self.loudestSinceTick)
                 self.loudestSinceTick = 0
             }
         }
-    }
-
-    private static func silentLevels(from id: Int) -> [VoiceLevel] {
-        (0..<Self.levelCount).map { VoiceLevel(id: id + $0, value: 0) }
     }
 
     func stopListening() {
@@ -310,10 +301,27 @@ final class CaptureModel {
 
 }
 
-struct VoiceLevel: Identifiable, Equatable {
-    let id: Int
-    /// Loudness, 0 (silence) to 1.
-    let value: Float
+struct VoiceLevels: Equatable {
+
+    static let interval: TimeInterval = 0.15
+
+    /// More than the widest voice bar shows.
+    private static let capacity = 160
+
+    /// Loudness, 0 (silence) to 1, oldest first.
+    private(set) var values = [Float]()
+
+    /// When the newest level joined; the bar slides one step over the `interval` after it.
+    private(set) var updatedAt = Date.now
+
+    mutating func append(_ value: Float) {
+        self.values.append(value)
+        if self.values.count > Self.capacity {
+            self.values.removeFirst()
+        }
+        self.updatedAt = .now
+    }
+
 }
 
 extension String {
