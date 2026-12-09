@@ -12,8 +12,6 @@
 "settings.reminders" = "Reminders";
 /* Value of the Reminders row when reminders are off. */
 "settings.off" = "Off";
-/* Settings switch: read each card's word aloud when it appears. */
-"settings.sayWordsAloud" = "Say Words Aloud";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "Rate WordCache";
 /* Settings row that opens the app's source code on GitHub. */

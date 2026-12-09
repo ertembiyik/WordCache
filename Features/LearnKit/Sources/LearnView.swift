@@ -87,9 +87,6 @@ public struct LearnView: View {
                 self.flippedIDs = []
             }
             .id(session.id)
-            .onChange(of: self.model.topWordID(in: session), initial: true) { _, _ in
-                self.speakTopWord(in: session)
-            }
 
         case .summary(let summary):
             LearnSessionSummaryView(summary: summary) {
@@ -117,14 +114,6 @@ public struct LearnView: View {
         if self.flippedIDs.remove(word.id) == nil {
             self.flippedIDs.insert(word.id)
         }
-    }
-
-    private func speakTopWord(in session: LearnModel.Session) {
-        guard self.settings?.speaksAutomatically == true, let word = self.model.topWord(in: session) else {
-            return
-        }
-
-        self.model.pronounce(word)
     }
 
 }

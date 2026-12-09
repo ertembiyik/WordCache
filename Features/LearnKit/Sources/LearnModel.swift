@@ -3,7 +3,6 @@ import Foundation
 import LearningKit
 import Observation
 import RemindersKit
-import SpeechKit
 import WordModelKit
 
 /// One practice round over today's plan: grade each card, then a summary; the database stays the source of truth.
@@ -24,7 +23,6 @@ final class LearnModel {
         let id = UUID()
         let words: [Word]
         var score = 0
-        var answered = 0
     }
 
     struct Summary {
@@ -46,9 +44,6 @@ final class LearnModel {
     @ObservationIgnored
     @Injected(\Container.reminders) private var reminders
 
-    @ObservationIgnored
-    @Injected(\Container.pronouncer) private var pronouncer
-
     func load() async {
         do {
             let plan = try await self.vocabulary.sessionPlan()
@@ -68,7 +63,6 @@ final class LearnModel {
             return
         }
 
-        session.answered += 1
         if grade == .remembered {
             session.score += 1
         }
@@ -99,23 +93,6 @@ final class LearnModel {
             message: Self.message(score: session.score, total: session.words.count),
         ))
         await self.reminders.reschedule()
-    }
-
-    /// The card on top of the stack: the first one not answered yet.
-    func topWord(in session: Session) -> Word? {
-        guard case .session(let current) = self.phase, current.id == session.id, current.answered < current.words.count else {
-            return nil
-        }
-
-        return current.words[current.answered]
-    }
-
-    func topWordID(in session: Session) -> Word.ID? {
-        self.topWord(in: session)?.id
-    }
-
-    func pronounce(_ word: Word) {
-        self.pronouncer.speak(word.term, language: word.sourceLanguage, isAutomatic: true)
     }
 
     private static func message(score: Int, total: Int) -> String {

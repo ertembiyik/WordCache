@@ -23,8 +23,6 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
 
     public var newWordsPerDay: Int
 
-    public var speaksAutomatically: Bool
-
     public var remindersEnabled: Bool
 
     /// Minutes after midnight, local time.
@@ -37,7 +35,6 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
                 translationLanguage: Locale.Language,
                 cardsPerSession: Int = 20,
                 newWordsPerDay: Int = 10,
-                speaksAutomatically: Bool = true,
                 remindersEnabled: Bool = false,
                 reminderMinute: Int = 19 * 60,
                 reminderWeekdays: Weekdays = .all) {
@@ -46,7 +43,6 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
         self.translationLanguage = translationLanguage
         self.cardsPerSession = cardsPerSession
         self.newWordsPerDay = newWordsPerDay
-        self.speaksAutomatically = speaksAutomatically
         self.remindersEnabled = remindersEnabled
         self.reminderMinute = reminderMinute
         self.reminderWeekdays = reminderWeekdays

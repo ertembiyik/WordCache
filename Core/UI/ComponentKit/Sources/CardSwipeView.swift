@@ -83,7 +83,7 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
                 let geometry = self.geometry(stackIndex: stackIndex, flight: flight)
                 let direction = flight?.direction ?? (stackIndex == 0 ? CardSwipeDirection(offset: self.drag.width) : .idle)
                 self.content(item, self.labelProgress(stackIndex: stackIndex, flight: flight), direction)
-                    .scaleEffect(geometry.scale)
+                    .scaleEffect(geometry.scale, anchor: .bottom)
                     .offset(geometry.offset)
                     .rotationEffect(geometry.rotation, anchor: .bottom)
                     .opacity(geometry.opacity)
@@ -137,18 +137,21 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         switch stackIndex {
         case 0:
             return Geometry(offset: self.drag, rotation: .degrees(self.drag.width / 20), zIndex: 4)
-        case 1:
-            return Geometry(offset: CGSize(width: 0, height: (1 - progress) * 50), scale: 0.9 + progress * 0.1, zIndex: 3)
-        case 2:
-            return Geometry(offset: CGSize(width: 0, height: 110 - progress * 60), scale: 0.8 + progress * 0.1, zIndex: 2)
         default:
+            // Scaled from the bottom edge, so every card behind peeks out by the same `peek`, whatever the card's height.
+            let depth = CGFloat(stackIndex) - progress
             return Geometry(
-                offset: CGSize(width: 0, height: 180 - progress * 70),
-                scale: 0.7 + progress * 0.1,
-                opacity: progress,
-                zIndex: 1,
+                offset: CGSize(width: 0, height: depth * Self.peek),
+                scale: 1 - depth * 0.1,
+                opacity: stackIndex == self.visibleCount - 1 ? progress : 1,
+                zIndex: Double(4 - stackIndex),
             )
         }
+    }
+
+    /// Points each card behind shows below the one in front.
+    private static var peek: CGFloat {
+        16
     }
 
     private func labelProgress(stackIndex: Int?, flight: Flight?) -> CGFloat {

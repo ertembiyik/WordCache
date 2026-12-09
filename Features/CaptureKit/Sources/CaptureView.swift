@@ -127,7 +127,7 @@ public struct CaptureView: View {
                         .disabled(!self.model.canAdd)
                         .transition(.blurReplace)
                     } else {
-                        VoiceBar(levels: self.model.levels, isPreparing: self.model.listening == .preparing)
+                        VoiceBar(levels: self.model.levels)
                             .transition(.blurReplace)
                     }
                 }
@@ -145,6 +145,15 @@ public struct CaptureView: View {
                 } else {
                     self.focusedField = .input
                 }
+            }
+            .task(id: self.model.input) {
+                // Translate once typing pauses, not on every keystroke.
+                do {
+                    try await Task.sleep(for: .milliseconds(400))
+                } catch {
+                    return
+                }
+                self.model.translateTypedText()
             }
             .onChange(of: self.model.failedTranslations) {
                 self.focusedField = .output

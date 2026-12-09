@@ -96,10 +96,6 @@ public struct SettingsView: View {
                     Label(SettingsKitStrings.Settings.reminders, tile: "bell.badge.fill", color: .systemRed)
                 }
             }
-
-            Toggle(isOn: self.binding(settings, \.speaksAutomatically)) {
-                Label(SettingsKitStrings.Settings.sayWordsAloud, tile: "speaker.wave.2.fill", color: .systemPink)
-            }
         }
     }
 

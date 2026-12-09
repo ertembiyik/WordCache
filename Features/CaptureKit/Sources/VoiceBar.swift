@@ -1,40 +1,29 @@
 import SwiftUI
 
-/// While listening: bars that rise with the voice and scroll left, so it's clear the microphone hears you.
+/// While listening: bars that march left the whole time, so it's clear voice mode is on, and rise with the voice.
 struct VoiceBar: View {
 
-    let levels: [Float]
-
-    /// The speech model is still downloading: the bars breathe instead of following the microphone.
-    let isPreparing: Bool
+    /// Oldest first; a new bar joins on the right every `CaptureModel.levelInterval`.
+    let levels: [VoiceLevel]
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 4) {
-            ForEach(self.levels.indices, id: \.self) { index in
+            ForEach(self.levels) { level in
                 Capsule()
                     .fill(Color.red)
-                    .frame(width: 4, height: self.height(of: index))
+                    .frame(width: 4, height: 4 + CGFloat(level.value) * 28)
+                    .transition(.opacity)
             }
         }
         .frame(maxWidth: .infinity, minHeight: 52)
+        .clipShape(.capsule)
         .glassEffect(.regular, in: .capsule)
-        .phaseAnimator([false, true]) { content, phase in
-            content.opacity(self.isPreparing && phase ? 0.5 : 1)
-        }
-        .animation(self.reduceMotion ? nil : .spring(duration: 0.12, bounce: 0), value: self.levels)
+        // Linear over exactly one interval: each step picks up where the last ended, so the march never pauses.
+        .animation(self.reduceMotion ? nil : .linear(duration: 0.08), value: self.levels.last?.id)
         .accessibilityElement()
         .accessibilityLabel(CaptureKitStrings.Capture.listening)
-    }
-
-    /// 4 pt at silence, up to 32 pt; the newest samples are on the right.
-    private func height(of index: Int) -> CGFloat {
-        guard !self.isPreparing else {
-            return 4
-        }
-
-        return 4 + CGFloat(self.levels[index]) * 28
     }
 
 }

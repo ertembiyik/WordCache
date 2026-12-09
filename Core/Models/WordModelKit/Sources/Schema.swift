@@ -110,6 +110,15 @@ enum Schema {
             }
         }
 
+        migrator.registerMigration("Remove say words aloud") { db in
+            try #sql(
+                """
+                ALTER TABLE "appSettings" DROP COLUMN "speaksAutomatically"
+                """
+            )
+            .execute(db)
+        }
+
         return migrator
     }
 

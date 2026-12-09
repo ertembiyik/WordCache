@@ -33,10 +33,13 @@ final class CaptureModel {
 
     private(set) var listening = Listening.idle
 
-    /// The microphone's recent loudness, oldest first, for the voice bar while listening.
-    private(set) var levels = [Float](repeating: 0, count: CaptureModel.levelCount)
+    /// The voice bar's bars, oldest first. While listening a new one joins every `levelInterval`, loud or silent, so
+    /// the bar keeps moving from the moment voice mode starts.
+    private(set) var levels = CaptureModel.silentLevels(from: 0)
 
     static let levelCount = 28
+
+    static let levelInterval = Duration.milliseconds(80)
 
     private(set) var isTranslating = false
 
@@ -61,6 +64,16 @@ final class CaptureModel {
     @ObservationIgnored private var dictation: Dictation?
 
     @ObservationIgnored private var dictationTask: Task<Void, Never>?
+
+    @ObservationIgnored private var levelTask: Task<Void, Never>?
+
+    @ObservationIgnored private var loudestSinceTick: Float = 0
+
+    /// The input the current translation belongs to, so typing only translates text that changed.
+    @ObservationIgnored private var translatedInput = ""
+
+    /// Whether the translation under way was asked for by typing; those fail quietly.
+    @ObservationIgnored private var isTranslatingTypedText = false
 
     init(learnedLanguage: Locale.Language, translationLanguage: Locale.Language) {
         self.learnedLanguage = learnedLanguage
@@ -96,6 +109,7 @@ final class CaptureModel {
         Haptics.selection()
         self.isReversed.toggle()
         swap(&self.input, &self.output)
+        self.translatedInput = self.input.trimmed
     }
 
     // MARK: Listening
@@ -109,8 +123,8 @@ final class CaptureModel {
         self.pronouncer.stop()
         self.input = ""
         self.output = ""
-        self.levels = [Float](repeating: 0, count: Self.levelCount)
         self.listening = .listening
+        self.startLevels()
 
         let dictation = Dictation(language: self.inputLanguage)
         self.dictation = dictation
@@ -125,8 +139,7 @@ final class CaptureModel {
                     case .transcript(let text):
                         self.input = text.trimmed.trimmingCharacters(in: .punctuationCharacters)
                     case .level(let level):
-                        self.levels.removeFirst()
-                        self.levels.append(level)
+                        self.loudestSinceTick = max(self.loudestSinceTick, level)
                     }
                 }
             } catch is CancellationError {
@@ -136,11 +149,34 @@ final class CaptureModel {
                 Haptics.error()
             }
             self.listening = .idle
+            self.levelTask?.cancel()
             self.dictation = nil
             if !self.input.trimmed.isEmpty {
                 self.requestTranslation()
             }
         }
+    }
+
+    private func startLevels() {
+        self.loudestSinceTick = 0
+        self.levels = Self.silentLevels(from: (self.levels.last?.id ?? 0) + 1)
+        self.levelTask?.cancel()
+        self.levelTask = Task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: Self.levelInterval)
+                guard !Task.isCancelled, let last = self.levels.last else {
+                    return
+                }
+
+                self.levels.removeFirst()
+                self.levels.append(VoiceLevel(id: last.id + 1, value: self.loudestSinceTick))
+                self.loudestSinceTick = 0
+            }
+        }
+    }
+
+    private static func silentLevels(from id: Int) -> [VoiceLevel] {
+        (0..<Self.levelCount).map { VoiceLevel(id: id + $0, value: 0) }
     }
 
     func stopListening() {
@@ -160,6 +196,7 @@ final class CaptureModel {
         }
 
         self.dictationTask?.cancel()
+        self.levelTask?.cancel()
         self.dictation = nil
         self.listening = .idle
         self.input = ""
@@ -170,12 +207,29 @@ final class CaptureModel {
 
     // MARK: Translating
 
-    func requestTranslation() {
+    /// Typing paused: translates what's there now, without complaints when it's empty or the translation fails.
+    func translateTypedText() {
+        let text = self.input.trimmed
+        guard self.listening == .idle, text != self.translatedInput else {
+            return
+        }
+        guard !text.isEmpty else {
+            self.translatedInput = ""
+            self.output = ""
+            return
+        }
+
+        self.requestTranslation(isTyped: true)
+    }
+
+    func requestTranslation(isTyped: Bool = false) {
         guard !self.input.trimmed.isEmpty else {
             self.failedAttempts += 1
             Haptics.error()
             return
         }
+
+        self.isTranslatingTypedText = isTyped
 
         let configuration = TranslationSession.Configuration(source: self.inputLanguage, target: self.outputLanguage)
         if self.translationRequest?.source == configuration.source, self.translationRequest?.target == configuration.target {
@@ -203,9 +257,15 @@ final class CaptureModel {
             }
 
             self.output = response.targetText
+            self.translatedInput = text
         } catch is CancellationError {
             return
         } catch {
+            guard !self.isTranslatingTypedText else {
+                Logger.capture.notice("Translation while typing failed: \(error, privacy: .public)")
+                return
+            }
+
             // The system's own sheet already explained why (no download, unsupported pair); typing it in is the way on.
             Logger.capture.notice("Translation failed: \(error, privacy: .public)")
             self.failedTranslations += 1
@@ -248,6 +308,12 @@ final class CaptureModel {
         }
     }
 
+}
+
+struct VoiceLevel: Identifiable, Equatable {
+    let id: Int
+    /// Loudness, 0 (silence) to 1.
+    let value: Float
 }
 
 extension String {
