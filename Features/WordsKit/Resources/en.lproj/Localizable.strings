@@ -18,3 +18,5 @@
 "words.empty.title" = "No words yet";
 /* Description shown when no words are saved for the language. */
 "words.empty.description" = "Try adding a word by tapping a button below";
+/* Button under the stage counts that shows words of every stage. */
+"words.all" = "All";

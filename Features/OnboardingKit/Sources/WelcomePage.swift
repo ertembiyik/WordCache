@@ -5,6 +5,8 @@ struct WelcomePage: View {
 
     let onContinue: () -> Void
 
+    @State private var shownCount = 0
+
     var body: some View {
         OnboardingPage(title: OnboardingKitStrings.Onboarding.Welcome.title) {
             VStack(alignment: .leading, spacing: 28) {
@@ -14,18 +16,21 @@ struct WelcomePage: View {
                     tile: "plus",
                     color: .systemBlue,
                 )
+                .staggered(0, shownCount: self.shownCount)
                 self.row(
                     OnboardingKitStrings.Onboarding.Welcome.Practice.title,
                     OnboardingKitStrings.Onboarding.Welcome.Practice.description,
                     tile: "rectangle.stack.fill",
                     color: .systemOrange,
                 )
+                .staggered(1, shownCount: self.shownCount)
                 self.row(
                     OnboardingKitStrings.Onboarding.Welcome.ComeBack.title,
                     OnboardingKitStrings.Onboarding.Welcome.ComeBack.description,
                     tile: "clock.arrow.circlepath",
                     color: .systemGreen,
                 )
+                .staggered(2, shownCount: self.shownCount)
             }
             .padding(.horizontal, 24)
             .padding(.top, 40)
@@ -33,6 +38,7 @@ struct WelcomePage: View {
             Button(OnboardingKitStrings.Onboarding.continue, action: self.onContinue)
                 .buttonStyle(.primary)
         }
+        .staggerTask(count: 3, shownCount: self.$shownCount)
     }
 
     private func row(_ title: String, _ description: String, tile: String, color: UIColor) -> some View {

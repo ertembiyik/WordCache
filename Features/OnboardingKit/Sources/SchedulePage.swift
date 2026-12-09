@@ -43,8 +43,7 @@ struct SchedulePage: View {
 
                             DashedDivider()
                         }
-                        .opacity(index < self.shownCount ? 1 : 0)
-                        .offset(y: index < self.shownCount ? 0 : 8)
+                        .staggered(index, shownCount: self.shownCount)
                         .accessibilityElement(children: .combine)
                     }
                 }
@@ -56,14 +55,7 @@ struct SchedulePage: View {
             Button(OnboardingKitStrings.Onboarding.start, action: self.onFinish)
                 .buttonStyle(.primary)
         }
-        .task {
-            for count in 1...max(self.dates.count, 1) {
-                try? await Task.sleep(for: .milliseconds(count == 1 ? 350 : 140))
-                withAnimation(.smooth(duration: 0.3)) {
-                    self.shownCount = count
-                }
-            }
-        }
+        .staggerTask(count: self.dates.count, shownCount: self.$shownCount)
     }
 
     /// "In 10 minutes", "In 3 days".

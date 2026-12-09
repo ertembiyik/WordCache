@@ -18,3 +18,5 @@
 "words.empty.title" = "Пока нет слов";
 /* Description shown when no words are saved for the language. */
 "words.empty.description" = "Добавьте слово кнопкой внизу";
+/* Button under the stage counts that shows words of every stage. */
+"words.all" = "Все";
