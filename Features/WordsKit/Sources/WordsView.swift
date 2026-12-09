@@ -98,12 +98,9 @@ public struct WordsView: View {
             }
             .listStyle(.plain)
             .overlay {
-                if self.response.counts.values.allSatisfy({ $0 == 0 }), self.response.archivedCount == 0 {
-                    ContentUnavailableView(
-                        WordsKitStrings.Words.Empty.title,
-                        systemImage: "doc.append",
-                        description: Text(WordsKitStrings.Words.Empty.description),
-                    )
+                if self.response.words.isEmpty, !self.$response.isLoading {
+                    EmptyWordsView(stage: self.response.stage)
+                        .id(self.response.stage)
                 }
             }
             .softEdges()

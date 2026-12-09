@@ -7,6 +7,7 @@
 ## Rules
 
 - Stage counts (New · Learning · Mastered) filter the list; the wide All under them (the label colour when selected, faint grey otherwise), or the selected stage again, shows every word. One of the four is always filled, so the filter is never ambiguous.
+- An empty filter explains itself (`EmptyWordsView`: icon, title, description per stage); with no words at all, or no new ones, a hand-drawn arrow points at the + button.
 - The list is plain: a row is the stage glyph (`StageIcon`), the word and its translation, with a dashed hairline under it. No percentages or rings.
 - Tapping a row reveals its translation (the context menu pronounces the word); swipe to Archive or Delete; Archived opens `ArchivedWordsView` (Restore starts a word over).
 - Turning the phone face down and up toggles the translation spoilers (`onFaceDownAndUp`).

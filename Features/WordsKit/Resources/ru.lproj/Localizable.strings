@@ -17,6 +17,18 @@
 /* Title shown when no words are saved for the language. */
 "words.empty.title" = "Пока нет слов";
 /* Description shown when no words are saved for the language. */
-"words.empty.description" = "Добавьте слово кнопкой внизу";
+"words.empty.description" = "Нажмите +, чтобы добавить первое слово.";
 /* Button under the stage counts that shows words of every stage. */
 "words.all" = "Все";
+/* Title shown when the New filter has no words. */
+"words.empty.new.title" = "Нет новых слов";
+/* Description shown when the New filter has no words. */
+"words.empty.new.description" = "Добавленные слова ждут здесь первой тренировки.";
+/* Title shown when the Learning filter has no words. */
+"words.empty.learning.title" = "Нет слов в изучении";
+/* Description shown when the Learning filter has no words. */
+"words.empty.learning.description" = "Слово попадает сюда после первой тренировки.";
+/* Title shown when the Mastered filter has no words. */
+"words.empty.mastered.title" = "Пока нет выученных слов";
+/* Description shown when the Mastered filter has no words. */
+"words.empty.mastered.description" = "Слово считается выученным, когда вы помните его около трёх недель.";
