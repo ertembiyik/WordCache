@@ -27,6 +27,8 @@ let project = Project(
                 "NSMicrophoneUsageDescription": "WordCache listens while you hold the microphone button, so you can say a word instead of typing it.",
                 "NSSpeechRecognitionUsageDescription": "WordCache turns the word you say into text on your device.",
                 "UILaunchScreen": [:],
+                // iCloud wakes the app with a silent push when another device changes a word.
+                "UIBackgroundModes": ["remote-notification"],
                 "UIApplicationSceneManifest": [
                     "UIApplicationSupportsMultipleScenes": true,
                     "UISceneConfigurations": [:],
@@ -39,6 +41,11 @@ let project = Project(
                 ],
             ]),
             buildableFolders: ["Sources", "Resources"],
+            entitlements: .dictionary([
+                "aps-environment": "$(APS_ENVIRONMENT)",
+                "com.apple.developer.icloud-container-identifiers": ["$(ICLOUD_CONTAINER)"],
+                "com.apple.developer.icloud-services": ["CloudKit"],
+            ]),
             dependencies: [
                 .project(target: "WordModelKit", path: "../Core/Models/WordModelKit"),
                 .project(target: "LearningKit", path: "../Core/Services/LearningKit"),

@@ -5,7 +5,7 @@
 **Project deps:** SQLiteData, FactoryKit
 **Public Factory keys:** `Container.database` (reads `@Dependency(\.defaultDatabase)`: the one owner is SQLiteData)
 **Entry points:**
-- `DependencyValues.bootstrapDatabase()` — opens SQLiteData's `defaultDatabase` (in memory under tests and previews), migrates (`Schema`), inserts the settings row, and traces queries in DEBUG. The app calls it in `prepareDependencies`; tests use the `.dependencies { try $0.bootstrapDatabase() }` trait.
+- `DependencyValues.bootstrapDatabase()` — opens SQLiteData's `defaultDatabase` (in memory under tests and previews), migrates (`Schema`), inserts the settings row, traces queries in DEBUG, and sets `defaultSyncEngine` (`Schema.syncEngine`: `Word` and `Review`; without the iCloud entitlement it logs and runs unsynced). The app calls it in `prepareDependencies`; tests use the `.dependencies { try $0.bootstrapDatabase() }` trait.
 - `Word` — a saved word; `memory: Memory` is its FSRS state stored inline (`@Selection` column group); `stage` derives New / Learning / Mastered.
 - `Review` — one answer; streaks and today's new-word count read these.
 - `AppSettings` — the single settings row (`AppSettings.find()`), always present.
@@ -17,5 +17,7 @@
 - Dates are stored as REAL seconds (`Date.SecondsRepresentation`), as WordCache always has; SQLiteData's `UnixTimeRepresentation` reads only integers.
 - "Mastered" is FSRS stability ≥ 21 days (`Memory.masteredStability`), Anki's "mature".
 - Never edit an applied migration; the spaced-repetition migration starts old words over as New.
-- Only LearningKit's `Vocabulary` writes; RemindersKit and screens only read.
+- Only LearningKit's `Vocabulary` writes; RemindersKit and screens only read. The sync engine also writes rows arriving from other devices; `@FetchAll` observers pick them up.
+- `AppSettings` never syncs: a new install's default row would be the newest edit and overwrite the person's settings on every device.
+- Synced tables follow SQLiteData's CloudKit rules (UUID primary keys, no unique indexes, cascade foreign keys, additive migrations only); a test builds the engine to check them.
 - Filter and count in SQL (`Word.active(in:stage:)`), not in memory; a screen whose queries change together reads them in one `FetchKeyRequest`.

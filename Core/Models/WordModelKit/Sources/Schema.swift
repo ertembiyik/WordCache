@@ -5,13 +5,14 @@ import SQLiteData
 
 extension DependencyValues {
 
-    /// Opens the app's database (in memory under tests and previews), migrates it and makes sure the settings row exists.
+    /// Opens the app's database (in memory under tests and previews), migrates it, makes sure the settings row exists
+    /// and starts syncing words and reviews with the person's private iCloud database.
     public mutating func bootstrapDatabase() throws {
         var configuration = Configuration()
         #if DEBUG
         configuration.prepareDatabase { [context] db in
             db.trace(options: .profile) {
-                guard context == .live, !$0.expandedDescription.hasPrefix("--") else {
+                guard context == .live, !SyncEngine.isSynchronizing, !$0.expandedDescription.hasPrefix("--") else {
                     return
                 }
 
@@ -29,11 +30,23 @@ extension DependencyValues {
             try AppSettings.insert { AppSettings.default(locale: .current) }.execute(db)
         }
         self.defaultDatabase = database
+        do {
+            self.defaultSyncEngine = try Schema.syncEngine(for: database)
+        } catch {
+            // A build without the iCloud entitlement (a contributor's own signing) runs without sync.
+            Logger.database.error("iCloud sync is off: \(error, privacy: .public)")
+        }
     }
 
 }
 
 enum Schema {
+
+    /// Words and their reviews sync; `AppSettings` stays on the device: a new install's default row would count as
+    /// the newest edit and overwrite the person's settings everywhere.
+    static func syncEngine(for database: any DatabaseWriter) throws -> SyncEngine {
+        try SyncEngine(for: database, tables: Word.self, Review.self)
+    }
 
     static func migrator() -> DatabaseMigrator {
         var migrator = DatabaseMigrator()

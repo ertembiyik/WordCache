@@ -106,4 +106,9 @@ struct WordDatabaseTests {
         }
     }
 
+    @Test
+    func `The schema meets iCloud sync's rules`() throws {
+        _ = try Schema.syncEngine(for: self.database)
+    }
+
 }

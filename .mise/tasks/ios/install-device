@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$MISE_PROJECT_ROOT"
 
 # Signs with an installed development profile of the configured team (Local.xcconfig, else Common.xcconfig) whose App
-# ID matches the dev bundle id or is a wildcard (WordCache needs no capabilities). PROFILE=<path> picks one; DEVICE=<udid> a phone.
+# ID matches the dev bundle id and carries its iCloud container (iCloud.<bundle id>) and push. PROFILE=<path> picks one; DEVICE=<udid> a phone.
 setting() { [[ -f xcconfigs/Local.xcconfig ]] && sed -n "s/^$1 *= *//p" xcconfigs/Local.xcconfig | tail -1 || true; }
 bundle_id="$(setting BUNDLE_ID)"
 bundle_id="${bundle_id:-$(sed -n 's/^BUNDLE_ID *= *//p' xcconfigs/Debug.xcconfig)}"
@@ -32,6 +32,8 @@ for path in paths:
     app_id = entitlements.get("application-identifier", "").split(".", 1)[-1]
     if app_id not in (bundle, "*"):
         continue
+    if f"iCloud.{bundle}" not in entitlements.get("com.apple.developer.icloud-container-identifiers", []):
+        continue
     if not any(hashlib.sha1(cert).hexdigest().upper() in identities for cert in profile.get("DeveloperCertificates", [])):
         continue
     rank = (app_id == bundle, profile["ExpirationDate"])
@@ -41,7 +43,7 @@ print(best[1] if best else "")
 PY
 )}"
 if [[ -z "$profile" ]]; then
-    echo "No installed development profile of team $team for $bundle_id (or a wildcard) with its certificate in the keychain." >&2
+    echo "No installed development profile of team $team for $bundle_id with iCloud container iCloud.$bundle_id and its certificate in the keychain." >&2
     echo "Open the project in Xcode once with your team in xcconfigs/Local.xcconfig, or pass PROFILE=<path>." >&2
     exit 1
 fi
@@ -82,6 +84,9 @@ cat > "$work/app.entitlements" <<PLIST
 <key>application-identifier</key><string>$team.$bundle_id</string>
 <key>com.apple.developer.team-identifier</key><string>$team</string>
 <key>get-task-allow</key><true/>
+<key>aps-environment</key><string>development</string>
+<key>com.apple.developer.icloud-container-identifiers</key><array><string>iCloud.$bundle_id</string></array>
+<key>com.apple.developer.icloud-services</key><array><string>CloudKit</string></array>
 </dict></plist>
 PLIST
 

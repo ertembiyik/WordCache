@@ -25,7 +25,8 @@ moment you're about to forget it.
 - **Practice:** short swipe sessions, scheduled by [FSRS](https://github.com/open-spaced-repetition/swift-fsrs) so
   each word comes back just before you'd forget it. Hear any word read aloud.
 - **Reminders:** an optional daily reminder, only on days with words to review.
-- **Offline and private:** no account, no server, no analytics. Your words never leave your device.
+- **Offline and private:** no account of ours, no server of ours, no analytics. Everything works offline.
+- **Synced:** your words and progress sync between your devices through your own private iCloud.
 - **Everywhere:** iPhone and iPad, in English and Russian.
 
 Built with SwiftUI, Apple's Translation and Speech frameworks, and Point-Free's
@@ -52,7 +53,8 @@ report a security issue, see [SECURITY.md](SECURITY.md).
 
 ## Privacy
 
-WordCache collects nothing. Words, translations and your practice history stay in a database on your device. Apple
+WordCache collects nothing. Words, translations and your practice history stay in a database on your device and,
+when you use iCloud, in your own private iCloud database, which we can't read. Apple
 may download translation and speech models the first time you use a language; that's between your device and
 Apple. The full policy is in [PRIVACY.md](PRIVACY.md).
 

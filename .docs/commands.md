@@ -22,7 +22,7 @@ mise run ios:test                          # the WordCache scheme's tests on a s
 mise run ios:test -- -only-testing:LearningKitTests
 ```
 
-`mise run ios:install-device` builds Debug and installs it on the one connected iPhone (`DEVICE=<udid>` picks one), signed with an installed development profile of the configured team for the dev bundle id or a wildcard (`PROFILE=<path>` picks one). `-seedSampleWords` (Debug only) fills an empty database with German words at every stage.
+`mise run ios:install-device` builds Debug and installs it on the one connected iPhone (`DEVICE=<udid>` picks one), signed with an installed development profile of the configured team for the dev bundle id that carries its iCloud container and push (`PROFILE=<path>` picks one). `-seedSampleWords` (Debug only) fills an empty database with German words at every stage.
 
 `ios:run` uses the booted simulator (`SIMULATOR=<udid>` when several are booted) and boots one when none is.
 `ios:test` and CI pick their simulator with `mise run -q ios:simulator-id`: an iPhone on the selected Xcode's iOS
