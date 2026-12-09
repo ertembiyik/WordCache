@@ -20,7 +20,8 @@ struct WordDatabaseTests {
             try db.execute(sql: """
                 INSERT INTO "words" ("id", "term", "translation", "sourceLanguage", "targetLanguage", "progress", "isLearning", "createdAt", "updatedAt")
                 VALUES ('00000000-0000-0000-0000-000000000001', 'Hund', 'dog', 'de', 'en', 0.6, 1, 1000, 1000),
-                       ('00000000-0000-0000-0000-000000000002', 'Katze', 'cat', 'de', 'en', 1, 0, 2000, 2000)
+                       ('00000000-0000-0000-0000-000000000002', 'Katze', 'cat', 'de', 'en', 1, 0, 2000, 2000),
+                       ('00000000-0000-0000-0000-000000000003', 'fathom', 'осознать', 'English', 'russian', 0, 1, 3000, 3000)
                 """)
             try db.execute(sql: """
                 INSERT INTO "appSettings" ("id", "selectedLanguageIdentifier", "defaultTranslationLanguageIdentifier", "maxSwipeSessionCards", "swipesToLearn")
@@ -30,7 +31,10 @@ struct WordDatabaseTests {
 
         try Schema.migrator().migrate(database)
 
-        let words = try database.read { db in try Word.order(by: \.term).fetchAll(db) }
+        let legacy = try #require(try database.read { db in try Word.where { $0.term.eq("fathom") }.fetchOne(db) })
+        expectNoDifference([legacy.sourceLanguage.id, legacy.targetLanguage.id], ["en", "ru"])
+
+        let words = try database.read { db in try Word.where { $0.term.neq("fathom") }.order(by: \.term).fetchAll(db) }
         expectNoDifference(words.map(\.term), ["Hund", "Katze"])
         expectNoDifference(words.map(\.isArchived), [false, true])
         expectNoDifference(words.map(\.memory.state), [.new, .new])

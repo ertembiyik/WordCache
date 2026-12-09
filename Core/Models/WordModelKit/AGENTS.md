@@ -16,6 +16,7 @@
 
 - Dates are stored as REAL seconds (`Date.SecondsRepresentation`), as WordCache always has; SQLiteData's `UnixTimeRepresentation` reads only integers.
 - "Mastered" is FSRS stability ≥ 21 days (`Memory.masteredStability`), Anki's "mature".
+- The first version stored language names ("English", "Russian"); a migration turns them into codes, or those words match no language.
 - Never edit an applied migration; the spaced-repetition migration starts old words over as New.
 - Only LearningKit's `Vocabulary` writes; RemindersKit and screens only read. The sync engine also writes rows arriving from other devices; `@FetchAll` observers pick them up.
 - `AppSettings` never syncs: a new install's default row would be the newest edit and overwrite the person's settings on every device.

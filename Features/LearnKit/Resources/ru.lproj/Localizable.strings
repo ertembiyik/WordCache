@@ -26,3 +26,7 @@
 "learn.message.low1" = "Повторите слова и возвращайтесь!";
 "learn.message.low2" = "Продолжайте, у вас получится!";
 "learn.message.low3" = "Каждый раунд делает вас лучше!";
+/* Long-press action on a flashcard that takes the word out of practice. */
+"learn.archive" = "В архив";
+/* Long-press action on a flashcard that deletes the word. */
+"learn.delete" = "Удалить";

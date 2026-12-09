@@ -21,8 +21,16 @@ final class LearnModel {
     struct Session {
         /// Identifies the round, so a new round with the same words still resets the card stack.
         let id = UUID()
-        let words: [Word]
+        var words: [Word]
+        /// Words shown translation first: about half of those already studied, so recall is practised both ways.
+        let reversedIDs: Set<Word.ID>
         var score = 0
+        var answered = 0
+
+        init(words: [Word]) {
+            self.words = words
+            self.reversedIDs = Set(words.filter { $0.memory.state != .new && Bool.random() }.map(\.id))
+        }
     }
 
     struct Summary {
@@ -66,6 +74,7 @@ final class LearnModel {
         if grade == .remembered {
             session.score += 1
         }
+        session.answered += 1
         self.phase = .session(session)
 
         self.savingGrades.append(Task {
@@ -75,6 +84,32 @@ final class LearnModel {
                 self.error = error
             }
         })
+    }
+
+    /// Takes the card out of the round and the word out of practice: archived, or deleted for good.
+    func remove(_ word: Word, deleting: Bool) async {
+        guard case .session(var session) = self.phase else {
+            return
+        }
+
+        do {
+            if deleting {
+                try self.vocabulary.delete([word.id])
+            } else {
+                try self.vocabulary.setArchived(true, ids: [word.id])
+            }
+        } catch {
+            self.error = error
+            return
+        }
+
+        session.words.removeAll { $0.id == word.id }
+        self.phase = .session(session)
+        if session.words.isEmpty {
+            await self.load()
+        } else if session.answered == session.words.count {
+            await self.finish()
+        }
     }
 
     func finish() async {

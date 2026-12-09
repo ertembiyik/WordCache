@@ -143,6 +143,22 @@ enum Schema {
             .execute(db)
         }
 
+        migrator.registerMigration("Use language codes for the first version's language names") { db in
+            for (table, column) in [
+                ("words", "sourceLanguage"),
+                ("words", "targetLanguage"),
+                ("appSettings", "selectedLanguage"),
+                ("appSettings", "translationLanguage"),
+            ] {
+                try db.execute(sql: """
+                    UPDATE "\(table)" SET "\(column)" = CASE lower("\(column)")
+                      WHEN 'english' THEN 'en' WHEN 'spanish' THEN 'es' WHEN 'french' THEN 'fr' WHEN 'russian' THEN 'ru'
+                    END
+                    WHERE lower("\(column)") IN ('english', 'spanish', 'french', 'russian')
+                    """)
+            }
+        }
+
         return migrator
     }
 

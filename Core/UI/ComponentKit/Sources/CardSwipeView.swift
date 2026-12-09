@@ -100,8 +100,10 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
             self.width = width
         }
         .onChange(of: self.items) {
-            self.flying = [:]
-            self.gone = []
+            // A card taken out of the stack mustn't bring the swiped ones back.
+            let ids = Set(self.items.map(\.id))
+            self.flying = self.flying.filter { ids.contains($0.key) }
+            self.gone.formIntersection(ids)
         }
     }
 

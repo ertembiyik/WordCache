@@ -59,14 +59,27 @@ public struct LearnView: View {
 
         case .session(let session):
             CardSwipeView(items: session.words) { word, progress, direction in
+                let isReversed = session.reversedIDs.contains(word.id)
                 FlashcardView(
-                    front: word.term,
-                    back: word.translation,
+                    front: isReversed ? word.translation : word.term,
+                    back: isReversed ? word.term : word.translation,
                     dragProgress: progress,
                     dragDirection: direction,
                     isFlipped: self.flippedIDs.contains(word.id),
                 ) {
                     self.flip(word)
+                }
+                .contextMenu {
+                    Button(LearnKitStrings.Learn.archive, systemImage: "archivebox") {
+                        Task {
+                            await self.model.remove(word, deleting: false)
+                        }
+                    }
+                    Button(LearnKitStrings.Learn.delete, systemImage: "trash", role: .destructive) {
+                        Task {
+                            await self.model.remove(word, deleting: true)
+                        }
+                    }
                 }
             }
             .onTap { word in

@@ -37,6 +37,7 @@ public struct FlashcardView: View {
             .overlay {
                 SwipeLabel(progress: self.dragProgress, direction: self.dragDirection)
             }
+            .padding(20)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(self.isFlipped ? self.back : self.front)
             .accessibilityHint(ComponentKitStrings.Flashcard.hint)
@@ -92,7 +93,6 @@ private struct CardSideView: View {
                     .font(.system(size: 44, weight: .bold, design: .rounded))
                     .foregroundStyle(.primary)
             }
-            .padding(20)
     }
 
 }
@@ -118,6 +118,8 @@ private struct SwipeLabel: View {
             Text(style.text)
                 .font(.system(size: 22, weight: .heavy, design: .rounded))
                 .textCase(.uppercase)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .foregroundStyle(style.color)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
