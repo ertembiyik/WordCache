@@ -24,7 +24,7 @@ struct StagePicker: View {
             CountTile(
                 count: self.counts.values.reduce(0, +),
                 title: WordsKitStrings.Words.all,
-                color: .gray,
+                color: .primary,
                 isSelected: self.selection == nil,
                 isWide: true,
             ) {
