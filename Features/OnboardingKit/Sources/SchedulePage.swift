@@ -22,8 +22,11 @@ struct SchedulePage: View {
                         let isMastered = index == self.dates.count - 1
                         VStack(spacing: 0) {
                             HStack(spacing: 14) {
-                                StageIcon(stage: isMastered ? .mastered : .learning)
-                                    .accessibilityHidden(true)
+                                StageIcon(
+                                    stage: isMastered ? .mastered : .learning,
+                                    progress: Double(index + 1) / Double(self.dates.count),
+                                )
+                                .accessibilityHidden(true)
 
                                 Text(self.title(for: date))
                                     .font(.system(.body, design: .rounded, weight: .semibold))

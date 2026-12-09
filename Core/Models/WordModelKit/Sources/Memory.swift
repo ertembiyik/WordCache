@@ -61,7 +61,7 @@ public struct Memory: Hashable, Sendable {
         }
     }
 
-    /// How far the word is from mastered, 0...1, for progress rings.
+    /// How far the word is from mastered, 0...1, for the stage icon.
     public var mastery: Double {
         guard self.state != .new else {
             return 0

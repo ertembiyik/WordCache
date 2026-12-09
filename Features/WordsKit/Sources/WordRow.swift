@@ -15,7 +15,7 @@ struct WordRow: View {
     var body: some View {
         Button(action: self.onToggleReveal) {
             HStack(spacing: 14) {
-                StageIcon(stage: self.word.stage)
+                StageIcon(stage: self.word.stage, progress: self.word.memory.mastery)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(self.word.term)
