@@ -2,7 +2,19 @@
 "common.error" = "Something Went Wrong";
 /* Button that closes an alert. */
 "common.ok" = "OK";
-/* VoiceOver label of the ring showing how close a word is to mastered. */
-"progressRing.accessibilityLabel" = "Mastery";
 /* VoiceOver label of the toolbar button that picks the language being learned. */
 "languageMenu.accessibilityLabel" = "Language";
+/* VoiceOver hint of a flashcard. */
+"flashcard.hint" = "Swipe right if you know it, left if you're still learning it.";
+/* VoiceOver action that turns the card over. */
+"flashcard.flip" = "Show Translation";
+/* Label on a card swiped right: the person knows the word. */
+"flashcard.know" = "Know";
+/* Label on a card swiped left: the person is still learning the word. */
+"flashcard.stillLearning" = "Still learning";
+/* Stage of a word never studied. */
+"stage.new" = "New";
+/* Stage of a word being learned. */
+"stage.learning" = "Learning";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Mastered";

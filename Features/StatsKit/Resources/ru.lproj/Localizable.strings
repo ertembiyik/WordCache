@@ -1,0 +1,34 @@
+/* Title of the statistics sheet. */
+"statistics.title" = "Статистика";
+/* VoiceOver label of the control that picks the period. */
+"statistics.period.label" = "Период";
+/* Period: the last seven days. */
+"statistics.period.week" = "Неделя";
+/* Period: the last thirty days. */
+"statistics.period.month" = "Месяц";
+/* Period: the last twelve months. */
+"statistics.period.year" = "Год";
+/* Caption over the chart for the Week period. */
+"statistics.range.week" = "Последние 7 дней";
+/* Caption over the chart for the Month period. */
+"statistics.range.month" = "Последние 30 дней";
+/* Caption over the chart for the Year period. */
+"statistics.range.year" = "Последние 12 месяцев";
+/* Under a number: words added in the period. */
+"statistics.metric.added" = "Добавлено";
+/* Under a number: answers given in practice in the period. */
+"statistics.metric.reviewed" = "Повторения";
+/* Under a number: words that became mastered in the period. */
+"statistics.metric.mastered" = "Выучено";
+/* VoiceOver name of the chart's time axis. */
+"statistics.chart.date" = "Дата";
+/* Header over the all-time numbers. */
+"statistics.allTime.header" = "За всё время";
+/* All-time row: words saved. */
+"statistics.allTime.words" = "Слова";
+/* All-time row: words mastered. */
+"statistics.allTime.mastered" = "Выучено";
+/* All-time row: answers given in practice. */
+"statistics.allTime.reviews" = "Повторения";
+/* All-time row: the share of answers where the word was remembered. */
+"statistics.allTime.remembered" = "Вспомнено";

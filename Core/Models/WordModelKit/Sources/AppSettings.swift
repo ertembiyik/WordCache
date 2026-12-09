@@ -30,6 +30,9 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
 
     public var reminderWeekdays: Weekdays
 
+    /// False until the introduction has been finished or skipped; Settings sets it back to replay it.
+    public var hasSeenOnboarding: Bool
+
     public init(id: String = Self.id,
                 selectedLanguage: Locale.Language,
                 translationLanguage: Locale.Language,
@@ -37,7 +40,8 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
                 newWordsPerDay: Int = 10,
                 remindersEnabled: Bool = false,
                 reminderMinute: Int = 19 * 60,
-                reminderWeekdays: Weekdays = .all) {
+                reminderWeekdays: Weekdays = .all,
+                hasSeenOnboarding: Bool = false) {
         self.id = id
         self.selectedLanguage = selectedLanguage
         self.translationLanguage = translationLanguage
@@ -46,6 +50,7 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
         self.remindersEnabled = remindersEnabled
         self.reminderMinute = reminderMinute
         self.reminderWeekdays = reminderWeekdays
+        self.hasSeenOnboarding = hasSeenOnboarding
     }
 
     public static func find() -> Where<AppSettings> {

@@ -56,6 +56,8 @@ let project = Project(
                 .project(target: "LearnKit", path: "../Features/LearnKit"),
                 .project(target: "CaptureKit", path: "../Features/CaptureKit"),
                 .project(target: "SettingsKit", path: "../Features/SettingsKit"),
+                .project(target: "StatsKit", path: "../Features/StatsKit"),
+                .project(target: "OnboardingKit", path: "../Features/OnboardingKit"),
                 .external(name: "SQLiteData"),
                 .external(name: "FactoryKit"),
             ],

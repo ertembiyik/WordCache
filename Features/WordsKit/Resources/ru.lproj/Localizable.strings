@@ -18,9 +18,5 @@
 "words.empty.title" = "Пока нет слов";
 /* Description shown when no words are saved for the language. */
 "words.empty.description" = "Добавьте слово кнопкой внизу";
-/* Stage of a word never studied. */
-"stage.new" = "Новые";
-/* Stage of a word being learned. */
-"stage.learning" = "Изучаю";
-/* Stage of a word remembered for three weeks or more. */
-"stage.mastered" = "Выучено";
+/* Toolbar button that opens the statistics. */
+"words.statistics" = "Статистика";

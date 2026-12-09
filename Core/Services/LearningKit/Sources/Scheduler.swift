@@ -30,6 +30,7 @@ public struct Scheduler: Sendable {
         var graded = word
         graded.memory = Memory(card: result.card)
         graded.updatedAt = date
+        graded.masteredAt = graded.stage == .mastered ? word.masteredAt ?? date : nil
 
         let review = Review(
             wordID: word.id,
@@ -40,6 +41,20 @@ public struct Scheduler: Sendable {
             scheduledDays: result.card.scheduledDays,
         )
         return (graded, review)
+    }
+
+    /// When the word comes back if it's remembered every time, ending with the review that makes it mastered.
+    public func pathToMastered(for word: Word, from date: Date) throws -> [Date] {
+        var word = word
+        var now = date
+        var path = [Date]()
+        // Mastered takes about five remembered reviews; the cap only guards against a word that never gets there.
+        while word.stage != .mastered, path.count < 12 {
+            word = try self.grade(word, .remembered, at: now).word
+            now = word.memory.dueAt
+            path.append(now)
+        }
+        return path
     }
 
 }

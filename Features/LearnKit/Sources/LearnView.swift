@@ -59,8 +59,9 @@ public struct LearnView: View {
 
         case .session(let session):
             CardSwipeView(items: session.words) { word, progress, direction in
-                CardContentView(
-                    word: word,
+                FlashcardView(
+                    front: word.term,
+                    back: word.translation,
                     dragProgress: progress,
                     dragDirection: direction,
                     isFlipped: self.flippedIDs.contains(word.id),

@@ -102,6 +102,12 @@ public struct SettingsView: View {
     private var aboutSection: some View {
         Section {
             Button {
+                self.replayIntroduction()
+            } label: {
+                Label(SettingsKitStrings.Settings.replayIntroduction, tile: "hand.wave.fill", color: .systemTeal)
+            }
+
+            Button {
                 self.requestReview()
             } label: {
                 Label(SettingsKitStrings.Settings.rate, tile: "star.fill", color: .systemYellow)
@@ -126,6 +132,15 @@ public struct SettingsView: View {
                 .padding(.top, 24)
         }
         .tint(.primary)
+    }
+
+    /// The app shows the introduction whenever it hasn't been seen, in place of the tabs and this sheet.
+    private func replayIntroduction() {
+        do {
+            try self.vocabulary.updateSettings { $0.hasSeenOnboarding = false }
+        } catch {
+            self.error = error
+        }
     }
 
     private func binding<Value: Sendable>(_ settings: AppSettings,

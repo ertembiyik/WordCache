@@ -1,0 +1,34 @@
+/* Button that leaves the introduction. */
+"onboarding.skip" = "Skip";
+/* Button that goes to the next step of the introduction. */
+"onboarding.continue" = "Continue";
+/* Button that ends the introduction. */
+"onboarding.start" = "Start Learning";
+/* Headline of the introduction. */
+"onboarding.welcome.title" = "Remember the words you look up";
+/* Introduction: first thing the app does. */
+"onboarding.welcome.save.title" = "Save a word";
+/* Introduction: how a word is saved. */
+"onboarding.welcome.save.description" = "Type it or say it. It's translated right on your device.";
+/* Introduction: second thing the app does. */
+"onboarding.welcome.practice.title" = "Practice in swipes";
+/* Introduction: how practice works. */
+"onboarding.welcome.practice.description" = "Swipe right if you know a word, left if you're still learning it.";
+/* Introduction: third thing the app does. */
+"onboarding.welcome.comeBack.title" = "It comes back in time";
+/* Introduction: how spaced repetition works. */
+"onboarding.welcome.comeBack.description" = "Each word returns right before you'd forget it.";
+/* Introduction: title over the words to pick from. */
+"onboarding.pick.title" = "Pick your first word";
+/* Introduction: under the title over the words to pick from. */
+"onboarding.pick.subtitle" = "Any of these will do. You'll add your own later.";
+/* Introduction: title over the first flashcard. */
+"onboarding.practice.title" = "Do you know it?";
+/* Introduction: what to do with the first flashcard. */
+"onboarding.practice.flipHint" = "Tap the card to see the translation.";
+/* Introduction: what to do once the flashcard shows its translation. */
+"onboarding.practice.swipeHint" = "Swipe right if you know it, left if you're still learning.";
+/* Introduction: title over the dates a word comes back. */
+"onboarding.schedule.title" = "It comes back right before you'd forget";
+/* Introduction: under the title over the dates a word comes back. */
+"onboarding.schedule.subtitle" = "Remember a word each time it returns and the breaks get longer, until it's mastered.";

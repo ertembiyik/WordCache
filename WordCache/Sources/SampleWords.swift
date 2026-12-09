@@ -22,6 +22,7 @@ enum SampleWords {
             try vocabulary.updateSettings {
                 $0.selectedLanguage = Locale.Language(identifier: "de")
                 $0.translationLanguage = Locale.Language(identifier: "en")
+                $0.hasSeenOnboarding = true
             }
             let german = Locale.Language(identifier: "de")
             let english = Locale.Language(identifier: "en")

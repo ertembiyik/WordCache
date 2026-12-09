@@ -119,6 +119,30 @@ enum Schema {
             .execute(db)
         }
 
+        migrator.registerMigration("Add mastery dates and the introduction") { db in
+            try #sql(
+                """
+                ALTER TABLE "words" ADD COLUMN "masteredAt" REAL
+                """
+            )
+            .execute(db)
+
+            try #sql(
+                """
+                UPDATE "words" SET "masteredAt" = "lastReviewedAt"
+                WHERE "state" = \(raw: MemoryState.review.rawValue) AND "stability" >= \(raw: Memory.masteredStability)
+                """
+            )
+            .execute(db)
+
+            try #sql(
+                """
+                ALTER TABLE "appSettings" ADD COLUMN "hasSeenOnboarding" INTEGER NOT NULL DEFAULT 0
+                """
+            )
+            .execute(db)
+        }
+
         return migrator
     }
 

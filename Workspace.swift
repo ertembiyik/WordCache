@@ -16,6 +16,8 @@ let workspace = Workspace(
         "Features/LearnKit",
         "Features/CaptureKit",
         "Features/SettingsKit",
+        "Features/StatsKit",
+        "Features/OnboardingKit",
     ],
     schemes: [
         .scheme(

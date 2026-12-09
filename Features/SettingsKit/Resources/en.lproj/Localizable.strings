@@ -12,6 +12,8 @@
 "settings.reminders" = "Reminders";
 /* Value of the Reminders row when reminders are off. */
 "settings.off" = "Off";
+/* Settings row that shows the introduction again. */
+"settings.replayIntroduction" = "Replay Introduction";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "Rate WordCache";
 /* Settings row that opens the app's source code on GitHub. */

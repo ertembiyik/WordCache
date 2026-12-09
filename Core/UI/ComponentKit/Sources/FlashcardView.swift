@@ -1,32 +1,46 @@
-import ComponentKit
-import SwiftUI
-import WordModelKit
+public import SwiftUI
 
-/// A word on the front and its translation on the back; a tap flips it.
-struct CardContentView: View {
+/// A word on the front and its translation on the back, for `CardSwipeView`; a tap flips it.
+public struct FlashcardView: View {
 
-    let word: Word
+    private let front: String
+
+    private let back: String
 
     /// How far the card is dragged toward an answer, 0...1, and which way.
-    let dragProgress: CGFloat
+    private let dragProgress: CGFloat
 
-    let dragDirection: CardSwipeView<Word, CardContentView>.CardSwipeDirection
+    private let dragDirection: CardSwipeDirection
 
     /// Owned by the screen: the stack's gesture reports taps, so the card has no gesture of its own.
-    let isFlipped: Bool
+    private let isFlipped: Bool
 
-    let onFlip: () -> Void
+    private let onFlip: () -> Void
 
-    var body: some View {
-        FlipView(angle: self.isFlipped ? 180 : 0, front: self.word.term, back: self.word.translation)
+    public init(front: String,
+                back: String,
+                dragProgress: CGFloat,
+                dragDirection: CardSwipeDirection,
+                isFlipped: Bool,
+                onFlip: @escaping () -> Void) {
+        self.front = front
+        self.back = back
+        self.dragProgress = dragProgress
+        self.dragDirection = dragDirection
+        self.isFlipped = isFlipped
+        self.onFlip = onFlip
+    }
+
+    public var body: some View {
+        FlipView(angle: self.isFlipped ? 180 : 0, front: self.front, back: self.back)
             .animation(.bouncy(duration: 0.6), value: self.isFlipped)
             .overlay {
                 SwipeLabel(progress: self.dragProgress, direction: self.dragDirection)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(self.isFlipped ? self.word.translation : self.word.term)
-            .accessibilityHint(LearnKitStrings.Learn.cardHint)
-            .accessibilityAction(named: LearnKitStrings.Learn.flip, self.onFlip)
+            .accessibilityLabel(self.isFlipped ? self.back : self.front)
+            .accessibilityHint(ComponentKitStrings.Flashcard.hint)
+            .accessibilityAction(named: ComponentKitStrings.Flashcard.flip, self.onFlip)
     }
 
 }
@@ -67,9 +81,6 @@ private struct CardSideView: View {
     var body: some View {
         RoundedRectangle(cornerRadius: 20)
             .fill(Color(uiColor: .secondarySystemGroupedBackground))
-            .containerRelativeFrame([.horizontal, .vertical], alignment: .center) { length, _ in
-                length - 20 * 2
-            }
             .overlay(
                 RoundedRectangle(cornerRadius: 20)
                     .strokeBorder(.separator.opacity(0.5), lineWidth: 2)
@@ -81,6 +92,7 @@ private struct CardSideView: View {
                     .font(.system(size: 44, weight: .bold, design: .rounded))
                     .foregroundStyle(.primary)
             }
+            .padding(20)
     }
 
 }
@@ -90,15 +102,15 @@ private struct SwipeLabel: View {
 
     let progress: CGFloat
 
-    let direction: CardSwipeView<Word, CardContentView>.CardSwipeDirection
+    let direction: CardSwipeDirection
 
     var body: some View {
         let style: (text: String, color: Color, alignment: Alignment, angle: Double)? =
             switch self.direction {
             case .right:
-                (LearnKitStrings.Learn.know, .green, .topLeading, -12)
+                (ComponentKitStrings.Flashcard.know, .green, .topLeading, -12)
             case .left:
-                (LearnKitStrings.Learn.stillLearning, .orange, .topTrailing, 12)
+                (ComponentKitStrings.Flashcard.stillLearning, .orange, .topTrailing, 12)
             case .idle:
                 nil
             }

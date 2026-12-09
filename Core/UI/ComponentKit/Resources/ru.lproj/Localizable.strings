@@ -2,7 +2,19 @@
 "common.error" = "Что-то пошло не так";
 /* Button that closes an alert. */
 "common.ok" = "OK";
-/* VoiceOver label of the ring showing how close a word is to mastered. */
-"progressRing.accessibilityLabel" = "Освоение";
 /* VoiceOver label of the toolbar button that picks the language being learned. */
 "languageMenu.accessibilityLabel" = "Язык";
+/* VoiceOver hint of a flashcard. */
+"flashcard.hint" = "Смахните вправо, если знаете слово, и влево, если ещё учите.";
+/* VoiceOver action that turns the card over. */
+"flashcard.flip" = "Показать перевод";
+/* Label on a card swiped right: the person knows the word. */
+"flashcard.know" = "Знаю";
+/* Label on a card swiped left: the person is still learning the word. */
+"flashcard.stillLearning" = "Ещё учу";
+/* Stage of a word never studied. */
+"stage.new" = "Новые";
+/* Stage of a word being learned. */
+"stage.learning" = "Изучаю";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Выучено";

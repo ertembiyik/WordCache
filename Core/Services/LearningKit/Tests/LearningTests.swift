@@ -93,4 +93,46 @@ struct LearningTests {
         expectNoDifference(later.words.map(\.id), [word.id])
     }
 
+    @Test
+    func `The path to mastered ends when the word is mastered, and a lapse takes the date away`() throws {
+        let scheduler = Scheduler()
+        let path = try scheduler.pathToMastered(for: self.word("Hund"), from: self.start)
+        #expect(path == path.sorted())
+        #expect(path.count < 12)
+
+        var word = self.word("Hund")
+        var now = self.start
+        for due in path {
+            #expect(word.masteredAt == nil)
+            word = try scheduler.grade(word, .remembered, at: now).word
+            now = due
+        }
+        #expect(word.stage == .mastered)
+        #expect(word.masteredAt != nil)
+
+        word = try scheduler.grade(word, .forgot, at: word.memory.dueAt).word
+        #expect(word.masteredAt == nil)
+    }
+
+    @Test
+    func `Statistics count what happened per day, and per month over a year`() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "UTC"))
+        let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 9, hour: 15)))
+        let day: TimeInterval = 86_400
+        let dates: [Statistics.Metric: [Date]] = [
+            .added: [now, now.addingTimeInterval(-day), now.addingTimeInterval(-day), now.addingTimeInterval(-40 * day)],
+            .mastered: [now.addingTimeInterval(-6 * day), now.addingTimeInterval(-7 * day)],
+        ]
+
+        let week = Statistics(period: .week, dates: dates, now: now, calendar: calendar)
+        expectNoDifference(week.buckets(.added).map(\.count), [0, 0, 0, 0, 0, 2, 1])
+        expectNoDifference(week.total(.mastered), 1)
+        expectNoDifference(week.total(.reviewed), 0)
+
+        let year = Statistics(period: .year, dates: dates, now: now, calendar: calendar)
+        expectNoDifference(year.buckets(.added).map(\.count), [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3])
+        expectNoDifference(year.total(.mastered), 2)
+    }
+
 }

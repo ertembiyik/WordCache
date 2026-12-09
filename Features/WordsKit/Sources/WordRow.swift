@@ -2,7 +2,8 @@ import ComponentKit
 import SwiftUI
 import WordModelKit
 
-/// A saved word with its translation under a spoiler; a tap reveals this one translation, and a second tap hides it again.
+/// A saved word: its stage as a glyph, then the word over its translation under a spoiler. A tap reveals this one
+/// translation, and a second tap hides it again.
 struct WordRow: View {
 
     let word: Word
@@ -13,7 +14,9 @@ struct WordRow: View {
 
     var body: some View {
         Button(action: self.onToggleReveal) {
-            HStack(spacing: 12) {
+            HStack(spacing: 14) {
+                StageIcon(stage: self.word.stage)
+
                 VStack(alignment: .leading, spacing: 2) {
                     Text(self.word.term)
                         .font(.system(.body, design: .rounded, weight: .semibold))
@@ -27,11 +30,9 @@ struct WordRow: View {
                         .spoiler(isOn: self.isTranslationHidden)
                 }
 
-                Spacer(minLength: 12)
-
-                ProgressRingView(progress: self.word.memory.mastery)
+                Spacer(minLength: 0)
             }
-            .padding(.vertical, 4)
+            .padding(.vertical, 12)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

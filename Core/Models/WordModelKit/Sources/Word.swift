@@ -20,6 +20,9 @@ public struct Word: Identifiable, Hashable, Sendable {
 
     @Column(as: Date.SecondsRepresentation.self) public var updatedAt: Date
 
+    /// When the word last became mastered; `nil` while it's new or being learned. Statistics count these.
+    @Column(as: Date.SecondsRepresentation?.self) public var masteredAt: Date?
+
     public var memory: Memory
 
     public init(id: UUID = UUID(),
@@ -30,6 +33,7 @@ public struct Word: Identifiable, Hashable, Sendable {
                 isArchived: Bool = false,
                 createdAt: Date = Date(),
                 updatedAt: Date = Date(),
+                masteredAt: Date? = nil,
                 memory: Memory? = nil) {
         self.id = id
         self.term = term
@@ -39,6 +43,7 @@ public struct Word: Identifiable, Hashable, Sendable {
         self.isArchived = isArchived
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.masteredAt = masteredAt
         self.memory = memory ?? Memory(dueAt: createdAt)
     }
 

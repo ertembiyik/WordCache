@@ -18,9 +18,5 @@
 "words.empty.title" = "No words yet";
 /* Description shown when no words are saved for the language. */
 "words.empty.description" = "Try adding a word by tapping a button below";
-/* Stage of a word never studied. */
-"stage.new" = "New";
-/* Stage of a word being learned. */
-"stage.learning" = "Learning";
-/* Stage of a word remembered for three weeks or more. */
-"stage.mastered" = "Mastered";
+/* Toolbar button that opens the statistics. */
+"words.statistics" = "Statistics";

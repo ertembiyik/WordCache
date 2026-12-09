@@ -51,6 +51,7 @@ public struct Vocabulary: Sendable {
                     $0.updatedAt = Date.SecondsRepresentation(queryOutput: date)
                     if !isArchived {
                         $0.memory = Memory(dueAt: date)
+                        $0.masteredAt = #bind(nil)
                     }
                 }
                 .execute(db)

@@ -1,15 +1,7 @@
 /* Toolbar button that opens Settings. */
 "learn.settings" = "Настройки";
-/* VoiceOver hint of a flashcard. */
-"learn.cardHint" = "Смахните вправо, если знаете слово, и влево, если ещё учите.";
-/* VoiceOver action that turns the card over. */
-"learn.flip" = "Показать перевод";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
 "learn.nextReview" = "Следующее повторение %1$@";
-/* Label on a card swiped right: the person knows the word. */
-"learn.know" = "Знаю";
-/* Label on a card swiped left: the person is still learning the word. */
-"learn.stillLearning" = "Ещё учу";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "Следующая игра";
 /* Shown when no word is due. */

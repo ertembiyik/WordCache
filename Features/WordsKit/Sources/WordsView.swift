@@ -36,8 +36,11 @@ public struct WordsView: View {
 
     private let onOpenSettings: () -> Void
 
-    public init(onOpenSettings: @escaping () -> Void) {
+    private let onOpenStatistics: () -> Void
+
+    public init(onOpenSettings: @escaping () -> Void, onOpenStatistics: @escaping () -> Void) {
         self.onOpenSettings = onOpenSettings
+        self.onOpenStatistics = onOpenStatistics
     }
 
     public var body: some View {
@@ -45,53 +48,58 @@ public struct WordsView: View {
             List {
                 if self.response.counts.values.contains(where: { $0 > 0 }) {
                     StagePicker(counts: self.response.counts, selection: self.$stage)
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
+                        .padding(.bottom, 8)
+                        .plainRow(hasDivider: false)
                 }
 
                 if self.response.archivedCount > 0, let language = self.settings?.selectedLanguage {
                     NavigationLink {
                         ArchivedWordsView(language: language)
                     } label: {
-                        LabeledContent(WordsKitStrings.Words.archived) {
+                        LabeledContent {
                             Text(self.response.archivedCount, format: .number)
+                        } label: {
+                            Label(WordsKitStrings.Words.archived, systemImage: "archivebox")
+                                .foregroundStyle(.secondary)
                         }
+                        .padding(.vertical, 12)
                     }
+                    .plainRow()
                 }
 
-                Section {
-                    ForEach(self.response.words) { word in
-                        WordRow(
-                            word: word,
-                            isTranslationHidden: self.isTranslationHidden && !self.revealedIDs.contains(word.id),
-                        ) {
-                            Haptics.selection()
-                            if self.revealedIDs.remove(word.id) == nil {
-                                self.revealedIDs.insert(word.id)
-                            }
-                        }
-                        .contextMenu {
-                            Button(WordsKitStrings.Words.pronounce, systemImage: "speaker.wave.2") {
-                                self.pronouncer.speak(word.term, language: word.sourceLanguage)
-                            }
-                        }
-                        .swipeActions(edge: .trailing) {
-                            Button(role: .destructive) {
-                                self.perform { try self.vocabulary.delete([word.id]) }
-                            } label: {
-                                Label(WordsKitStrings.Words.delete, systemImage: "trash")
-                            }
-
-                            Button {
-                                self.perform { try self.vocabulary.setArchived(true, ids: [word.id]) }
-                            } label: {
-                                Label(WordsKitStrings.Words.archive, systemImage: "archivebox")
-                            }
-                            .tint(.indigo)
+                ForEach(self.response.words) { word in
+                    WordRow(
+                        word: word,
+                        isTranslationHidden: self.isTranslationHidden && !self.revealedIDs.contains(word.id),
+                    ) {
+                        Haptics.selection()
+                        if self.revealedIDs.remove(word.id) == nil {
+                            self.revealedIDs.insert(word.id)
                         }
                     }
+                    .contextMenu {
+                        Button(WordsKitStrings.Words.pronounce, systemImage: "speaker.wave.2") {
+                            self.pronouncer.speak(word.term, language: word.sourceLanguage)
+                        }
+                    }
+                    .swipeActions(edge: .trailing) {
+                        Button(role: .destructive) {
+                            self.perform { try self.vocabulary.delete([word.id]) }
+                        } label: {
+                            Label(WordsKitStrings.Words.delete, systemImage: "trash")
+                        }
+
+                        Button {
+                            self.perform { try self.vocabulary.setArchived(true, ids: [word.id]) }
+                        } label: {
+                            Label(WordsKitStrings.Words.archive, systemImage: "archivebox")
+                        }
+                        .tint(.indigo)
+                    }
+                    .plainRow()
                 }
             }
+            .listStyle(.plain)
             .overlay {
                 if self.response.counts.values.allSatisfy({ $0 == 0 }), self.response.archivedCount == 0 {
                     ContentUnavailableView(
@@ -105,6 +113,9 @@ public struct WordsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(WordsKitStrings.Words.statistics, systemImage: "chart.bar.xaxis", action: self.onOpenStatistics)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(WordsKitStrings.Words.settings, systemImage: "gear", action: self.onOpenSettings)
                 }
@@ -156,6 +167,22 @@ public struct WordsView: View {
             self.error = error
             Haptics.error()
         }
+    }
+
+}
+
+extension View {
+
+    /// A row of the plain list: page margins, no system separator, a dashed hairline underneath.
+    fileprivate func plainRow(hasDivider: Bool = true) -> some View {
+        self
+            .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
+            .listRowSeparator(.hidden)
+            .overlay(alignment: .bottom) {
+                if hasDivider {
+                    DashedDivider()
+                }
+            }
     }
 
 }

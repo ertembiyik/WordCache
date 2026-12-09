@@ -4,22 +4,6 @@ public import SwiftUI
 /// has flown off screen: the swipe only animates its geometry, so nothing is swapped, faded or redrawn mid-flight.
 public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View {
 
-    public enum CardSwipeDirection: Sendable {
-        case left
-        case right
-        case idle
-
-        init(offset: CGFloat) {
-            if offset > 0 {
-                self = .right
-            } else if offset < 0 {
-                self = .left
-            } else {
-                self = .idle
-            }
-        }
-    }
-
     /// A swiped card on its way out: which way, and where it ends up off screen.
     private struct Flight {
         let direction: CardSwipeDirection
@@ -260,4 +244,20 @@ extension CardSwipeView {
         return copy
     }
 
+}
+
+public enum CardSwipeDirection: Sendable {
+    case left
+    case right
+    case idle
+
+    init(offset: CGFloat) {
+        if offset > 0 {
+            self = .right
+        } else if offset < 0 {
+            self = .left
+        } else {
+            self = .idle
+        }
+    }
 }

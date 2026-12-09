@@ -1,0 +1,34 @@
+/* Button that leaves the introduction. */
+"onboarding.skip" = "Пропустить";
+/* Button that goes to the next step of the introduction. */
+"onboarding.continue" = "Продолжить";
+/* Button that ends the introduction. */
+"onboarding.start" = "Начать";
+/* Headline of the introduction. */
+"onboarding.welcome.title" = "Запоминайте слова, которые ищете";
+/* Introduction: first thing the app does. */
+"onboarding.welcome.save.title" = "Сохраните слово";
+/* Introduction: how a word is saved. */
+"onboarding.welcome.save.description" = "Введите или произнесите его. Перевод делается прямо на устройстве.";
+/* Introduction: second thing the app does. */
+"onboarding.welcome.practice.title" = "Повторяйте свайпами";
+/* Introduction: how practice works. */
+"onboarding.welcome.practice.description" = "Вправо, если знаете слово, влево, если ещё учите.";
+/* Introduction: third thing the app does. */
+"onboarding.welcome.comeBack.title" = "Слово вернётся вовремя";
+/* Introduction: how spaced repetition works. */
+"onboarding.welcome.comeBack.description" = "Каждое слово возвращается как раз перед тем, как вы его забудете.";
+/* Introduction: title over the words to pick from. */
+"onboarding.pick.title" = "Выберите первое слово";
+/* Introduction: under the title over the words to pick from. */
+"onboarding.pick.subtitle" = "Подойдёт любое. Свои добавите позже.";
+/* Introduction: title over the first flashcard. */
+"onboarding.practice.title" = "Знаете его?";
+/* Introduction: what to do with the first flashcard. */
+"onboarding.practice.flipHint" = "Нажмите на карточку, чтобы увидеть перевод.";
+/* Introduction: what to do once the flashcard shows its translation. */
+"onboarding.practice.swipeHint" = "Смахните вправо, если знаете, и влево, если ещё учите.";
+/* Introduction: title over the dates a word comes back. */
+"onboarding.schedule.title" = "Слово вернётся как раз перед тем, как забудется";
+/* Introduction: under the title over the dates a word comes back. */
+"onboarding.schedule.subtitle" = "Вспоминайте слово каждый раз, когда оно возвращается, и перерывы будут расти, пока оно не станет выученным.";

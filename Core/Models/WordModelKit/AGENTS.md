@@ -6,9 +6,9 @@
 **Public Factory keys:** `Container.database` (reads `@Dependency(\.defaultDatabase)`: the one owner is SQLiteData)
 **Entry points:**
 - `DependencyValues.bootstrapDatabase()` — opens SQLiteData's `defaultDatabase` (in memory under tests and previews), migrates (`Schema`), inserts the settings row, traces queries in DEBUG, and sets `defaultSyncEngine` (`Schema.syncEngine`: `Word` and `Review`; without the iCloud entitlement it logs and runs unsynced). The app calls it in `prepareDependencies`; tests use the `.dependencies { try $0.bootstrapDatabase() }` trait.
-- `Word` — a saved word; `memory: Memory` is its FSRS state stored inline (`@Selection` column group); `stage` derives New / Learning / Mastered.
+- `Word` — a saved word; `memory: Memory` is its FSRS state stored inline (`@Selection` column group); `stage` derives New / Learning / Mastered; `masteredAt` is when it last became mastered (`nil` otherwise), for statistics.
 - `Review` — one answer; streaks and today's new-word count read these.
-- `AppSettings` — the single settings row (`AppSettings.find()`), always present.
+- `AppSettings` — the single settings row (`AppSettings.find()`), always present; `hasSeenOnboarding` decides whether the app shows the introduction.
 - `Word.active/archived/due/unstudied(in:)`, `Review.introductions(since:)` — the shared queries.
 - `Locale.Language` — `displayName`, `titleWithFlag`, `flag` (from the likely region), `QueryBindable` as its minimal identifier.
 

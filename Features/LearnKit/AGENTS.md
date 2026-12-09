@@ -7,6 +7,7 @@
 ## Rules
 
 - The design is the maintainer's original: one full-size card that flips on tap, swipe right = know, left = don't, then a score with a message and Play next game. Keep it that simple.
+- The card is ComponentKit's `FlashcardView`, shared with the introduction.
 - While dragging, the card shows Know / Still learning in its top corner, fading in with the drag. No progress bar.
 - The end screen is the score, the message and Play next game, nothing more.
 - Sessions come from `Vocabulary.sessionPlan()` (due words, then new ones); each swipe is an FSRS grade.

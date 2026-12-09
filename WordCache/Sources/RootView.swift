@@ -2,9 +2,11 @@ import CaptureKit
 import ComponentKit
 import FactoryKit
 import LearnKit
+import OnboardingKit
 import RemindersKit
 import SettingsKit
 import SQLiteData
+import StatsKit
 import SwiftUI
 import WordModelKit
 import WordsKit
@@ -20,9 +22,30 @@ struct RootView: View {
     @Injected(\Container.reminders) private var reminders
 
     var body: some View {
+        ZStack {
+            if self.settings?.hasSeenOnboarding == false {
+                OnboardingView()
+                    .transition(.opacity)
+            } else {
+                self.tabs
+                    .transition(.opacity)
+            }
+        }
+        .animation(.smooth(duration: 0.35), value: self.settings?.hasSeenOnboarding)
+        .onChange(of: self.settings?.hasSeenOnboarding) { _, hasSeen in
+            // Settings asked to replay the introduction: its sheet makes way.
+            if hasSeen == false {
+                self.navigation.sheet = nil
+            }
+        }
+    }
+
+    private var tabs: some View {
         TabView(selection: self.tabBinding) {
             Tab(WordCacheStrings.Tab.words, systemImage: "list.clipboard", value: AppNavigation.Tab.words) {
-                WordsView(onOpenSettings: self.openSettings)
+                WordsView(onOpenSettings: self.openSettings) {
+                    self.navigation.sheet = .statistics
+                }
             }
 
             Tab(WordCacheStrings.Tab.learn, systemImage: "globe.desk", value: AppNavigation.Tab.learn) {
@@ -46,6 +69,9 @@ struct RootView: View {
 
             case .settings:
                 SettingsView()
+
+            case .statistics:
+                StatisticsView()
             }
         }
         .onChange(of: self.scenePhase) { _, phase in

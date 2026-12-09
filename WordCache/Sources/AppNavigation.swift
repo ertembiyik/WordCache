@@ -14,6 +14,7 @@ final class AppNavigation {
     enum Sheet: Identifiable, Hashable {
         case capture(startsListening: Bool)
         case settings
+        case statistics
 
         var id: Self {
             self
