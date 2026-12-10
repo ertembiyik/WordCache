@@ -106,3 +106,25 @@
 "feedback.failed" = "Couldn't Send Your Feedback";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "Support WordCache";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "Support Us";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache is free, with no ads and nothing locked. Tips support the time that goes into it. A tip is a one-time purchase and unlocks nothing.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "Leave a %@ Tip";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "Couldn't Complete the Tip";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "Waiting for Approval";
+/* Under that title. */
+"support.pending.message" = "The tip goes through once it's approved.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "Thanks for the tip! You're helping keep WordCache free for everyone.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "Couldn't Load Tips";
+/* Under that title. */
+"support.loadFailed.message" = "Check your connection and try again.";

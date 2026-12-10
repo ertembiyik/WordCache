@@ -106,3 +106,25 @@
 "feedback.failed" = "フィードバックを送信できませんでした";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "WordCacheを応援";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "開発を応援";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCacheは無料で、広告もロックされた機能もありません。チップは開発にかかる時間を支えます。チップは1回限りの購入で、何もアンロックされません。";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "%@のチップを贈る";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "チップを完了できませんでした";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "承認待ち";
+/* Under that title. */
+"support.pending.message" = "承認されるとチップが完了します。";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@、%2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "チップをありがとうございます！WordCacheをすべての人に無料で届ける力になります。";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "チップを読み込めませんでした";
+/* Under that title. */
+"support.loadFailed.message" = "接続を確認して、もう一度お試しください。";

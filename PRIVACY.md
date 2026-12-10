@@ -1,6 +1,6 @@
 # Privacy Policy
 
-WordCache collects no data. There is no WordCache account, no server of ours, no analytics, no advertising and no
+WordCache collects no data of its own; the one exception is an optional tip, described under Tips. There is no WordCache account, no server of ours, no analytics, no advertising and no
 tracking. This policy applies to the WordCache app for iPhone and iPad.
 
 ## Where your data lives
@@ -27,6 +27,8 @@ WordCache asks only when you first use a feature that needs it. You can change e
 | **Notifications** | An optional daily reminder, on days you have words to review. Reminders are scheduled on your device. |
 
 Saying a word, hearing it read aloud, the reminders and saving a statistics card are all optional; the app works without these permissions.
+
+**Tips.** Support WordCache sells optional one-time tips through Apple's In-App Purchase and RevenueCat, the service that records the purchase. RevenueCat receives the purchase and an anonymous identifier it makes up for the app on your device; no name, email or account is attached, and none of your words or practice history goes with it. If you never open Support, nothing is sent.
 
 **Feedback.** Send Feedback opens an email to the developer in your own mail app. It contains the app version, your device model and system version, language, region and time zone, and what the app logged since it was last opened. You see all of it before you press Send, and nothing is sent if you don't.
 

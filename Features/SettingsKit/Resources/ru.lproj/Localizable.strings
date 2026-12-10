@@ -106,3 +106,25 @@
 "feedback.failed" = "Не удалось отправить отзыв";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "Поддержать WordCache";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "Поддержать нас";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache бесплатный, без рекламы и закрытых функций. Чаевые поддерживают время, которое уходит на разработку. Это разовая покупка, она ничего не открывает.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "Оставить чаевые: %@";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "Не удалось отправить чаевые";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "Ожидает одобрения";
+/* Under that title. */
+"support.pending.message" = "Чаевые пройдут, как только их одобрят.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "Спасибо за чаевые! Вы помогаете WordCache оставаться бесплатным для всех.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "Не удалось загрузить чаевые";
+/* Under that title. */
+"support.loadFailed.message" = "Проверьте подключение и попробуйте ещё раз.";

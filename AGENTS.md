@@ -9,7 +9,7 @@ IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning. Read 
 `[WordCache iOS Docs Index]|root: .docs`
 `|delivery:{commands.md}`
 `|localization:{localization.md}`
-`|modules:{WordCache,Core/Models/WordModelKit,Core/Services/LearningKit,Core/Services/SpeechKit,Core/Services/RemindersKit,Core/UI/ComponentKit,Features/WordsKit,Features/LearnKit,Features/CaptureKit,Features/SettingsKit,Features/StatsKit,Features/OnboardingKit}`
+`|modules:{WordCache,Core/Models/WordModelKit,Core/Services/LearningKit,Core/Services/SpeechKit,Core/Services/RemindersKit,Core/Services/TipJarKit,Core/UI/ComponentKit,Features/WordsKit,Features/LearnKit,Features/CaptureKit,Features/SettingsKit,Features/StatsKit,Features/OnboardingKit}`
 
 - `.docs/commands.md` — setup, generate, build, test, lint, format, licenses, release.
 - `.docs/localization.md` — the 15 languages, how strings and App Intents text are translated, and the right-to-left rules.
@@ -18,6 +18,7 @@ IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning. Read 
 - `Core/Services/LearningKit/AGENTS.md` — `Vocabulary` (the one writer), FSRS `Scheduler`, `SessionPlan`, `Streak`, supported languages.
 - `Core/Services/SpeechKit/AGENTS.md` — `Pronouncer` (system voices) and `Dictation` (on-device `SpeechAnalyzer` with `SpeechTranscriber`, falling back to `DictationTranscriber`).
 - `Core/Services/RemindersKit/AGENTS.md` — `Reminders`: local review reminders planned a week ahead, only on days with words due.
+- `Core/Services/TipJarKit/AGENTS.md` — `TipJarManager`: tips for the app, sold through RevenueCat.
 - `Core/UI/ComponentKit/AGENTS.md` — settings tiles, the primary button, card swiper and flashcard, spoiler, stage glyph, count tile, dashed divider, haptics, language menu.
 - `Features/WordsKit/AGENTS.md` — the Words tab.
 - `Features/LearnKit/AGENTS.md` — the Learn tab: sessions, summary, reminder offer.
@@ -42,4 +43,4 @@ Modules are Tuist projects built by `moduleProject(...)` (`Tuist/ProjectDescript
 - **Comments:** only what the code can't say: a platform quirk, a measured constant's source, an invariant, an ordering rule. One line where possible.
 - **Tests:** Swift Testing with `.timeLimit`, `expectNoDifference` from CustomDump, the database from the `.dependencies { try $0.bootstrapDatabase() }` trait (in memory under tests). No sleeps.
 - **Migrations:** never edit an applied migration in `Schema`; add a new one. `words` and `reviews` sync to iCloud, so every device and app version shares their schema: never drop or rename their columns or tables, add no unique indexes, and give a new column `NULL` or `NOT NULL ON CONFLICT REPLACE DEFAULT …`.
-- **Privacy:** nothing leaves the device except words and reviews syncing to the person's own private iCloud database (CloudKit), which nobody else can read. A feature that would send data anywhere else needs an issue and a privacy manifest change first.
+- **Privacy:** nothing leaves the device except words and reviews syncing to the person's own private iCloud database (CloudKit), which nobody else can read, and a tip, which goes through Apple and RevenueCat (TipJarKit) with no account attached. A feature that would send data anywhere else needs an issue and a privacy manifest change first.

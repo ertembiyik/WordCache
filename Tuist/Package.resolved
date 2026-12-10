@@ -1,5 +1,5 @@
 {
-  "originHash" : "537c6c19fc718bae8bee77631ea0a451d3d99d481071b6528c86f2ec228966d6",
+  "originHash" : "6be6c1740516d1e725d6452819f463f7495f6c40256d243107091fd86619afc8",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -26,6 +26,15 @@
       "state" : {
         "revision" : "b83108d10f42680d78f23fe4d4d80fc88dab3212",
         "version" : "7.11.1"
+      }
+    },
+    {
+      "identity" : "purchases-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/RevenueCat/purchases-ios",
+      "state" : {
+        "revision" : "9d6421b650561727808154ebe90082028690ec56",
+        "version" : "5.108.0"
       }
     },
     {

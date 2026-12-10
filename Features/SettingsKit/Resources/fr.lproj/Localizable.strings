@@ -106,3 +106,25 @@
 "feedback.failed" = "Impossible d'envoyer votre commentaire";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "Soutenir WordCache";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "Nous soutenir";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache est gratuit, sans publicité et sans rien de verrouillé. Les pourboires soutiennent le temps qui y est consacré. Un pourboire est un achat unique et ne débloque rien.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "Laisser un pourboire de %@";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "Impossible de finaliser le pourboire";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "En attente d'approbation";
+/* Under that title. */
+"support.pending.message" = "Le pourboire sera finalisé une fois approuvé.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "Merci pour le pourboire ! Vous aidez WordCache à rester gratuit pour tous.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "Impossible de charger les pourboires";
+/* Under that title. */
+"support.loadFailed.message" = "Vérifiez votre connexion et réessayez.";

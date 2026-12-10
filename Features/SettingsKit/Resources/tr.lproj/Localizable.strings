@@ -106,3 +106,25 @@
 "feedback.failed" = "Geri bildirimin gönderilemedi";
 /* Button that closes an alert. */
 "common.ok" = "Tamam";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "WordCache'i destekle";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "Bizi destekle";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache ücretsizdir; reklam yok, kilitli özellik yok. Bahşişler ona harcanan zamanı destekler. Bahşiş tek seferlik bir satın alımdır ve hiçbir şeyin kilidini açmaz.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "%@ bahşiş bırak";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "Bahşiş tamamlanamadı";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "Onay Bekleniyor";
+/* Under that title. */
+"support.pending.message" = "Bahşiş onaylandığında tamamlanır.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "Bahşiş için teşekkürler! WordCache’in herkes için ücretsiz kalmasına yardım ediyorsunuz.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "Bahşişler yüklenemedi";
+/* Under that title. */
+"support.loadFailed.message" = "Bağlantını kontrol edip tekrar dene.";

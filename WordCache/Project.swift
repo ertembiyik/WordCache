@@ -28,6 +28,7 @@ let project = Project(
                 "NSPhotoLibraryAddUsageDescription": "WordCache saves the statistics card you choose to your photo library.",
                 "LSApplicationQueriesSchemes": ["instagram-stories"],
                 "InstagramAppID": "$(INSTAGRAM_APP_ID)",
+                "RevenueCatAPIKey": "$(REVENUECAT_API_KEY)",
                 "NSSpeechRecognitionUsageDescription": "WordCache turns the word you say into text on your device.",
                 "UILaunchScreen": [:],
                 // iCloud wakes the app with a silent push when another device changes a word.
@@ -54,6 +55,7 @@ let project = Project(
                 .project(target: "LearningKit", path: "../Core/Services/LearningKit"),
                 .project(target: "SpeechKit", path: "../Core/Services/SpeechKit"),
                 .project(target: "RemindersKit", path: "../Core/Services/RemindersKit"),
+                .project(target: "TipJarKit", path: "../Core/Services/TipJarKit"),
                 .project(target: "ComponentKit", path: "../Core/UI/ComponentKit"),
                 .project(target: "WordsKit", path: "../Features/WordsKit"),
                 .project(target: "LearnKit", path: "../Features/LearnKit"),

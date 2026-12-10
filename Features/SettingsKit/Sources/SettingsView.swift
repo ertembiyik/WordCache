@@ -1,10 +1,12 @@
 import ComponentKit
 import FactoryKit
 import LearningKit
+import OSLog
 import RemindersKit
 import SQLiteData
 import StoreKit
 public import SwiftUI
+import TipJarKit
 import WordModelKit
 
 /// Settings: short groups of rows with app-icon tiles and no headers (yours, learning, the app), then the links and version.
@@ -21,6 +23,15 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     @State private var isPreparingFeedback = false
 
+    @State private var isLoadingTips = false
+
+    @State private var tips: TipChoices?
+
+    /// For the rest of this visit to Settings.
+    @State private var hasTipped = false
+
+    @State private var isShowingTipsFailure = false
+
     @State private var feedbackLog: FeedbackLog?
 
     @State private var isShowingNoMail = false
@@ -34,6 +45,8 @@ public struct SettingsView<StatisticsPage: View>: View {
     @Environment(\.openURL) private var openURL
 
     @Injected(\Container.vocabulary) private var vocabulary
+
+    @Injected(\Container.tipJarManager) private var tipJar
 
     @Injected(\Container.cloudSync) private var cloudSync
 
@@ -51,13 +64,14 @@ public struct SettingsView<StatisticsPage: View>: View {
                     self.learningSection(settings)
                 }
                 self.appSection
+                self.supportSection
                 self.linksSection
             }
             .softEdges()
             .navigationTitle(SettingsKitStrings.Settings.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button(role: .close) {
                         self.dismiss()
                     }
@@ -92,6 +106,18 @@ public struct SettingsView<StatisticsPage: View>: View {
                 Button(SettingsKitStrings.Common.ok, role: .cancel) { }
             } message: {
                 Text(SettingsKitStrings.Feedback.NoMail.message(FeedbackMail.address))
+            }
+            .sheet(item: self.$tips) { choices in
+                SupportSheet(tips: choices.tips) {
+                    withAnimation {
+                        self.hasTipped = true
+                    }
+                }
+            }
+            .alert(SettingsKitStrings.Support.LoadFailed.title, isPresented: self.$isShowingTipsFailure) {
+                Button(SettingsKitStrings.Common.ok, role: .cancel) { }
+            } message: {
+                Text(SettingsKitStrings.Support.LoadFailed.message)
             }
             .alert(SettingsKitStrings.Feedback.failed, isPresented: self.$isShowingFeedbackFailure) {
                 Button(SettingsKitStrings.Common.ok, role: .cancel) { }
@@ -167,12 +193,37 @@ public struct SettingsView<StatisticsPage: View>: View {
         .tint(.primary)
     }
 
+    @ViewBuilder
+    private var supportSection: some View {
+        if self.tipJar.isAvailable() {
+            Section {
+                Button {
+                    self.openSupport()
+                } label: {
+                    self.busy(
+                        Label(SettingsKitStrings.Support.title, tile: "heart.fill", color: .systemPink),
+                        isBusy: self.isLoadingTips,
+                    )
+                }
+                .disabled(self.isLoadingTips)
+            } footer: {
+                if self.hasTipped {
+                    Text(SettingsKitStrings.Support.thanks)
+                }
+            }
+            .tint(.primary)
+        }
+    }
+
     private var linksSection: some View {
         Section {
             Button {
                 self.sendFeedback()
             } label: {
-                Label(SettingsKitStrings.Settings.feedback, tileArtwork: SettingsKitAsset.mailIcon.swiftUIImage)
+                self.busy(
+                    Label(SettingsKitStrings.Settings.feedback, tileArtwork: SettingsKitAsset.mailIcon.swiftUIImage),
+                    isBusy: self.isPreparingFeedback,
+                )
             }
             .disabled(self.isPreparingFeedback)
 
@@ -199,6 +250,17 @@ public struct SettingsView<StatisticsPage: View>: View {
         .tint(.primary)
     }
 
+    /// A row that is working on its tap shows a spinner at its end: reading the log or the tips takes a moment.
+    private func busy(_ label: some View, isBusy: Bool) -> some View {
+        HStack {
+            label
+            Spacer(minLength: 12)
+            if isBusy {
+                ProgressView()
+            }
+        }
+    }
+
     /// A row that leaves the app says so with an arrow.
     private func outward(_ label: some View) -> some View {
         HStack {
@@ -219,6 +281,28 @@ public struct SettingsView<StatisticsPage: View>: View {
         var privacy = AttributedString(SettingsKitStrings.Settings.privacyPolicy)
         privacy.link = AppLinks.privacyPolicy
         return privacy
+    }
+
+    /// The tips come from the store, so the sheet opens once they're here.
+    private func openSupport() {
+        self.isLoadingTips = true
+        Task {
+            defer {
+                self.isLoadingTips = false
+            }
+            do {
+                let tips = try await self.tipJar.tips()
+                guard !tips.isEmpty else {
+                    self.isShowingTipsFailure = true
+                    return
+                }
+
+                self.tips = TipChoices(tips: tips)
+            } catch {
+                Logger.settings.notice("Tips didn't load: \(error, privacy: .public)")
+                self.isShowingTipsFailure = true
+            }
+        }
     }
 
     /// Mail's own sheet with the log attached; without a Mail account, another mail app; without one, the address.
@@ -285,4 +369,19 @@ enum SettingsDestination: Hashable {
     case statistics
     case reminders
     case appearance
+}
+
+/// The tips one opening of the Support sheet offers.
+struct TipChoices: Identifiable {
+
+    let id = UUID()
+
+    let tips: [Tip]
+
+}
+
+extension Logger {
+
+    static let settings = Logger(subsystem: "com.ertembiyik.WordCache", category: "settings")
+
 }

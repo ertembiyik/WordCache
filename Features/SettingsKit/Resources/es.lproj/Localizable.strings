@@ -106,3 +106,25 @@
 "feedback.failed" = "No se pudieron enviar tus comentarios";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "Apoya WordCache";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "Apóyanos";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache es gratis, sin anuncios y sin nada bloqueado. Las propinas apoyan el tiempo que se le dedica. Una propina es una compra única y no desbloquea nada.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "Dejar una propina de %@";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "No se pudo completar la propina";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "Esperando aprobación";
+/* Under that title. */
+"support.pending.message" = "La propina se completará cuando se apruebe.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "¡Gracias por la propina! Ayudas a que WordCache siga siendo gratis para todos.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "No se pudieron cargar las propinas";
+/* Under that title. */
+"support.loadFailed.message" = "Revisa tu conexión e inténtalo de nuevo.";

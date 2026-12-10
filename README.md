@@ -65,7 +65,7 @@ behaves, open an issue first. [RUNNING.md](RUNNING.md) gets the app running on a
 
 ## Privacy
 
-WordCache collects nothing. Words, translations and your practice history stay in a database on your device and,
+WordCache collects nothing, apart from an optional tip going through Apple and RevenueCat. Words, translations and your practice history stay in a database on your device and,
 when you use iCloud, in your own private iCloud database, which we can't read. Apple
 may download translation and speech models the first time you use a language; that's between your device and
 Apple. The full policy is in [PRIVACY.md](PRIVACY.md).
