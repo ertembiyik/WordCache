@@ -40,3 +40,13 @@
 "onboarding.schedule.title" = "Torna poco prima che tu la dimentichi";
 /* Introduction: under the title over the dates a word comes back. */
 "onboarding.schedule.subtitle" = "Ricorda la parola ogni volta che torna e le pause si allungano, finché non l'avrai imparata.";
+/* Introduction: title over the choice of reminder time. */
+"onboarding.remind.title" = "Quando vuoi che WordCache ti ricordi di esercitarti?";
+/* Introduction: under the title over the choice of reminder time. */
+"onboarding.remind.subtitle" = "Un promemoria al giorno, e solo se ci sono parole da ripassare.";
+/* Introduction: reminder time choice, 9 in the morning. */
+"onboarding.remind.morning" = "Al mattino";
+/* Introduction: reminder time choice, 7 in the evening. */
+"onboarding.remind.evening" = "Alla sera";
+/* Introduction: reminder time choice, a time the person sets. */
+"onboarding.remind.custom" = "A un altro orario";

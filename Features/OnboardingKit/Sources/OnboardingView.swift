@@ -95,8 +95,19 @@ public struct OnboardingView: View {
 
         case .schedule(let dates):
             SchedulePage(dates: dates) {
+                guard let settings = self.settings else {
+                    return
+                }
+
+                self.model.askAboutReminders(settings: settings)
+            }
+
+        case .remind(let minute):
+            RemindPage(minute: minute) { minute in
                 Haptics.success()
-                self.model.finish()
+                Task {
+                    await self.model.remind(at: minute)
+                }
             }
         }
     }

@@ -6,6 +6,7 @@
 **Public Factory keys:** `Container.reminders`
 **Entry points:**
 - `ReminderPlan` — pure: a reminder per chosen weekday at the chosen minute for the next 7 days, skipping days with no due or new words; each says how many words wait.
+- `ReminderTime` — a reminder time as stored (minutes after midnight): to and from a `Date`, formatted in the person's clock style, and the `morning` and `evening` presets.
 - `Reminders` — permission (`notAsked/allowed/denied`), `requestPermission()`, `reschedule()` (replaces every pending `review.*` request).
 
 ## Rules

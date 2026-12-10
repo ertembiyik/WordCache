@@ -7,7 +7,7 @@ struct SchedulePage: View {
 
     let dates: [Date]
 
-    let onFinish: () -> Void
+    let onContinue: () -> Void
 
     @State private var shownCount = 0
 
@@ -52,7 +52,7 @@ struct SchedulePage: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         } footer: {
-            Button(OnboardingKitStrings.Onboarding.start, action: self.onFinish)
+            Button(OnboardingKitStrings.Onboarding.continue, action: self.onContinue)
                 .buttonStyle(.primary)
         }
         .staggerTask(count: self.dates.count, shownCount: self.$shownCount)

@@ -40,3 +40,13 @@
 "onboarding.schedule.title" = "تعود قبيل أن تنساها مباشرةً";
 /* Introduction: under the title over the dates a word comes back. */
 "onboarding.schedule.subtitle" = "تذكّر الكلمة في كل مرة تعود فيها، وستطول الفترات حتى تتقنها.";
+/* Introduction: title over the choice of reminder time. */
+"onboarding.remind.title" = "متى يذكّرك WordCache بالتدريب؟";
+/* Introduction: under the title over the choice of reminder time. */
+"onboarding.remind.subtitle" = "تذكير واحد في اليوم، وفقط عندما تكون هناك كلمات بانتظارك.";
+/* Introduction: reminder time choice, 9 in the morning. */
+"onboarding.remind.morning" = "في الصباح";
+/* Introduction: reminder time choice, 7 in the evening. */
+"onboarding.remind.evening" = "في المساء";
+/* Introduction: reminder time choice, a time the person sets. */
+"onboarding.remind.custom" = "في وقت آخر";

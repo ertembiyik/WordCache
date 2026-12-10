@@ -2,6 +2,7 @@ import FactoryKit
 import Foundation
 import LearningKit
 import Observation
+import RemindersKit
 import WordModelKit
 
 @MainActor
@@ -18,6 +19,8 @@ final class OnboardingModel {
         case practice(Word)
         /// When the word comes back if it's remembered every time; the last date is the review that makes it mastered.
         case schedule([Date])
+        /// Choosing when the daily reminder comes; opens on the time in `reminderMinute`.
+        case remind(minute: Int)
 
         var step: Int {
             switch self {
@@ -33,6 +36,8 @@ final class OnboardingModel {
                 4
             case .schedule:
                 5
+            case .remind:
+                6
             }
         }
     }
@@ -42,6 +47,8 @@ final class OnboardingModel {
     var error: any Error?
 
     @ObservationIgnored @Injected(\Container.vocabulary) private var vocabulary
+
+    @ObservationIgnored @Injected(\Container.reminders) private var reminders
 
     private let scheduler = Scheduler()
 
@@ -130,6 +137,27 @@ final class OnboardingModel {
         } catch {
             self.error = error
         }
+    }
+
+    func askAboutReminders(settings: AppSettings) {
+        self.phase = .remind(minute: settings.reminderMinute)
+    }
+
+    /// Asks for permission to notify, turns the daily reminder on at `minute` when it's given, and ends the
+    /// introduction either way.
+    func remind(at minute: Int) async {
+        if await self.reminders.requestPermission() == .allowed {
+            do {
+                try self.vocabulary.updateSettings {
+                    $0.remindersEnabled = true
+                    $0.reminderMinute = minute
+                }
+                await self.reminders.reschedule()
+            } catch {
+                self.error = error
+            }
+        }
+        self.finish()
     }
 
     func finish() {
