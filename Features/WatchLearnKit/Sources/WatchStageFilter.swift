@@ -1,7 +1,8 @@
 import SwiftUI
 import WordModelKit
 
-/// New · Learning · Mastered with their counts, as on iPhone: over a wide All: a tap shows that stage's words; All, or a second tap, all of them.
+/// A wide All over New · Learning · Mastered with their counts, as on iPhone: a tap shows that stage's words; All, or a
+/// second tap, all of them.
 /// Each is its glyph over its count: three words side by side don't fit a watch in any language.
 struct WatchStageFilter: View {
 
@@ -11,8 +12,8 @@ struct WatchStageFilter: View {
 
     var body: some View {
         VStack(spacing: 4) {
-            self.stages
             self.all
+            self.stages
         }
         .listRowBackground(Color.clear)
         .listRowInsets(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
