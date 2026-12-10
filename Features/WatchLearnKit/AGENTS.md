@@ -2,12 +2,12 @@
 
 **Purpose:** the Apple Watch app's screens: today's practice on the wrist.
 **Tier:** Feature (watchOS only)
-**Entry points:** `WatchLearnView()` (the three pages, and the owner of the words request); `WatchRingsView` (the stage rings), `WatchWordsView` (the words), `WatchSessionView` (the game) with `WatchLearnModel`, phases `loading → caughtUp | session → summary`.
+**Entry points:** `WatchLearnView()` (the three pages, and the owner of the words request); `WatchRingsView` (the stage ring), `WatchWordsView` (the words), `WatchSessionView` (the game) with `WatchLearnModel`, phases `loading → caughtUp | session → summary`.
 
 ## Rules
 
-- Three vertical pages the Digital Crown moves between, as in the system's own apps: the rings, the words, the game. No Start button: three text buttons in a row don't fit a watch, and a bottom bar covers the list.
-- Rings: one for each stage (New outside, then Learning, then Mastered), filled by its share of the language's words, around the number of words.
+- Three vertical pages the Digital Crown moves between, as in the system's own apps: the stage ring, the words, the game. No Start button: three text buttons in a row don't fit a watch, and a bottom bar covers the list.
+- First page: one ring split between the stages by their share of the language's words (New, Learning, Mastered, clockwise from the top, a gap between them), around the number of words, over each stage's glyph and count. One segmented ring, not three concentric ones: the guidelines keep that look for Move, Exercise and Stand. Each time the app comes to the front with its words read, the arcs sweep round from the top to their places and the number counts up.
 - Words: the selected language's words, newest first, under the stage filter (New · Learning · Mastered as on iPhone, each its glyph over its count with the name read by VoiceOver, over a wide All, coloured as the iPhone's count tiles are, filled when selected: a tap filters; All, or a second tap, shows all). A word's translation hides under speckles (`WatchSpoiler`, drawn in a canvas at the iPhone spoiler's density, still under Reduce Motion and Always On) until a tap.
 - Game: turning to it starts from today's plan, unless a round is under way or its score is up; with nothing waiting it says when the next game is.
 - A first launch has no words until iCloud brings them: the empty screen shows a spinner and "Loading your words from iCloud…" while the sync engine fetches, and for 15 seconds before it has fetched once; only then "No words yet".

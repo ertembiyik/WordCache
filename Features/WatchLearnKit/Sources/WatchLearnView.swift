@@ -7,7 +7,7 @@ public import SwiftUI
 import WidgetKit
 import WordModelKit
 
-/// The Watch app: three pages the Digital Crown moves between, the stage rings, the words and the game. Until iCloud brings the first words there is only
+/// The Watch app: three pages the Digital Crown moves between, the stage ring, the words and the game. Until iCloud brings the first words there is only
 /// the empty screen.
 public struct WatchLearnView: View {
 

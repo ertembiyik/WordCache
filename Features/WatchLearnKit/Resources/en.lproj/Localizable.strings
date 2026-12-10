@@ -50,3 +50,5 @@
 "words.row.revealHint" = "Reveals the translation";
 /* VoiceOver hint of a word row whose translation is shown. */
 "words.row.hideHint" = "Hides the translation";
+/* Under the number of saved words on Apple Watch, e.g. "8 Words". Keep it short. */
+"words.title" = "Words";
