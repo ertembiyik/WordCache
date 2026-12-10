@@ -19,6 +19,14 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     @State private var appIcon = AppIcon.current
 
+    @State private var isPreparingFeedback = false
+
+    @State private var feedbackLog: FeedbackLog?
+
+    @State private var isShowingNoMail = false
+
+    @State private var isShowingFeedbackFailure = false
+
     @Environment(\.dismiss) private var dismiss
 
     @Environment(\.requestReview) private var requestReview
@@ -71,6 +79,23 @@ public struct SettingsView<StatisticsPage: View>: View {
                 self.languages = await SupportedLanguages.load()
             }
             .errorAlert(self.$error)
+            .sheet(item: self.$feedbackLog) { log in
+                FeedbackMailComposer(log: log) {
+                    self.isShowingFeedbackFailure = true
+                }
+                .ignoresSafeArea()
+            }
+            .alert(SettingsKitStrings.Feedback.NoMail.title, isPresented: self.$isShowingNoMail) {
+                Button(SettingsKitStrings.Feedback.NoMail.copy) {
+                    UIPasteboard.general.string = FeedbackMail.address
+                }
+                Button(SettingsKitStrings.Common.ok, role: .cancel) { }
+            } message: {
+                Text(SettingsKitStrings.Feedback.NoMail.message(FeedbackMail.address))
+            }
+            .alert(SettingsKitStrings.Feedback.failed, isPresented: self.$isShowingFeedbackFailure) {
+                Button(SettingsKitStrings.Common.ok, role: .cancel) { }
+            }
         }
     }
 
@@ -145,10 +170,11 @@ public struct SettingsView<StatisticsPage: View>: View {
     private var linksSection: some View {
         Section {
             Button {
-                self.openURL(AppLinks.feedback)
+                self.sendFeedback()
             } label: {
-                Label(SettingsKitStrings.Settings.feedback, tile: "envelope.fill", color: .systemPurple)
+                Label(SettingsKitStrings.Settings.feedback, tileArtwork: SettingsKitAsset.mailIcon.swiftUIImage)
             }
+            .disabled(self.isPreparingFeedback)
 
             Button {
                 self.requestReview()
@@ -193,6 +219,26 @@ public struct SettingsView<StatisticsPage: View>: View {
         var privacy = AttributedString(SettingsKitStrings.Settings.privacyPolicy)
         privacy.link = AppLinks.privacyPolicy
         return privacy
+    }
+
+    /// Mail's own sheet with the log attached; without a Mail account, another mail app; without one, the address.
+    private func sendFeedback() {
+        guard FeedbackMail.canCompose else {
+            Task {
+                if let url = FeedbackMail.mailtoURL, await UIApplication.shared.open(url) {
+                    return
+                }
+
+                self.isShowingNoMail = true
+            }
+            return
+        }
+
+        self.isPreparingFeedback = true
+        Task {
+            self.feedbackLog = FeedbackLog(data: await FeedbackMail.runLog())
+            self.isPreparingFeedback = false
+        }
     }
 
     /// The app shows the introduction whenever it hasn't been seen, in place of the tabs and this sheet.

@@ -92,7 +92,17 @@
 "appearance.appIcon.glass" = "玻璃";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.glass.detail" = "两张透明卡片";
-/* Settings row: opens the page for reporting a problem or an idea. */
+/* Settings row: writes an email to the developer with the app's log attached. */
 "settings.feedback" = "发送反馈";
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
 "settings.github" = "GitHub 上的 WordCache";
+/* Alert title when the device has no mail account to send feedback from. */
+"feedback.noMail.title" = "没有邮件账户";
+/* %@ is the feedback email address. */
+"feedback.noMail.message" = "请用任意邮件 App 写信给 %@。";
+/* The button that copies the feedback email address. */
+"feedback.noMail.copy" = "拷贝地址";
+/* When Mail couldn't send the feedback email. */
+"feedback.failed" = "无法发送你的反馈";
+/* Button that closes an alert. */
+"common.ok" = "好";

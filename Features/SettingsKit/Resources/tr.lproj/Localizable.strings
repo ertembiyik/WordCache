@@ -92,7 +92,17 @@
 "appearance.appIcon.glass" = "Cam";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.glass.detail" = "İki saydam kart";
-/* Settings row: opens the page for reporting a problem or an idea. */
+/* Settings row: writes an email to the developer with the app's log attached. */
 "settings.feedback" = "Geri bildirim gönder";
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
 "settings.github" = "GitHub’da WordCache";
+/* Alert title when the device has no mail account to send feedback from. */
+"feedback.noMail.title" = "E-posta hesabı yok";
+/* %@ is the feedback email address. */
+"feedback.noMail.message" = "Herhangi bir e-posta uygulamasından %@ adresine yaz.";
+/* The button that copies the feedback email address. */
+"feedback.noMail.copy" = "Adresi kopyala";
+/* When Mail couldn't send the feedback email. */
+"feedback.failed" = "Geri bildirimin gönderilemedi";
+/* Button that closes an alert. */
+"common.ok" = "Tamam";
