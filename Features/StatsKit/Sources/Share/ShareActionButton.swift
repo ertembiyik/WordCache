@@ -7,6 +7,9 @@ struct ShareActionButton: View {
 
     let systemImage: String
 
+    /// The colours of the app the action opens, top to bottom; nil for the plain look.
+    var colors: [Color]?
+
     let action: () -> Void
 
     var body: some View {
@@ -15,7 +18,14 @@ struct ShareActionButton: View {
                 Image(systemName: self.systemImage)
                     .font(.system(size: 22, weight: .medium))
                     .frame(width: 52, height: 52)
-                    .background(.white.opacity(0.12), in: .circle)
+                    .foregroundStyle(.white)
+                    .background {
+                        if let colors = self.colors {
+                            Circle().fill(LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom))
+                        } else {
+                            Circle().fill(.white.opacity(0.12))
+                        }
+                    }
                     .contentTransition(.symbolEffect(.replace))
 
                 Text(self.title)

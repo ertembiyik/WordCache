@@ -76,7 +76,12 @@ struct StatsShareView: View {
                 }
             }
             if MessageComposer.isAvailable {
-                ShareActionButton(title: StatsKitStrings.Statistics.Share.message, systemImage: "message.fill") {
+                ShareActionButton(
+                    title: StatsKitStrings.Statistics.Share.message,
+                    systemImage: "message.fill",
+                    // The greens of the Messages icon.
+                    colors: [Color(red: 0.37, green: 0.96, blue: 0.4), Color(red: 0.04, green: 0.74, blue: 0.16)],
+                ) {
                     self.withImage { self.message = $0 }
                 }
             }
