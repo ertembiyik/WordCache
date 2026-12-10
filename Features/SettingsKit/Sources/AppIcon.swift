@@ -8,8 +8,8 @@ struct AppIcon: Identifiable, Hashable {
     /// The app's own icon.
     static let standard = AppIcon(number: 2)
 
-    /// The default first, then the rest in order.
-    static let all = [Self.standard] + (1...13).filter { $0 != Self.standard.number }.map(AppIcon.init)
+    /// The default first, then the rest in order. The numbers are the artwork's, and have gaps.
+    static let all = [Self.standard] + [1, 3, 4, 5, 6, 7, 8, 9, 12, 13].map(AppIcon.init)
 
     @MainActor
     static var current: AppIcon {
