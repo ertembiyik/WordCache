@@ -32,3 +32,21 @@
 "statistics.allTime.reviews" = "Repasos";
 /* All-time row: the share of answers where the word was remembered. */
 "statistics.allTime.remembered" = "Recordadas";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "Compartir";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "Historia";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "Mensaje";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "Copiar";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "Guardar";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "Más";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "Copiado";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "Guardado";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "Para guardar la tarjeta, permite que WordCache añada fotos en Ajustes.";

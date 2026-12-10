@@ -23,6 +23,8 @@ public struct StatisticsView: View {
 
     @State private var error: any Error?
 
+    @State private var isSharing = false
+
     public init() { }
 
     public var body: some View {
@@ -66,10 +68,43 @@ public struct StatisticsView: View {
         .softEdges()
         .navigationTitle(StatsKitStrings.Statistics.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(StatsKitStrings.Statistics.Share.title, systemImage: "square.and.arrow.up") {
+                    self.isSharing = true
+                }
+            }
+        }
+        .sheet(isPresented: self.$isSharing) {
+            if let card = self.card {
+                StatsShareView(card: card)
+            }
+        }
         .task(id: StatisticsTaskID(language: self.settings?.selectedLanguage, period: self.period)) {
             await self.load()
         }
         .errorAlert(self.$error)
+    }
+
+    private var card: StatsCard? {
+        guard let language = self.settings?.selectedLanguage else {
+            return nil
+        }
+
+        let statistics = self.response.statistics
+        return StatsCard(
+            language: language,
+            range: self.period.range,
+            added: statistics.total(.added),
+            reviewed: statistics.total(.reviewed),
+            mastered: statistics.total(.mastered),
+            words: self.response.wordCount,
+            remembered: self.response.reviewCount > 0
+                ? Double(self.response.rememberedCount) / Double(self.response.reviewCount)
+                : nil,
+            activity: statistics.buckets(.reviewed).map(\.count),
+            date: Date(),
+        )
     }
 
     private func load() async {

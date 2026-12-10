@@ -25,6 +25,9 @@ let project = Project(
                 "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
                 "ITSAppUsesNonExemptEncryption": false,
                 "NSMicrophoneUsageDescription": "WordCache listens while you hold the microphone button, so you can say a word instead of typing it.",
+                "NSPhotoLibraryAddUsageDescription": "WordCache saves the statistics card you choose to your photo library.",
+                "LSApplicationQueriesSchemes": ["instagram-stories"],
+                "InstagramAppID": "$(INSTAGRAM_APP_ID)",
                 "NSSpeechRecognitionUsageDescription": "WordCache turns the word you say into text on your device.",
                 "UILaunchScreen": [:],
                 // iCloud wakes the app with a silent push when another device changes a word.

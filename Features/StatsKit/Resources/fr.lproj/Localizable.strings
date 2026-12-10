@@ -32,3 +32,21 @@
 "statistics.allTime.reviews" = "Révisions";
 /* All-time row: the share of answers where the word was remembered. */
 "statistics.allTime.remembered" = "Retenus";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "Partager";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "Story";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "Message";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "Copier";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "Enregistrer";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "Plus";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "Copié";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "Enregistré";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "Pour enregistrer la carte, autorisez WordCache à ajouter des photos dans Réglages.";

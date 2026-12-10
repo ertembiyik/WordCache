@@ -32,3 +32,21 @@
 "statistics.allTime.reviews" = "المراجعات";
 /* All-time row: the share of answers where the word was remembered. */
 "statistics.allTime.remembered" = "المُتذكَّرة";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "مشاركة";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "قصة";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "رسالة";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "نسخ";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "حفظ";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "المزيد";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "تم النسخ";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "تم الحفظ";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "لحفظ البطاقة، اسمح لـ WordCache بإضافة الصور من الإعدادات.";

@@ -2,3 +2,5 @@
 "NSMicrophoneUsageDescription" = "WordCache słucha, gdy przytrzymujesz przycisk mikrofonu, aby można było powiedzieć słowo zamiast je wpisywać.";
 /* Asked the first time someone holds the microphone button. */
 "NSSpeechRecognitionUsageDescription" = "WordCache zamienia wypowiedziane słowo na tekst bezpośrednio na urządzeniu.";
+/* Asked the first time someone saves a statistics card to Photos. */
+"NSPhotoLibraryAddUsageDescription" = "WordCache zachowuje wybraną kartę statystyk w Twojej bibliotece zdjęć.";

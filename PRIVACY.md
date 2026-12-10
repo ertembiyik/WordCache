@@ -22,10 +22,11 @@ WordCache asks only when you first use a feature that needs it. You can change e
 | Permission | What it's for |
 |---|---|
 | **Microphone** | Listening while you hold the microphone button, so you can say a word instead of typing it. Audio isn't recorded or kept. |
+| **Photos (add only)** | Saving a statistics card you chose to share. WordCache can't see your photos. |
 | **Speech recognition** | Turning the word you say into text, on your device. |
 | **Notifications** | An optional daily reminder, on days you have words to review. Reminders are scheduled on your device. |
 
-Saying a word, hearing it read aloud and the reminders are all optional; the app works without these permissions.
+Saying a word, hearing it read aloud, the reminders and saving a statistics card are all optional; the app works without these permissions.
 
 ## Apple's on-device models
 

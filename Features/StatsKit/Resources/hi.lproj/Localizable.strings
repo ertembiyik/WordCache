@@ -32,3 +32,21 @@
 "statistics.allTime.reviews" = "दोहराइयाँ";
 /* All-time row: the share of answers where the word was remembered. */
 "statistics.allTime.remembered" = "याद रहे";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "शेयर करें";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "स्टोरी";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "संदेश";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "कॉपी करें";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "सेव करें";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "और";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "कॉपी हो गया";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "सेव हो गया";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "कार्ड सेव करने के लिए सेटिंग्स में WordCache को फ़ोटो जोड़ने की अनुमति दें।";
