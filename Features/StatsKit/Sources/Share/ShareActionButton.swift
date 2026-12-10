@@ -18,12 +18,12 @@ struct ShareActionButton: View {
                 Image(systemName: self.systemImage)
                     .font(.system(size: 22, weight: .medium))
                     .frame(width: 52, height: 52)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(self.colors == nil ? AnyShapeStyle(.primary) : AnyShapeStyle(.white))
                     .background {
                         if let colors = self.colors {
                             Circle().fill(LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom))
                         } else {
-                            Circle().fill(.white.opacity(0.12))
+                            Circle().fill(.primary.opacity(0.08))
                         }
                     }
                     .contentTransition(.symbolEffect(.replace))

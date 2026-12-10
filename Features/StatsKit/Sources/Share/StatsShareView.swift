@@ -65,7 +65,6 @@ struct StatsShareView: View {
             }
             .errorAlert(self.$error)
         }
-        .preferredColorScheme(.dark)
     }
 
     private var actions: some View {
