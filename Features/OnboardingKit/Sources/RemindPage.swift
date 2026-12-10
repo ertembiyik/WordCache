@@ -20,7 +20,7 @@ struct RemindPage: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
-    /// `minute` is the reminder time saved now, so replaying the introduction opens on it.
+    /// `minute` is the time the step opens on.
     init(minute: Int, onStart: @escaping (Int?) -> Void) {
         self.onStart = onStart
         self._customTime = State(initialValue: ReminderTime.date(minute: minute))

@@ -5,7 +5,7 @@ public enum ReminderTime {
 
     public static let morning = 9 * 60
 
-    public static let evening = 19 * 60
+    public static let evening = 20 * 60
 
     /// "7:00 PM" for 1140, in the person's own clock style.
     public static func formatted(minute: Int, calendar: Calendar = .current) -> String {

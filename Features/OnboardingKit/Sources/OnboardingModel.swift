@@ -19,7 +19,7 @@ final class OnboardingModel {
         case practice(Word)
         /// When the word comes back if it's remembered every time; the last date is the review that makes it mastered.
         case schedule([Date])
-        /// Choosing when the daily reminder comes; opens on the time in `reminderMinute`.
+        /// Choosing when the daily reminder comes; opens on `minute`.
         case remind(minute: Int)
 
         var step: Int {
@@ -140,7 +140,8 @@ final class OnboardingModel {
     }
 
     func askAboutReminders(settings: AppSettings) {
-        self.phase = .remind(minute: settings.reminderMinute)
+        // A reminder that is on keeps its time; otherwise the evening is suggested.
+        self.phase = .remind(minute: settings.remindersEnabled ? settings.reminderMinute : ReminderTime.evening)
     }
 
     /// Turns the daily reminder on at `minute` when notifications are allowed (asking first), or off for nil, and ends

@@ -41,12 +41,12 @@
 /* Introduction: under the title over the dates a word comes back. */
 "onboarding.schedule.subtitle" = "Erinnere dich bei jeder Wiederkehr an das Wort, und die Pausen werden länger, bis du es gelernt hast.";
 /* Introduction: title over the choice of reminder time. */
-"onboarding.remind.title" = "Wann soll WordCache dich ans Üben erinnern?";
+"onboarding.remind.title" = "Wann sollen wir dich ans Üben erinnern?";
 /* Introduction: under the title over the choice of reminder time. */
 "onboarding.remind.subtitle" = "Eine Erinnerung pro Tag, und nur wenn Wörter warten.";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "Morgens";
-/* Introduction: reminder time choice, 7 in the evening. */
+/* Introduction: reminder time choice, 8 in the evening. */
 "onboarding.remind.evening" = "Abends";
 /* Introduction: reminder time choice, a time the person sets. */
 "onboarding.remind.custom" = "Zu einer anderen Zeit";

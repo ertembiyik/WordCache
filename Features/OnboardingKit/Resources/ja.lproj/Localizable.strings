@@ -41,12 +41,12 @@
 /* Introduction: under the title over the dates a word comes back. */
 "onboarding.schedule.subtitle" = "戻ってくるたびに思い出せれば、間隔はだんだん長くなり、やがて習得済みになります。";
 /* Introduction: title over the choice of reminder time. */
-"onboarding.remind.title" = "WordCacheの練習リマインダーはいつにしますか？";
+"onboarding.remind.title" = "練習のリマインダーはいつにしますか？";
 /* Introduction: under the title over the choice of reminder time. */
 "onboarding.remind.subtitle" = "1日1回、復習する単語があるときだけ届きます。";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "朝";
-/* Introduction: reminder time choice, 7 in the evening. */
+/* Introduction: reminder time choice, 8 in the evening. */
 "onboarding.remind.evening" = "夜";
 /* Introduction: reminder time choice, a time the person sets. */
 "onboarding.remind.custom" = "別の時間";

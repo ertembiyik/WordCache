@@ -42,7 +42,7 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
                 cardsPerSession: Int = 20,
                 newWordsPerDay: Int = 10,
                 remindersEnabled: Bool = false,
-                reminderMinute: Int = 19 * 60,
+                reminderMinute: Int = 20 * 60,
                 reminderWeekdays: Weekdays = .all,
                 hasSeenOnboarding: Bool = false,
                 iCloudSyncEnabled: Bool = true) {

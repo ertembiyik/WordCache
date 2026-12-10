@@ -41,12 +41,12 @@
 /* Introduction: under the title over the dates a word comes back. */
 "onboarding.schedule.subtitle" = "每次单词回来时都记住它，间隔就会越来越长，直到你掌握它。";
 /* Introduction: title over the choice of reminder time. */
-"onboarding.remind.title" = "WordCache 什么时候提醒你练习？";
+"onboarding.remind.title" = "我们什么时候提醒你练习？";
 /* Introduction: under the title over the choice of reminder time. */
 "onboarding.remind.subtitle" = "每天一次，只在有单词待复习时提醒。";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "早上";
-/* Introduction: reminder time choice, 7 in the evening. */
+/* Introduction: reminder time choice, 8 in the evening. */
 "onboarding.remind.evening" = "晚上";
 /* Introduction: reminder time choice, a time the person sets. */
 "onboarding.remind.custom" = "其他时间";
