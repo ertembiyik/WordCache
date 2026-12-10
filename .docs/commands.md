@@ -38,7 +38,7 @@ xcodebuild -workspace WordCache.xcworkspace -scheme WordCache \
 ```
 
 The Apple Watch app is the `WordCacheWatch` scheme; the `WordCache` scheme builds it too, since the iPhone app embeds
-it. It needs Xcode's watchOS simulator runtime (Xcode → Settings → Components) to run:
+it. It needs the watchOS simulator runtime to run (`xcodebuild -downloadPlatform watchOS -buildVersion <version>`):
 
 ```sh
 xcodebuild -workspace WordCache.xcworkspace -scheme WordCacheWatch \

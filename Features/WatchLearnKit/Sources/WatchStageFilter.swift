@@ -40,7 +40,7 @@ struct WatchStageFilter: View {
             }
         }
         .listRowBackground(Color.clear)
-        .listRowInsets(EdgeInsets())
+        .listRowInsets(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
     }
 
 }

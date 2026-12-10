@@ -42,23 +42,20 @@ struct WatchCardView: View {
             .handGestureShortcut(.primaryAction, isEnabled: !self.isRevealed)
             .accessibilityHint(self.isRevealed ? "" : WatchLearnKitStrings.Card.flip)
 
-            if self.isRevealed {
-                HStack(spacing: 8) {
-                    self.answer(
-                        .forgot,
-                        title: WatchLearnKitStrings.Card.stillLearning,
-                        symbol: "xmark",
-                        color: Stage.learning.color,
-                    )
-                    self.answer(
-                        .remembered,
-                        title: WatchLearnKitStrings.Card.know,
-                        symbol: "checkmark",
-                        color: Stage.mastered.color,
-                    )
-                    .handGestureShortcut(.primaryAction)
-                }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+            HStack(spacing: 8) {
+                self.answer(
+                    .forgot,
+                    title: WatchLearnKitStrings.Card.stillLearning,
+                    symbol: "xmark",
+                    color: Stage.learning.color,
+                )
+                self.answer(
+                    .remembered,
+                    title: WatchLearnKitStrings.Card.know,
+                    symbol: "checkmark",
+                    color: Stage.mastered.color,
+                )
+                .handGestureShortcut(.primaryAction, isEnabled: self.isRevealed)
             }
         }
         .padding(.horizontal, 4)
