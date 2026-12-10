@@ -1,0 +1,32 @@
+/* Toolbar button that opens Settings. */
+"learn.settings" = "Настройки";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "Следующее повторение %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Следующая игра";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "Всё повторено";
+/* Title shown when the language has no words. */
+"learn.empty.title" = "Пока нет слов";
+/* Description shown when the language has no words. */
+"learn.empty.description" = "Добавьте слово кнопкой внизу";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Отличная работа!";
+"learn.message.perfect2" = "Идеальный результат!";
+"learn.message.perfect3" = "Без единой ошибки!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Хорошо!";
+"learn.message.good2" = "Сильный раунд!";
+"learn.message.good3" = "Так держать!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "Неплохо!";
+"learn.message.okay2" = "Продолжайте тренироваться!";
+"learn.message.okay3" = "Вы на верном пути!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Повторите слова и возвращайтесь!";
+"learn.message.low2" = "Продолжайте, у вас получится!";
+"learn.message.low3" = "Каждый раунд делает вас лучше!";
+/* Long-press action on a flashcard that takes the word out of practice. */
+"learn.archive" = "В архив";
+/* Long-press action on a flashcard that deletes the word. */
+"learn.delete" = "Удалить";

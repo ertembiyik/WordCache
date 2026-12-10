@@ -1,0 +1,34 @@
+/* Row that opens the archived words. */
+"words.archived" = "Archived";
+/* Swipe action that deletes a word. */
+"words.delete" = "Delete";
+/* Swipe action that takes a word out of practice. */
+"words.archive" = "Archive";
+/* Swipe action that brings an archived word back into practice. */
+"words.restore" = "Restore";
+/* Toolbar button that opens Settings. */
+"words.settings" = "Settings";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "Reveals the translation";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "Hides the translation";
+/* Context menu action that reads a word aloud. */
+"words.pronounce" = "Pronounce";
+/* Title shown when no words are saved for the language. */
+"words.empty.title" = "No words yet";
+/* Description shown when no words are saved for the language. */
+"words.empty.description" = "Tap + to add your first word.";
+/* Button under the stage counts that shows words of every stage. */
+"words.all" = "All";
+/* Title shown when the New filter has no words. */
+"words.empty.new.title" = "No new words";
+/* Description shown when the New filter has no words. */
+"words.empty.new.description" = "Words you add wait here until you practice them.";
+/* Title shown when the Learning filter has no words. */
+"words.empty.learning.title" = "Nothing in progress";
+/* Description shown when the Learning filter has no words. */
+"words.empty.learning.description" = "A word moves here after its first practice.";
+/* Title shown when the Mastered filter has no words. */
+"words.empty.mastered.title" = "No mastered words yet";
+/* Description shown when the Mastered filter has no words. */
+"words.empty.mastered.description" = "A word is mastered once you've remembered it for about three weeks.";

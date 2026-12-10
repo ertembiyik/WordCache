@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Run the WordCache scheme's tests on a simulator (xcodebuild arguments after --, such as -only-testing:LearningKitTests)"
+set -euo pipefail
+
+cd "$MISE_PROJECT_ROOT"
+
+udid="${SIMULATOR:-$(mise run -q ios:simulator-id)}"
+[[ -d WordCache.xcworkspace ]] || { tuist install && tuist generate --no-open; }
+xcodebuild -workspace WordCache.xcworkspace -scheme WordCache -destination "id=$udid" \
+    -derivedDataPath "${TMPDIR:-/tmp}/wordcache-tests" -quiet test "$@"

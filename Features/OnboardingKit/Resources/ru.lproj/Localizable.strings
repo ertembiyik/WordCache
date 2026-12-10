@@ -1,0 +1,54 @@
+/* Button that leaves the introduction. */
+"onboarding.skip" = "Пропустить";
+/* Button that goes to the next step of the introduction. */
+"onboarding.continue" = "Продолжить";
+/* Button that ends the introduction. */
+"onboarding.start" = "Начать";
+/* Headline of the introduction. */
+"onboarding.welcome.title" = "Запоминайте слова, которые ищете";
+/* Introduction: first thing the app does. */
+"onboarding.welcome.save.title" = "Сохраните слово";
+/* Introduction: how a word is saved. */
+"onboarding.welcome.save.description" = "Введите или произнесите его. Перевод делается прямо на устройстве.";
+/* Introduction: second thing the app does. */
+"onboarding.welcome.practice.title" = "Повторяйте свайпами";
+/* Introduction: how practice works. */
+"onboarding.welcome.practice.description" = "Вправо, если знаете слово, влево, если ещё учите.";
+/* Introduction: third thing the app does. */
+"onboarding.welcome.comeBack.title" = "Слово вернётся вовремя";
+/* Introduction: how spaced repetition works. */
+"onboarding.welcome.comeBack.description" = "Каждое слово возвращается как раз перед тем, как вы его забудете.";
+/* Introduction: title over the wheel of languages the person may speak. */
+"onboarding.speak.title" = "На каком языке вы говорите?";
+/* Introduction: under the title over the wheel of languages the person may speak. */
+"onboarding.speak.subtitle" = "На него переводятся ваши слова. Позже это можно изменить в настройках.";
+/* Introduction: title over the wheel of languages to learn. */
+"onboarding.learn.title" = "Какой язык вы учите?";
+/* Introduction: under the title over the wheel of languages to learn. */
+"onboarding.learn.subtitle" = "Начните с одного. Языков можно добавить сколько угодно.";
+/* Introduction: title over the words to pick from. */
+"onboarding.pick.title" = "Выберите первое слово";
+/* Introduction: under the title over the words to pick from. */
+"onboarding.pick.subtitle" = "Подойдёт любое. Свои добавите позже.";
+/* Introduction: title over the first flashcard. */
+"onboarding.practice.title" = "Знаете его?";
+/* Introduction: what to do with the first flashcard. */
+"onboarding.practice.flipHint" = "Нажмите на карточку, чтобы увидеть перевод.";
+/* Introduction: what to do once the flashcard shows its translation. */
+"onboarding.practice.swipeHint" = "Смахните вправо, если знаете, и влево, если ещё учите.";
+/* Introduction: title over the dates a word comes back. */
+"onboarding.schedule.title" = "Слово вернётся как раз перед тем, как забудется";
+/* Introduction: under the title over the dates a word comes back. */
+"onboarding.schedule.subtitle" = "Вспоминайте слово каждый раз, когда оно возвращается, и перерывы будут расти, пока оно не станет выученным.";
+/* Introduction: title over the choice of reminder time. */
+"onboarding.remind.title" = "Когда напоминать вам о занятиях?";
+/* Introduction: under the title over the choice of reminder time. */
+"onboarding.remind.subtitle" = "Одно напоминание в день и только когда есть слова для повторения.";
+/* Introduction: reminder time choice, 9 in the morning. */
+"onboarding.remind.morning" = "Утром";
+/* Introduction: reminder time choice, 8 in the evening. */
+"onboarding.remind.evening" = "Вечером";
+/* Introduction: reminder time choice, a time the person sets. */
+"onboarding.remind.custom" = "В другое время";
+/* Introduction: reminder time choice, no daily reminder. */
+"onboarding.remind.never" = "Без напоминаний";

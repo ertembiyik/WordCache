@@ -1,0 +1,54 @@
+/* Button that leaves the introduction. */
+"onboarding.skip" = "略過";
+/* Button that goes to the next step of the introduction. */
+"onboarding.continue" = "繼續";
+/* Button that ends the introduction. */
+"onboarding.start" = "開始學習";
+/* Headline of the introduction. */
+"onboarding.welcome.title" = "記住你查過的單字";
+/* Introduction: first thing the app does. */
+"onboarding.welcome.save.title" = "儲存單字";
+/* Introduction: how a word is saved. */
+"onboarding.welcome.save.description" = "輸入或說出來。翻譯直接在裝置上完成。";
+/* Introduction: second thing the app does. */
+"onboarding.welcome.practice.title" = "滑動練習";
+/* Introduction: how practice works. */
+"onboarding.welcome.practice.description" = "認識就向右滑動，還在學就向左滑動。";
+/* Introduction: third thing the app does. */
+"onboarding.welcome.comeBack.title" = "準時回來";
+/* Introduction: how spaced repetition works. */
+"onboarding.welcome.comeBack.description" = "每個單字都會在你快要忘記前回來。";
+/* Introduction: title over the wheel of languages the person may speak. */
+"onboarding.speak.title" = "你說什麼語言？";
+/* Introduction: under the title over the wheel of languages the person may speak. */
+"onboarding.speak.subtitle" = "你的單字會翻譯成這種語言。之後可以在「設定」中更改。";
+/* Introduction: title over the wheel of languages to learn. */
+"onboarding.learn.title" = "你在學什麼語言？";
+/* Introduction: under the title over the wheel of languages to learn. */
+"onboarding.learn.subtitle" = "先從一種開始。你可以加入任意多種語言。";
+/* Introduction: title over the words to pick from. */
+"onboarding.pick.title" = "選擇你的第一個單字";
+/* Introduction: under the title over the words to pick from. */
+"onboarding.pick.subtitle" = "任選一個都可以。之後再加入你自己的單字。";
+/* Introduction: title over the first flashcard. */
+"onboarding.practice.title" = "你認識它嗎？";
+/* Introduction: what to do with the first flashcard. */
+"onboarding.practice.flipHint" = "點一下卡片查看翻譯。";
+/* Introduction: what to do once the flashcard shows its translation. */
+"onboarding.practice.swipeHint" = "認識就向右滑動，還在學就向左滑動。";
+/* Introduction: title over the dates a word comes back. */
+"onboarding.schedule.title" = "就在你快要忘記前回來";
+/* Introduction: under the title over the dates a word comes back. */
+"onboarding.schedule.subtitle" = "每次單字回來時都記住它，間隔就會越來越長，直到你掌握它。";
+/* Introduction: title over the choice of reminder time. */
+"onboarding.remind.title" = "我們什麼時候提醒你練習？";
+/* Introduction: under the title over the choice of reminder time. */
+"onboarding.remind.subtitle" = "每天一次，只在有單字待複習時提醒。";
+/* Introduction: reminder time choice, 9 in the morning. */
+"onboarding.remind.morning" = "早上";
+/* Introduction: reminder time choice, 8 in the evening. */
+"onboarding.remind.evening" = "晚上";
+/* Introduction: reminder time choice, a time the person sets. */
+"onboarding.remind.custom" = "其他時間";
+/* Introduction: reminder time choice, no daily reminder. */
+"onboarding.remind.never" = "不提醒";

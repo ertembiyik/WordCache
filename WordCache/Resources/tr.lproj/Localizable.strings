@@ -1,0 +1,10 @@
+/* Tab with every saved word. */
+"tab.words" = "Kelimeler";
+/* Tab with today's practice. */
+"tab.learn" = "Öğren";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "Yeni";
+/* Shortcuts and Siri: name of the action that opens the Add Word sheet already listening. */
+"intent.addWord.title" = "Kelime Ekle";
+/* Shortcuts: what the Add a Word action does. */
+"intent.addWord.description" = "WordCache’i dinleme modunda açar; hatırlamak istediğiniz kelimeyi söyleyebilirsiniz.";

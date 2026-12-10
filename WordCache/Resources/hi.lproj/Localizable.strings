@@ -1,0 +1,10 @@
+/* Tab with every saved word. */
+"tab.words" = "शब्द";
+/* Tab with today's practice. */
+"tab.learn" = "सीखें";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "नया";
+/* Shortcuts and Siri: name of the action that opens the Add Word sheet already listening. */
+"intent.addWord.title" = "शब्द जोड़ें";
+/* Shortcuts: what the Add a Word action does. */
+"intent.addWord.description" = "WordCache को सुनने की स्थिति में खोलता है, ताकि आप वह शब्द बोल सकें जिसे याद रखना चाहते हैं।";

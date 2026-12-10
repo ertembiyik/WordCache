@@ -1,0 +1,6 @@
+/* Asked the first time someone holds the microphone button. */
+"NSMicrophoneUsageDescription" = "WordCache слушает, пока вы удерживаете кнопку микрофона, чтобы слово можно было произнести, а не набирать.";
+/* Asked the first time someone holds the microphone button. */
+"NSSpeechRecognitionUsageDescription" = "WordCache превращает произнесённое слово в текст прямо на устройстве.";
+/* Asked the first time someone saves a statistics card to Photos. */
+"NSPhotoLibraryAddUsageDescription" = "WordCache сохраняет выбранную карточку статистики в вашу медиатеку.";

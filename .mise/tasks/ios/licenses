@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#MISE description="Regenerate the Settings app's Acknowledgements (every Swift package's licence) into WordCache/Resources/Settings.bundle"
+set -euo pipefail
+
+cd "$MISE_PROJECT_ROOT"
+
+command -v swift-package-list > /dev/null || { echo "swift-package-list is missing: mise install" >&2; exit 1; }
+[[ -f Tuist/.build/workspace-state.json ]] || { echo "Resolve the packages first: tuist install" >&2; exit 1; }
+
+# swift-package-list can't open Tuist's symlinked checkouts, so it reads a mirror of each package's licence file.
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+cp Tuist/.build/workspace-state.json "$work/"
+for checkout in Tuist/.build/checkouts/*; do
+    mkdir -p "$work/checkouts/${checkout##*/}"
+    find -L "$checkout" -maxdepth 1 -type f \( -iname 'licen[cs]e*' -o -iname 'copying*' \) \
+        -exec cp {} "$work/checkouts/${checkout##*/}/" \;
+done
+
+custom=()
+if [[ -f WordCache/Acknowledgements.json ]]; then
+    custom=(--custom-packages-file-path WordCache/Acknowledgements.json)
+fi
+
+swift-package-list Tuist/Package.swift \
+    --custom-source-packages-path "$work" \
+    ${custom[@]+"${custom[@]}"} \
+    --output-type settings-bundle \
+    --requires-license \
+    --output-path WordCache/Resources
+
+# The tool writes its strings in every language it knows; the bundle keeps the app's own (appLanguages).
+# It names folders in lower case (zh-hans.lproj), so each kept one is renamed to the appLanguages spelling.
+languages="$(sed -n 's/.*appLanguages = \[\(.*\)\].*/\1/p' Tuist/ProjectDescriptionHelpers/Resources.swift | tr -d '" ' | tr ',' ' ')"
+for strings in WordCache/Resources/Settings.bundle/*.lproj; do
+    folder="${strings##*/}"
+    kept=""
+    for language in $languages; do
+        if [[ "$(tr '[:upper:]' '[:lower:]' <<< "$language")" == "$(tr '[:upper:]' '[:lower:]' <<< "${folder%.lproj}")" ]]; then
+            kept="$language"
+        fi
+    done
+    if [[ -z "$kept" ]]; then
+        rm -rf "$strings"
+    elif [[ "$folder" != "$kept.lproj" ]]; then
+        mv "$strings" "$strings.tmp" && mv "$strings.tmp" "${strings%/*}/$kept.lproj"
+    fi
+done

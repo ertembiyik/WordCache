@@ -1,0 +1,54 @@
+/* Button that leaves the introduction. */
+"onboarding.skip" = "Pular";
+/* Button that goes to the next step of the introduction. */
+"onboarding.continue" = "Continuar";
+/* Button that ends the introduction. */
+"onboarding.start" = "Começar a aprender";
+/* Headline of the introduction. */
+"onboarding.welcome.title" = "Lembre-se das palavras que você pesquisa";
+/* Introduction: first thing the app does. */
+"onboarding.welcome.save.title" = "Salve uma palavra";
+/* Introduction: how a word is saved. */
+"onboarding.welcome.save.description" = "Digite ou diga. A tradução acontece no próprio dispositivo.";
+/* Introduction: second thing the app does. */
+"onboarding.welcome.practice.title" = "Pratique deslizando";
+/* Introduction: how practice works. */
+"onboarding.welcome.practice.description" = "Deslize para a direita se você conhece a palavra, para a esquerda se ainda está aprendendo.";
+/* Introduction: third thing the app does. */
+"onboarding.welcome.comeBack.title" = "Ela volta na hora certa";
+/* Introduction: how spaced repetition works. */
+"onboarding.welcome.comeBack.description" = "Cada palavra volta pouco antes de você esquecê-la.";
+/* Introduction: title over the wheel of languages the person may speak. */
+"onboarding.speak.title" = "Que idioma você fala?";
+/* Introduction: under the title over the wheel of languages the person may speak. */
+"onboarding.speak.subtitle" = "Suas palavras são traduzidas para ele. Você pode mudar isso depois em Ajustes.";
+/* Introduction: title over the wheel of languages to learn. */
+"onboarding.learn.title" = "Que idioma você está aprendendo?";
+/* Introduction: under the title over the wheel of languages to learn. */
+"onboarding.learn.subtitle" = "Comece com um. Você pode adicionar quantos idiomas quiser.";
+/* Introduction: title over the words to pick from. */
+"onboarding.pick.title" = "Escolha sua primeira palavra";
+/* Introduction: under the title over the words to pick from. */
+"onboarding.pick.subtitle" = "Qualquer uma serve. Depois você adiciona as suas.";
+/* Introduction: title over the first flashcard. */
+"onboarding.practice.title" = "Você conhece?";
+/* Introduction: what to do with the first flashcard. */
+"onboarding.practice.flipHint" = "Toque no cartão para ver a tradução.";
+/* Introduction: what to do once the flashcard shows its translation. */
+"onboarding.practice.swipeHint" = "Deslize para a direita se você conhece, para a esquerda se ainda está aprendendo.";
+/* Introduction: title over the dates a word comes back. */
+"onboarding.schedule.title" = "Ela volta pouco antes de você esquecer";
+/* Introduction: under the title over the dates a word comes back. */
+"onboarding.schedule.subtitle" = "Lembre-se da palavra sempre que ela voltar e os intervalos ficam maiores, até ela ser dominada.";
+/* Introduction: title over the choice of reminder time. */
+"onboarding.remind.title" = "Quando devemos lembrar você de praticar?";
+/* Introduction: under the title over the choice of reminder time. */
+"onboarding.remind.subtitle" = "Um lembrete por dia, e só quando houver palavras esperando.";
+/* Introduction: reminder time choice, 9 in the morning. */
+"onboarding.remind.morning" = "De manhã";
+/* Introduction: reminder time choice, 8 in the evening. */
+"onboarding.remind.evening" = "À noite";
+/* Introduction: reminder time choice, a time the person sets. */
+"onboarding.remind.custom" = "Em outro horário";
+/* Introduction: reminder time choice, no daily reminder. */
+"onboarding.remind.never" = "Sem lembretes";

@@ -1,0 +1,4 @@
+/* Phrase said to Siri; keep ${applicationName}, which becomes the app's name. */
+"Add a word in ${applicationName}" = "${applicationName} में शब्द जोड़ो";
+/* Phrase said to Siri; keep ${applicationName}, which becomes the app's name. */
+"Save a word to ${applicationName}" = "${applicationName} में शब्द सेव करो";

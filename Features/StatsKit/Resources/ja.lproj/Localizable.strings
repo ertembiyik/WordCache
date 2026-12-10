@@ -1,0 +1,56 @@
+/* Title of the statistics sheet. */
+"statistics.title" = "統計";
+/* VoiceOver label of the control that picks the period. */
+"statistics.period.label" = "期間";
+/* Period: the last seven days. */
+"statistics.period.week" = "週";
+/* Period: the last thirty days. */
+"statistics.period.month" = "月";
+/* Period: the last twelve months. */
+"statistics.period.year" = "年";
+/* Caption over the chart for the Week period. */
+"statistics.range.week" = "過去7日間";
+/* Caption over the chart for the Month period. */
+"statistics.range.month" = "過去30日間";
+/* Caption over the chart for the Year period. */
+"statistics.range.year" = "過去12か月";
+/* Under a number: words added in the period. */
+"statistics.metric.added" = "追加";
+/* Under a number: answers given in practice in the period. */
+"statistics.metric.reviewed" = "復習";
+/* Under a number: words that became mastered in the period. */
+"statistics.metric.mastered" = "習得済み";
+/* VoiceOver name of the chart's time axis. */
+"statistics.chart.date" = "日付";
+/* Header over the all-time numbers. */
+"statistics.allTime.header" = "全期間";
+/* All-time row: words saved. */
+"statistics.allTime.words" = "単語";
+/* All-time row: words mastered. */
+"statistics.allTime.mastered" = "習得済み";
+/* All-time row: answers given in practice. */
+"statistics.allTime.reviews" = "復習";
+/* All-time row: the share of answers where the word was remembered. */
+"statistics.allTime.remembered" = "覚えていた";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "共有";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "ストーリーズ";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "メッセージ";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "コピー";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "保存";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "その他";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "コピーしました";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "保存しました";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "カードを保存するには、「設定」でWordCacheに写真の追加を許可してください。";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "新しい単語";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "単語を3つ追加するか、もう少し練習すると、共有できるものができます。";

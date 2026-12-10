@@ -1,31 +1,21 @@
-// Use Tuist
-ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS=NO
+// Shared by every configuration of the app target. Module targets get their Swift settings from
+// Tuist/ProjectDescriptionHelpers/Settings.swift.
+ASSETCATALOG_COMPILER_APPICON_NAME = $(APP_ICON_ASSET_NAME)
+// SettingsKit's `AppIcon` lists the same names.
+ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIcon-Drawer AppIcon-Speech
+DEVELOPMENT_TEAM = MD55Y22MQS
+CODE_SIGN_STYLE = Automatic
+// Each bundle id syncs to its own iCloud container, so a contributor's own bundle id gets its own.
+ICLOUD_CONTAINER = iCloud.$(BUNDLE_ID)
+APS_ENVIRONMENT = production
+APS_ENVIRONMENT[config=Debug] = development
+// Overridden by `mise run ios:release` with the tag's version and the upload time.
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
 
-ASSETCATALOG_COMPILER_APPICON_NAME=$(APP_ICON_ASSET_NAME)
-
-DEBUG_INFORMATION_FORMAT=dwarf-with-dsym
-DEBUG_INFORMATION_FORMAT[config=Debug]=dwarf
-
-DEFINES_MODULE=YES
-
-LOCALIZATION_PREFERS_STRING_CATALOGS=YES
-MTL_FAST_MATH=YES
-
-STRIP_INSTALLED_PRODUCT=YES
-DEAD_CODE_STRIPPING=NO
-SWIFT_TREAT_WARNINGS_AS_ERRORS=YES
-OTHER_SWIFT_FLAGS[config=Debug]=-DDEBUG
-
-COPY_PHASE_STRIP[config=Debug]=NO
-ENABLE_NS_ASSERTIONS[config=Release]=NO
-ENABLE_TESTABILITY[config=Debug]=YES
-GCC_OPTIMIZATION_LEVEL[config=Debug]=0
-
-ONLY_ACTIVE_ARCH[config=Debug]=YES
-SWIFT_COMPILATION_MODE[config=Release]=wholemodule
-SWIFT_OPTIMIZATION_LEVEL[config=Debug]=-Onone
-VALIDATE_PRODUCT[config=Release]=YES
-
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+DEBUG_INFORMATION_FORMAT[config=Debug] = dwarf
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES
+SWIFT_COMPILATION_MODE[config=Release] = wholemodule
 SWIFT_ENABLE_EXPLICIT_MODULES = YES
-_EXPERIMENTAL_SWIFT_EXPLICIT_MODULES = YES
 COMPILATION_CACHE_ENABLE_CACHING[config=Debug] = YES

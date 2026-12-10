@@ -1,0 +1,46 @@
+/* Title of the Settings screen. */
+"settings.title" = "设置";
+/* Settings row: the language new words are translated into. */
+"settings.translateInto" = "翻译成";
+/* Settings row: how many never-studied words a day's practice introduces. */
+"settings.newWordsPerDay" = "每日新词数";
+/* Settings row: the most cards one practice session shows. */
+"settings.cardsPerSession" = "每轮卡片数";
+/* Settings row that opens the review reminder settings. */
+"settings.reminders" = "提醒";
+/* Value of the Reminders row when reminders are off. */
+"settings.off" = "关闭";
+/* Settings row that opens the statistics. */
+"settings.statistics" = "统计";
+/* Settings toggle: sync words and reviews through the person's own iCloud. */
+"settings.iCloudSync" = "iCloud 同步";
+/* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
+"settings.iCloudSyncFooter" = "你的单词和复习记录通过你自己的私人 iCloud 同步。关闭后会停止此设备上的同步，不会删除任何内容。";
+/* Settings row that shows the introduction again. */
+"settings.replayIntroduction" = "重新观看介绍";
+/* Settings row that asks the person to rate the app on the App Store. */
+"settings.rate" = "为 WordCache 评分";
+/* Link under Settings that opens the app's source code on GitHub. */
+"settings.sourceCode" = "源代码";
+/* Link under Settings that opens the privacy policy. */
+"settings.privacyPolicy" = "隐私政策";
+/* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
+"settings.version" = "版本 %1$@ (%2$@)";
+/* Reminder settings switch. */
+"reminders.dailyReminder" = "每日提醒";
+/* Reminder settings: the time of day the reminder comes. */
+"reminders.time" = "时间";
+/* Footer under the reminder settings. */
+"reminders.footer" = "WordCache 只会在有单词需要复习的日子提醒你。";
+/* Button that opens the system Settings for WordCache's notifications. */
+"reminders.openSettings" = "打开设置";
+/* Footer shown when notifications are turned off for WordCache in the system Settings. */
+"reminders.deniedFooter" = "WordCache 的通知已关闭。请在“设置”中打开通知以接收提醒。";
+/* Settings row and page title: choose the app's Home Screen icon. */
+"settings.appIcon" = "App 图标";
+/* App icon choice: a black case holding three cards (the default). */
+"appIcon.sleeve" = "卡套";
+/* App icon choice: the front of a card-catalogue drawer. */
+"appIcon.drawer" = "抽屉";
+/* App icon choice: a card shaped like a speech bubble. */
+"appIcon.speech" = "对话卡片";

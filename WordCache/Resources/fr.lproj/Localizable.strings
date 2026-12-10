@@ -1,0 +1,10 @@
+/* Tab with every saved word. */
+"tab.words" = "Mots";
+/* Tab with today's practice. */
+"tab.learn" = "Apprendre";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "Nouveau";
+/* Shortcuts and Siri: name of the action that opens the Add Word sheet already listening. */
+"intent.addWord.title" = "Ajouter un mot";
+/* Shortcuts: what the Add a Word action does. */
+"intent.addWord.description" = "Ouvre WordCache en mode écoute pour que vous puissiez dire le mot à retenir.";

@@ -1,0 +1,56 @@
+/* Title of the statistics sheet. */
+"statistics.title" = "統計";
+/* VoiceOver label of the control that picks the period. */
+"statistics.period.label" = "時段";
+/* Period: the last seven days. */
+"statistics.period.week" = "週";
+/* Period: the last thirty days. */
+"statistics.period.month" = "月";
+/* Period: the last twelve months. */
+"statistics.period.year" = "年";
+/* Caption over the chart for the Week period. */
+"statistics.range.week" = "最近 7 天";
+/* Caption over the chart for the Month period. */
+"statistics.range.month" = "最近 30 天";
+/* Caption over the chart for the Year period. */
+"statistics.range.year" = "最近 12 個月";
+/* Under a number: words added in the period. */
+"statistics.metric.added" = "已加入";
+/* Under a number: answers given in practice in the period. */
+"statistics.metric.reviewed" = "複習次數";
+/* Under a number: words that became mastered in the period. */
+"statistics.metric.mastered" = "已掌握";
+/* VoiceOver name of the chart's time axis. */
+"statistics.chart.date" = "日期";
+/* Header over the all-time numbers. */
+"statistics.allTime.header" = "全部時間";
+/* All-time row: words saved. */
+"statistics.allTime.words" = "單字";
+/* All-time row: words mastered. */
+"statistics.allTime.mastered" = "已掌握";
+/* All-time row: answers given in practice. */
+"statistics.allTime.reviews" = "複習次數";
+/* All-time row: the share of answers where the word was remembered. */
+"statistics.allTime.remembered" = "記得";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "分享";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "限時動態";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "訊息";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "拷貝";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "儲存";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "更多";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "已拷貝";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "已儲存";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "若要儲存卡片，請在「設定」中允許 WordCache 加入照片。";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "新單字";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "加入三個單字或再多練習一會兒，就有內容可以分享了。";

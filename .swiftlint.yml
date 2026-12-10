@@ -1,2 +1,84 @@
-nesting:
-  type_level: 3
+# Custom-rule-only SwiftLint: each rule is one class of mistake worth catching mechanically.
+# Built-in rules stay off so the signal stays high; SwiftFormat owns style.
+# Run: mise run ios:lint [-- <files>]. Errors fail the commit and CI; warnings report.
+# Rules match identifiers and keywords only (match_kinds), so comments and strings never fire.
+# The lint task proves each rule still fires on its own inline fixtures and fails if one goes quiet.
+
+only_rules:
+  # With only_rules, custom rules run only when this literal entry is listed.
+  - custom_rules
+
+# A commit that stages only excluded files passes explicit paths that --force-exclude removes;
+# without this SwiftLint exits 1 with "No lintable files found".
+allow_zero_lintable_files: true
+
+excluded:
+  - .build
+  - Tuist/.build
+  - "**/Derived"
+  - "**/DerivedData"
+  # Agent worktrees are whole checkouts nested in the repo.
+  - .claude/worktrees
+
+custom_rules:
+  print_in_sources:
+    name: "print or NSLog in shipped code"
+    included: ".*/Sources/.*\\.swift"
+    regex: "\\b(print|debugPrint|NSLog)\\("
+    match_kinds:
+      - identifier
+    message: "print and NSLog reach the device console in release builds, unstructured and unredacted. Log through an os.Logger category with explicit privacy, or delete the line. A deliberate print carries `// swiftlint:disable:next print_in_sources - <reason>`."
+    severity: error
+
+  # Matches `Task.sleep(` and `Task.yield(`, including a specialized `Task<Success, Failure>`, and a clock's `sleep(for:)` or `sleep(until:)`.
+  task_sleep_in_tests:
+    name: "Sleep or yield in a test"
+    included: ".*/Tests/.*\\.swift"
+    regex: "Task(<[^>]*>)?\\s*\\.\\s*(sleep|yield)\\s*\\(|\\.sleep\\s*\\(\\s*(for|until)\\s*:"
+    match_kinds:
+      - identifier
+      - keyword
+      - typeidentifier
+    message: "A sleep or yield in a test is a timing guess. Await the operation that does the work, let a fake report events through an AsyncStream, inject a test clock, and let the suite's .timeLimit catch a hang."
+    severity: error
+
+  no_combine:
+    name: "Combine"
+    included: ".*/Sources/.*\\.swift"
+    regex: "\\bimport\\s+Combine\\b|\\b(AnyPublisher|PassthroughSubject|CurrentValueSubject|AnyCancellable)\\b"
+    match_kinds:
+      - identifier
+      - keyword
+      - typeidentifier
+    message: "This codebase uses Observation (@Observable, Observations) and Swift concurrency for data flow, never Combine."
+    severity: error
+
+  no_published:
+    name: "@Published"
+    included: ".*/Sources/.*\\.swift"
+    regex: "@Published\\b"
+    match_kinds:
+      - typeidentifier
+    message: "@Published is Combine-backed. Use an @Observable model."
+    severity: error
+
+  no_observable_object:
+    name: "ObservableObject"
+    included: ".*/Sources/.*\\.swift"
+    regex: "\\b(ObservableObject|StateObject|ObservedObject|EnvironmentObject)\\b"
+    match_kinds:
+      - identifier
+      - typeidentifier
+    message: "ObservableObject and its property wrappers are Combine-backed. Use an @Observable model held in @State, or passed in."
+    severity: error
+
+  generated_resource_accessors:
+    name: "Resource looked up by name"
+    included: ".*/Sources/.*\\.swift"
+    regex: "\\bUIImage\\(\\s*named:|\\bUIFont\\(\\s*name:|\\.(url|path)\\(\\s*forResource:"
+    match_kinds:
+      - identifier
+      - typeidentifier
+      - argument
+    message: "Use Tuist's generated accessors (<Module>Asset, <Module>Strings, <Module>Files), so a renamed or missing resource fails the build."
+    severity: error

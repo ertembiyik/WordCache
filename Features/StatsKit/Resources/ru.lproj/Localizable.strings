@@ -1,0 +1,56 @@
+/* Title of the statistics sheet. */
+"statistics.title" = "Статистика";
+/* VoiceOver label of the control that picks the period. */
+"statistics.period.label" = "Период";
+/* Period: the last seven days. */
+"statistics.period.week" = "Неделя";
+/* Period: the last thirty days. */
+"statistics.period.month" = "Месяц";
+/* Period: the last twelve months. */
+"statistics.period.year" = "Год";
+/* Caption over the chart for the Week period. */
+"statistics.range.week" = "Последние 7 дней";
+/* Caption over the chart for the Month period. */
+"statistics.range.month" = "Последние 30 дней";
+/* Caption over the chart for the Year period. */
+"statistics.range.year" = "Последние 12 месяцев";
+/* Under a number: words added in the period. */
+"statistics.metric.added" = "Добавлено";
+/* Under a number: answers given in practice in the period. */
+"statistics.metric.reviewed" = "Повторения";
+/* Under a number: words that became mastered in the period. */
+"statistics.metric.mastered" = "Выучено";
+/* VoiceOver name of the chart's time axis. */
+"statistics.chart.date" = "Дата";
+/* Header over the all-time numbers. */
+"statistics.allTime.header" = "За всё время";
+/* All-time row: words saved. */
+"statistics.allTime.words" = "Слова";
+/* All-time row: words mastered. */
+"statistics.allTime.mastered" = "Выучено";
+/* All-time row: answers given in practice. */
+"statistics.allTime.reviews" = "Повторения";
+/* All-time row: the share of answers where the word was remembered. */
+"statistics.allTime.remembered" = "Вспомнено";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "Поделиться";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "История";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "Сообщение";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "Скопировать";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "Сохранить";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "Ещё";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "Скопировано";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "Сохранено";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "Чтобы сохранить карточку, разрешите WordCache добавлять фото в Настройках.";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "Новые слова";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "Добавьте три слова или позанимайтесь ещё немного — и будет чем поделиться.";

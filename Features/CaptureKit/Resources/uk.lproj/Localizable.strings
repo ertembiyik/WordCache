@@ -1,0 +1,14 @@
+/* Button that saves the word and its translation. */
+"capture.add" = "Додати слово";
+/* Placeholder of the field for the word being learned. */
+"capture.wordPlaceholder" = "Іноземне слово";
+/* Placeholder of the field for the word's translation. */
+"capture.translationPlaceholder" = "Переклад";
+/* VoiceOver label of the button that swaps which side is typed: the word or its translation. */
+"capture.swap" = "Поміняти мови";
+/* VoiceOver label of the microphone button while idle. */
+"capture.startListening" = "Вимовити слово";
+/* VoiceOver label of the microphone button while listening. */
+"capture.stopListening" = "Зупинити";
+/* VoiceOver label of the voice bar shown while the microphone listens. */
+"capture.listening" = "Слухаю";

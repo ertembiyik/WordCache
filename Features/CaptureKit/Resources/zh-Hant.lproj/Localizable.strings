@@ -1,0 +1,14 @@
+/* Button that saves the word and its translation. */
+"capture.add" = "加入單字";
+/* Placeholder of the field for the word being learned. */
+"capture.wordPlaceholder" = "外語單字";
+/* Placeholder of the field for the word's translation. */
+"capture.translationPlaceholder" = "翻譯";
+/* VoiceOver label of the button that swaps which side is typed: the word or its translation. */
+"capture.swap" = "交換語言";
+/* VoiceOver label of the microphone button while idle. */
+"capture.startListening" = "說出單字";
+/* VoiceOver label of the microphone button while listening. */
+"capture.stopListening" = "停止聆聽";
+/* VoiceOver label of the voice bar shown while the microphone listens. */
+"capture.listening" = "正在聆聽";

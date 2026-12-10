@@ -1,0 +1,34 @@
+/* Row that opens the archived words. */
+"words.archived" = "Arquivadas";
+/* Swipe action that deletes a word. */
+"words.delete" = "Apagar";
+/* Swipe action that takes a word out of practice. */
+"words.archive" = "Arquivar";
+/* Swipe action that brings an archived word back into practice. */
+"words.restore" = "Restaurar";
+/* Toolbar button that opens Settings. */
+"words.settings" = "Ajustes";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "Mostra a tradução";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "Oculta a tradução";
+/* Context menu action that reads a word aloud. */
+"words.pronounce" = "Pronunciar";
+/* Title shown when no words are saved for the language. */
+"words.empty.title" = "Nenhuma palavra ainda";
+/* Description shown when no words are saved for the language. */
+"words.empty.description" = "Toque em + para adicionar sua primeira palavra.";
+/* Button under the stage counts that shows words of every stage. */
+"words.all" = "Todas";
+/* Title shown when the New filter has no words. */
+"words.empty.new.title" = "Nenhuma palavra nova";
+/* Description shown when the New filter has no words. */
+"words.empty.new.description" = "As palavras que você adiciona esperam aqui até você praticá-las.";
+/* Title shown when the Learning filter has no words. */
+"words.empty.learning.title" = "Nada em andamento";
+/* Description shown when the Learning filter has no words. */
+"words.empty.learning.description" = "Uma palavra vem para cá depois da primeira prática.";
+/* Title shown when the Mastered filter has no words. */
+"words.empty.mastered.title" = "Nenhuma palavra dominada ainda";
+/* Description shown when the Mastered filter has no words. */
+"words.empty.mastered.description" = "Uma palavra é dominada quando você a lembra por cerca de três semanas.";

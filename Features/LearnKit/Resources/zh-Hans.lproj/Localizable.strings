@@ -1,0 +1,32 @@
+/* Toolbar button that opens Settings. */
+"learn.settings" = "设置";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "下次复习：%1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "再玩一局";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "全部完成";
+/* Title shown when the language has no words. */
+"learn.empty.title" = "还没有单词";
+/* Description shown when the language has no words. */
+"learn.empty.description" = "轻点下方按钮添加单词";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "干得好！";
+"learn.message.perfect2" = "满分！";
+"learn.message.perfect3" = "零失误！";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "不错！";
+"learn.message.good2" = "这局很棒！";
+"learn.message.good3" = "继续保持！";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "很努力！";
+"learn.message.okay2" = "继续练习！";
+"learn.message.okay3" = "快成功了！";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "复习一下单词，再来挑战！";
+"learn.message.low2" = "加油，你能行！";
+"learn.message.low3" = "每一局都让你更进一步！";
+/* Long-press action on a flashcard that takes the word out of practice. */
+"learn.archive" = "归档";
+/* Long-press action on a flashcard that deletes the word. */
+"learn.delete" = "删除";

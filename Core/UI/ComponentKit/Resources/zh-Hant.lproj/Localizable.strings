@@ -1,0 +1,20 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "發生問題";
+/* Button that closes an alert. */
+"common.ok" = "好";
+/* VoiceOver label of the toolbar button that picks the language being learned. */
+"languageMenu.accessibilityLabel" = "語言";
+/* VoiceOver hint of a flashcard. */
+"flashcard.hint" = "認識就向右滑動，還在學就向左滑動。";
+/* VoiceOver action that turns the card over. */
+"flashcard.flip" = "顯示翻譯";
+/* Label on a card swiped right: the person knows the word. */
+"flashcard.know" = "認識";
+/* Label on a card swiped left: the person is still learning the word. */
+"flashcard.stillLearning" = "還在學";
+/* Stage of a word never studied. */
+"stage.new" = "新單字";
+/* Stage of a word being learned. */
+"stage.learning" = "學習中";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "已掌握";

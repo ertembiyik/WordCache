@@ -1,0 +1,19 @@
+# LearningKit
+
+**Purpose:** learning logic and the one writer of words, reviews and settings.
+**Tier:** Services (nonisolated)
+**Project deps:** WordModelKit, SQLiteData, FactoryKit, FSRS (open-spaced-repetition/swift-fsrs, MIT)
+**Public Factory keys:** `Container.vocabulary`, `Container.cloudSync`
+**Entry points:**
+- `Vocabulary` — add, delete, archive/restore (restore starts over as New), `grade(_:_:)` (word + review in one transaction), `sessionPlan()`, `stats()` (word count, next review), `updateSettings(_:)`.
+- `CloudSync` — `setEnabled(_:)` saves `AppSettings.iCloudSyncEnabled` and stops or starts the sync engine; off keeps what is on the device and in iCloud, on again uploads and downloads what changed meanwhile. `isAvailable` is false without the iCloud entitlement.
+- `Scheduler` — FSRS-6, default weights, 90% retention, learning steps 1m/10m, relearning 10m, fuzz on. `.remembered` is FSRS Good, `.forgot` is Again. It sets `Word.masteredAt` when a word becomes mastered and clears it when it lapses; `pathToMastered(for:from:)` is when a word comes back if it is remembered every time.
+- `Streak.days(reviewedAt:)` — days in a row with a review, counted back from today, or from yesterday while today is still open.
+- `SessionPlan` — due words (most overdue first), then unstudied words while today's `newWordsPerDay` lasts, capped at `cardsPerSession`.
+- `Statistics` — counts dates per day (week, month) or per month (year) for Added · Reviewed · Mastered; pure, the screen's request hands it the dates.
+- `SupportedLanguages.load()` — Apple Translation's languages, sorted by name.
+
+## Rules
+
+- Pure planning (`Scheduler`, `SessionPlan`, `Statistics`) stays free of the database so tests cover it directly.
+- Two answers only (swipe right/left); FSRS Hard and Easy are deliberately unused.

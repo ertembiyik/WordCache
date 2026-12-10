@@ -1,0 +1,20 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "Bir sorun oluştu";
+/* Button that closes an alert. */
+"common.ok" = "Tamam";
+/* VoiceOver label of the toolbar button that picks the language being learned. */
+"languageMenu.accessibilityLabel" = "Dil";
+/* VoiceOver hint of a flashcard. */
+"flashcard.hint" = "Biliyorsanız sağa, hâlâ öğreniyorsanız sola kaydırın.";
+/* VoiceOver action that turns the card over. */
+"flashcard.flip" = "Çeviriyi göster";
+/* Label on a card swiped right: the person knows the word. */
+"flashcard.know" = "Biliyorum";
+/* Label on a card swiped left: the person is still learning the word. */
+"flashcard.stillLearning" = "Hâlâ öğreniyorum";
+/* Stage of a word never studied. */
+"stage.new" = "Yeni";
+/* Stage of a word being learned. */
+"stage.learning" = "Öğreniliyor";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Öğrenildi";

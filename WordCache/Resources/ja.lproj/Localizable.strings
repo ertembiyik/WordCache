@@ -1,0 +1,10 @@
+/* Tab with every saved word. */
+"tab.words" = "単語";
+/* Tab with today's practice. */
+"tab.learn" = "学習";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "新規";
+/* Shortcuts and Siri: name of the action that opens the Add Word sheet already listening. */
+"intent.addWord.title" = "単語を追加";
+/* Shortcuts: what the Add a Word action does. */
+"intent.addWord.description" = "WordCacheを聞き取り状態で開き、覚えたい単語を話せるようにします。";

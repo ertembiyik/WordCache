@@ -1,0 +1,16 @@
+import ProjectDescription
+import ProjectDescriptionHelpers
+
+let project = moduleProject(
+    name: "WordsKit",
+    dependencies: [
+        .project(target: "WordModelKit", path: "../../Core/Models/WordModelKit"),
+        .project(target: "LearningKit", path: "../../Core/Services/LearningKit"),
+        .project(target: "SpeechKit", path: "../../Core/Services/SpeechKit"),
+        .project(target: "ComponentKit", path: "../../Core/UI/ComponentKit"),
+        .external(name: "SQLiteData"),
+        .external(name: "FactoryKit"),
+    ],
+    mainActorByDefault: true,
+    buildableFolders: ["Sources", "Resources"],
+)

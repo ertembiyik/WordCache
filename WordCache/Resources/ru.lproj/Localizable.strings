@@ -1,11 +1,10 @@
-// MARK: - Common
-
-"common_empty" = "Тут пусто";
-"common_error" = "Ошибка";
-"common_issue_happened" = "Произошла ошибка";
-"common_loaded" = "Загружено";
-"common_loading" = "Загрузка";
-"common_ok" = "OK";
-"common_open" = "Открыть";
-"common_refresh" = "Обновить";
-"common_cancel" = "Отмена";
+/* Tab with every saved word. */
+"tab.words" = "Слова";
+/* Tab with today's practice. */
+"tab.learn" = "Учить";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "Новое";
+/* Shortcuts and Siri: name of the action that opens the Add Word sheet already listening. */
+"intent.addWord.title" = "Добавить слово";
+/* Shortcuts: what the Add a Word action does. */
+"intent.addWord.description" = "Открывает WordCache в режиме прослушивания, чтобы вы могли произнести слово, которое хотите запомнить.";

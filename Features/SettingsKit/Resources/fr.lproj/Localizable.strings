@@ -1,0 +1,46 @@
+/* Title of the Settings screen. */
+"settings.title" = "Réglages";
+/* Settings row: the language new words are translated into. */
+"settings.translateInto" = "Traduire en";
+/* Settings row: how many never-studied words a day's practice introduces. */
+"settings.newWordsPerDay" = "Nouveaux mots par jour";
+/* Settings row: the most cards one practice session shows. */
+"settings.cardsPerSession" = "Cartes par session";
+/* Settings row that opens the review reminder settings. */
+"settings.reminders" = "Rappels";
+/* Value of the Reminders row when reminders are off. */
+"settings.off" = "Non";
+/* Settings row that opens the statistics. */
+"settings.statistics" = "Statistiques";
+/* Settings toggle: sync words and reviews through the person's own iCloud. */
+"settings.iCloudSync" = "Synchronisation iCloud";
+/* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
+"settings.iCloudSyncFooter" = "Vos mots et révisions se synchronisent via votre propre iCloud privé. Si vous désactivez cette option, la synchronisation s'arrête sur cet appareil ; rien n'est supprimé.";
+/* Settings row that shows the introduction again. */
+"settings.replayIntroduction" = "Revoir la présentation";
+/* Settings row that asks the person to rate the app on the App Store. */
+"settings.rate" = "Noter WordCache";
+/* Link under Settings that opens the app's source code on GitHub. */
+"settings.sourceCode" = "Code source";
+/* Link under Settings that opens the privacy policy. */
+"settings.privacyPolicy" = "Politique de confidentialité";
+/* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
+"settings.version" = "Version %1$@ (%2$@)";
+/* Reminder settings switch. */
+"reminders.dailyReminder" = "Rappel quotidien";
+/* Reminder settings: the time of day the reminder comes. */
+"reminders.time" = "Heure";
+/* Footer under the reminder settings. */
+"reminders.footer" = "WordCache ne vous rappelle que les jours où des mots sont à réviser.";
+/* Button that opens the system Settings for WordCache's notifications. */
+"reminders.openSettings" = "Ouvrir Réglages";
+/* Footer shown when notifications are turned off for WordCache in the system Settings. */
+"reminders.deniedFooter" = "Les notifications sont désactivées pour WordCache. Activez-les dans Réglages pour recevoir des rappels.";
+/* Settings row and page title: choose the app's Home Screen icon. */
+"settings.appIcon" = "Icône de l’app";
+/* App icon choice: a black case holding three cards (the default). */
+"appIcon.sleeve" = "Étui";
+/* App icon choice: the front of a card-catalogue drawer. */
+"appIcon.drawer" = "Tiroir";
+/* App icon choice: a card shaped like a speech bubble. */
+"appIcon.speech" = "Bulle";

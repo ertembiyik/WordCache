@@ -1,0 +1,54 @@
+/* Button that leaves the introduction. */
+"onboarding.skip" = "スキップ";
+/* Button that goes to the next step of the introduction. */
+"onboarding.continue" = "続ける";
+/* Button that ends the introduction. */
+"onboarding.start" = "学習を始める";
+/* Headline of the introduction. */
+"onboarding.welcome.title" = "調べた単語を覚えよう";
+/* Introduction: first thing the app does. */
+"onboarding.welcome.save.title" = "単語を保存";
+/* Introduction: how a word is saved. */
+"onboarding.welcome.save.description" = "入力するか、話すだけ。翻訳はデバイス上で行われます。";
+/* Introduction: second thing the app does. */
+"onboarding.welcome.practice.title" = "スワイプで練習";
+/* Introduction: how practice works. */
+"onboarding.welcome.practice.description" = "知っている単語は右に、まだ覚えている途中なら左にスワイプします。";
+/* Introduction: third thing the app does. */
+"onboarding.welcome.comeBack.title" = "ちょうどいい頃に戻ってくる";
+/* Introduction: how spaced repetition works. */
+"onboarding.welcome.comeBack.description" = "どの単語も、忘れかける直前に戻ってきます。";
+/* Introduction: title over the wheel of languages the person may speak. */
+"onboarding.speak.title" = "話す言語は何ですか？";
+/* Introduction: under the title over the wheel of languages the person may speak. */
+"onboarding.speak.subtitle" = "単語はこの言語に翻訳されます。あとから「設定」で変更できます。";
+/* Introduction: title over the wheel of languages to learn. */
+"onboarding.learn.title" = "学習している言語は何ですか？";
+/* Introduction: under the title over the wheel of languages to learn. */
+"onboarding.learn.subtitle" = "まずは1つから。言語はいくつでも追加できます。";
+/* Introduction: title over the words to pick from. */
+"onboarding.pick.title" = "最初の単語を選びましょう";
+/* Introduction: under the title over the words to pick from. */
+"onboarding.pick.subtitle" = "どれでも大丈夫です。自分の単語はあとで追加できます。";
+/* Introduction: title over the first flashcard. */
+"onboarding.practice.title" = "知っていますか？";
+/* Introduction: what to do with the first flashcard. */
+"onboarding.practice.flipHint" = "カードをタップすると翻訳が表示されます。";
+/* Introduction: what to do once the flashcard shows its translation. */
+"onboarding.practice.swipeHint" = "知っていれば右に、まだ覚えている途中なら左にスワイプします。";
+/* Introduction: title over the dates a word comes back. */
+"onboarding.schedule.title" = "忘れかける直前に戻ってきます";
+/* Introduction: under the title over the dates a word comes back. */
+"onboarding.schedule.subtitle" = "戻ってくるたびに思い出せれば、間隔はだんだん長くなり、やがて習得済みになります。";
+/* Introduction: title over the choice of reminder time. */
+"onboarding.remind.title" = "練習のリマインダーはいつにしますか？";
+/* Introduction: under the title over the choice of reminder time. */
+"onboarding.remind.subtitle" = "1日1回、復習する単語があるときだけ届きます。";
+/* Introduction: reminder time choice, 9 in the morning. */
+"onboarding.remind.morning" = "朝";
+/* Introduction: reminder time choice, 8 in the evening. */
+"onboarding.remind.evening" = "夜";
+/* Introduction: reminder time choice, a time the person sets. */
+"onboarding.remind.custom" = "別の時間";
+/* Introduction: reminder time choice, no daily reminder. */
+"onboarding.remind.never" = "リマインダーなし";

@@ -1,0 +1,46 @@
+/* Title of the Settings screen. */
+"settings.title" = "सेटिंग्स";
+/* Settings row: the language new words are translated into. */
+"settings.translateInto" = "इसमें अनुवाद करें";
+/* Settings row: how many never-studied words a day's practice introduces. */
+"settings.newWordsPerDay" = "रोज़ नए शब्द";
+/* Settings row: the most cards one practice session shows. */
+"settings.cardsPerSession" = "हर सत्र में कार्ड";
+/* Settings row that opens the review reminder settings. */
+"settings.reminders" = "रिमाइंडर";
+/* Value of the Reminders row when reminders are off. */
+"settings.off" = "बंद";
+/* Settings row that opens the statistics. */
+"settings.statistics" = "आँकड़े";
+/* Settings toggle: sync words and reviews through the person's own iCloud. */
+"settings.iCloudSync" = "iCloud सिंक";
+/* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
+"settings.iCloudSyncFooter" = "आपके शब्द और दोहराइयाँ आपके अपने निजी iCloud के ज़रिए सिंक होते हैं। इसे बंद करने पर इस डिवाइस पर सिंक रुक जाता है; कुछ भी डिलीट नहीं होता।";
+/* Settings row that shows the introduction again. */
+"settings.replayIntroduction" = "परिचय फिर से देखें";
+/* Settings row that asks the person to rate the app on the App Store. */
+"settings.rate" = "WordCache को रेट करें";
+/* Link under Settings that opens the app's source code on GitHub. */
+"settings.sourceCode" = "सोर्स कोड";
+/* Link under Settings that opens the privacy policy. */
+"settings.privacyPolicy" = "गोपनीयता नीति";
+/* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
+"settings.version" = "वर्शन %1$@ (%2$@)";
+/* Reminder settings switch. */
+"reminders.dailyReminder" = "रोज़ का रिमाइंडर";
+/* Reminder settings: the time of day the reminder comes. */
+"reminders.time" = "समय";
+/* Footer under the reminder settings. */
+"reminders.footer" = "WordCache सिर्फ़ उन दिनों याद दिलाता है जब दोहराने के लिए शब्द हों।";
+/* Button that opens the system Settings for WordCache's notifications. */
+"reminders.openSettings" = "सेटिंग्स खोलें";
+/* Footer shown when notifications are turned off for WordCache in the system Settings. */
+"reminders.deniedFooter" = "WordCache के लिए सूचनाएँ बंद हैं। रिमाइंडर पाने के लिए उन्हें सेटिंग्स में चालू करें।";
+/* Settings row and page title: choose the app's Home Screen icon. */
+"settings.appIcon" = "ऐप आइकन";
+/* App icon choice: a black case holding three cards (the default). */
+"appIcon.sleeve" = "कार्ड कवर";
+/* App icon choice: the front of a card-catalogue drawer. */
+"appIcon.drawer" = "दराज़";
+/* App icon choice: a card shaped like a speech bubble. */
+"appIcon.speech" = "बोल कार्ड";

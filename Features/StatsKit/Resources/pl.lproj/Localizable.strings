@@ -1,0 +1,56 @@
+/* Title of the statistics sheet. */
+"statistics.title" = "Statystyki";
+/* VoiceOver label of the control that picks the period. */
+"statistics.period.label" = "Okres";
+/* Period: the last seven days. */
+"statistics.period.week" = "Tydzień";
+/* Period: the last thirty days. */
+"statistics.period.month" = "Miesiąc";
+/* Period: the last twelve months. */
+"statistics.period.year" = "Rok";
+/* Caption over the chart for the Week period. */
+"statistics.range.week" = "Ostatnie 7 dni";
+/* Caption over the chart for the Month period. */
+"statistics.range.month" = "Ostatnie 30 dni";
+/* Caption over the chart for the Year period. */
+"statistics.range.year" = "Ostatnie 12 miesięcy";
+/* Under a number: words added in the period. */
+"statistics.metric.added" = "Dodane";
+/* Under a number: answers given in practice in the period. */
+"statistics.metric.reviewed" = "Powtórki";
+/* Under a number: words that became mastered in the period. */
+"statistics.metric.mastered" = "Opanowane";
+/* VoiceOver name of the chart's time axis. */
+"statistics.chart.date" = "Data";
+/* Header over the all-time numbers. */
+"statistics.allTime.header" = "Od początku";
+/* All-time row: words saved. */
+"statistics.allTime.words" = "Słowa";
+/* All-time row: words mastered. */
+"statistics.allTime.mastered" = "Opanowane";
+/* All-time row: answers given in practice. */
+"statistics.allTime.reviews" = "Powtórki";
+/* All-time row: the share of answers where the word was remembered. */
+"statistics.allTime.remembered" = "Zapamiętane";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "Udostępnij";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "Relacja";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "Wiadomość";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "Kopiuj";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "Zachowaj";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "Więcej";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "Skopiowano";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "Zachowano";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "Aby zachować kartę, zezwól WordCache na dodawanie zdjęć w Ustawieniach.";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "Nowe słowa";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "Dodaj trzy słowa albo poćwicz jeszcze trochę, a będzie się czym podzielić.";

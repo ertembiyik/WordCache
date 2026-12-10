@@ -1,0 +1,56 @@
+/* Title of the statistics sheet. */
+"statistics.title" = "الإحصاءات";
+/* VoiceOver label of the control that picks the period. */
+"statistics.period.label" = "الفترة";
+/* Period: the last seven days. */
+"statistics.period.week" = "أسبوع";
+/* Period: the last thirty days. */
+"statistics.period.month" = "شهر";
+/* Period: the last twelve months. */
+"statistics.period.year" = "سنة";
+/* Caption over the chart for the Week period. */
+"statistics.range.week" = "آخر 7 أيام";
+/* Caption over the chart for the Month period. */
+"statistics.range.month" = "آخر 30 يومًا";
+/* Caption over the chart for the Year period. */
+"statistics.range.year" = "آخر 12 شهرًا";
+/* Under a number: words added in the period. */
+"statistics.metric.added" = "المضافة";
+/* Under a number: answers given in practice in the period. */
+"statistics.metric.reviewed" = "المراجعات";
+/* Under a number: words that became mastered in the period. */
+"statistics.metric.mastered" = "المتقنة";
+/* VoiceOver name of the chart's time axis. */
+"statistics.chart.date" = "التاريخ";
+/* Header over the all-time numbers. */
+"statistics.allTime.header" = "كل الأوقات";
+/* All-time row: words saved. */
+"statistics.allTime.words" = "الكلمات";
+/* All-time row: words mastered. */
+"statistics.allTime.mastered" = "المتقنة";
+/* All-time row: answers given in practice. */
+"statistics.allTime.reviews" = "المراجعات";
+/* All-time row: the share of answers where the word was remembered. */
+"statistics.allTime.remembered" = "المُتذكَّرة";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "مشاركة";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "قصة";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "رسالة";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "نسخ";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "حفظ";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "المزيد";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "تم النسخ";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "تم الحفظ";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "لحفظ البطاقة، اسمح لـ WordCache بإضافة الصور من الإعدادات.";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "كلمات جديدة";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "أضف ثلاث كلمات أو تدرّب قليلًا بعد، وسيكون لديك ما تشاركه.";

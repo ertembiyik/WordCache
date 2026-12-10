@@ -1,0 +1,16 @@
+import ProjectDescription
+import ProjectDescriptionHelpers
+
+let project = moduleProject(
+    name: "OnboardingKit",
+    dependencies: [
+        .project(target: "WordModelKit", path: "../../Core/Models/WordModelKit"),
+        .project(target: "LearningKit", path: "../../Core/Services/LearningKit"),
+        .project(target: "RemindersKit", path: "../../Core/Services/RemindersKit"),
+        .project(target: "ComponentKit", path: "../../Core/UI/ComponentKit"),
+        .external(name: "SQLiteData"),
+        .external(name: "FactoryKit"),
+    ],
+    mainActorByDefault: true,
+    buildableFolders: ["Sources", "Resources"],
+)

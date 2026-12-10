@@ -1,0 +1,8 @@
+/* Dictation can't start: the person turned off microphone access for WordCache. */
+"dictation.error.microphoneDenied" = "Erlaube WordCache in den Einstellungen den Zugriff auf das Mikrofon, um Wörter zu sagen.";
+/* Dictation can't start: the person turned off speech recognition for WordCache. */
+"dictation.error.speechRecognitionDenied" = "Aktiviere die Spracherkennung für WordCache in den Einstellungen, um Wörter zu sagen.";
+/* Dictation can't start because the device has no speech model for this language. %1$@ is a language name, e.g. "Georgian". */
+"dictation.error.unsupportedLanguage" = "Wörter auf %1$@ zu sagen, ist auf diesem iPhone noch nicht verfügbar. Gib das Wort stattdessen ein.";
+/* Dictation can't start: no microphone input is available. */
+"dictation.error.noAudioInput" = "Gerade ist kein Mikrofon verfügbar.";

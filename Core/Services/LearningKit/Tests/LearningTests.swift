@@ -1,0 +1,165 @@
+import CustomDump
+import Dependencies
+import DependenciesTestSupport
+import Foundation
+import SQLiteData
+import Testing
+import WordModelKit
+@testable import LearningKit
+
+@Suite(.timeLimit(.minutes(1)), .dependencies { try $0.bootstrapDatabase() })
+struct LearningTests {
+
+    @Dependency(\.defaultDatabase) private var database
+
+    private let start = Date(timeIntervalSince1970: 1_800_000_000)
+
+    private func word(_ term: String, createdAt: Date? = nil) -> Word {
+        Word(
+            term: term,
+            translation: term.uppercased(),
+            sourceLanguage: Locale.Language(identifier: "de"),
+            targetLanguage: Locale.Language(identifier: "en"),
+            createdAt: createdAt ?? self.start,
+        )
+    }
+
+    @Test
+    func `A forgotten new word comes back within minutes`() throws {
+        let (graded, review) = try Scheduler().grade(self.word("Hund"), .forgot, at: self.start)
+        #expect(graded.memory.state == .learning)
+        #expect(graded.memory.dueAt.timeIntervalSince(self.start) <= 60)
+        #expect(review.stateBefore == .new)
+        #expect(review.grade == .forgot)
+    }
+
+    @Test
+    func `Remembering a word again and again spaces it out to mastered`() throws {
+        let scheduler = Scheduler()
+        var word = self.word("Hund")
+        var intervals = [TimeInterval]()
+        var now = self.start
+        for _ in 0..<8 {
+            word = try scheduler.grade(word, .remembered, at: now).word
+            intervals.append(word.memory.dueAt.timeIntervalSince(now))
+            now = word.memory.dueAt
+        }
+        #expect(intervals == intervals.sorted())
+        #expect(word.stage == .mastered)
+    }
+
+    @Test
+    func `A session shows due words first, then new words within today's allowance`() {
+        let due = (1...3).map { self.word("due\($0)") }
+        let unstudied = (1...10).map { self.word("new\($0)") }
+        var settings = AppSettings(
+            selectedLanguage: Locale.Language(identifier: "de"),
+            translationLanguage: Locale.Language(identifier: "en"),
+        )
+        settings.cardsPerSession = 6
+        settings.newWordsPerDay = 5
+
+        let plan = SessionPlan(due: due, unstudied: unstudied, introducedToday: 3, settings: settings)
+        expectNoDifference(plan.words.map(\.term), ["due1", "due2", "due3", "new1", "new2"])
+        expectNoDifference(plan.dueRemaining, 0)
+
+        settings.cardsPerSession = 2
+        let full = SessionPlan(due: due, unstudied: unstudied, introducedToday: 0, settings: settings)
+        expectNoDifference(full.words.map(\.term), ["due1", "due2"])
+        expectNoDifference(full.dueRemaining, 1)
+    }
+
+    @Test
+    func `Grading writes the word and its review`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        let word = try vocabulary.add(
+            term: " Hund ",
+            translation: "dog",
+            sourceLanguage: Locale.Language(identifier: "de"),
+            targetLanguage: Locale.Language(identifier: "en"),
+            at: self.start,
+        )
+        expectNoDifference(word.term, "Hund")
+
+        try vocabulary.updateSettings { $0.selectedLanguage = Locale.Language(identifier: "de") }
+        let first = try await vocabulary.sessionPlan(at: self.start)
+        expectNoDifference(first.words.map(\.id), [word.id])
+
+        let graded = try await vocabulary.grade(word, .remembered, at: self.start)
+        let next = try await vocabulary.sessionPlan(at: self.start)
+        #expect(next.words.isEmpty)
+
+        let later = try await vocabulary.sessionPlan(at: graded.memory.dueAt)
+        expectNoDifference(later.words.map(\.id), [word.id])
+    }
+
+    @Test
+    func `The path to mastered ends when the word is mastered, and a lapse takes the date away`() throws {
+        let scheduler = Scheduler()
+        let path = try scheduler.pathToMastered(for: self.word("Hund"), from: self.start)
+        #expect(path == path.sorted())
+        #expect(path.count < 12)
+
+        var word = self.word("Hund")
+        var now = self.start
+        for due in path {
+            #expect(word.masteredAt == nil)
+            word = try scheduler.grade(word, .remembered, at: now).word
+            now = due
+        }
+        #expect(word.stage == .mastered)
+        #expect(word.masteredAt != nil)
+
+        word = try scheduler.grade(word, .forgot, at: word.memory.dueAt).word
+        #expect(word.masteredAt == nil)
+    }
+
+    @Test
+    func `Statistics count what happened per day, and per month over a year`() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "UTC"))
+        let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 9, hour: 15)))
+        let day: TimeInterval = 86_400
+        let dates: [Statistics.Metric: [Date]] = [
+            .added: [now, now.addingTimeInterval(-day), now.addingTimeInterval(-day), now.addingTimeInterval(-40 * day)],
+            .mastered: [now.addingTimeInterval(-6 * day), now.addingTimeInterval(-7 * day)],
+        ]
+
+        let week = Statistics(period: .week, dates: dates, now: now, calendar: calendar)
+        expectNoDifference(week.buckets(.added).map(\.count), [0, 0, 0, 0, 0, 2, 1])
+        expectNoDifference(week.total(.mastered), 1)
+        expectNoDifference(week.total(.reviewed), 0)
+
+        let year = Statistics(period: .year, dates: dates, now: now, calendar: calendar)
+        expectNoDifference(year.buckets(.added).map(\.count), [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3])
+        expectNoDifference(year.total(.mastered), 2)
+    }
+
+    @Test
+    func `Turning iCloud sync off stops the engine and is remembered; on starts it again`() async throws {
+        @Dependency(\.defaultSyncEngine) var engine
+        let cloudSync = CloudSync(engine: engine, vocabulary: Vocabulary(database: self.database))
+
+        try await cloudSync.setEnabled(false)
+        #expect(!engine.isRunning)
+        #expect(try await self.database.read { db in try AppSettings.find().fetchOne(db)?.iCloudSyncEnabled } == false)
+
+        try await cloudSync.setEnabled(true)
+        #expect(engine.isRunning)
+        #expect(try await self.database.read { db in try AppSettings.find().fetchOne(db)?.iCloudSyncEnabled } == true)
+    }
+
+    @Test
+    func `A streak counts days in a row and forgives a today not practised yet`() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        let day: TimeInterval = 86400
+        let now = self.start
+        let reviews = [0, 1, 2, 4].map { now.addingTimeInterval(-day * Double($0)) }
+        expectNoDifference(Streak.days(reviewedAt: reviews, now: now, calendar: calendar), 3)
+        expectNoDifference(Streak.days(reviewedAt: reviews, now: now.addingTimeInterval(day), calendar: calendar), 3)
+        expectNoDifference(Streak.days(reviewedAt: reviews, now: now.addingTimeInterval(day * 2), calendar: calendar), 0)
+        expectNoDifference(Streak.days(reviewedAt: [], now: now, calendar: calendar), 0)
+    }
+
+}

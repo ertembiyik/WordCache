@@ -1,0 +1,56 @@
+/* Title of the statistics sheet. */
+"statistics.title" = "आँकड़े";
+/* VoiceOver label of the control that picks the period. */
+"statistics.period.label" = "अवधि";
+/* Period: the last seven days. */
+"statistics.period.week" = "सप्ताह";
+/* Period: the last thirty days. */
+"statistics.period.month" = "महीना";
+/* Period: the last twelve months. */
+"statistics.period.year" = "साल";
+/* Caption over the chart for the Week period. */
+"statistics.range.week" = "पिछले 7 दिन";
+/* Caption over the chart for the Month period. */
+"statistics.range.month" = "पिछले 30 दिन";
+/* Caption over the chart for the Year period. */
+"statistics.range.year" = "पिछले 12 महीने";
+/* Under a number: words added in the period. */
+"statistics.metric.added" = "जोड़े गए";
+/* Under a number: answers given in practice in the period. */
+"statistics.metric.reviewed" = "दोहराइयाँ";
+/* Under a number: words that became mastered in the period. */
+"statistics.metric.mastered" = "सीखे हुए";
+/* VoiceOver name of the chart's time axis. */
+"statistics.chart.date" = "तारीख";
+/* Header over the all-time numbers. */
+"statistics.allTime.header" = "अब तक";
+/* All-time row: words saved. */
+"statistics.allTime.words" = "शब्द";
+/* All-time row: words mastered. */
+"statistics.allTime.mastered" = "सीखे हुए";
+/* All-time row: answers given in practice. */
+"statistics.allTime.reviews" = "दोहराइयाँ";
+/* All-time row: the share of answers where the word was remembered. */
+"statistics.allTime.remembered" = "याद रहे";
+/* Title of the screen that shares a statistics card, and of the button that opens it. */
+"statistics.share.title" = "शेयर करें";
+/* Share action: post the card to an Instagram story. */
+"statistics.share.story" = "स्टोरी";
+/* Share action: send the card in a message. */
+"statistics.share.message" = "संदेश";
+/* Share action: copy the card's image. */
+"statistics.share.copy" = "कॉपी करें";
+/* Share action: save the card to Photos. */
+"statistics.share.save" = "सेव करें";
+/* Share action: open the system share sheet. */
+"statistics.share.more" = "और";
+/* Shown briefly in place of Copy once the card is copied. */
+"statistics.share.copied" = "कॉपी हो गया";
+/* Shown briefly in place of Save once the card is in Photos. */
+"statistics.share.saved" = "सेव हो गया";
+/* Alert when saving the card fails because Photos access was refused. */
+"statistics.share.saveDenied" = "कार्ड सेव करने के लिए सेटिंग्स में WordCache को फ़ोटो जोड़ने की अनुमति दें।";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "नए शब्द";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "तीन शब्द जोड़ें या थोड़ा और अभ्यास करें, फिर शेयर करने के लिए कुछ होगा।";
