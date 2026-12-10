@@ -1,6 +1,14 @@
 import ProjectDescription
 
+/// iPhone, iPad and Mac share the app target; Apple Watch has its own.
+public let appDestinations: Destinations = [.iPhone, .iPad, .mac]
+
+/// For modules the Watch app uses too.
+public let allDestinations: Destinations = [.iPhone, .iPad, .mac, .appleWatch]
+
+/// A module builds for iOS alone unless it says otherwise; its tests always run on iOS.
 public func moduleProject(name: String,
+                          destinations: Destinations = .iOS,
                           dependencies: [TargetDependency],
                           mainActorByDefault: Bool = false,
                           buildableFolders: [BuildableFolder] = ["Sources"],
@@ -18,10 +26,10 @@ public func moduleProject(name: String,
     var targets: [Target] = [
         .target(
             name: name,
-            destinations: .iOS,
+            destinations: destinations,
             product: .staticFramework,
             bundleId: "\(bundlePrefix).\(name)",
-            deploymentTargets: deploymentTargets,
+            deploymentTargets: deploymentTargets(for: destinations),
             buildableFolders: buildableFolders,
             dependencies: dependencies,
             settings: .settings(base: moduleBase, defaultSettings: .recommended),

@@ -29,7 +29,7 @@ IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning. Read 
 
 ## Architecture
 
-Modules are Tuist projects built by `moduleProject(...)` (`Tuist/ProjectDescriptionHelpers`), each a static framework with an optional `<Name>Tests` target. Dependencies point down only: App → Features → Core/UI → Core/Services → Core/Models. Features never import each other; the app wires them with closures (`onOpenSettings`, `onOpenStatistics`). Models and Services are nonisolated; UI, Features and the app default to `MainActor`. To add a module: create `<Tier>/<Name>Kit/Project.swift`, `Sources/`, `Tests/` if it has logic, add it to `Workspace.swift` and the index above, and write its `AGENTS.md` (Purpose, Tier, Entry points, Rules) with a `CLAUDE.md` symlink.
+Modules are Tuist projects built by `moduleProject(...)` (`Tuist/ProjectDescriptionHelpers`), each a static framework with an optional `<Name>Tests` target. Dependencies point down only: App → Features → Core/UI → Core/Services → Core/Models. Features never import each other; the app wires them with closures (`onOpenSettings`, `onOpenStatistics`). Models and Services are nonisolated; UI, Features and the app default to `MainActor`. A module builds for iOS alone unless its `Project.swift` passes `destinations:` (`appDestinations` for iPhone, iPad and Mac; `allDestinations` adds Apple Watch); WordModelKit, LearningKit and RemindersKit build for all, TipJarKit for the app's three. To add a module: create `<Tier>/<Name>Kit/Project.swift`, `Sources/`, `Tests/` if it has logic, add it to `Workspace.swift` and the index above, and write its `AGENTS.md` (Purpose, Tier, Entry points, Rules) with a `CLAUDE.md` symlink.
 
 ## Conventions
 

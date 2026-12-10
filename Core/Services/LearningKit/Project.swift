@@ -3,6 +3,7 @@ import ProjectDescriptionHelpers
 
 let project = moduleProject(
     name: "LearningKit",
+    destinations: allDestinations,
     dependencies: [
         .project(target: "WordModelKit", path: "../../Models/WordModelKit"),
         .external(name: "SQLiteData"),
