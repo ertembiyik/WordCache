@@ -5,40 +5,40 @@ import SQLiteData
 public import SwiftUI
 import WordModelKit
 
-/// The Mac sidebar's rows for words: all of them, each stage with its glyph, and the archive, each with its count.
-/// The app owns the sidebar and its selection, so it says what selecting a row means.
-public struct WordsSidebarRows<Selection: Hashable>: View {
+/// The Mac sidebar's rows, each a filter on the words with its count: All with the stages under it, and the archive
+/// beside it, as archived words are not among All. They tag themselves with the `WordsFilter` the sidebar selects.
+public struct WordsSidebarRows: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
     @Fetch private var response = WordCountsRequest.Value()
 
-    private let selection: (WordsFilter) -> Selection
+    @State private var isAllExpanded = true
 
-    public init(selection: @escaping (WordsFilter) -> Selection) {
-        self.selection = selection
-    }
+    public init() { }
 
     public var body: some View {
         Group {
-            Label(WordsKitStrings.Words.all, systemImage: "list.clipboard")
-                .badge(self.response.counts.values.reduce(0, +))
-                .tag(self.selection(.all))
-
-            ForEach(Stage.allCases, id: \.self) { stage in
-                Label {
-                    Text(stage.title)
-                } icon: {
-                    StageIcon(stage: stage)
-                        .scaleEffect(0.8)
+            DisclosureGroup(isExpanded: self.$isAllExpanded) {
+                ForEach(Stage.allCases, id: \.self) { stage in
+                    Label {
+                        Text(stage.title)
+                    } icon: {
+                        StageIcon(stage: stage)
+                            .scaleEffect(0.8)
+                    }
+                    .badge(self.response.counts[stage] ?? 0)
+                    .tag(WordsFilter.stage(stage))
                 }
-                .badge(self.response.counts[stage] ?? 0)
-                .tag(self.selection(.stage(stage)))
+            } label: {
+                Label(WordsKitStrings.Words.all, systemImage: "list.clipboard")
+                    .badge(self.response.counts.values.reduce(0, +))
+                    .tag(WordsFilter.all)
             }
 
             Label(WordsKitStrings.Words.archived, systemImage: "archivebox")
                 .badge(self.response.archivedCount)
-                .tag(self.selection(.archived))
+                .tag(WordsFilter.archived)
         }
         .task(id: self.settings?.selectedLanguage) {
             guard let language = self.settings?.selectedLanguage else {

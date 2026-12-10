@@ -41,6 +41,16 @@ struct ArchivedWordsView: View {
                 #endif
             }
         }
+        .overlay {
+            if self.words.isEmpty, !self.$words.isLoading {
+                PlaceholderView(
+                    image: Image(systemName: "archivebox"),
+                    title: WordsKitStrings.Words.Empty.Archived.title,
+                    description: WordsKitStrings.Words.Empty.Archived.description,
+                )
+                .padding(.horizontal, 24)
+            }
+        }
         .softEdges()
         .navigationTitle(WordsKitStrings.Words.archived)
         .inlineNavigationTitle()

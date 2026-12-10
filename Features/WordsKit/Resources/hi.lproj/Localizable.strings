@@ -38,3 +38,7 @@
 "words.showTranslations" = "अनुवाद दिखाएँ";
 /* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
 "words.empty.macDescription" = "अपना पहला शब्द जोड़ने के लिए + पर क्लिक करें।";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "कोई आर्काइव किया गया शब्द नहीं";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "आपके आर्काइव किए गए शब्द यहाँ रहते हैं और अभ्यास में नहीं आते।";

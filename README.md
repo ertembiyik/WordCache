@@ -1,7 +1,19 @@
 <h1 align="center">WordCache</h1>
 
 <p align="center">
-  Look up a word once, keep it for good: an offline vocabulary app for iPhone and iPad.
+  Look up a word once, keep it for good: an offline vocabulary app for iPhone, iPad and Mac.
+</p>
+
+<p align="center">
+  <a href="RUNNING.md">
+    <img src=".github/assets/chips/platforms.svg" alt="For iPhone, iPad and Mac" />
+  </a>
+  <a href="https://github.com/ertembiyik/WordCache/actions/workflows/ios.yml">
+    <img src="https://github.com/ertembiyik/WordCache/actions/workflows/ios.yml/badge.svg?branch=main" alt="CI status" />
+  </a>
+  <a href="LICENSE">
+    <img src=".github/assets/chips/license.svg" alt="Apache License 2.0" />
+  </a>
 </p>
 
 <p align="center">
@@ -21,10 +33,40 @@ moment you're about to forget it.
 - **Reminders:** an optional daily reminder, only on days with words to review.
 - **Offline and private:** no account of ours, no server of ours, no analytics. Everything works offline.
 - **Synced:** your words and progress sync between your devices through your own private iCloud.
-- **Everywhere:** iPhone and iPad, 15 languages, light and dark.
+- **Everywhere:** iPhone, iPad and Mac, 15 languages, light and dark.
+- **Open to your AI apps:** on a Mac, an optional local MCP server lets apps such as Claude Code add words, look them
+  up and record reviews. It is off by default and never leaves the Mac.
 
 Built with SwiftUI, Apple's Translation and Speech frameworks, and Point-Free's
 [sqlite-data](https://github.com/pointfreeco/sqlite-data) for local storage.
+
+## MCP server (Mac)
+
+The Mac app can let AI apps on the same Mac work with your words through the
+[Model Context Protocol](https://modelcontextprotocol.io). It is off until you turn it on.
+
+1. Open WordCache on your Mac and choose **WordCache → Settings…** (Command-comma).
+2. Open the **MCP Server** tab and turn **MCP Server** on. The tab now shows the server's address, usually
+   `http://127.0.0.1:28645/mcp`.
+3. Connect your AI app to that address. For Claude Code, copy the command the tab shows and run it in Terminal:
+
+   ```sh
+   claude mcp add --transport http wordcache http://127.0.0.1:28645/mcp
+   ```
+
+The server runs while WordCache is open, also with its window closed, and stops when you turn the switch off or quit
+the app. It listens only on your Mac's own loopback address and has no password, so any app you run on the Mac can
+use it while it is on ([PRIVACY.md](PRIVACY.md)).
+
+| Tool | What it does |
+|---|---|
+| `wordcache_add_word` | Saves a word or short phrase as a new card. Without a translation the Mac translates it on device, if that language pair is installed. |
+| `wordcache_search_words` | Lists a language's words, newest first, optionally by text and by stage (new, learning, mastered). |
+| `wordcache_list_due_words` | Lists the words due by the end of today and counts the new ones still waiting. |
+| `wordcache_record_review` | Records that you remembered or forgot one word, as a swipe in the app does. |
+| `wordcache_get_statistics` | Summarises a language: words added, reviews and words mastered over a week, month or year, the stage counts, what is due and your streak. |
+
+No tool deletes or edits a word.
 
 ## Localization
 

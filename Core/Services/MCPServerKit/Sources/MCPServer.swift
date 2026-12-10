@@ -20,7 +20,7 @@ public final class MCPServer {
     }
 
     /// The first port tried; the next nine follow when another app has it.
-    public static let defaultPort = 47_823
+    public static let defaultPort = 28_645
 
     private static let portAttempts = 10
 

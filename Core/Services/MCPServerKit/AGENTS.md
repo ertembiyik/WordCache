@@ -13,7 +13,7 @@
 
 ## Rules
 
-- **Transport:** Streamable HTTP (MCP 2025-11-25) at `http://127.0.0.1:<port>/mcp`. The port is 47823, or the first free one of the nine after it. The listener's local endpoint is the loopback address, so nothing off the Mac can connect.
+- **Transport:** Streamable HTTP (MCP 2025-11-25) at `http://127.0.0.1:<port>/mcp`. The port is 28645, or the first free one of the nine after it. The listener's local endpoint is the loopback address, so nothing off the Mac can connect.
 - **DNS rebinding:** every request's `Host` and `Origin` must be this Mac's loopback address and port (`OriginValidator.localhost(port:)`), or it gets a 403 before it reaches a session. Keep that check first in `SessionRouter.handle`.
 - **No authentication:** any program the person runs on this Mac can call the tools while the server is on. That is why it is off by default, why there is no tool that deletes or edits, and why a bearer token needs an issue before a destructive tool does.
 - **One writer:** a tool that changes anything calls `Vocabulary` (`add`, `grade`); reads are queries on the same database. No SQL writes here.

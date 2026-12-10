@@ -1,9 +1,8 @@
 #if os(macOS)
 import SettingsKit
 import SwiftUI
-import WordsKit
 
-/// The Mac's menus: File adds a word, View goes to the sidebar's places and shows or hides the sidebar.
+/// The Mac's menus: File adds a word, View switches tabs and shows or hides the sidebar.
 struct AppCommands: Commands {
 
     let navigation: AppNavigation
@@ -20,7 +19,7 @@ struct AppCommands: Commands {
 
         CommandGroup(before: .sidebar) {
             Button(WordCacheStrings.Tab.words) {
-                self.navigation.section = .words(.all)
+                self.navigation.tab = .words
             }
             .keyboardShortcut("1")
 
@@ -30,7 +29,7 @@ struct AppCommands: Commands {
             .keyboardShortcut("2")
 
             Button(SettingsKitStrings.Settings.statistics) {
-                self.navigation.section = .statistics
+                self.navigation.tab = .statistics
             }
             .keyboardShortcut("3")
 

@@ -38,3 +38,7 @@
 "words.showTranslations" = "Показати переклади";
 /* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
 "words.empty.macDescription" = "Натисніть +, щоб додати перше слово.";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "В архіві немає слів";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "Слова з архіву зберігаються тут і не потрапляють у тренування.";

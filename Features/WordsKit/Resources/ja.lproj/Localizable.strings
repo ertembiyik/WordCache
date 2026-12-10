@@ -38,3 +38,7 @@
 "words.showTranslations" = "訳を表示";
 /* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
 "words.empty.macDescription" = "+をクリックして最初の単語を追加しましょう。";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "アーカイブした単語はありません";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "アーカイブした単語はここに残り、練習には出てきません。";

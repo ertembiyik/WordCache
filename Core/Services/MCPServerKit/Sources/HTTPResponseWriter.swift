@@ -48,6 +48,8 @@ enum HTTPResponseWriter {
             "Content Too Large"
         case 415:
             "Unsupported Media Type"
+        case 421:
+            "Misdirected Request"
         case 431:
             "Request Header Fields Too Large"
         default:

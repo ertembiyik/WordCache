@@ -38,6 +38,9 @@ public struct StatisticsView: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                #if os(macOS)
+                .labelsHidden()
+                #endif
 
                 HStack(spacing: 8) {
                     ForEach(Statistics.Metric.allCases, id: \.self) { metric in

@@ -8,7 +8,7 @@ struct HTTPRequestParserTests {
 
     @Test
     func `A request is read once its head and the whole body have arrived`() {
-        let head = "POST /mcp?x=1 HTTP/1.1\r\nHost: 127.0.0.1:47823\r\nContent-Type: application/json\r\nContent-Length: 13\r\n\r\n"
+        let head = "POST /mcp?x=1 HTTP/1.1\r\nHost: 127.0.0.1:28645\r\nContent-Type: application/json\r\nContent-Length: 13\r\n\r\n"
         let body = #"{"jsonrpc":2}"#
         let next = "GET /mcp HTTP/1.1\r\n"
 
@@ -19,7 +19,7 @@ struct HTTPRequestParserTests {
             .request(
                 method: "POST",
                 path: "/mcp",
-                headers: ["host": "127.0.0.1:47823", "content-type": "application/json", "content-length": "13"],
+                headers: ["host": "127.0.0.1:28645", "content-type": "application/json", "content-length": "13"],
                 body: Data(body.utf8),
                 length: head.utf8.count + body.utf8.count,
             ),

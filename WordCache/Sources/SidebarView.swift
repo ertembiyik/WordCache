@@ -12,8 +12,9 @@ import SwiftUI
 import WordModelKit
 import WordsKit
 
-/// The Mac's window: words by stage, practice and statistics in the sidebar, the selected one beside it. The toolbar
-/// holds the language being learned and the + that adds a word; Settings has its own window.
+/// The Mac's window: Words, Learn and Statistics switched in the toolbar's centre, beside the language being learned
+/// and the + that adds a word. The sidebar only narrows the words, so it is there for the Words tab alone; Settings has
+/// its own window.
 struct SidebarView: View {
 
     @Bindable var navigation: AppNavigation
@@ -24,6 +25,10 @@ struct SidebarView: View {
 
     @State private var error: any Error?
 
+    /// What the person chose for the Words tab; the other tabs have no sidebar. Not `.automatic`, which would keep the
+    /// sidebar closed after another tab closed it.
+    @State private var sidebarVisibility = NavigationSplitViewVisibility.all
+
     @Environment(\.scenePhase) private var scenePhase
 
     @Injected(\Container.vocabulary) private var vocabulary
@@ -31,22 +36,12 @@ struct SidebarView: View {
     @Injected(\Container.reminders) private var reminders
 
     var body: some View {
-        NavigationSplitView {
-            List(selection: self.$navigation.section) {
-                Section(WordCacheStrings.Tab.words) {
-                    WordsSidebarRows { filter in
-                        AppNavigation.Section.words(filter)
-                    }
-                }
-
-                Section {
-                    Label(WordCacheStrings.Tab.learn, systemImage: "globe.desk")
-                        .tag(AppNavigation.Section.learn)
-                    Label(SettingsKitStrings.Settings.statistics, systemImage: "chart.bar")
-                        .tag(AppNavigation.Section.statistics)
-                }
+        NavigationSplitView(columnVisibility: self.columnVisibility) {
+            List(selection: self.$navigation.wordsFilter) {
+                WordsSidebarRows()
             }
             .navigationSplitViewColumnWidth(min: 180, ideal: 210, max: 300)
+            .toolbar(removing: self.navigation.tab == .words ? nil : .sidebarToggle)
         } detail: {
             NavigationStack {
                 self.detail
@@ -54,6 +49,16 @@ struct SidebarView: View {
         }
         .toolbar {
             LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
+            ToolbarItem(placement: .principal) {
+                Picker(selection: self.$navigation.tab) {
+                    Text(WordCacheStrings.Tab.words).tag(AppNavigation.Tab.words)
+                    Text(WordCacheStrings.Tab.learn).tag(AppNavigation.Tab.learn)
+                    Text(SettingsKitStrings.Settings.statistics).tag(AppNavigation.Tab.statistics)
+                } label: {
+                    EmptyView()
+                }
+                .pickerStyle(.segmented)
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button(WordCacheStrings.Intent.AddWord.title, systemImage: "plus") {
                     self.navigation.openCapture(startsListening: false)
@@ -91,9 +96,9 @@ struct SidebarView: View {
 
     @ViewBuilder
     private var detail: some View {
-        switch self.navigation.section ?? .words(.all) {
-        case .words(let filter):
-            WordsBrowser(filter: filter)
+        switch self.navigation.tab {
+        case .words:
+            WordsBrowser(filter: self.navigation.wordsFilter ?? .all)
 
         case .learn:
             LearnView {
@@ -103,6 +108,18 @@ struct SidebarView: View {
 
         case .statistics:
             StatisticsView()
+        }
+    }
+
+    private var columnVisibility: Binding<NavigationSplitViewVisibility> {
+        Binding {
+            self.navigation.tab == .words ? self.sidebarVisibility : .detailOnly
+        } set: { visibility in
+            guard self.navigation.tab == .words else {
+                return
+            }
+
+            self.sidebarVisibility = visibility
         }
     }
 

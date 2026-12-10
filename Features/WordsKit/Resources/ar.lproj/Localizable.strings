@@ -38,3 +38,7 @@
 "words.showTranslations" = "إظهار الترجمات";
 /* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
 "words.empty.macDescription" = "انقر على + لإضافة كلمتك الأولى.";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "لا توجد كلمات مؤرشفة";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "تبقى الكلمات التي تؤرشفها هنا خارج التدريب.";

@@ -38,3 +38,7 @@
 "words.showTranslations" = "显示翻译";
 /* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
 "words.empty.macDescription" = "点按 + 添加第一个单词。";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "没有已归档的单词";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "归档的单词会保留在这里，不再出现在练习中。";

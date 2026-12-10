@@ -76,24 +76,11 @@ public struct CaptureView: View {
                 await self.model.translate(using: session)
             }
             .toolbar {
-                ToolbarItem(placement: .barLeading) {
-                    Menu {
-                        LanguagePicker(
-                            languages: self.languages.filter { $0.id != self.model.outputLanguage.id },
-                            selection: Binding {
-                                self.model.inputLanguage
-                            } set: { language in
-                                self.model.selectInputLanguage(language)
-                            },
-                        ) {
-                            EmptyView()
-                        }
-                    } label: {
-                        Text(self.model.inputLanguage.titleWithFlag)
-                            .font(.system(size: 18, design: .rounded))
-                            .foregroundStyle(.foreground)
-                    }
+                #if os(iOS)
+                ToolbarItem(placement: .topBarLeading) {
+                    self.languageMenu
                 }
+                #endif
                 ToolbarItem(placement: .sheetClose) {
                     Button(role: .close) {
                         self.model.cancelListening()
@@ -101,6 +88,16 @@ public struct CaptureView: View {
                     }
                 }
             }
+            #if os(macOS)
+            // A Mac sheet has no bar for it.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                self.languageMenu
+                    .fixedSize()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 16)
+            }
+            #endif
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 HStack(spacing: 12) {
                     HoldToSpeakButton(listening: self.model.listening) {
@@ -168,6 +165,25 @@ public struct CaptureView: View {
         #endif
     }
 
+    private var languageMenu: some View {
+        Menu {
+            LanguagePicker(
+                languages: self.languages.filter { $0.id != self.model.outputLanguage.id },
+                selection: Binding {
+                    self.model.inputLanguage
+                } set: { language in
+                    self.model.selectInputLanguage(language)
+                },
+            ) {
+                EmptyView()
+            }
+        } label: {
+            Text(self.model.inputLanguage.titleWithFlag)
+                .font(.system(size: 18, design: .rounded))
+                .foregroundStyle(.foreground)
+        }
+    }
+
 }
 
 private struct LanguageInputRow: View {
@@ -198,6 +214,8 @@ private struct LanguageInputRow: View {
             .tint(.primary)
             #if os(iOS)
             .textInputAutocapitalization(.never)
+            #else
+            .textFieldStyle(.plain)
             #endif
             .submitLabel(.done)
             .focused(self.$focusedField, equals: self.field)

@@ -1,7 +1,7 @@
 # Privacy Policy
 
 WordCache collects no data of its own; the one exception is an optional tip, described under Tips. There is no WordCache account, no server of ours, no analytics, no advertising and no
-tracking. This policy applies to the WordCache app for iPhone and iPad.
+tracking. This policy applies to the WordCache app for iPhone, iPad and Mac.
 
 ## Where your data lives
 
@@ -22,13 +22,15 @@ WordCache asks only when you first use a feature that needs it. You can change e
 | Permission | What it's for |
 |---|---|
 | **Microphone** | Listening while you hold the microphone button, so you can say a word instead of typing it. Audio isn't recorded or kept. |
-| **Photos (add only)** | Saving a statistics card you chose to share. WordCache can't see your photos. |
+| **Photos (add only)** | Saving a statistics card you chose to share. WordCache can't see your photos. On a Mac the card is saved to a file you choose instead. |
 | **Speech recognition** | Turning the word you say into text, on your device. |
 | **Notifications** | An optional daily reminder, on days you have words to review. Reminders are scheduled on your device. |
 
 Saying a word, hearing it read aloud, the reminders and saving a statistics card are all optional; the app works without these permissions.
 
 **Tips.** Support WordCache sells optional one-time tips through Apple's In-App Purchase and RevenueCat, the service that records the purchase. RevenueCat receives the purchase and an anonymous identifier it makes up for the app on your device; no name, email or account is attached, and none of your words or practice history goes with it. If you never open Support, nothing is sent.
+
+**AI apps on your Mac.** The Mac app has an MCP server, off until you turn it on in Settings → MCP Server. While it is on and WordCache is open, AI apps running on the same Mac (Claude Code, for example) can add words, look your words up, see what is due, record a review and read your statistics; they can't delete or edit anything. The server listens only on your Mac's own loopback address (127.0.0.1), so nothing outside the Mac can reach it, and WordCache sends nothing anywhere because of it. It has no password: any app you run on your Mac can use it while it is on, and what an AI app then does with your words is up to that app and its privacy policy. Turn the switch off, or quit WordCache, and it stops.
 
 **Feedback.** Send Feedback opens an email to the developer in your own mail app. It contains the app version, your device model and system version, language, region and time zone, and what the app logged since it was last opened. You see all of it before you press Send, and nothing is sent if you don't.
 
@@ -54,4 +56,4 @@ If this policy changes, the new version is published in this file, with its hist
 open an issue at [github.com/ertembiyik/WordCache](https://github.com/ertembiyik/WordCache/issues), or, for
 anything private, use the repository's private reporting form ([SECURITY.md](SECURITY.md)).
 
-Last updated: 1 December 2026.
+Last updated: 10 December 2026.
