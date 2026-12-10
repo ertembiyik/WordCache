@@ -1,49 +1,45 @@
 import ComponentKit
 import SwiftUI
 
-/// Pick the app's icon; the system confirms the change with its own alert.
+/// Pick the app's icon from a grid; the system confirms the change with its own alert.
 struct AppIconSettingsView: View {
 
     @Binding var current: AppIcon
 
     @State private var error: any Error?
 
+    private static let columns = [GridItem(.adaptive(minimum: 76), spacing: 20)]
+
     var body: some View {
-        List {
-            Section {
-                ForEach(AppIcon.allCases) { icon in
+        ScrollView {
+            LazyVGrid(columns: Self.columns, spacing: 20) {
+                ForEach(Array(AppIcon.all.enumerated()), id: \.element) { index, icon in
                     Button {
                         self.select(icon)
                     } label: {
-                        HStack(spacing: 16) {
-                            icon.preview
-                                .resizable()
-                                .frame(width: 60, height: 60)
-                                .clipShape(.rect(cornerRadius: 60 * 0.2237))
-                                .accessibilityHidden(true)
-
-                            Text(icon.title)
-                                .foregroundStyle(.primary)
-
-                            Spacer(minLength: 12)
-
-                            if icon == self.current {
-                                Image(systemName: "checkmark")
-                                    .font(.body.weight(.semibold))
-                                    .foregroundStyle(Color.accentColor)
+                        icon.preview
+                            .resizable()
+                            .aspectRatio(1, contentMode: .fit)
+                            .clipShape(.rect(cornerRadius: 18))
+                            .padding(5)
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 23)
+                                    .strokeBorder(Color.accentColor, lineWidth: 3)
+                                    .opacity(icon == self.current ? 1 : 0)
                             }
-                        }
-                        .padding(.vertical, 4)
-                        .contentShape(.rect)
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(SettingsKitStrings.AppIcon.numbered(index + 1))
                     .accessibilityAddTraits(icon == self.current ? .isSelected : [])
                 }
             }
-            .tint(.primary)
+            .padding(20)
         }
+        .readableContentMargins()
         .softEdges()
         .navigationTitle(SettingsKitStrings.Settings.appIcon)
         .navigationBarTitleDisplayMode(.inline)
+        .animation(.snappy(duration: 0.2), value: self.current)
         .errorAlert(self.$error)
     }
 

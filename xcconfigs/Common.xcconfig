@@ -2,7 +2,7 @@
 // Tuist/ProjectDescriptionHelpers/Settings.swift.
 ASSETCATALOG_COMPILER_APPICON_NAME = $(APP_ICON_ASSET_NAME)
 // SettingsKit's `AppIcon` lists the same names.
-ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIcon-Drawer AppIcon-Speech
+ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIcon-01 AppIcon-03 AppIcon-04 AppIcon-05 AppIcon-06 AppIcon-07 AppIcon-08 AppIcon-09 AppIcon-10 AppIcon-11 AppIcon-12 AppIcon-13
 DEVELOPMENT_TEAM = MD55Y22MQS
 CODE_SIGN_STYLE = Automatic
 // Each bundle id syncs to its own iCloud container, so a contributor's own bundle id gets its own.

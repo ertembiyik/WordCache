@@ -38,9 +38,5 @@
 "reminders.deniedFooter" = "Powiadomienia dla WordCache są wyłączone. Włącz je w Ustawieniach, aby otrzymywać przypomnienia.";
 /* Settings row and page title: choose the app's Home Screen icon. */
 "settings.appIcon" = "Ikona aplikacji";
-/* App icon choice: a black case holding three cards (the default). */
-"appIcon.sleeve" = "Etui";
-/* App icon choice: the front of a card-catalogue drawer. */
-"appIcon.drawer" = "Szuflada";
-/* App icon choice: a card shaped like a speech bubble. */
-"appIcon.speech" = "Dymek";
+/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
+"appIcon.numbered" = "Ikona %d";
