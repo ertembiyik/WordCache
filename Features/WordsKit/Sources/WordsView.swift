@@ -30,6 +30,9 @@ public struct WordsView: View {
 
     @State private var error: any Error?
 
+    /// Height of the stage filters, so the empty state centres in what's left under them.
+    @State private var filtersHeight: CGFloat = 0
+
     @Injected(\Container.vocabulary) private var vocabulary
 
     @Injected(\Container.pronouncer) private var pronouncer
@@ -40,12 +43,21 @@ public struct WordsView: View {
         self.onOpenSettings = onOpenSettings
     }
 
+    private var hasFilters: Bool {
+        self.response.counts.values.contains { $0 > 0 }
+    }
+
     public var body: some View {
         NavigationStack {
             List {
-                if self.response.counts.values.contains(where: { $0 > 0 }) {
+                if self.hasFilters {
                     StagePicker(counts: self.response.counts, selection: self.$stage)
                         .padding(.bottom, 8)
+                        .onGeometryChange(for: CGFloat.self) { proxy in
+                            proxy.size.height
+                        } action: { height in
+                            self.filtersHeight = height
+                        }
                         .plainRow(hasDivider: false)
                 }
 
@@ -101,6 +113,7 @@ public struct WordsView: View {
                 if self.response.words.isEmpty, !self.$response.isLoading {
                     EmptyWordsView(stage: self.response.stage)
                         .id(self.response.stage)
+                        .padding(.top, self.hasFilters ? self.filtersHeight : 0)
                 }
             }
             .softEdges()

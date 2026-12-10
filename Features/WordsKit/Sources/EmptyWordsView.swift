@@ -11,14 +11,17 @@ struct EmptyWordsView: View {
     @State private var isArrowDrawn = false
 
     var body: some View {
-        ContentUnavailableView(self.title, systemImage: self.systemImage, description: Text(self.description))
+        PlaceholderView(image: self.image, title: self.title, description: self.description)
+            .padding(.horizontal, 24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .bottomTrailing) {
                 if self.stage == nil || self.stage == .new {
                     HandDrawnArrow()
                         .trim(from: 0, to: self.isArrowDrawn ? 1 : 0)
                         .stroke(.secondary, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
-                        .frame(width: 120, height: 150)
-                        .padding(.trailing, 36)
+                        .frame(width: 150, height: 132)
+                        // Puts the tip over the centre of the + button.
+                        .padding(.trailing, 50)
                         .padding(.bottom, 12)
                         .accessibilityHidden(true)
                         .onAppear {
@@ -56,22 +59,23 @@ struct EmptyWordsView: View {
         }
     }
 
-    private var systemImage: String {
+    private var image: Image {
         switch self.stage {
         case nil:
-            "doc.append"
+            WordsKitAsset.emptyAll.swiftUIImage
         case .new:
-            "circle.dashed"
+            WordsKitAsset.emptyNew.swiftUIImage
         case .learning:
-            "circle.lefthalf.filled"
+            WordsKitAsset.emptyLearning.swiftUIImage
         case .mastered:
-            "checkmark.circle"
+            WordsKitAsset.emptyMastered.swiftUIImage
         }
     }
 
 }
 
-/// A loose swoosh from the top left to the bottom right, then the two strokes of its head.
+/// Traced from a pencil drawing: a shallow arc from the top left down to the right, then a hooked head drawn in one
+/// stroke. Right to left it mirrors, as shapes do.
 nonisolated private struct HandDrawnArrow: Shape {
 
     func path(in rect: CGRect) -> Path {
@@ -79,11 +83,12 @@ nonisolated private struct HandDrawnArrow: Shape {
             CGPoint(x: rect.minX + rect.width * x, y: rect.minY + rect.height * y)
         }
         return Path { path in
-            path.move(to: point(0.08, 0.04))
-            path.addCurve(to: point(0.86, 0.94), control1: point(-0.04, 0.62), control2: point(0.62, 0.46))
-            path.move(to: point(0.56, 0.9))
-            path.addQuadCurve(to: point(0.86, 0.94), control: point(0.72, 0.95))
-            path.addQuadCurve(to: point(0.9, 0.66), control: point(0.92, 0.8))
+            path.move(to: point(0, 0))
+            path.addCurve(to: point(0.876, 0.741), control1: point(0.315, 0.037), control2: point(0.815, 0.432))
+            path.move(to: point(0.946, 0.635))
+            path.addQuadCurve(to: point(0.985, 0.97), control: point(0.975, 0.8))
+            path.addQuadCurve(to: point(0.93, 0.985), control: point(0.99, 1.01))
+            path.addQuadCurve(to: point(0.772, 0.812), control: point(0.86, 0.93))
         }
     }
 
