@@ -1,0 +1,20 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "問題が発生しました";
+/* Button that closes an alert. */
+"common.ok" = "OK";
+/* VoiceOver label of the toolbar button that picks the language being learned. */
+"languageMenu.accessibilityLabel" = "言語";
+/* VoiceOver hint of a flashcard. */
+"flashcard.hint" = "知っていれば右に、まだ覚えている途中なら左にスワイプします。";
+/* VoiceOver action that turns the card over. */
+"flashcard.flip" = "翻訳を表示";
+/* Label on a card swiped right: the person knows the word. */
+"flashcard.know" = "わかる";
+/* Label on a card swiped left: the person is still learning the word. */
+"flashcard.stillLearning" = "まだ学習中";
+/* Stage of a word never studied. */
+"stage.new" = "新規";
+/* Stage of a word being learned. */
+"stage.learning" = "学習中";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "習得済み";

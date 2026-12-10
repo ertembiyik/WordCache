@@ -1,0 +1,32 @@
+/* Toolbar button that opens Settings. */
+"learn.settings" = "Réglages";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "Prochaine révision %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Partie suivante";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "Tout est à jour";
+/* Title shown when the language has no words. */
+"learn.empty.title" = "Aucun mot pour l'instant";
+/* Description shown when the language has no words. */
+"learn.empty.description" = "Ajoutez un mot avec le bouton ci-dessous";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Bravo !";
+"learn.message.perfect2" = "Score parfait !";
+"learn.message.perfect3" = "Sans faute !";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Beau travail !";
+"learn.message.good2" = "Belle partie !";
+"learn.message.good3" = "Continuez comme ça !";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "Bel effort !";
+"learn.message.okay2" = "Continuez à vous entraîner !";
+"learn.message.okay3" = "Vous y êtes presque !";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Révisez les mots et revenez en force !";
+"learn.message.low2" = "Continuez, vous allez y arriver !";
+"learn.message.low3" = "Chaque partie vous fait progresser !";
+/* Long-press action on a flashcard that takes the word out of practice. */
+"learn.archive" = "Archiver";
+/* Long-press action on a flashcard that deletes the word. */
+"learn.delete" = "Supprimer";

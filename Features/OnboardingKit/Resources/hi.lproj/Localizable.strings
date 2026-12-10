@@ -1,0 +1,42 @@
+/* Button that leaves the introduction. */
+"onboarding.skip" = "छोड़ें";
+/* Button that goes to the next step of the introduction. */
+"onboarding.continue" = "जारी रखें";
+/* Button that ends the introduction. */
+"onboarding.start" = "सीखना शुरू करें";
+/* Headline of the introduction. */
+"onboarding.welcome.title" = "जो शब्द आप खोजते हैं, उन्हें याद रखें";
+/* Introduction: first thing the app does. */
+"onboarding.welcome.save.title" = "शब्द सहेजें";
+/* Introduction: how a word is saved. */
+"onboarding.welcome.save.description" = "टाइप करें या बोलें। अनुवाद सीधे आपके डिवाइस पर होता है।";
+/* Introduction: second thing the app does. */
+"onboarding.welcome.practice.title" = "स्वाइप करके अभ्यास करें";
+/* Introduction: how practice works. */
+"onboarding.welcome.practice.description" = "अगर आप शब्द जानते हैं तो दाईं ओर, अगर अभी सीख रहे हैं तो बाईं ओर स्वाइप करें।";
+/* Introduction: third thing the app does. */
+"onboarding.welcome.comeBack.title" = "यह सही समय पर लौटता है";
+/* Introduction: how spaced repetition works. */
+"onboarding.welcome.comeBack.description" = "हर शब्द ठीक उससे पहले लौटता है जब आप उसे भूलने वाले होते हैं।";
+/* Introduction: title over the wheel of languages the person may speak. */
+"onboarding.speak.title" = "आप कौन-सी भाषा बोलते हैं?";
+/* Introduction: under the title over the wheel of languages the person may speak. */
+"onboarding.speak.subtitle" = "आपके शब्द इसी भाषा में अनुवादित होते हैं। आप इसे बाद में सेटिंग्स में बदल सकते हैं।";
+/* Introduction: title over the wheel of languages to learn. */
+"onboarding.learn.title" = "आप कौन-सी भाषा सीख रहे हैं?";
+/* Introduction: under the title over the wheel of languages to learn. */
+"onboarding.learn.subtitle" = "एक से शुरू करें। आप जितनी चाहें उतनी भाषाएँ जोड़ सकते हैं।";
+/* Introduction: title over the words to pick from. */
+"onboarding.pick.title" = "अपना पहला शब्द चुनें";
+/* Introduction: under the title over the words to pick from. */
+"onboarding.pick.subtitle" = "इनमें से कोई भी चलेगा। अपने शब्द आप बाद में जोड़ेंगे।";
+/* Introduction: title over the first flashcard. */
+"onboarding.practice.title" = "क्या आप इसे जानते हैं?";
+/* Introduction: what to do with the first flashcard. */
+"onboarding.practice.flipHint" = "अनुवाद देखने के लिए कार्ड पर टैप करें।";
+/* Introduction: what to do once the flashcard shows its translation. */
+"onboarding.practice.swipeHint" = "अगर जानते हैं तो दाईं ओर, अगर अभी सीख रहे हैं तो बाईं ओर स्वाइप करें।";
+/* Introduction: title over the dates a word comes back. */
+"onboarding.schedule.title" = "यह ठीक भूलने से पहले लौटता है";
+/* Introduction: under the title over the dates a word comes back. */
+"onboarding.schedule.subtitle" = "हर बार लौटने पर शब्द याद करें, और अंतराल तब तक बढ़ते जाएँगे जब तक वह सीखा हुआ न हो जाए।";

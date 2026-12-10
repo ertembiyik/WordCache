@@ -30,8 +30,19 @@ swift-package-list Tuist/Package.swift \
     --output-path WordCache/Resources
 
 # The tool writes its strings in every language it knows; the bundle keeps the app's own (appLanguages).
-languages="$(sed -n 's/.*appLanguages = \[\(.*\)\].*/\1/p' Tuist/ProjectDescriptionHelpers/Resources.swift | tr -d '" ')"
+# It names folders in lower case (zh-hans.lproj), so each kept one is renamed to the appLanguages spelling.
+languages="$(sed -n 's/.*appLanguages = \[\(.*\)\].*/\1/p' Tuist/ProjectDescriptionHelpers/Resources.swift | tr -d '" ' | tr ',' ' ')"
 for strings in WordCache/Resources/Settings.bundle/*.lproj; do
-    language="${strings##*/}"
-    [[ ",$languages," == *",${language%.lproj},"* ]] || rm -rf "$strings"
+    folder="${strings##*/}"
+    kept=""
+    for language in $languages; do
+        if [[ "$(tr '[:upper:]' '[:lower:]' <<< "$language")" == "$(tr '[:upper:]' '[:lower:]' <<< "${folder%.lproj}")" ]]; then
+            kept="$language"
+        fi
+    done
+    if [[ -z "$kept" ]]; then
+        rm -rf "$strings"
+    elif [[ "$folder" != "$kept.lproj" ]]; then
+        mv "$strings" "$strings.tmp" && mv "$strings.tmp" "${strings%/*}/$kept.lproj"
+    fi
 done

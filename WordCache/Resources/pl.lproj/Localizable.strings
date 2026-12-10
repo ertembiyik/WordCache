@@ -1,0 +1,6 @@
+/* Tab with every saved word. */
+"tab.words" = "Słowa";
+/* Tab with today's practice. */
+"tab.learn" = "Nauka";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "Nowe";

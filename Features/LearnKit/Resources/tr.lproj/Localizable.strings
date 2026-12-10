@@ -1,0 +1,32 @@
+/* Toolbar button that opens Settings. */
+"learn.settings" = "Ayarlar";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "Sonraki tekrar: %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Sonraki oyun";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "Hepsi tamam";
+/* Title shown when the language has no words. */
+"learn.empty.title" = "Henüz kelime yok";
+/* Description shown when the language has no words. */
+"learn.empty.description" = "Aşağıdaki düğmeye dokunarak bir kelime ekleyin";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Harika iş!";
+"learn.message.perfect2" = "Kusursuz skor!";
+"learn.message.perfect3" = "Hatasız tur!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Güzel iş!";
+"learn.message.good2" = "Güçlü bir tur!";
+"learn.message.good3" = "Böyle devam!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "İyi deneme!";
+"learn.message.okay2" = "Pratik yapmaya devam!";
+"learn.message.okay3" = "Yaklaşıyorsunuz!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Kelimeleri çalışın, sonra tekrar deneyin!";
+"learn.message.low2" = "Devam edin, başarabilirsiniz!";
+"learn.message.low3" = "Her tur sizi daha iyi yapıyor!";
+/* Long-press action on a flashcard that takes the word out of practice. */
+"learn.archive" = "Arşivle";
+/* Long-press action on a flashcard that deletes the word. */
+"learn.delete" = "Sil";

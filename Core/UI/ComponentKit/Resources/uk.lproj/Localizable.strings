@@ -1,0 +1,20 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "Щось пішло не так";
+/* Button that closes an alert. */
+"common.ok" = "OK";
+/* VoiceOver label of the toolbar button that picks the language being learned. */
+"languageMenu.accessibilityLabel" = "Мова";
+/* VoiceOver hint of a flashcard. */
+"flashcard.hint" = "Змахніть праворуч, якщо знаєте слово, і ліворуч, якщо ще вчите.";
+/* VoiceOver action that turns the card over. */
+"flashcard.flip" = "Показати переклад";
+/* Label on a card swiped right: the person knows the word. */
+"flashcard.know" = "Знаю";
+/* Label on a card swiped left: the person is still learning the word. */
+"flashcard.stillLearning" = "Ще вчу";
+/* Stage of a word never studied. */
+"stage.new" = "Нові";
+/* Stage of a word being learned. */
+"stage.learning" = "Вивчаю";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Вивчено";

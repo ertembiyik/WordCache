@@ -1,0 +1,20 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "Coś poszło nie tak";
+/* Button that closes an alert. */
+"common.ok" = "OK";
+/* VoiceOver label of the toolbar button that picks the language being learned. */
+"languageMenu.accessibilityLabel" = "Język";
+/* VoiceOver hint of a flashcard. */
+"flashcard.hint" = "Przesuń w prawo, jeśli znasz słowo, w lewo, jeśli nadal się go uczysz.";
+/* VoiceOver action that turns the card over. */
+"flashcard.flip" = "Pokaż tłumaczenie";
+/* Label on a card swiped right: the person knows the word. */
+"flashcard.know" = "Znam";
+/* Label on a card swiped left: the person is still learning the word. */
+"flashcard.stillLearning" = "Wciąż się uczę";
+/* Stage of a word never studied. */
+"stage.new" = "Nowe";
+/* Stage of a word being learned. */
+"stage.learning" = "W nauce";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Opanowane";

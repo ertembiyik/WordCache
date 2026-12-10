@@ -1,0 +1,42 @@
+/* Button that leaves the introduction. */
+"onboarding.skip" = "跳过";
+/* Button that goes to the next step of the introduction. */
+"onboarding.continue" = "继续";
+/* Button that ends the introduction. */
+"onboarding.start" = "开始学习";
+/* Headline of the introduction. */
+"onboarding.welcome.title" = "记住你查过的单词";
+/* Introduction: first thing the app does. */
+"onboarding.welcome.save.title" = "保存单词";
+/* Introduction: how a word is saved. */
+"onboarding.welcome.save.description" = "输入或说出来。翻译直接在设备上完成。";
+/* Introduction: second thing the app does. */
+"onboarding.welcome.practice.title" = "轻扫练习";
+/* Introduction: how practice works. */
+"onboarding.welcome.practice.description" = "认识就向右轻扫，还在学就向左轻扫。";
+/* Introduction: third thing the app does. */
+"onboarding.welcome.comeBack.title" = "按时回来";
+/* Introduction: how spaced repetition works. */
+"onboarding.welcome.comeBack.description" = "每个单词都会在你快要忘记前回来。";
+/* Introduction: title over the wheel of languages the person may speak. */
+"onboarding.speak.title" = "你说什么语言？";
+/* Introduction: under the title over the wheel of languages the person may speak. */
+"onboarding.speak.subtitle" = "你的单词会翻译成这种语言。之后可以在“设置”中更改。";
+/* Introduction: title over the wheel of languages to learn. */
+"onboarding.learn.title" = "你在学什么语言？";
+/* Introduction: under the title over the wheel of languages to learn. */
+"onboarding.learn.subtitle" = "先从一种开始。你可以添加任意多种语言。";
+/* Introduction: title over the words to pick from. */
+"onboarding.pick.title" = "选择你的第一个单词";
+/* Introduction: under the title over the words to pick from. */
+"onboarding.pick.subtitle" = "任选一个都行。之后再添加你自己的单词。";
+/* Introduction: title over the first flashcard. */
+"onboarding.practice.title" = "你认识它吗？";
+/* Introduction: what to do with the first flashcard. */
+"onboarding.practice.flipHint" = "轻点卡片查看翻译。";
+/* Introduction: what to do once the flashcard shows its translation. */
+"onboarding.practice.swipeHint" = "认识就向右轻扫，还在学就向左轻扫。";
+/* Introduction: title over the dates a word comes back. */
+"onboarding.schedule.title" = "就在你快要忘记前回来";
+/* Introduction: under the title over the dates a word comes back. */
+"onboarding.schedule.subtitle" = "每次单词回来时都记住它，间隔就会越来越长，直到你掌握它。";

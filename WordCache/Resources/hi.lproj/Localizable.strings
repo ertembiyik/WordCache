@@ -1,0 +1,6 @@
+/* Tab with every saved word. */
+"tab.words" = "शब्द";
+/* Tab with today's practice. */
+"tab.learn" = "सीखें";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "नया";

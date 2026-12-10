@@ -1,0 +1,4 @@
+/* Asked the first time someone holds the microphone button. */
+"NSMicrophoneUsageDescription" = "按住麥克風按鈕時，WordCache 會聆聽，讓你可以說出單字而不必輸入。";
+/* Asked the first time someone holds the microphone button. */
+"NSSpeechRecognitionUsageDescription" = "WordCache 會在你的裝置上將你說出的單字轉換為文字。";

@@ -1,0 +1,38 @@
+/* Title of the Settings screen. */
+"settings.title" = "Ayarlar";
+/* Settings row: the language new words are translated into. */
+"settings.translateInto" = "Şu dile çevir";
+/* Settings row: how many never-studied words a day's practice introduces. */
+"settings.newWordsPerDay" = "Günlük yeni kelime";
+/* Settings row: the most cards one practice session shows. */
+"settings.cardsPerSession" = "Oturum başına kart";
+/* Settings row that opens the review reminder settings. */
+"settings.reminders" = "Anımsatıcılar";
+/* Value of the Reminders row when reminders are off. */
+"settings.off" = "Kapalı";
+/* Settings row that opens the statistics. */
+"settings.statistics" = "İstatistikler";
+/* Settings toggle: sync words and reviews through the person's own iCloud. */
+"settings.iCloudSync" = "iCloud Eşzamanlama";
+/* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
+"settings.iCloudSyncFooter" = "Kelimeleriniz ve tekrarlarınız kendi özel iCloud'unuz üzerinden eşzamanlanır. Bunu kapatmak bu aygıttaki eşzamanlamayı durdurur; hiçbir şey silinmez.";
+/* Settings row that shows the introduction again. */
+"settings.replayIntroduction" = "Tanıtımı yeniden izle";
+/* Settings row that asks the person to rate the app on the App Store. */
+"settings.rate" = "WordCache'i puanla";
+/* Link under Settings that opens the app's source code on GitHub. */
+"settings.sourceCode" = "Kaynak kodu";
+/* Link under Settings that opens the privacy policy. */
+"settings.privacyPolicy" = "Gizlilik politikası";
+/* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
+"settings.version" = "Sürüm %1$@ (%2$@)";
+/* Reminder settings switch. */
+"reminders.dailyReminder" = "Günlük anımsatıcı";
+/* Reminder settings: the time of day the reminder comes. */
+"reminders.time" = "Saat";
+/* Footer under the reminder settings. */
+"reminders.footer" = "WordCache yalnızca tekrar edilecek kelime olan günlerde anımsatır.";
+/* Button that opens the system Settings for WordCache's notifications. */
+"reminders.openSettings" = "Ayarlar'ı aç";
+/* Footer shown when notifications are turned off for WordCache in the system Settings. */
+"reminders.deniedFooter" = "WordCache için bildirimler kapalı. Anımsatıcı almak için bildirimleri Ayarlar'dan açın.";

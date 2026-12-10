@@ -1,0 +1,8 @@
+/* Dictation can't start: the person turned off microphone access for WordCache. */
+"dictation.error.microphoneDenied" = "請在「設定」中允許 WordCache 取用麥克風，以便說出單字。";
+/* Dictation can't start: the person turned off speech recognition for WordCache. */
+"dictation.error.speechRecognitionDenied" = "請在「設定」中為 WordCache 開啟語音辨識，以便說出單字。";
+/* Dictation can't start because the device has no speech model for this language. %1$@ is a language name, e.g. "Georgian". */
+"dictation.error.unsupportedLanguage" = "此 iPhone 尚不支援用%1$@說出單字。請改為輸入單字。";
+/* Dictation can't start: no microphone input is available. */
+"dictation.error.noAudioInput" = "目前沒有可用的麥克風。";

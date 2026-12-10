@@ -69,8 +69,9 @@ alike.
 - **Tests:** change behaviour, add a test for it; fix a bug, add the test that would have caught it. Tests use Swift
   Testing, with no sleeps (a lint rule enforces it). `mise run ios:test` runs them.
 - **Strings:** a new string goes in the module's `Resources/en.lproj/Localizable.strings` with a comment for
-  translators, and in `ru.lproj` too (`mise run ios:check-translations`). If you can't translate one, put the
-  English in and say so in the pull request. Use Tuist's generated `<Module>Strings`, never a raw key.
+  translators, and in every other language's `.lproj` too (`appLanguages` in
+  `Tuist/ProjectDescriptionHelpers/Resources.swift`; `mise run ios:check-translations`). If you can't translate one,
+  put the English in and say so in the pull request. Use Tuist's generated `<Module>Strings`, never a raw key.
 - **Commits:** a short summary that starts with the area (`Learn: …`, `Capture: …`), then a body that says why.
 
 ## Coding agents

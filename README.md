@@ -5,12 +5,6 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-4c9a2a"></a>
-  <img alt="iOS 26 or later" src="https://img.shields.io/badge/iOS-26%2B-000000?logo=apple&amp;logoColor=white">
-  <a href="https://github.com/ertembiyik/WordCache/actions/workflows/ios.yml"><img alt="CI" src="https://github.com/ertembiyik/WordCache/actions/workflows/ios.yml/badge.svg?branch=main"></a>
-</p>
-
-<p align="center">
   <a href="RUNNING.md">Running it locally</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="PRIVACY.md">Privacy</a>
@@ -27,29 +21,47 @@ moment you're about to forget it.
 - **Reminders:** an optional daily reminder, only on days with words to review.
 - **Offline and private:** no account of ours, no server of ours, no analytics. Everything works offline.
 - **Synced:** your words and progress sync between your devices through your own private iCloud.
-- **Everywhere:** iPhone and iPad, in English and Russian.
+- **Everywhere:** iPhone and iPad, 15 languages, light and dark.
 
 Built with SwiftUI, Apple's Translation and Speech frameworks, and Point-Free's
 [sqlite-data](https://github.com/pointfreeco/sqlite-data) for local storage.
 
-## Running it locally
+## Localization
 
-You need a Mac with Xcode 27 and [mise](https://mise.jdx.dev). No Apple Developer account is needed for the
-simulator.
+WordCache is localized in these languages:
 
-```sh
-mise install
-tuist install && tuist generate --no-open
-mise run ios:run
-```
+| Name | Code |
+|---|---|
+| English | `en` |
+| Arabic | `ar` |
+| Chinese (Simplified) | `zh-Hans` |
+| Chinese (Traditional) | `zh-Hant` |
+| French | `fr` |
+| German | `de` |
+| Hindi | `hi` |
+| Italian | `it` |
+| Japanese | `ja` |
+| Polish | `pl` |
+| Portuguese | `pt` |
+| Russian | `ru` |
+| Spanish | `es` |
+| Turkish | `tr` |
+| Ukrainian | `uk` |
 
-[RUNNING.md](RUNNING.md) has the details, including running on your own iPhone.
+Each module keeps its strings in `Resources/<code>.lproj/Localizable.strings`, and `mise run ios:check-translations`
+checks that every language has every string.
+
+Words themselves can be in any language Apple's on-device translation offers; that list is separate from the
+languages of the app's own interface.
+
+> If a language has mistakes or is missing, open an issue or a pull request.
 
 ## Contributing
 
 Bug reports, fixes, tests, docs and translations are welcome. For anything that changes how the app looks or
-behaves, open an issue first. [CONTRIBUTING.md](CONTRIBUTING.md) covers how it's built and how changes land. To
-report a security issue, see [SECURITY.md](SECURITY.md).
+behaves, open an issue first. [RUNNING.md](RUNNING.md) gets the app running on a simulator or your own iPhone, and
+[CONTRIBUTING.md](CONTRIBUTING.md) covers how it's built and how changes land. To report a security issue, see
+[SECURITY.md](SECURITY.md).
 
 ## Privacy
 

@@ -1,0 +1,42 @@
+/* Button that leaves the introduction. */
+"onboarding.skip" = "Atla";
+/* Button that goes to the next step of the introduction. */
+"onboarding.continue" = "Devam";
+/* Button that ends the introduction. */
+"onboarding.start" = "Öğrenmeye başla";
+/* Headline of the introduction. */
+"onboarding.welcome.title" = "Baktığınız kelimeleri hatırlayın";
+/* Introduction: first thing the app does. */
+"onboarding.welcome.save.title" = "Kelime kaydedin";
+/* Introduction: how a word is saved. */
+"onboarding.welcome.save.description" = "Yazın ya da söyleyin. Çevirisi doğrudan aygıtınızda yapılır.";
+/* Introduction: second thing the app does. */
+"onboarding.welcome.practice.title" = "Kaydırarak pratik yapın";
+/* Introduction: how practice works. */
+"onboarding.welcome.practice.description" = "Kelimeyi biliyorsanız sağa, hâlâ öğreniyorsanız sola kaydırın.";
+/* Introduction: third thing the app does. */
+"onboarding.welcome.comeBack.title" = "Tam zamanında geri gelir";
+/* Introduction: how spaced repetition works. */
+"onboarding.welcome.comeBack.description" = "Her kelime, unutmak üzereyken geri gelir.";
+/* Introduction: title over the wheel of languages the person may speak. */
+"onboarding.speak.title" = "Hangi dili konuşuyorsunuz?";
+/* Introduction: under the title over the wheel of languages the person may speak. */
+"onboarding.speak.subtitle" = "Kelimeleriniz bu dile çevrilir. Bunu daha sonra Ayarlar'dan değiştirebilirsiniz.";
+/* Introduction: title over the wheel of languages to learn. */
+"onboarding.learn.title" = "Hangi dili öğreniyorsunuz?";
+/* Introduction: under the title over the wheel of languages to learn. */
+"onboarding.learn.subtitle" = "Biriyle başlayın. İstediğiniz kadar dil ekleyebilirsiniz.";
+/* Introduction: title over the words to pick from. */
+"onboarding.pick.title" = "İlk kelimenizi seçin";
+/* Introduction: under the title over the words to pick from. */
+"onboarding.pick.subtitle" = "Herhangi biri olur. Kendi kelimelerinizi daha sonra eklersiniz.";
+/* Introduction: title over the first flashcard. */
+"onboarding.practice.title" = "Biliyor musunuz?";
+/* Introduction: what to do with the first flashcard. */
+"onboarding.practice.flipHint" = "Çeviriyi görmek için karta dokunun.";
+/* Introduction: what to do once the flashcard shows its translation. */
+"onboarding.practice.swipeHint" = "Biliyorsanız sağa, hâlâ öğreniyorsanız sola kaydırın.";
+/* Introduction: title over the dates a word comes back. */
+"onboarding.schedule.title" = "Tam unutmak üzereyken geri gelir";
+/* Introduction: under the title over the dates a word comes back. */
+"onboarding.schedule.subtitle" = "Kelime her geri geldiğinde onu hatırlayın; aralar, kelime öğrenilene kadar uzar.";

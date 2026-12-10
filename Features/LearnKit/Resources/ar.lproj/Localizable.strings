@@ -1,0 +1,32 @@
+/* Toolbar button that opens Settings. */
+"learn.settings" = "الإعدادات";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "المراجعة التالية %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "الجولة التالية";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "أنهيت كل شيء";
+/* Title shown when the language has no words. */
+"learn.empty.title" = "لا توجد كلمات بعد";
+/* Description shown when the language has no words. */
+"learn.empty.description" = "أضف كلمة بالضغط على الزر أدناه";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "عمل رائع!";
+"learn.message.perfect2" = "نتيجة مثالية!";
+"learn.message.perfect3" = "جولة بلا أخطاء!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "أحسنت!";
+"learn.message.good2" = "جولة قوية!";
+"learn.message.good3" = "استمر هكذا!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "محاولة جيدة!";
+"learn.message.okay2" = "واصل التدريب!";
+"learn.message.okay3" = "أنت تقترب!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "راجع الكلمات ثم عُد وانطلق!";
+"learn.message.low2" = "واصل، يمكنك فعلها!";
+"learn.message.low3" = "كل جولة تجعلك أفضل!";
+/* Long-press action on a flashcard that takes the word out of practice. */
+"learn.archive" = "أرشفة";
+/* Long-press action on a flashcard that deletes the word. */
+"learn.delete" = "حذف";

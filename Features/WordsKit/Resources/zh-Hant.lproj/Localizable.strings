@@ -1,0 +1,34 @@
+/* Row that opens the archived words. */
+"words.archived" = "已封存";
+/* Swipe action that deletes a word. */
+"words.delete" = "刪除";
+/* Swipe action that takes a word out of practice. */
+"words.archive" = "封存";
+/* Swipe action that brings an archived word back into practice. */
+"words.restore" = "復原";
+/* Toolbar button that opens Settings. */
+"words.settings" = "設定";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "顯示翻譯";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "隱藏翻譯";
+/* Context menu action that reads a word aloud. */
+"words.pronounce" = "朗讀";
+/* Title shown when no words are saved for the language. */
+"words.empty.title" = "還沒有單字";
+/* Description shown when no words are saved for the language. */
+"words.empty.description" = "點一下 + 加入你的第一個單字。";
+/* Button under the stage counts that shows words of every stage. */
+"words.all" = "全部";
+/* Title shown when the New filter has no words. */
+"words.empty.new.title" = "沒有新單字";
+/* Description shown when the New filter has no words. */
+"words.empty.new.description" = "加入的單字會在這裡等待練習。";
+/* Title shown when the Learning filter has no words. */
+"words.empty.learning.title" = "沒有學習中的單字";
+/* Description shown when the Learning filter has no words. */
+"words.empty.learning.description" = "單字在第一次練習後會移到這裡。";
+/* Title shown when the Mastered filter has no words. */
+"words.empty.mastered.title" = "還沒有已掌握的單字";
+/* Description shown when the Mastered filter has no words. */
+"words.empty.mastered.description" = "記住一個單字約三週後，就算掌握了。";

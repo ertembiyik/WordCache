@@ -1,0 +1,32 @@
+/* Toolbar button that opens Settings. */
+"learn.settings" = "Ajustes";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "Próxima revisão %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Próxima rodada";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "Tudo em dia";
+/* Title shown when the language has no words. */
+"learn.empty.title" = "Nenhuma palavra ainda";
+/* Description shown when the language has no words. */
+"learn.empty.description" = "Adicione uma palavra tocando no botão abaixo";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Ótimo trabalho!";
+"learn.message.perfect2" = "Pontuação perfeita!";
+"learn.message.perfect3" = "Rodada impecável!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Muito bem!";
+"learn.message.good2" = "Rodada forte!";
+"learn.message.good3" = "Continue assim!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "Bom esforço!";
+"learn.message.okay2" = "Continue praticando!";
+"learn.message.okay3" = "Você está quase lá!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Estude as palavras e volte com tudo!";
+"learn.message.low2" = "Continue, você consegue!";
+"learn.message.low3" = "Cada rodada deixa você melhor!";
+/* Long-press action on a flashcard that takes the word out of practice. */
+"learn.archive" = "Arquivar";
+/* Long-press action on a flashcard that deletes the word. */
+"learn.delete" = "Apagar";

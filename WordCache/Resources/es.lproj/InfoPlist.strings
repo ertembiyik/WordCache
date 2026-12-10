@@ -1,0 +1,4 @@
+/* Asked the first time someone holds the microphone button. */
+"NSMicrophoneUsageDescription" = "WordCache escucha mientras mantienes pulsado el botón del micrófono para que puedas decir una palabra en lugar de escribirla.";
+/* Asked the first time someone holds the microphone button. */
+"NSSpeechRecognitionUsageDescription" = "WordCache convierte en texto la palabra que dices, directamente en tu dispositivo.";

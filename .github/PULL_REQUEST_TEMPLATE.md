@@ -13,7 +13,7 @@ Closes #
 - [ ] `mise run ios:format` and `mise run ios:lint` pass, with no new warnings
 - [ ] Tests added or updated, and they pass (`mise run ios:test`)
 - [ ] The `AGENTS.md` of each module I touched still describes it (`mise run repo:verify-docs`)
-- [ ] New strings are in English and Russian (`mise run ios:check-translations`)
+- [ ] New strings are in English and every other app language (`mise run ios:check-translations`)
 - [ ] Parts written by a coding agent are named below, and I've read and run them
 
 <!-- Agent-written parts, if any: -->

@@ -1,0 +1,6 @@
+/* Tab with every saved word. */
+"tab.words" = "الكلمات";
+/* Tab with today's practice. */
+"tab.learn" = "تعلّم";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "جديد";

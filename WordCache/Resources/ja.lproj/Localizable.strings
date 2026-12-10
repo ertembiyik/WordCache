@@ -1,0 +1,6 @@
+/* Tab with every saved word. */
+"tab.words" = "単語";
+/* Tab with today's practice. */
+"tab.learn" = "学習";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "新規";

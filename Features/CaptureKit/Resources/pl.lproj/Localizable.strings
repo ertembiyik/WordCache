@@ -1,0 +1,14 @@
+/* Button that saves the word and its translation. */
+"capture.add" = "Dodaj słowo";
+/* Placeholder of the field for the word being learned. */
+"capture.wordPlaceholder" = "Obce słowo";
+/* Placeholder of the field for the word's translation. */
+"capture.translationPlaceholder" = "Tłumaczenie";
+/* VoiceOver label of the button that swaps which side is typed: the word or its translation. */
+"capture.swap" = "Zamień języki";
+/* VoiceOver label of the microphone button while idle. */
+"capture.startListening" = "Powiedz słowo";
+/* VoiceOver label of the microphone button while listening. */
+"capture.stopListening" = "Przestań słuchać";
+/* VoiceOver label of the voice bar shown while the microphone listens. */
+"capture.listening" = "Słucham";

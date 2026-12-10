@@ -1,0 +1,6 @@
+/* Tab with every saved word. */
+"tab.words" = "单词";
+/* Tab with today's practice. */
+"tab.learn" = "学习";
+/* Tab-bar button that opens the Add Word sheet. */
+"tab.add" = "新建";

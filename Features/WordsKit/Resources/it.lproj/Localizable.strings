@@ -1,0 +1,34 @@
+/* Row that opens the archived words. */
+"words.archived" = "Archiviate";
+/* Swipe action that deletes a word. */
+"words.delete" = "Elimina";
+/* Swipe action that takes a word out of practice. */
+"words.archive" = "Archivia";
+/* Swipe action that brings an archived word back into practice. */
+"words.restore" = "Ripristina";
+/* Toolbar button that opens Settings. */
+"words.settings" = "Impostazioni";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "Mostra la traduzione";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "Nasconde la traduzione";
+/* Context menu action that reads a word aloud. */
+"words.pronounce" = "Pronuncia";
+/* Title shown when no words are saved for the language. */
+"words.empty.title" = "Ancora nessuna parola";
+/* Description shown when no words are saved for the language. */
+"words.empty.description" = "Tocca + per aggiungere la tua prima parola.";
+/* Button under the stage counts that shows words of every stage. */
+"words.all" = "Tutte";
+/* Title shown when the New filter has no words. */
+"words.empty.new.title" = "Nessuna parola nuova";
+/* Description shown when the New filter has no words. */
+"words.empty.new.description" = "Le parole che aggiungi restano qui finché non le eserciti.";
+/* Title shown when the Learning filter has no words. */
+"words.empty.learning.title" = "Niente in corso";
+/* Description shown when the Learning filter has no words. */
+"words.empty.learning.description" = "Una parola arriva qui dopo il primo esercizio.";
+/* Title shown when the Mastered filter has no words. */
+"words.empty.mastered.title" = "Ancora nessuna parola imparata";
+/* Description shown when the Mastered filter has no words. */
+"words.empty.mastered.description" = "Una parola è imparata quando la ricordi per circa tre settimane.";

@@ -1,0 +1,20 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "कुछ गड़बड़ हो गई";
+/* Button that closes an alert. */
+"common.ok" = "ठीक है";
+/* VoiceOver label of the toolbar button that picks the language being learned. */
+"languageMenu.accessibilityLabel" = "भाषा";
+/* VoiceOver hint of a flashcard. */
+"flashcard.hint" = "अगर आप इसे जानते हैं तो दाईं ओर स्वाइप करें, अगर अभी सीख रहे हैं तो बाईं ओर।";
+/* VoiceOver action that turns the card over. */
+"flashcard.flip" = "अनुवाद दिखाएँ";
+/* Label on a card swiped right: the person knows the word. */
+"flashcard.know" = "पता है";
+/* Label on a card swiped left: the person is still learning the word. */
+"flashcard.stillLearning" = "अभी सीख रहे हैं";
+/* Stage of a word never studied. */
+"stage.new" = "नए";
+/* Stage of a word being learned. */
+"stage.learning" = "सीख रहे हैं";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "सीखे हुए";

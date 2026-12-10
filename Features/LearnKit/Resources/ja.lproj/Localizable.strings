@@ -1,0 +1,32 @@
+/* Toolbar button that opens Settings. */
+"learn.settings" = "設定";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "次の復習：%1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "次のゲーム";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "すべて完了";
+/* Title shown when the language has no words. */
+"learn.empty.title" = "まだ単語がありません";
+/* Description shown when the language has no words. */
+"learn.empty.description" = "下のボタンをタップして単語を追加しましょう";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "よくできました！";
+"learn.message.perfect2" = "満点です！";
+"learn.message.perfect3" = "ノーミスです！";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "いい調子！";
+"learn.message.good2" = "いいラウンドでした！";
+"learn.message.good3" = "この調子！";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "がんばりました！";
+"learn.message.okay2" = "練習を続けましょう！";
+"learn.message.okay3" = "あと少し！";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "単語を見直して、また挑戦しよう！";
+"learn.message.low2" = "その調子、きっとできます！";
+"learn.message.low3" = "ラウンドごとに上達しています！";
+/* Long-press action on a flashcard that takes the word out of practice. */
+"learn.archive" = "アーカイブ";
+/* Long-press action on a flashcard that deletes the word. */
+"learn.delete" = "削除";

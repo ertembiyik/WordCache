@@ -1,0 +1,38 @@
+/* Title of the Settings screen. */
+"settings.title" = "Ustawienia";
+/* Settings row: the language new words are translated into. */
+"settings.translateInto" = "Tłumacz na";
+/* Settings row: how many never-studied words a day's practice introduces. */
+"settings.newWordsPerDay" = "Nowe słowa dziennie";
+/* Settings row: the most cards one practice session shows. */
+"settings.cardsPerSession" = "Karty na sesję";
+/* Settings row that opens the review reminder settings. */
+"settings.reminders" = "Przypomnienia";
+/* Value of the Reminders row when reminders are off. */
+"settings.off" = "Wył.";
+/* Settings row that opens the statistics. */
+"settings.statistics" = "Statystyki";
+/* Settings toggle: sync words and reviews through the person's own iCloud. */
+"settings.iCloudSync" = "Synchronizacja iCloud";
+/* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
+"settings.iCloudSyncFooter" = "Twoje słowa i powtórki synchronizują się przez Twój prywatny iCloud. Wyłączenie zatrzymuje synchronizację na tym urządzeniu; nic nie zostanie usunięte.";
+/* Settings row that shows the introduction again. */
+"settings.replayIntroduction" = "Pokaż wprowadzenie ponownie";
+/* Settings row that asks the person to rate the app on the App Store. */
+"settings.rate" = "Oceń WordCache";
+/* Link under Settings that opens the app's source code on GitHub. */
+"settings.sourceCode" = "Kod źródłowy";
+/* Link under Settings that opens the privacy policy. */
+"settings.privacyPolicy" = "Polityka prywatności";
+/* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
+"settings.version" = "Wersja %1$@ (%2$@)";
+/* Reminder settings switch. */
+"reminders.dailyReminder" = "Codzienne przypomnienie";
+/* Reminder settings: the time of day the reminder comes. */
+"reminders.time" = "Godzina";
+/* Footer under the reminder settings. */
+"reminders.footer" = "WordCache przypomina tylko w dni, w które są słowa do powtórki.";
+/* Button that opens the system Settings for WordCache's notifications. */
+"reminders.openSettings" = "Otwórz Ustawienia";
+/* Footer shown when notifications are turned off for WordCache in the system Settings. */
+"reminders.deniedFooter" = "Powiadomienia dla WordCache są wyłączone. Włącz je w Ustawieniach, aby otrzymywać przypomnienia.";

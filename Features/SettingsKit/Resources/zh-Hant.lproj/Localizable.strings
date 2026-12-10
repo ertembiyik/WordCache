@@ -1,0 +1,38 @@
+/* Title of the Settings screen. */
+"settings.title" = "設定";
+/* Settings row: the language new words are translated into. */
+"settings.translateInto" = "翻譯成";
+/* Settings row: how many never-studied words a day's practice introduces. */
+"settings.newWordsPerDay" = "每日新單字數";
+/* Settings row: the most cards one practice session shows. */
+"settings.cardsPerSession" = "每輪卡片數";
+/* Settings row that opens the review reminder settings. */
+"settings.reminders" = "提醒";
+/* Value of the Reminders row when reminders are off. */
+"settings.off" = "關閉";
+/* Settings row that opens the statistics. */
+"settings.statistics" = "統計";
+/* Settings toggle: sync words and reviews through the person's own iCloud. */
+"settings.iCloudSync" = "iCloud 同步";
+/* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
+"settings.iCloudSyncFooter" = "你的單字和複習紀錄透過你自己的私人 iCloud 同步。關閉後會停止此裝置上的同步，不會刪除任何內容。";
+/* Settings row that shows the introduction again. */
+"settings.replayIntroduction" = "重新觀看介紹";
+/* Settings row that asks the person to rate the app on the App Store. */
+"settings.rate" = "為 WordCache 評分";
+/* Link under Settings that opens the app's source code on GitHub. */
+"settings.sourceCode" = "原始碼";
+/* Link under Settings that opens the privacy policy. */
+"settings.privacyPolicy" = "隱私權政策";
+/* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
+"settings.version" = "版本 %1$@（%2$@）";
+/* Reminder settings switch. */
+"reminders.dailyReminder" = "每日提醒";
+/* Reminder settings: the time of day the reminder comes. */
+"reminders.time" = "時間";
+/* Footer under the reminder settings. */
+"reminders.footer" = "WordCache 只會在有單字需要複習的日子提醒你。";
+/* Button that opens the system Settings for WordCache's notifications. */
+"reminders.openSettings" = "打開設定";
+/* Footer shown when notifications are turned off for WordCache in the system Settings. */
+"reminders.deniedFooter" = "WordCache 的通知已關閉。請在「設定」中開啟通知以接收提醒。";
