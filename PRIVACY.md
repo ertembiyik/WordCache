@@ -28,6 +28,8 @@ WordCache asks only when you first use a feature that needs it. You can change e
 
 Saying a word, hearing it read aloud, the reminders and saving a statistics card are all optional; the app works without these permissions.
 
+**Feedback.** Send Feedback opens an email to the developer in your own mail app. It contains the app version, your device model and system version, language, region and time zone, and what the app logged since it was last opened. You see all of it before you press Send, and nothing is sent if you don't.
+
 ## Apple's on-device models
 
 Translation and speech run on your device with Apple's frameworks. The first time you use a language, iOS may

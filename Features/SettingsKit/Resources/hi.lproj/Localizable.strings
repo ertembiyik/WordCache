@@ -92,7 +92,17 @@
 "appearance.appIcon.glass" = "काँच";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.glass.detail" = "दो पारदर्शी कार्ड";
-/* Settings row: opens the page for reporting a problem or an idea. */
+/* Settings row: writes an email to the developer with the app's log attached. */
 "settings.feedback" = "फ़ीडबैक भेजें";
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
 "settings.github" = "GitHub पर WordCache";
+/* Alert title when the device has no mail account to send feedback from. */
+"feedback.noMail.title" = "कोई मेल खाता नहीं";
+/* %@ is the feedback email address. */
+"feedback.noMail.message" = "किसी भी ईमेल ऐप से %@ को लिखें।";
+/* The button that copies the feedback email address. */
+"feedback.noMail.copy" = "पता कॉपी करें";
+/* When Mail couldn't send the feedback email. */
+"feedback.failed" = "आपका फ़ीडबैक भेजा नहीं जा सका";
+/* Button that closes an alert. */
+"common.ok" = "ठीक है";

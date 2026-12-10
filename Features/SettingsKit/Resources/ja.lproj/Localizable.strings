@@ -92,7 +92,17 @@
 "appearance.appIcon.glass" = "ガラス";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.glass.detail" = "透ける2枚のカード";
-/* Settings row: opens the page for reporting a problem or an idea. */
+/* Settings row: writes an email to the developer with the app's log attached. */
 "settings.feedback" = "フィードバックを送信";
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
 "settings.github" = "GitHubのWordCache";
+/* Alert title when the device has no mail account to send feedback from. */
+"feedback.noMail.title" = "メールアカウントがありません";
+/* %@ is the feedback email address. */
+"feedback.noMail.message" = "お使いのメールアプリから%@宛てにお送りください。";
+/* The button that copies the feedback email address. */
+"feedback.noMail.copy" = "アドレスをコピー";
+/* When Mail couldn't send the feedback email. */
+"feedback.failed" = "フィードバックを送信できませんでした";
+/* Button that closes an alert. */
+"common.ok" = "OK";

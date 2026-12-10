@@ -92,7 +92,17 @@
 "appearance.appIcon.glass" = "Vidro";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.glass.detail" = "Dois cartões translúcidos";
-/* Settings row: opens the page for reporting a problem or an idea. */
+/* Settings row: writes an email to the developer with the app's log attached. */
 "settings.feedback" = "Enviar feedback";
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
 "settings.github" = "WordCache no GitHub";
+/* Alert title when the device has no mail account to send feedback from. */
+"feedback.noMail.title" = "Sem conta de e-mail";
+/* %@ is the feedback email address. */
+"feedback.noMail.message" = "Escreva para %@ em qualquer app de e-mail.";
+/* The button that copies the feedback email address. */
+"feedback.noMail.copy" = "Copiar endereço";
+/* When Mail couldn't send the feedback email. */
+"feedback.failed" = "Não foi possível enviar seu feedback";
+/* Button that closes an alert. */
+"common.ok" = "OK";
