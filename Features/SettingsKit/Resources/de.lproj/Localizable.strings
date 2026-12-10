@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Uhrzeit";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache erinnert dich nur an Tagen, an denen Wörter zu wiederholen sind.";
+"reminders.footer" = "WordCache erinnert dich nur an Tagen, an denen Wörter für eine Runde bereit sind.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Einstellungen öffnen";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -71,7 +71,7 @@
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Mitternacht";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Für späte Wiederholungen";
+"appearance.appIcon.midnight.detail" = "Für späte Runden";
 /* App icon name: cream, green and blue layers. */
 "appearance.appIcon.green" = "Grün";
 /* Under that app icon's name, a short playful line. */

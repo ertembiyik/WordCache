@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "時刻";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCacheは、復習する単語がある日だけ通知します。";
+"reminders.footer" = "WordCacheは、ゲームできる単語がある日だけ通知します。";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "設定を開く";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -71,7 +71,7 @@
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "ミッドナイト";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "夜ふかしの復習に";
+"appearance.appIcon.midnight.detail" = "夜ふかしのゲームに";
 /* App icon name: cream, green and blue layers. */
 "appearance.appIcon.green" = "グリーン";
 /* Under that app icon's name, a short playful line. */

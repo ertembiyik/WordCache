@@ -1,7 +1,7 @@
 /* Toolbar button that opens Settings. */
 "learn.settings" = "सेटिंग्स";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "अगली दोहराई %1$@";
+"learn.nextReview" = "अगला गेम %1$@";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "अगला गेम";
 /* Shown when no word is due. */

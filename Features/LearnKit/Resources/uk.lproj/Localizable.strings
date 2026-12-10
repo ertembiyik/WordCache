@@ -1,7 +1,7 @@
 /* Toolbar button that opens Settings. */
 "learn.settings" = "Параметри";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "Наступне повторення %1$@";
+"learn.nextReview" = "Наступна гра %1$@";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "Наступна гра";
 /* Shown when no word is due. */

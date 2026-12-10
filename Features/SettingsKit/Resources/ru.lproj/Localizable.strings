@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Время";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache напоминает только в те дни, когда есть слова для повторения.";
+"reminders.footer" = "WordCache напоминает только в те дни, когда есть слова для игры.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Открыть Настройки";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -71,7 +71,7 @@
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Полночь";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Для поздних повторений";
+"appearance.appIcon.midnight.detail" = "Для поздних игр";
 /* App icon name: cream, green and blue layers. */
 "appearance.appIcon.green" = "Зелёный";
 /* Under that app icon's name, a short playful line. */
