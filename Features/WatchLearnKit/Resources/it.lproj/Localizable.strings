@@ -1,0 +1,38 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "Si è verificato un errore";
+/* Button that closes an alert. */
+"common.ok" = "OK";
+/* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
+"language.title" = "Lingua";
+/* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */
+"card.flip" = "Mostra traduzione";
+/* VoiceOver label of the button that answers a card: the person knows the word. */
+"card.know" = "La so";
+/* VoiceOver label of the button that answers a card: the person is still learning the word. */
+"card.stillLearning" = "Sto imparando";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "Prossimo ripasso %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Prossima partita";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "Tutto ripassato";
+/* Title shown on Apple Watch when there are no words. */
+"learn.empty.title" = "Ancora nessuna parola";
+/* Description shown on Apple Watch when there are no words. Words can only be added on iPhone; WordCache is the app's name. */
+"learn.empty.description" = "Aggiungi parole in WordCache sul tuo iPhone. Arrivano qui tramite iCloud.";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Ottimo lavoro!";
+"learn.message.perfect2" = "Punteggio perfetto!";
+"learn.message.perfect3" = "Round senza errori!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Bel lavoro!";
+"learn.message.good2" = "Ottimo round!";
+"learn.message.good3" = "Continua così!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "Buon tentativo!";
+"learn.message.okay2" = "Continua a esercitarti!";
+"learn.message.okay3" = "Ci sei quasi!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Ripassa le parole e torna più forte!";
+"learn.message.low2" = "Non mollare, ce la puoi fare!";
+"learn.message.low3" = "Ogni round ti fa migliorare!";

@@ -1,0 +1,38 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "出了点问题";
+/* Button that closes an alert. */
+"common.ok" = "好";
+/* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
+"language.title" = "语言";
+/* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */
+"card.flip" = "显示翻译";
+/* VoiceOver label of the button that answers a card: the person knows the word. */
+"card.know" = "认识";
+/* VoiceOver label of the button that answers a card: the person is still learning the word. */
+"card.stillLearning" = "还在学";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "下次复习：%1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "再玩一局";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "全部完成";
+/* Title shown on Apple Watch when there are no words. */
+"learn.empty.title" = "还没有单词";
+/* Description shown on Apple Watch when there are no words. Words can only be added on iPhone; WordCache is the app's name. */
+"learn.empty.description" = "在 iPhone 上的 WordCache 中添加单词，它们会通过 iCloud 同步到这里。";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "干得好！";
+"learn.message.perfect2" = "满分！";
+"learn.message.perfect3" = "零失误！";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "不错！";
+"learn.message.good2" = "这局很棒！";
+"learn.message.good3" = "继续保持！";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "很努力！";
+"learn.message.okay2" = "继续练习！";
+"learn.message.okay3" = "快成功了！";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "复习一下单词，再来挑战！";
+"learn.message.low2" = "加油，你能行！";
+"learn.message.low3" = "每一局都让你更进一步！";

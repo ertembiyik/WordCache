@@ -1,0 +1,38 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "Something Went Wrong";
+/* Button that closes an alert. */
+"common.ok" = "OK";
+/* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
+"language.title" = "Language";
+/* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */
+"card.flip" = "Show Translation";
+/* VoiceOver label of the button that answers a card: the person knows the word. */
+"card.know" = "Know";
+/* VoiceOver label of the button that answers a card: the person is still learning the word. */
+"card.stillLearning" = "Still learning";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "Next review %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Play next game";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "All Caught Up";
+/* Title shown on Apple Watch when there are no words. */
+"learn.empty.title" = "No words yet";
+/* Description shown on Apple Watch when there are no words. Words can only be added on iPhone; WordCache is the app's name. */
+"learn.empty.description" = "Add words in WordCache on your iPhone. They arrive here through iCloud.";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Great job!";
+"learn.message.perfect2" = "Perfect score!";
+"learn.message.perfect3" = "Flawless round!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Nice work!";
+"learn.message.good2" = "Strong round!";
+"learn.message.good3" = "Keep it going!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "Good effort!";
+"learn.message.okay2" = "Keep practicing!";
+"learn.message.okay3" = "You are getting there!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Study the words, come back and rush it!";
+"learn.message.low2" = "Keep going, you can do it!";
+"learn.message.low3" = "Every round makes you better!";

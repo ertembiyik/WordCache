@@ -1,0 +1,38 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "Coś poszło nie tak";
+/* Button that closes an alert. */
+"common.ok" = "OK";
+/* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
+"language.title" = "Język";
+/* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */
+"card.flip" = "Pokaż tłumaczenie";
+/* VoiceOver label of the button that answers a card: the person knows the word. */
+"card.know" = "Znam";
+/* VoiceOver label of the button that answers a card: the person is still learning the word. */
+"card.stillLearning" = "Wciąż się uczę";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "Następna powtórka %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Następna runda";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "Wszystko powtórzone";
+/* Title shown on Apple Watch when there are no words. */
+"learn.empty.title" = "Brak słów";
+/* Description shown on Apple Watch when there are no words. Words can only be added on iPhone; WordCache is the app's name. */
+"learn.empty.description" = "Dodaj słowa w WordCache na iPhonie. Trafią tutaj przez iCloud.";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Świetna robota!";
+"learn.message.perfect2" = "Wynik idealny!";
+"learn.message.perfect3" = "Runda bez błędów!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Dobra robota!";
+"learn.message.good2" = "Mocna runda!";
+"learn.message.good3" = "Tak trzymaj!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "Niezła próba!";
+"learn.message.okay2" = "Ćwicz dalej!";
+"learn.message.okay3" = "Jesteś na dobrej drodze!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Powtórz słowa i wracaj do gry!";
+"learn.message.low2" = "Nie poddawaj się, dasz radę!";
+"learn.message.low3" = "Z każdą rundą idzie Ci lepiej!";

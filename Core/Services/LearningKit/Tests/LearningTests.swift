@@ -150,6 +150,83 @@ struct LearningTests {
     }
 
     @Test
+    func `A device that can't add words follows the language of the newest word, and keeps a language that has words`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        try vocabulary.updateSettings { $0.selectedLanguage = Locale.Language(identifier: "ja") }
+
+        try await vocabulary.selectLanguageWithWords()
+        expectNoDifference(try await vocabulary.settings().selectedLanguage, Locale.Language(identifier: "ja"))
+
+        let english = Locale.Language(identifier: "en")
+        try vocabulary.add(
+            term: "chien",
+            translation: "dog",
+            sourceLanguage: Locale.Language(identifier: "fr"),
+            targetLanguage: english,
+            at: self.start,
+        )
+        try vocabulary.add(
+            term: "Hund",
+            translation: "dog",
+            sourceLanguage: Locale.Language(identifier: "de"),
+            targetLanguage: english,
+            at: self.start.addingTimeInterval(60),
+        )
+        let archived = try vocabulary.add(
+            term: "perro",
+            translation: "dog",
+            sourceLanguage: Locale.Language(identifier: "es"),
+            targetLanguage: english,
+            at: self.start.addingTimeInterval(120),
+        )
+        try vocabulary.setArchived(true, ids: [archived.id])
+        expectNoDifference(
+            try await vocabulary.languagesWithWords(),
+            [Locale.Language(identifier: "de"), Locale.Language(identifier: "fr")],
+        )
+
+        try await vocabulary.selectLanguageWithWords()
+        expectNoDifference(try await vocabulary.settings().selectedLanguage, Locale.Language(identifier: "de"))
+
+        try vocabulary.updateSettings { $0.selectedLanguage = Locale.Language(identifier: "fr") }
+        try await vocabulary.selectLanguageWithWords()
+        expectNoDifference(try await vocabulary.settings().selectedLanguage, Locale.Language(identifier: "fr"))
+    }
+
+    @Test
+    func `The forecast counts the selected language's due reviews and the new words today has room for`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        let german = Locale.Language(identifier: "de")
+        let english = Locale.Language(identifier: "en")
+        try vocabulary.updateSettings {
+            $0.selectedLanguage = german
+            $0.newWordsPerDay = 2
+        }
+        let past = Date().addingTimeInterval(-86_400 * 30)
+        let studied = try vocabulary.add(
+            term: "Hund",
+            translation: "dog",
+            sourceLanguage: german,
+            targetLanguage: english,
+            at: past,
+        )
+        try await vocabulary.grade(studied, .remembered, at: past)
+        for term in ["Katze", "Maus", "Vogel"] {
+            try vocabulary.add(term: term, translation: term, sourceLanguage: german, targetLanguage: english, at: past)
+        }
+        try vocabulary.add(
+            term: "chien",
+            translation: "dog",
+            sourceLanguage: Locale.Language(identifier: "fr"),
+            targetLanguage: english,
+            at: past,
+        )
+
+        let forecast = try await self.database.read { db in try DueForecastRequest().fetch(db) }
+        expectNoDifference(forecast.points.first?.count, 3)
+    }
+
+    @Test
     func `A streak counts days in a row and forgives a today not practised yet`() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC") ?? .gmt

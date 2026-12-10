@@ -1,0 +1,8 @@
+/* Name of the Apple Watch complication in the complication gallery. */
+"widget.name" = "Wörter zur Wiederholung";
+/* Description of the Apple Watch complication in the complication gallery. */
+"widget.description" = "Wie viele Wörter bereit zur Wiederholung sind.";
+/* Shown on the complication when no word is due. */
+"widget.caughtUp" = "Alles erledigt";
+/* On the complication, when the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"widget.nextReview" = "Nächste Wiederholung %1$@";

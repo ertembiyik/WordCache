@@ -7,6 +7,9 @@ DEVELOPMENT_TEAM = MD55Y22MQS
 CODE_SIGN_STYLE = Automatic
 // Each bundle id syncs to its own iCloud container, so a contributor's own bundle id gets its own.
 ICLOUD_CONTAINER = iCloud.$(BUNDLE_ID)
+// A Watch app's bundle id starts with its iPhone app's; its complication reads what the app saves through the app group.
+WATCH_BUNDLE_ID = $(BUNDLE_ID).watchkitapp
+APP_GROUP = group.$(BUNDLE_ID)
 APS_ENVIRONMENT = production
 APS_ENVIRONMENT[config=Debug] = development
 // Overridden by `mise run ios:release` with the tag's version and the upload time.
