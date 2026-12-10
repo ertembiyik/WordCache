@@ -10,12 +10,20 @@ struct EmptyWordsView: View {
 
     @State private var isArrowDrawn = false
 
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    /// The + sits at the bottom trailing corner, as on iPhone. A regular-width iPad puts the tab bar at the top, where
+    /// the arrow has nothing to point at.
+    private var isAddButtonAtBottom: Bool {
+        UIDevice.current.userInterfaceIdiom != .pad || self.horizontalSizeClass == .compact
+    }
+
     var body: some View {
         PlaceholderView(image: self.image, title: self.title, description: self.description)
             .padding(.horizontal, 24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .bottomTrailing) {
-                if self.stage == nil || self.stage == .new {
+                if self.stage == nil || self.stage == .new, self.isAddButtonAtBottom {
                     HandDrawnArrow()
                         .trim(from: 0, to: self.isArrowDrawn ? 1 : 0)
                         .stroke(.secondary, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))

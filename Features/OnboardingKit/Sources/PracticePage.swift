@@ -18,6 +18,7 @@ struct PracticePage: View {
                 ? OnboardingKitStrings.Onboarding.Practice.swipeHint
                 : OnboardingKitStrings.Onboarding.Practice.flipHint,
             subtitleLines: 2,
+            isContentFullWidth: true,
         ) {
             CardSwipeView(items: [self.word]) { word, progress, direction in
                 FlashcardView(

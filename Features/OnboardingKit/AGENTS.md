@@ -12,4 +12,5 @@
 - The reminder step offers four large tiles, filled when selected like the Words tab's All: morning (9:00), evening (20:00), a time of the person's own, or no reminders; it opens on the saved time when reminders are on and on the evening otherwise; times are shown in the phone's clock style. Start Learning asks for notification permission unless no reminders was chosen, and turns the daily reminder on only when it's given.
 - Skip and the last button both set `hasSeenOnboarding`; the app shows the tabs once it's set. Settings clears it to replay the introduction.
 - The welcome's rows and the schedule's rows arrive one after another (`staggered` / `staggerTask`).
+- On iPad every step is a readable-width column centred on the screen (`OnboardingPage`), Skip included; the practice step leaves its card the whole width, since a swiped card flies off the screen's edges (the card holds itself to the readable width).
 - The practice card is the Learn tab's `FlashcardView` in a `CardSwipeView`; rows are plain with `DashedDivider`s, like the Words tab.

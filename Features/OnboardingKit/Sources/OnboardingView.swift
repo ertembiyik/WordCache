@@ -23,6 +23,7 @@ public struct OnboardingView: View {
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .trailing)
             .padding(.horizontal, 24)
+            .readableWidth()
 
             self.page
                 .id(self.model.phase.step)

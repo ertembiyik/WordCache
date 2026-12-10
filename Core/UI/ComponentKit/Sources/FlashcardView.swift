@@ -38,6 +38,7 @@ public struct FlashcardView: View {
                 SwipeLabel(progress: self.dragProgress, direction: self.dragDirection)
             }
             .padding(20)
+            .readableWidth()
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(self.isFlipped ? self.back : self.front)
             .accessibilityHint(ComponentKitStrings.Flashcard.hint)

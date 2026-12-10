@@ -109,6 +109,7 @@ public struct WordsView: View {
                 }
             }
             .listStyle(.plain)
+            .readableContentMargins()
             .overlay {
                 if self.response.words.isEmpty, !self.$response.isLoading {
                     EmptyWordsView(stage: self.response.stage)

@@ -34,6 +34,7 @@ struct WelcomePage: View {
             }
             .padding(.horizontal, 24)
             .padding(.top, 40)
+            .readableWidth(alignment: .leading)
         } footer: {
             Button(OnboardingKitStrings.Onboarding.continue, action: self.onContinue)
                 .buttonStyle(.primary)

@@ -6,7 +6,7 @@
 **Entry points:**
 - `PlaceholderView` — what a screen shows in place of content it doesn't have: a 100 pt illustration over a rounded bold title and a secondary description.
 - `SettingsIcon` / `Label(_:tile:color:)` — settings icons drawn like app icons (`UIImage.symbolTile`: 29 pt scaled with Dynamic Type, corner radius `side × 0.2237`, sheen and rim). `Label(_:tileArtwork:)` takes artwork that already is a tile (the iCloud icon).
-- `PrimaryButtonStyle` (`.primary`), `CardSwipeView` with `FlashcardView` (a card that flips, sized by its container), `StageIcon` and `Stage.title` / `Stage.color`, `CountTile`, `DashedDivider`, `spoiler(isOn:)`, `shake(attempts:)`, `LanguageTitleMenu`, `LanguagePicker`, `softEdges()`, `Haptics`, `errorAlert(_:)`, `onFirstAppear(_:)`.
+- `PrimaryButtonStyle` (`.primary`), `CardSwipeView` with `FlashcardView` (a card that flips, sized by its container and on iPad held to the readable width), `StageIcon` and `Stage.title` / `Stage.color`, `CountTile`, `DashedDivider`, `spoiler(isOn:)`, `shake(attempts:)`, `LanguageTitleMenu`, `LanguagePicker`, `softEdges()`, `readableWidth(alignment:)` / `readableContentMargins()` (iPad's readable width, 672 pt at the default text size and growing with it; nothing on iPhone), `Haptics`, `errorAlert(_:)`, `onFirstAppear(_:)`.
 
 ## Rules
 
