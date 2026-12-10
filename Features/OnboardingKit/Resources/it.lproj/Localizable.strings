@@ -50,3 +50,5 @@
 "onboarding.remind.evening" = "Alla sera";
 /* Introduction: reminder time choice, a time the person sets. */
 "onboarding.remind.custom" = "A un altro orario";
+/* Introduction: reminder time choice, no daily reminder. */
+"onboarding.remind.never" = "Nessun promemoria";

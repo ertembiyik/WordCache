@@ -2,23 +2,26 @@ import ComponentKit
 import RemindersKit
 import SwiftUI
 
-/// When the daily reminder comes: in the morning, in the evening, or at a time of the person's own.
+/// When the daily reminder comes: in the morning, in the evening, at a time of the person's own, or never.
 struct RemindPage: View {
 
     private enum Choice: CaseIterable {
         case morning
         case evening
         case custom
+        case never
     }
 
-    private let onStart: (Int) -> Void
+    private let onStart: (Int?) -> Void
 
     @State private var choice: Choice
 
     @State private var customTime: Date
 
+    @Environment(\.colorScheme) private var colorScheme
+
     /// `minute` is the reminder time saved now, so replaying the introduction opens on it.
-    init(minute: Int, onStart: @escaping (Int) -> Void) {
+    init(minute: Int, onStart: @escaping (Int?) -> Void) {
         self.onStart = onStart
         self._customTime = State(initialValue: ReminderTime.date(minute: minute))
         let choice: Choice =
@@ -39,14 +42,13 @@ struct RemindPage: View {
             subtitle: OnboardingKitStrings.Onboarding.Remind.subtitle,
             subtitleLines: 2,
         ) {
-            VStack(spacing: 0) {
+            VStack(spacing: 10) {
                 ForEach(Choice.allCases, id: \.self) { choice in
-                    self.row(choice)
-                    DashedDivider()
+                    self.tile(choice)
                 }
             }
             .padding(.horizontal, 24)
-            .padding(.top, 24)
+            .padding(.top, 28)
         } footer: {
             Button(OnboardingKitStrings.Onboarding.start) {
                 self.onStart(self.minute)
@@ -55,7 +57,8 @@ struct RemindPage: View {
         }
     }
 
-    private var minute: Int {
+    /// Nil for no reminders.
+    private var minute: Int? {
         switch self.choice {
         case .morning:
             ReminderTime.morning
@@ -63,55 +66,64 @@ struct RemindPage: View {
             ReminderTime.evening
         case .custom:
             ReminderTime.minute(of: self.customTime)
+        case .never:
+            nil
         }
     }
 
-    private func row(_ choice: Choice) -> some View {
-        HStack(spacing: 14) {
-            Button {
-                Haptics.selection()
-                self.choice = choice
-            } label: {
-                HStack(spacing: 14) {
-                    Image(systemName: self.choice == choice ? "checkmark.circle.fill" : "circle")
-                        .font(.title3)
-                        .foregroundStyle(self.choice == choice ? AnyShapeStyle(.primary) : AnyShapeStyle(.tertiary))
-                        .contentTransition(.symbolEffect(.replace))
-
-                    Text(Self.title(of: choice))
-                        .font(.system(.title3, design: .rounded, weight: .semibold))
-
-                    Spacer(minLength: 12)
-                }
-                .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(self.choice == choice ? .isSelected : [])
+    /// A tile like the Words tab's All: filled when selected, tinted otherwise.
+    private func tile(_ choice: Choice) -> some View {
+        let isSelected = self.choice == choice
+        return HStack(spacing: 8) {
+            Text(Self.title(of: choice))
+                .font(.system(.title3, design: .rounded, weight: .semibold))
 
             switch choice {
             case .morning:
                 self.time(ReminderTime.morning)
+
             case .evening:
                 self.time(ReminderTime.evening)
+
             case .custom:
-                DatePicker(
-                    Self.title(of: choice),
-                    selection: self.$customTime,
-                    displayedComponents: .hourAndMinute,
-                )
-                .labelsHidden()
-                .opacity(self.choice == .custom ? 1 : 0)
-                .accessibilityHidden(self.choice != .custom)
+                if isSelected {
+                    DatePicker(
+                        Self.title(of: choice),
+                        selection: self.$customTime,
+                        displayedComponents: .hourAndMinute,
+                    )
+                    .labelsHidden()
+                    // On the filled tile the picker is drawn for the opposite appearance.
+                    .environment(\.colorScheme, self.colorScheme == .dark ? .light : .dark)
+                    .transition(.blurReplace)
+                }
+
+            case .never:
+                EmptyView()
             }
         }
-        .frame(minHeight: 60)
+        .frame(maxWidth: .infinity)
+        .frame(minHeight: 64)
+        .foregroundStyle(isSelected ? Color(uiColor: .systemBackground) : .primary)
+        .background(isSelected ? Color.primary : Color.primary.opacity(0.06), in: .rect(cornerRadius: 20))
+        .contentShape(.rect(cornerRadius: 20))
+        .onTapGesture {
+            guard !isSelected else {
+                return
+            }
+
+            Haptics.selection()
+            self.choice = choice
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .animation(.snappy(duration: 0.2), value: self.choice)
     }
 
     private func time(_ minute: Int) -> some View {
         Text(ReminderTime.formatted(minute: minute))
-            .font(.body.monospacedDigit())
-            .foregroundStyle(.secondary)
+            .font(.system(.title3, design: .rounded, weight: .regular).monospacedDigit())
+            .opacity(0.6)
     }
 
     private static func title(of choice: Choice) -> String {
@@ -122,6 +134,8 @@ struct RemindPage: View {
             OnboardingKitStrings.Onboarding.Remind.evening
         case .custom:
             OnboardingKitStrings.Onboarding.Remind.custom
+        case .never:
+            OnboardingKitStrings.Onboarding.Remind.never
         }
     }
 

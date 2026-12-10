@@ -50,3 +50,5 @@
 "onboarding.remind.evening" = "Вечером";
 /* Introduction: reminder time choice, a time the person sets. */
 "onboarding.remind.custom" = "В другое время";
+/* Introduction: reminder time choice, no daily reminder. */
+"onboarding.remind.never" = "Без напоминаний";

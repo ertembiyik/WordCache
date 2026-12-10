@@ -50,3 +50,5 @@
 "onboarding.remind.evening" = "शाम को";
 /* Introduction: reminder time choice, a time the person sets. */
 "onboarding.remind.custom" = "किसी और समय";
+/* Introduction: reminder time choice, no daily reminder. */
+"onboarding.remind.never" = "कोई रिमाइंडर नहीं";

@@ -143,19 +143,25 @@ final class OnboardingModel {
         self.phase = .remind(minute: settings.reminderMinute)
     }
 
-    /// Asks for permission to notify, turns the daily reminder on at `minute` when it's given, and ends the
-    /// introduction either way.
-    func remind(at minute: Int) async {
-        if await self.reminders.requestPermission() == .allowed {
-            do {
-                try self.vocabulary.updateSettings {
-                    $0.remindersEnabled = true
+    /// Turns the daily reminder on at `minute` when notifications are allowed (asking first), or off for nil, and ends
+    /// the introduction either way.
+    func remind(at minute: Int?) async {
+        let isAllowed =
+            if minute != nil {
+                await self.reminders.requestPermission() == .allowed
+            } else {
+                false
+            }
+        do {
+            try self.vocabulary.updateSettings {
+                $0.remindersEnabled = isAllowed
+                if let minute, isAllowed {
                     $0.reminderMinute = minute
                 }
-                await self.reminders.reschedule()
-            } catch {
-                self.error = error
             }
+            await self.reminders.reschedule()
+        } catch {
+            self.error = error
         }
         self.finish()
     }

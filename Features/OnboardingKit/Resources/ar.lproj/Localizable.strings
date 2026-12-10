@@ -50,3 +50,5 @@
 "onboarding.remind.evening" = "في المساء";
 /* Introduction: reminder time choice, a time the person sets. */
 "onboarding.remind.custom" = "في وقت آخر";
+/* Introduction: reminder time choice, no daily reminder. */
+"onboarding.remind.never" = "بدون تذكيرات";
