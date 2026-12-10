@@ -1,10 +1,12 @@
 import SwiftUI
 
-struct LearnSessionSummaryView: View {
+struct LearnSessionSummaryView<Accessory: View>: View {
 
     let summary: LearnModel.Summary
 
     let onPlayAgain: () -> Void
+
+    @ViewBuilder let accessory: Accessory
 
     var body: some View {
         VStack(spacing: 0) {
@@ -33,6 +35,9 @@ struct LearnSessionSummaryView: View {
             }
             .buttonStyle(.glass)
             .padding(.top, 16)
+
+            self.accessory
+                .padding(.top, 12)
 
             Spacer()
         }

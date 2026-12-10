@@ -12,11 +12,19 @@ struct StatisticsRequest: FetchKeyRequest, Hashable {
         var masteredCount = 0
         var reviewCount = 0
         var rememberedCount = 0
+        /// The newest words added and mastered in the period, for the cards people share.
+        var newWords = [Word]()
+        var masteredWords = [Word]()
+        /// Days in a row with a review in this language.
+        var streak = 0
     }
 
     let language: Locale.Language
 
     let period: Statistics.Period
+
+    /// As many words as a card has room for.
+    static let cardWordLimit = 6
 
     func fetch(_ db: Database) throws -> Value {
         let now = Date()
@@ -44,6 +52,18 @@ struct StatisticsRequest: FetchKeyRequest, Hashable {
             rememberedCount: try reviews.where { review, _ in review.grade.eq(Grade.remembered) }
                 .select { review, _ in review.id.count() }
                 .fetchOne(db) ?? 0,
+            newWords: try words.where { $0.createdAt.gte(start) }
+                .order { $0.createdAt.desc() }
+                .limit(Self.cardWordLimit)
+                .fetchAll(db),
+            masteredWords: try words.where { $0.masteredAt.gte(Optional(start)) }
+                .order { $0.masteredAt.desc() }
+                .limit(Self.cardWordLimit)
+                .fetchAll(db),
+            streak: Streak.days(
+                reviewedAt: try reviews.select { review, _ in review.reviewedAt }.fetchAll(db),
+                now: now,
+            ),
         )
     }
 

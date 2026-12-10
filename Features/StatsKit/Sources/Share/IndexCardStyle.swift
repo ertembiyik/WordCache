@@ -1,11 +1,16 @@
-import ComponentKit
 import SwiftUI
 import WordModelKit
 
-/// The numbers written on a ruled index card lying on a desk, with a second card under it.
+/// The period's words written on a ruled index card lying on a desk, with a second card under it.
 struct IndexCardStyle: View {
 
     let card: StatsCard
+
+    let label: String
+
+    let count: Int
+
+    let words: [Word]
 
     private static let paper = Color(red: 0.99, green: 0.97, blue: 0.91)
 
@@ -23,45 +28,74 @@ struct IndexCardStyle: View {
 
             RoundedRectangle(cornerRadius: 18)
                 .fill(Self.paper.mix(with: .black, by: 0.06))
-                .frame(width: 296, height: 430)
+                .frame(width: 296, height: 470)
                 .rotationEffect(.degrees(5))
                 .shadow(color: .black.opacity(0.18), radius: 10, y: 6)
 
             self.paperCard
                 .rotationEffect(.degrees(-3))
                 .shadow(color: .black.opacity(0.25), radius: 16, y: 10)
+                .padding(.bottom, 24)
 
             Text(verbatim: "WordCache")
                 .font(.system(size: 20, weight: .bold, design: .rounded))
                 .foregroundStyle(.white.opacity(0.92))
                 .frame(maxHeight: .infinity, alignment: .bottom)
-                .padding(.bottom, 34)
+                .padding(.bottom, 30)
         }
     }
 
     private var paperCard: some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(self.card.language.titleWithFlag)
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                Text(self.card.range)
-                    .font(.system(size: 15, weight: .medium, design: .rounded))
-                    .opacity(0.55)
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(self.card.language.titleWithFlag)
+                        .font(.system(size: 24, weight: .bold, design: .rounded))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                    if let caption = self.card.caption {
+                        Text(caption)
+                            .font(.system(size: 14, weight: .medium, design: .rounded))
+                            .opacity(0.55)
+                    }
+                }
+
+                Spacer(minLength: 0)
+
+                VStack(alignment: .trailing, spacing: -2) {
+                    Text(self.count, format: .number)
+                        .font(.system(size: 40, weight: .heavy, design: .rounded))
+                        .foregroundStyle(self.card.color)
+                    Text(self.label)
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .opacity(0.55)
+                        .lineLimit(1)
+                }
+                .fixedSize()
             }
-            .frame(maxWidth: .infinity, minHeight: 84, alignment: .leading)
+            .frame(minHeight: 92)
 
             Rectangle()
                 .fill(Color(red: 0.86, green: 0.25, blue: 0.22).opacity(0.75))
                 .frame(height: 2)
 
-            self.row(StatsKitStrings.Statistics.Metric.added, self.card.added.formatted(), Stage.new.color)
-            self.row(StatsKitStrings.Statistics.Metric.reviewed, self.card.reviewed.formatted(), Stage.learning.color)
-            self.row(StatsKitStrings.Statistics.Metric.mastered, self.card.mastered.formatted(), Stage.mastered.color)
-            self.row(StatsKitStrings.Statistics.AllTime.words, self.card.words.formatted(), Self.ink)
-            if let remembered = self.card.rememberedText {
-                self.row(StatsKitStrings.Statistics.AllTime.remembered, remembered, Self.ink)
+            ForEach(self.words) { word in
+                VStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(word.term)
+                            .font(.system(size: 21, weight: .bold, design: .rounded))
+                        Text(word.translation)
+                            .font(.system(size: 14, weight: .medium, design: .rounded))
+                            .opacity(0.55)
+                    }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(maxWidth: .infinity, minHeight: 55, alignment: .leading)
+
+                    Rectangle()
+                        .fill(Self.rule)
+                        .frame(height: 1)
+                }
             }
         }
         .foregroundStyle(Self.ink)
@@ -70,26 +104,6 @@ struct IndexCardStyle: View {
         .frame(width: 300)
         .background(Self.paper, in: .rect(cornerRadius: 18))
         .environment(\.colorScheme, .light)
-    }
-
-    private func row(_ title: String, _ value: String, _ color: Color) -> some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(title)
-                    .font(.system(size: 19, weight: .medium, design: .rounded))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                Spacer(minLength: 8)
-                Text(value)
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                    .foregroundStyle(color)
-            }
-            .frame(height: 59)
-
-            Rectangle()
-                .fill(Self.rule)
-                .frame(height: 1)
-        }
     }
 
 }

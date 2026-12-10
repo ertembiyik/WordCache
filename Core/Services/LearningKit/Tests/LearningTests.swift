@@ -149,4 +149,17 @@ struct LearningTests {
         #expect(try await self.database.read { db in try AppSettings.find().fetchOne(db)?.iCloudSyncEnabled } == true)
     }
 
+    @Test
+    func `A streak counts days in a row and forgives a today not practised yet`() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        let day: TimeInterval = 86400
+        let now = self.start
+        let reviews = [0, 1, 2, 4].map { now.addingTimeInterval(-day * Double($0)) }
+        expectNoDifference(Streak.days(reviewedAt: reviews, now: now, calendar: calendar), 3)
+        expectNoDifference(Streak.days(reviewedAt: reviews, now: now.addingTimeInterval(day), calendar: calendar), 3)
+        expectNoDifference(Streak.days(reviewedAt: reviews, now: now.addingTimeInterval(day * 2), calendar: calendar), 0)
+        expectNoDifference(Streak.days(reviewedAt: [], now: now, calendar: calendar), 0)
+    }
+
 }

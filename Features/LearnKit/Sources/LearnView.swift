@@ -6,7 +6,8 @@ public import SwiftUI
 import WordModelKit
 
 /// Today's practice for the selected language: due words, then new ones. Swipe right if you know it, left if you don't.
-public struct LearnView: View {
+/// What sits under the summary's button comes from the app, since features don't import each other.
+public struct LearnView<SummaryAccessory: View>: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
@@ -21,8 +22,11 @@ public struct LearnView: View {
 
     private let onOpenSettings: () -> Void
 
-    public init(onOpenSettings: @escaping () -> Void) {
+    private let summaryAccessory: () -> SummaryAccessory
+
+    public init(onOpenSettings: @escaping () -> Void, @ViewBuilder summaryAccessory: @escaping () -> SummaryAccessory) {
         self.onOpenSettings = onOpenSettings
+        self.summaryAccessory = summaryAccessory
     }
 
     public var body: some View {
@@ -107,6 +111,8 @@ public struct LearnView: View {
                 Task {
                     await self.model.load()
                 }
+            } accessory: {
+                self.summaryAccessory()
             }
         }
     }

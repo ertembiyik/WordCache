@@ -1,11 +1,17 @@
 import SwiftUI
 import WordModelKit
 
-/// The numbers as a shop receipt: monospaced lines with dotted leaders, a torn edge, and the period's reviews as a
-/// barcode.
+/// The period's words as a shop receipt: each word a line item with its translation as the price, a total, and a
+/// torn edge.
 struct ReceiptCardStyle: View {
 
     let card: StatsCard
+
+    let label: String
+
+    let count: Int
+
+    let words: [Word]
 
     private static let ink = Color(red: 0.13, green: 0.13, blue: 0.15)
 
@@ -13,7 +19,7 @@ struct ReceiptCardStyle: View {
         ZStack {
             Color(red: 0.9, green: 0.89, blue: 0.86)
 
-            VStack(spacing: 18) {
+            VStack(spacing: 16) {
                 Text(verbatim: "WORDCACHE")
                     .font(.system(size: 24, weight: .bold, design: .monospaced))
                     .tracking(5)
@@ -23,28 +29,25 @@ struct ReceiptCardStyle: View {
                         .font(.system(size: 17, weight: .semibold, design: .monospaced))
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
-                    Text(self.card.range)
-                        .font(.system(size: 13, design: .monospaced))
-                        .opacity(0.6)
+                    if let caption = self.card.caption {
+                        Text(caption)
+                            .font(.system(size: 13, design: .monospaced))
+                            .opacity(0.6)
+                    }
                 }
                 .textCase(.uppercase)
 
                 self.dashes
 
-                VStack(spacing: 16) {
-                    self.line(StatsKitStrings.Statistics.Metric.added, self.card.added.formatted())
-                    self.line(StatsKitStrings.Statistics.Metric.reviewed, self.card.reviewed.formatted())
-                    self.line(StatsKitStrings.Statistics.Metric.mastered, self.card.mastered.formatted())
+                VStack(spacing: 14) {
+                    ForEach(self.words) { word in
+                        self.line(word.term, word.translation, isTotal: false)
+                    }
                 }
 
                 self.dashes
 
-                VStack(spacing: 16) {
-                    self.line(StatsKitStrings.Statistics.AllTime.words, self.card.words.formatted())
-                    if let remembered = self.card.rememberedText {
-                        self.line(StatsKitStrings.Statistics.AllTime.remembered, remembered)
-                    }
-                }
+                self.line(self.label, self.count.formatted(), isTotal: true)
 
                 self.dashes
 
@@ -59,7 +62,7 @@ struct ReceiptCardStyle: View {
             .padding(.horizontal, 22)
             .padding(.top, 30)
             .padding(.bottom, 40)
-            .frame(width: 284)
+            .frame(width: 300)
             .background(.white, in: TornEdge())
             .shadow(color: .black.opacity(0.16), radius: 14, y: 8)
             .rotationEffect(.degrees(1.5))
@@ -73,38 +76,36 @@ struct ReceiptCardStyle: View {
             .frame(height: 1)
     }
 
-    private func line(_ title: String, _ value: String) -> some View {
+    private func line(_ title: String, _ value: String, isTotal: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text(title)
-                .textCase(.uppercase)
-                .lineLimit(1)
+                .fontWeight(isTotal ? .regular : .bold)
+                .textCase(isTotal ? .uppercase : nil)
                 .layoutPriority(1)
             Line()
                 .stroke(Self.ink.opacity(0.35), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [0.1, 5]))
-                .frame(minWidth: 12)
+                .frame(minWidth: 10)
                 .frame(height: 1)
+            // Only the translation gives way when a pair is too long for the line, so the words stay one size.
             Text(value)
-                .fontWeight(.bold)
+                .fontWeight(isTotal ? .bold : .regular)
+                .minimumScaleFactor(isTotal ? 1 : 0.75)
                 .layoutPriority(1)
         }
-        .font(.system(size: 17, design: .monospaced))
-        .minimumScaleFactor(0.7)
+        .font(.system(size: isTotal ? 17 : 14, design: .monospaced))
+        .lineLimit(1)
     }
 
-    /// A bar per day or month, as wide as that day was busy.
+    /// Decoration only: a fixed pattern, as on any receipt.
     private var barcode: some View {
-        let peak = max(self.card.activity.max() ?? 0, 1)
-        return HStack(spacing: 3) {
-            ForEach(Array(self.card.activity.enumerated()), id: \.offset) { _, count in
+        HStack(spacing: 3) {
+            ForEach(Array([3, 1, 2, 1, 4, 1, 1, 3, 2, 1, 1, 4, 2, 1, 3, 1, 2].enumerated()), id: \.offset) { _, width in
                 Rectangle()
-                    .frame(width: 1.5 + 5 * CGFloat(count) / CGFloat(peak))
-                Rectangle()
-                    .frame(width: 1)
+                    .frame(width: CGFloat(width))
             }
         }
-        .frame(height: 56)
+        .frame(height: 44)
         .frame(maxWidth: .infinity)
-        .clipped()
     }
 
 }

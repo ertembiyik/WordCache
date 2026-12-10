@@ -50,3 +50,7 @@
 "statistics.share.saved" = "Kaydedildi";
 /* Alert when saving the card fails because Photos access was refused. */
 "statistics.share.saveDenied" = "Kartı kaydetmek için Ayarlar’da WordCache’in fotoğraf eklemesine izin verin.";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "Yeni kelimeler";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "Üç kelime ekleyin veya biraz daha çalışın; paylaşacak bir şeyiniz olur.";

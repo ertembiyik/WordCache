@@ -9,9 +9,9 @@ struct StatsShareView: View {
         case saved
     }
 
-    let card: StatsCard
+    let cards: [StatsCard]
 
-    @State private var style = StatsCard.Style.indexCard
+    @State private var selection: StatsCard.ID?
 
     @State private var confirmation: Confirmation?
 
@@ -30,13 +30,13 @@ struct StatsShareView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                TabView(selection: self.$style) {
-                    ForEach(StatsCard.Style.allCases) { style in
-                        CardPreview(card: self.card, style: style)
+                TabView(selection: self.$selection) {
+                    ForEach(self.cards) { card in
+                        CardPreview(card: card)
                             .padding(.horizontal, 28)
                             .padding(.top, 8)
                             .padding(.bottom, 44)
-                            .tag(style)
+                            .tag(Optional(card.id))
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .always))
@@ -121,7 +121,11 @@ struct StatsShareView: View {
 
     /// Renders the card on show at three times its design size, 1080 by 1920.
     private func withImage(_ action: (CardImage) -> Void) {
-        let content = StatsCardView(card: self.card, style: self.style)
+        guard let card = self.cards.first(where: { $0.id == self.selection }) ?? self.cards.first else {
+            return
+        }
+
+        let content = StatsCardView(card: card)
             .environment(\.locale, self.locale)
             .environment(\.layoutDirection, self.layoutDirection)
         let renderer = ImageRenderer(content: content)
@@ -153,13 +157,11 @@ private struct CardPreview: View {
 
     let card: StatsCard
 
-    let style: StatsCard.Style
-
     var body: some View {
         GeometryReader { proxy in
             let size = StatsCardView.size
             let scale = min(proxy.size.width / size.width, proxy.size.height / size.height)
-            StatsCardView(card: self.card, style: self.style)
+            StatsCardView(card: self.card)
                 .clipShape(.rect(cornerRadius: 30))
                 .scaleEffect(scale)
                 .frame(width: size.width * scale, height: size.height * scale)

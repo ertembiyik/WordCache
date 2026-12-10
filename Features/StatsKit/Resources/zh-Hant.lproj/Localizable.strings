@@ -50,3 +50,7 @@
 "statistics.share.saved" = "已儲存";
 /* Alert when saving the card fails because Photos access was refused. */
 "statistics.share.saveDenied" = "若要儲存卡片，請在「設定」中允許 WordCache 加入照片。";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "新單字";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "加入三個單字或再多練習一會兒，就有內容可以分享了。";

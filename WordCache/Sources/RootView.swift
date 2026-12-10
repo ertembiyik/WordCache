@@ -47,7 +47,9 @@ struct RootView: View {
             }
 
             Tab(WordCacheStrings.Tab.learn, systemImage: "globe.desk", value: AppNavigation.Tab.learn) {
-                LearnView(onOpenSettings: self.openSettings)
+                LearnView(onOpenSettings: self.openSettings) {
+                    ShareProgressButton()
+                }
             }
 
             Tab(WordCacheStrings.Tab.add, systemImage: "plus", value: AppNavigation.Tab.add, role: self.addTabRole) {

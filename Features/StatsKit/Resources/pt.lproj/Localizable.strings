@@ -50,3 +50,7 @@
 "statistics.share.saved" = "Salvo";
 /* Alert when saving the card fails because Photos access was refused. */
 "statistics.share.saveDenied" = "Para salvar o cartão, permita que o WordCache adicione fotos nos Ajustes.";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "Palavras novas";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "Adicione três palavras ou pratique mais um pouco e terá algo para compartilhar.";

@@ -50,3 +50,7 @@
 "statistics.share.saved" = "تم الحفظ";
 /* Alert when saving the card fails because Photos access was refused. */
 "statistics.share.saveDenied" = "لحفظ البطاقة، اسمح لـ WordCache بإضافة الصور من الإعدادات.";
+/* On a shared card, under the number of words added in the period. */
+"statistics.share.newWords" = "كلمات جديدة";
+/* Shown when Share is tapped but the period has nothing worth sharing yet. */
+"statistics.share.hint" = "أضف ثلاث كلمات أو تدرّب قليلًا بعد، وسيكون لديك ما تشاركه.";

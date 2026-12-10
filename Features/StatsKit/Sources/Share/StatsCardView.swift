@@ -7,17 +7,15 @@ struct StatsCardView: View {
 
     let card: StatsCard
 
-    let style: StatsCard.Style
-
     var body: some View {
         Group {
-            switch self.style {
-            case .indexCard:
-                IndexCardStyle(card: self.card)
-            case .tiles:
-                TilesCardStyle(card: self.card)
-            case .receipt:
-                ReceiptCardStyle(card: self.card)
+            switch self.card.content {
+            case .words(let label, let count, let words, .indexCard):
+                IndexCardStyle(card: self.card, label: label, count: count, words: words)
+            case .words(let label, let count, let words, .receipt):
+                ReceiptCardStyle(card: self.card, label: label, count: count, words: words)
+            case .milestone(let number, let label):
+                MilestoneCardStyle(card: self.card, number: number, label: label)
             }
         }
         .frame(width: Self.size.width, height: Self.size.height)

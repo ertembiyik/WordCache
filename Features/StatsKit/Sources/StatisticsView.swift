@@ -25,6 +25,8 @@ public struct StatisticsView: View {
 
     @State private var isSharing = false
 
+    @State private var isShowingShareHint = false
+
     public init() { }
 
     public var body: some View {
@@ -70,15 +72,28 @@ public struct StatisticsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
+                // With nothing worth sharing the button stays, dimmed, and says what it's waiting for.
                 Button(StatsKitStrings.Statistics.Share.title, systemImage: "square.and.arrow.up") {
-                    self.isSharing = true
+                    if self.cards.isEmpty {
+                        self.isShowingShareHint = true
+                    } else {
+                        self.isSharing = true
+                    }
+                }
+                .opacity(self.cards.isEmpty ? 0.35 : 1)
+                .popover(isPresented: self.$isShowingShareHint) {
+                    Text(StatsKitStrings.Statistics.Share.hint)
+                        .font(.subheadline)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(16)
+                        .frame(width: 260)
+                        .presentationCompactAdaptation(.popover)
                 }
             }
         }
         .sheet(isPresented: self.$isSharing) {
-            if let card = self.card {
-                StatsShareView(card: card)
-            }
+            StatsShareView(cards: self.cards)
         }
         .task(id: StatisticsTaskID(language: self.settings?.selectedLanguage, period: self.period)) {
             await self.load()
@@ -86,25 +101,12 @@ public struct StatisticsView: View {
         .errorAlert(self.$error)
     }
 
-    private var card: StatsCard? {
+    private var cards: [StatsCard] {
         guard let language = self.settings?.selectedLanguage else {
-            return nil
+            return []
         }
 
-        let statistics = self.response.statistics
-        return StatsCard(
-            language: language,
-            range: self.period.range,
-            added: statistics.total(.added),
-            reviewed: statistics.total(.reviewed),
-            mastered: statistics.total(.mastered),
-            words: self.response.wordCount,
-            remembered: self.response.reviewCount > 0
-                ? Double(self.response.rememberedCount) / Double(self.response.reviewCount)
-                : nil,
-            activity: statistics.buckets(.reviewed).map(\.count),
-            date: Date(),
-        )
+        return StatsCard.cards(for: self.response, language: language, range: self.period.range)
     }
 
     private func load() async {
