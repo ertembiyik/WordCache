@@ -2,6 +2,15 @@ import ProjectDescription
 
 public let deploymentTargets = DeploymentTargets.iOS("26.0")
 
+/// The same OS release on each platform a target builds for; Tuist rejects a deployment target with no destination.
+public func deploymentTargets(for destinations: Destinations) -> DeploymentTargets {
+    .multiplatform(
+        iOS: destinations.contains(.iPhone) ? "26.0" : nil,
+        macOS: destinations.contains(.mac) ? "26.0" : nil,
+        watchOS: destinations.contains(.appleWatch) ? "26.0" : nil,
+    )
+}
+
 public let projectSettings: SettingsDictionary = [
     "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "NO",
     "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
