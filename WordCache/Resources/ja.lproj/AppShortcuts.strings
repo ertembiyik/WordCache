@@ -1,0 +1,4 @@
+/* Phrase said to Siri; keep ${applicationName}, which becomes the app's name. */
+"Add a word in ${applicationName}" = "${applicationName}に単語を追加";
+/* Phrase said to Siri; keep ${applicationName}, which becomes the app's name. */
+"Save a word to ${applicationName}" = "${applicationName}に単語を保存";

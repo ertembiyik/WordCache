@@ -27,6 +27,8 @@ struct VoiceBar: View {
                 self.draw(levels, in: &context, size: size, date: timeline.date)
             }
         }
+        // A canvas doesn't mirror on its own; right to left, new levels come in from the left.
+        .flipsForRightToLeftLayoutDirection(true)
         .padding(.horizontal, 20)
         .frame(maxWidth: .infinity)
         .frame(height: 52)

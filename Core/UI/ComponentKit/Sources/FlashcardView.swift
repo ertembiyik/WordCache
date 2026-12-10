@@ -127,6 +127,8 @@ private struct SwipeLabel: View {
                 .rotationEffect(.degrees(style.angle))
                 .padding(32)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: style.alignment)
+                // The swipe is physical, so the corners are too: right to left must not swap them.
+                .environment(\.layoutDirection, .leftToRight)
                 .opacity(Double(self.progress))
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)

@@ -49,7 +49,7 @@ WordCache is localized in these languages:
 | Ukrainian | `uk` |
 
 Each module keeps its strings in `Resources/<code>.lproj/Localizable.strings`, and `mise run ios:check-translations`
-checks that every language has every string.
+checks that every language has every string. See [.docs/localization.md](.docs/localization.md).
 
 Words themselves can be in any language Apple's on-device translation offers; that list is separate from the
 languages of the app's own interface.

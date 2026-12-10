@@ -3,9 +3,10 @@ import AppIntents
 /// "Add a word in WordCache": opens the app listening, for Siri, Spotlight and the Action Button.
 struct AddWordIntent: AppIntent {
 
-    static let title: LocalizedStringResource = "Add a Word"
+    /// App Intents reads its text by key from the app's Localizable table, not through the generated accessors.
+    static let title: LocalizedStringResource = "intent.addWord.title"
 
-    static let description = IntentDescription("Opens WordCache listening, so you can say the word you want to remember.")
+    static let description = IntentDescription("intent.addWord.description")
 
     static let supportedModes = IntentModes.foreground(.immediate)
 
@@ -24,11 +25,12 @@ struct WordCacheShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: AddWordIntent(),
+            // Translated in each language's AppShortcuts.strings, keyed by these English phrases.
             phrases: [
                 "Add a word in \(.applicationName)",
                 "Save a word to \(.applicationName)",
             ],
-            shortTitle: "Add a Word",
+            shortTitle: "intent.addWord.title",
             systemImageName: "plus.bubble",
         )
     }

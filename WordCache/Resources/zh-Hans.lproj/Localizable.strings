@@ -4,3 +4,7 @@
 "tab.learn" = "学习";
 /* Tab-bar button that opens the Add Word sheet. */
 "tab.add" = "新建";
+/* Shortcuts and Siri: name of the action that opens the Add Word sheet already listening. */
+"intent.addWord.title" = "添加单词";
+/* Shortcuts: what the Add a Word action does. */
+"intent.addWord.description" = "打开 WordCache 并开始聆听，让你说出想记住的单词。";
