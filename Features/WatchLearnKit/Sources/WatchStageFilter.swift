@@ -2,6 +2,7 @@ import SwiftUI
 import WordModelKit
 
 /// New · Learning · Mastered with their counts, as on iPhone: a tap shows that stage's words, a second tap all of them.
+/// Each is its glyph over its count: three words side by side don't fit a watch in any language.
 struct WatchStageFilter: View {
 
     let counts: [Stage: Int]
@@ -15,16 +16,15 @@ struct WatchStageFilter: View {
                 Button {
                     self.selection = isSelected ? nil : stage
                 } label: {
-                    VStack(spacing: 0) {
+                    VStack(spacing: 2) {
+                        Image(systemName: stage.symbolName)
+                            .font(.footnote.weight(.semibold))
                         Text(self.counts[stage] ?? 0, format: .number)
                             .font(.headline)
-                            .foregroundStyle(stage.color)
-                        Text(stage.title)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.6)
                     }
+                    .foregroundStyle(stage.color)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
                     .background(stage.color.opacity(isSelected ? 0.3 : 0.12), in: .rect(cornerRadius: 10))
@@ -36,6 +36,8 @@ struct WatchStageFilter: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(stage.title)
+                .accessibilityValue(Text(self.counts[stage] ?? 0, format: .number))
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }

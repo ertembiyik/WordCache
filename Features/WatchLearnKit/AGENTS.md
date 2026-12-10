@@ -6,7 +6,7 @@
 
 ## Rules
 
-- Home is the selected language's words, newest first, under the stage filter (New · Learning · Mastered with counts, as on iPhone: a tap filters, a second tap shows all), with Start Training in the bottom bar while words wait; with none waiting, a row says when the next review is. Start Training pushes a round.
+- Home is the selected language's words, newest first, under the stage filter (New · Learning · Mastered as on iPhone, each its glyph over its count with the name read by VoiceOver, since three words side by side don't fit a watch: a tap filters, a second tap shows all), with Start Training in the bottom bar while words wait; with none waiting, a row says when the next review is. Start Training pushes a round.
 - A first launch has no words until iCloud brings them: the empty screen shows a spinner and "Loading your words from iCloud…" while the sync engine fetches, and for 15 seconds before it has fetched once; only then "No words yet".
 - The same session as iPhone: `Vocabulary.sessionPlan()` (due words, then new ones), every answer through `Vocabulary.grade`, about half of the studied words shown translation first.
 - One card turns on a tap. Two equal buttons under it answer it, there from the start: still learning (cross, orange, leading) and know (tick, green, trailing). No swipes: on a watch they belong to the system (back, pages).
