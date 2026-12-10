@@ -18,6 +18,10 @@
 "onboarding.welcome.comeBack.title" = "It comes back in time";
 /* Introduction: how spaced repetition works. */
 "onboarding.welcome.comeBack.description" = "Each word returns right before you'd forget it.";
+/* Introduction: title over the wheel of languages. */
+"onboarding.language.title" = "What language do you speak?";
+/* Introduction: under the title over the wheel of languages. */
+"onboarding.language.subtitle" = "Your words are translated into it. You can change it later in Settings.";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "Pick your first word";
 /* Introduction: under the title over the words to pick from. */

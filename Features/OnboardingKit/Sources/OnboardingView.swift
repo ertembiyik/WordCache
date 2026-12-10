@@ -1,4 +1,5 @@
 import ComponentKit
+import LearningKit
 import SQLiteData
 public import SwiftUI
 import WordModelKit
@@ -11,6 +12,8 @@ public struct OnboardingView: View {
     @FetchAll private var words: [Word]
 
     @State private var model = OnboardingModel()
+
+    @State private var languages = [Locale.Language]()
 
     public init() { }
 
@@ -34,6 +37,9 @@ public struct OnboardingView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(uiColor: .systemBackground))
         .animation(.smooth(duration: 0.35), value: self.model.phase.step)
+        .task {
+            self.languages = await SupportedLanguages.load()
+        }
         .errorAlert(self.$model.error)
     }
 
@@ -42,11 +48,16 @@ public struct OnboardingView: View {
         switch self.model.phase {
         case .welcome:
             WelcomePage {
-                guard let settings = self.settings else {
-                    return
-                }
+                self.model.start()
+            }
 
-                self.model.start(settings: settings, savedTerms: Set(self.words.map(\.term)))
+        case .language:
+            if let settings = self.settings {
+                LanguagePage(languages: self.languages, current: settings.translationLanguage) { language in
+                    self.model.speak(language, settings: settings, savedTerms: Set(self.words.map(\.term)))
+                }
+                // Starts over on the right row if the languages arrive after the page.
+                .id(self.languages.count)
             }
 
         case .pick(let starters):

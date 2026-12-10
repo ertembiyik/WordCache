@@ -61,6 +61,8 @@ struct WordDatabaseTests {
 
         let english = AppSettings.default(locale: Locale(identifier: "en_GB"))
         expectNoDifference(english.selectedLanguage.id, "es")
+        expectNoDifference(AppSettings.learnedLanguage(speaking: Locale.Language(identifier: "en-GB")).id, "es")
+        expectNoDifference(AppSettings.learnedLanguage(speaking: Locale.Language(identifier: "de")).id, "en")
     }
 
     @Test

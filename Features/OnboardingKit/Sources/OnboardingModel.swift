@@ -10,6 +10,8 @@ final class OnboardingModel {
 
     enum Phase: Equatable {
         case welcome
+        /// Choosing the language the person speaks, which words are translated into.
+        case language
         case pick([StarterWord])
         case practice(Word)
         /// When the word comes back if it's remembered every time; the last date is the review that makes it mastered.
@@ -19,12 +21,14 @@ final class OnboardingModel {
             switch self {
             case .welcome:
                 0
-            case .pick:
+            case .language:
                 1
-            case .practice:
+            case .pick:
                 2
-            case .schedule:
+            case .practice:
                 3
+            case .schedule:
+                4
             }
         }
     }
@@ -37,9 +41,27 @@ final class OnboardingModel {
 
     private let scheduler = Scheduler()
 
-    /// Leaves the welcome: on to the starter words the person doesn't have yet, or straight to the schedule when there are none.
-    func start(settings: AppSettings, savedTerms: Set<String>) {
-        let starters = StarterWords.words(learned: settings.selectedLanguage, translation: settings.translationLanguage)
+    func start() {
+        self.phase = .language
+    }
+
+    /// Saves the language the person speaks, then goes on to the starter words they don't have yet, or straight to
+    /// the schedule when there are none. Someone who speaks the language they were set to learn gets another to learn.
+    func speak(_ language: Locale.Language, settings: AppSettings, savedTerms: Set<String>) {
+        let learned = settings.selectedLanguage.languageCode == language.languageCode
+            ? AppSettings.learnedLanguage(speaking: language)
+            : settings.selectedLanguage
+        do {
+            try self.vocabulary.updateSettings {
+                $0.translationLanguage = language
+                $0.selectedLanguage = learned
+            }
+        } catch {
+            self.error = error
+            return
+        }
+
+        let starters = StarterWords.words(learned: learned, translation: language)
             .filter { !savedTerms.contains($0.term) }
         if starters.isEmpty {
             self.showSchedule(after: nil)
