@@ -1,6 +1,7 @@
 import CustomDump
 import Dependencies
 import DependenciesTestSupport
+import DueForecastKit
 import Foundation
 import SQLiteData
 import Testing
@@ -155,7 +156,8 @@ struct LearningTests {
         try vocabulary.updateSettings { $0.selectedLanguage = Locale.Language(identifier: "ja") }
 
         try await vocabulary.selectLanguageWithWords()
-        expectNoDifference(try await vocabulary.settings().selectedLanguage, Locale.Language(identifier: "ja"))
+        var selected = try await vocabulary.settings().selectedLanguage
+        expectNoDifference(selected, Locale.Language(identifier: "ja"))
 
         let english = Locale.Language(identifier: "en")
         try vocabulary.add(
@@ -180,17 +182,17 @@ struct LearningTests {
             at: self.start.addingTimeInterval(120),
         )
         try vocabulary.setArchived(true, ids: [archived.id])
-        expectNoDifference(
-            try await vocabulary.languagesWithWords(),
-            [Locale.Language(identifier: "de"), Locale.Language(identifier: "fr")],
-        )
+        let languages = try await vocabulary.languagesWithWords()
+        expectNoDifference(languages, [Locale.Language(identifier: "de"), Locale.Language(identifier: "fr")])
 
         try await vocabulary.selectLanguageWithWords()
-        expectNoDifference(try await vocabulary.settings().selectedLanguage, Locale.Language(identifier: "de"))
+        selected = try await vocabulary.settings().selectedLanguage
+        expectNoDifference(selected, Locale.Language(identifier: "de"))
 
         try vocabulary.updateSettings { $0.selectedLanguage = Locale.Language(identifier: "fr") }
         try await vocabulary.selectLanguageWithWords()
-        expectNoDifference(try await vocabulary.settings().selectedLanguage, Locale.Language(identifier: "fr"))
+        selected = try await vocabulary.settings().selectedLanguage
+        expectNoDifference(selected, Locale.Language(identifier: "fr"))
     }
 
     @Test

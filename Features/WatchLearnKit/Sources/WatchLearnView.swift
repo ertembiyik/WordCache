@@ -46,20 +46,21 @@ public struct WatchLearnView: View {
                 }
         }
         .fontDesign(.rounded)
-        .task(id: LoadTrigger(language: self.settings?.selectedLanguage, languages: Set(self.languages))) {
+        .task(id: LoadTrigger(language: self.settings?.selectedLanguage, hasWords: !self.languages.isEmpty)) {
             await self.model.load()
         }
         .onChange(of: self.scenePhase) {
-            guard self.scenePhase == .active, !self.model.isPractising else {
+            guard self.scenePhase == .active else {
                 return
             }
 
-            Task {
-                await self.model.load()
-            }
+            self.reloadIfIdle()
         }
         .onChange(of: self.forecast, initial: true) {
             self.handOver(self.forecast)
+        }
+        .onChange(of: self.forecast) {
+            self.reloadIfIdle()
         }
         .sheet(isPresented: self.$isPickingLanguage) {
             WatchLanguagePicker(languages: self.languages, selection: self.settings?.selectedLanguage) { language in
@@ -105,6 +106,17 @@ public struct WatchLearnView: View {
         }
     }
 
+    /// Words that came due or arrived from iCloud replace "All Caught Up"; a round or its score stays.
+    private func reloadIfIdle() {
+        guard self.model.isIdle else {
+            return
+        }
+
+        Task {
+            await self.model.load()
+        }
+    }
+
     /// The complication reads the forecast from the app group's file; it has no database of its own.
     private func handOver(_ forecast: DueForecast) {
         guard !forecast.points.isEmpty else {
@@ -122,8 +134,8 @@ public struct WatchLearnView: View {
 
 }
 
-/// Today's plan is read again when the language changes or a language gets its first words, as when iCloud brings them.
+/// Today's plan is read again when the language changes and when the first words arrive, as iCloud brings them.
 private struct LoadTrigger: Hashable {
     let language: Locale.Language?
-    let languages: Set<Locale.Language>
+    let hasWords: Bool
 }

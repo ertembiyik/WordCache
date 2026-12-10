@@ -67,11 +67,12 @@ final class WatchLearnModel {
     @ObservationIgnored
     @Injected(\Container.vocabulary) private var vocabulary
 
-    /// A round in progress carries on; anything else is replaced by today's plan.
-    var isPractising: Bool {
-        if case .session = self.phase {
+    /// Nothing on screen that a fresh plan would take away: no round in progress, no score being read.
+    var isIdle: Bool {
+        switch self.phase {
+        case .loading, .caughtUp:
             true
-        } else {
+        case .session, .summary:
             false
         }
     }

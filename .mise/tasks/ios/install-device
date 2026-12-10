@@ -99,6 +99,9 @@ if [[ -z "${SKIP_BUILD:-}" ]]; then
 fi
 app="${APP:-$derived/Build/Products/Debug-iphoneos/WordCache.app}"
 
+# The embedded Watch app needs profiles of its own (two more App IDs and an app group); this installs the iPhone app
+# alone. Run the WordCacheWatch scheme from Xcode to put the Watch app on a watch.
+rm -rf "$app/Watch"
 cp "$profile" "$app/embedded.mobileprovision"
 for nested in "$app"/Frameworks/*.framework "$app"/*.dylib; do
     [[ -e "$nested" ]] && codesign --force --sign "$identity" --timestamp=none "$nested"
