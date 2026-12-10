@@ -38,11 +38,15 @@
 "learn.message.low3" = "Z każdą rundą idzie Ci lepiej!";
 /* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
 "words.loading" = "Wczytywanie słów z iCloud…";
-/* Button under the list of words on Apple Watch that starts a practice session. */
-"words.start" = "Zacznij trening";
 /* Stage of a word never studied. */
 "stage.new" = "Nowe";
 /* Stage of a word being learned. */
 "stage.learning" = "W nauce";
 /* Stage of a word remembered for three weeks or more. */
 "stage.mastered" = "Opanowane";
+/* Button under the stage counts on Apple Watch that shows words of every stage. */
+"words.all" = "Wszystkie";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "Pokazuje tłumaczenie";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "Ukrywa tłumaczenie";

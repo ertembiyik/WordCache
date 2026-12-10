@@ -38,11 +38,15 @@
 "learn.message.low3" = "Кожен раунд робить вас кращими!";
 /* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
 "words.loading" = "Завантажуємо ваші слова з iCloud…";
-/* Button under the list of words on Apple Watch that starts a practice session. */
-"words.start" = "Почати тренування";
 /* Stage of a word never studied. */
 "stage.new" = "Нові";
 /* Stage of a word being learned. */
 "stage.learning" = "Вивчаю";
 /* Stage of a word remembered for three weeks or more. */
 "stage.mastered" = "Вивчено";
+/* Button under the stage counts on Apple Watch that shows words of every stage. */
+"words.all" = "Усі";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "Показує переклад";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "Приховує переклад";

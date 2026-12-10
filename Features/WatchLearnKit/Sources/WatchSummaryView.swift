@@ -5,6 +5,8 @@ struct WatchSummaryView: View {
 
     let summary: WatchLearnModel.Summary
 
+    let isSelected: Bool
+
     let onPlayAgain: () -> Void
 
     var body: some View {
@@ -19,12 +21,11 @@ struct WatchSummaryView: View {
                     .multilineTextAlignment(.center)
 
                 Button(WatchLearnKitStrings.Learn.playNext, action: self.onPlayAgain)
-                    .handGestureShortcut(.primaryAction)
+                    .handGestureShortcut(.primaryAction, isEnabled: self.isSelected)
                     .padding(.top, 8)
             }
             .frame(maxWidth: .infinity)
         }
-        .containerBackground(Stage.mastered.color.gradient.opacity(0.3), for: .navigation)
     }
 
 }

@@ -1,7 +1,7 @@
 import SwiftUI
 import WordModelKit
 
-/// New · Learning · Mastered with their counts, as on iPhone: a tap shows that stage's words, a second tap all of them.
+/// New · Learning · Mastered with their counts, as on iPhone: over a wide All: a tap shows that stage's words; All, or a second tap, all of them.
 /// Each is its glyph over its count: three words side by side don't fit a watch in any language.
 struct WatchStageFilter: View {
 
@@ -10,6 +10,15 @@ struct WatchStageFilter: View {
     @Binding var selection: Stage?
 
     var body: some View {
+        VStack(spacing: 4) {
+            self.stages
+            self.all
+        }
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
+    }
+
+    private var stages: some View {
         HStack(spacing: 4) {
             ForEach(Stage.allCases, id: \.self) { stage in
                 let isSelected = self.selection == stage
@@ -41,8 +50,26 @@ struct WatchStageFilter: View {
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
-        .listRowBackground(Color.clear)
-        .listRowInsets(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
+    }
+
+    private var all: some View {
+        let isSelected = self.selection == nil
+        return Button {
+            self.selection = nil
+        } label: {
+            HStack(spacing: 6) {
+                Text(WatchLearnKitStrings.Words.all)
+                    .lineLimit(1)
+                Text(self.counts.values.reduce(0, +), format: .number)
+                    .foregroundStyle(.secondary)
+            }
+            .font(.footnote.weight(.semibold))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 5)
+            .background(Color.primary.opacity(isSelected ? 0.3 : 0.12), in: .rect(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
 }

@@ -9,6 +9,8 @@ struct WatchCardView: View {
 
     let isRevealed: Bool
 
+    let isSelected: Bool
+
     let onFlip: () -> Void
 
     let onGrade: (Grade) -> Void
@@ -39,7 +41,7 @@ struct WatchCardView: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            .handGestureShortcut(.primaryAction, isEnabled: !self.isRevealed)
+            .handGestureShortcut(.primaryAction, isEnabled: self.isSelected && !self.isRevealed)
             .accessibilityHint(self.isRevealed ? "" : WatchLearnKitStrings.Card.flip)
 
             HStack(spacing: 8) {
@@ -55,11 +57,10 @@ struct WatchCardView: View {
                     symbol: "checkmark",
                     color: Stage.mastered.color,
                 )
-                .handGestureShortcut(.primaryAction, isEnabled: self.isRevealed)
+                .handGestureShortcut(.primaryAction, isEnabled: self.isSelected && self.isRevealed)
             }
         }
         .padding(.horizontal, 4)
-        .containerBackground(self.card.word.stage.color.gradient.opacity(0.3), for: .navigation)
         .animation(.snappy(duration: 0.2), value: self.isRevealed)
         .sensoryFeedback(.selection, trigger: self.isRevealed)
         .sensoryFeedback(.impact, trigger: self.card.word.id)

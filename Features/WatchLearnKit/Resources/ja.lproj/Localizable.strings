@@ -38,11 +38,15 @@
 "learn.message.low3" = "ラウンドごとに上達しています！";
 /* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
 "words.loading" = "iCloudから単語を読み込み中…";
-/* Button under the list of words on Apple Watch that starts a practice session. */
-"words.start" = "練習を始める";
 /* Stage of a word never studied. */
 "stage.new" = "新規";
 /* Stage of a word being learned. */
 "stage.learning" = "学習中";
 /* Stage of a word remembered for three weeks or more. */
 "stage.mastered" = "習得済み";
+/* Button under the stage counts on Apple Watch that shows words of every stage. */
+"words.all" = "すべて";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "翻訳を表示します";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "翻訳を隠します";

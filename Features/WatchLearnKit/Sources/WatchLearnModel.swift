@@ -61,6 +61,18 @@ final class WatchLearnModel {
 
     var error: any Error?
 
+    /// False while a round is under way or its score is on screen: a new plan would throw either away.
+    var canStartOver: Bool {
+        switch self.phase {
+        case .loading, .caughtUp:
+            true
+        case .session(let session):
+            session.index == 0 && !session.isRevealed
+        case .summary:
+            false
+        }
+    }
+
     /// Answers still being saved; the summary waits for them so the next plan counts every review.
     @ObservationIgnored private var savingGrades = [Task<Void, Never>]()
 
