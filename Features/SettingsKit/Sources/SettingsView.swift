@@ -77,6 +77,10 @@ public struct SettingsView<StatisticsPage: View>: View {
                     Label(SettingsKitStrings.Settings.iCloudSync, tileArtwork: SettingsKitAsset.iCloud.swiftUIImage)
                 }
             }
+        } footer: {
+            if self.cloudSync.isAvailable {
+                Text(SettingsKitStrings.Settings.iCloudSyncFooter)
+            }
         }
     }
 

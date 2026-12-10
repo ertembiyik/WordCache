@@ -14,6 +14,8 @@
 "settings.statistics" = "Статистика";
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "Синхронизация с iCloud";
+/* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
+"settings.iCloudSyncFooter" = "Слова и повторения синхронизируются через ваш личный iCloud. Если выключить, синхронизация на этом устройстве остановится; ничего не удалится.";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Пройти знакомство снова";
 /* Settings row that asks the person to rate the app on the App Store. */

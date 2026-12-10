@@ -14,6 +14,8 @@
 "settings.statistics" = "Statistics";
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud Sync";
+/* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
+"settings.iCloudSyncFooter" = "Your words and reviews sync through your own private iCloud. Turning this off stops syncing on this device; nothing is deleted.";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Replay Introduction";
 /* Settings row that asks the person to rate the app on the App Store. */
