@@ -36,3 +36,13 @@
 "learn.message.low1" = "शब्द दोहराएँ और पूरे जोश से लौटें!";
 "learn.message.low2" = "जारी रखें, आप कर सकते हैं!";
 "learn.message.low3" = "हर राउंड आपको बेहतर बनाता है!";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "iCloud से आपके शब्द लोड हो रहे हैं…";
+/* Button under the list of words on Apple Watch that starts a practice session. */
+"words.start" = "अभ्यास शुरू करें";
+/* Stage of a word never studied. */
+"stage.new" = "नए";
+/* Stage of a word being learned. */
+"stage.learning" = "सीख रहे हैं";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "सीखे हुए";

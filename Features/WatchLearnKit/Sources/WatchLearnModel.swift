@@ -67,33 +67,17 @@ final class WatchLearnModel {
     @ObservationIgnored
     @Injected(\Container.vocabulary) private var vocabulary
 
-    /// Nothing on screen that a fresh plan would take away: no round in progress, no score being read.
-    var isIdle: Bool {
-        switch self.phase {
-        case .loading, .caughtUp:
-            true
-        case .session, .summary:
-            false
-        }
-    }
-
     func load() async {
         do {
-            try await self.vocabulary.selectLanguageWithWords()
             let plan = try await self.vocabulary.sessionPlan()
             if plan.isEmpty {
                 self.phase = .caughtUp(try await self.vocabulary.stats())
             } else {
                 self.phase = .session(Session(words: plan.words))
             }
-        } catch {
-            self.error = error
-        }
-    }
-
-    func select(_ language: Locale.Language) {
-        do {
-            try self.vocabulary.updateSettings { $0.selectedLanguage = language }
+        } catch is CancellationError {
+            // Leaving the round while it loads is no failure.
+            return
         } catch {
             self.error = error
         }

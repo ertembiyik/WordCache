@@ -36,3 +36,13 @@
 "learn.message.low1" = "Kelimeleri çalışın, sonra tekrar deneyin!";
 "learn.message.low2" = "Devam edin, başarabilirsiniz!";
 "learn.message.low3" = "Her tur sizi daha iyi yapıyor!";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "Kelimelerin iCloud'dan yükleniyor…";
+/* Button under the list of words on Apple Watch that starts a practice session. */
+"words.start" = "Antrenmana Başla";
+/* Stage of a word never studied. */
+"stage.new" = "Yeni";
+/* Stage of a word being learned. */
+"stage.learning" = "Öğreniliyor";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Öğrenildi";

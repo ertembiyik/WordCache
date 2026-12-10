@@ -36,3 +36,13 @@
 "learn.message.low1" = "Повторіть слова й повертайтеся!";
 "learn.message.low2" = "Продовжуйте, у вас вийде!";
 "learn.message.low3" = "Кожен раунд робить вас кращими!";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "Завантажуємо ваші слова з iCloud…";
+/* Button under the list of words on Apple Watch that starts a practice session. */
+"words.start" = "Почати тренування";
+/* Stage of a word never studied. */
+"stage.new" = "Нові";
+/* Stage of a word being learned. */
+"stage.learning" = "Вивчаю";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Вивчено";

@@ -1,4 +1,5 @@
 import DueForecastKit
+import FactoryKit
 import LearningKit
 import OSLog
 import SQLiteData
@@ -6,9 +7,11 @@ public import SwiftUI
 import WidgetKit
 import WordModelKit
 
-/// The Watch app's one screen: today's practice for the selected language, as on iPhone, and the language to practise
-/// when more than one has words.
+/// The Watch app's home: the selected language's words with the stage filter, and Start Training under them.
 public struct WatchLearnView: View {
+
+    /// How long a first launch waits for iCloud to start bringing words before saying there are none.
+    private static let firstSyncPatience = Duration.seconds(15)
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
@@ -18,102 +21,143 @@ public struct WatchLearnView: View {
             .select(\.sourceLanguage)
     ) private var languages: [Locale.Language]
 
+    @Fetch private var response = WatchWordsRequest.Value()
+
     @Fetch(DueForecastRequest()) private var forecast = DueForecast()
 
-    @State private var model = WatchLearnModel()
+    @State private var stage: Stage?
 
-    @State private var isPickingLanguage = false
+    @State private var isTraining = false
 
-    @Environment(\.scenePhase) private var scenePhase
+    /// False until iCloud has answered once, or has been given long enough to.
+    @State private var hasWaitedForSync = false
+
+    @State private var error: any Error?
+
+    @Injected(\Container.vocabulary) private var vocabulary
+
+    @Injected(\Container.syncEngine) private var syncEngine
 
     public init() { }
 
     public var body: some View {
         NavigationStack {
             self.content
-                .toolbar {
-                    if self.languages.count > 1, let selected = self.settings?.selectedLanguage {
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button {
-                                self.isPickingLanguage = true
-                            } label: {
-                                Text(selected.flag)
-                            }
-                            .accessibilityLabel(WatchLearnKitStrings.Language.title)
-                            .accessibilityValue(selected.displayName)
-                        }
-                    }
+                .navigationDestination(isPresented: self.$isTraining) {
+                    WatchSessionView()
                 }
         }
         .fontDesign(.rounded)
-        .task(id: LoadTrigger(language: self.settings?.selectedLanguage, hasWords: !self.languages.isEmpty)) {
-            await self.model.load()
+        .task(id: WordsTrigger(language: self.settings?.selectedLanguage, stage: self.stage, hasWords: !self.languages.isEmpty)) {
+            await self.load()
         }
-        .onChange(of: self.scenePhase) {
-            guard self.scenePhase == .active else {
-                return
+        .task {
+            do {
+                try await Task.sleep(for: Self.firstSyncPatience)
+                self.hasWaitedForSync = true
+            } catch { }
+        }
+        .onChange(of: self.syncEngine?.isFetchingChanges ?? false) { wasFetching, isFetching in
+            if wasFetching, !isFetching {
+                self.hasWaitedForSync = true
             }
-
-            self.reloadIfIdle()
         }
         .onChange(of: self.forecast, initial: true) {
             self.handOver(self.forecast)
         }
-        .onChange(of: self.forecast) {
-            self.reloadIfIdle()
-        }
-        .sheet(isPresented: self.$isPickingLanguage) {
-            WatchLanguagePicker(languages: self.languages, selection: self.settings?.selectedLanguage) { language in
-                self.model.select(language)
-            }
-        }
         .alert(
             WatchLearnKitStrings.Common.error,
-            isPresented: Binding { self.model.error != nil } set: { _ in self.model.error = nil },
+            isPresented: Binding { self.error != nil } set: { _ in self.error = nil },
         ) {
             Button(WatchLearnKitStrings.Common.ok) { }
         } message: {
-            Text(self.model.error?.localizedDescription ?? "")
+            Text(self.error?.localizedDescription ?? "")
         }
     }
 
     @ViewBuilder
     private var content: some View {
-        switch self.model.phase {
-        case .loading:
-            ProgressView()
-
-        case .caughtUp(let stats):
-            WatchCaughtUpView(stats: stats)
-
-        case .session(let session):
-            if let card = session.card {
-                WatchCardView(card: card, isRevealed: session.isRevealed) {
-                    self.model.flip()
-                } onGrade: { grade in
-                    Task {
-                        await self.model.grade(grade)
+        if self.languages.isEmpty {
+            WatchWordsEmptyView(isLoading: self.isWaitingForSync)
+        } else {
+            List {
+                if self.languages.count > 1 {
+                    Picker(WatchLearnKitStrings.Language.title, selection: self.languageBinding) {
+                        ForEach(self.sortedLanguages) { language in
+                            Text(language.titleWithFlag)
+                                .tag(language)
+                        }
                     }
                 }
-            }
 
-        case .summary(let summary):
-            WatchSummaryView(summary: summary) {
-                Task {
-                    await self.model.load()
+                WatchStageFilter(counts: self.response.counts, selection: self.$stage)
+
+                if self.dueCount == 0, let next = self.forecast.nextReview(after: Date()) {
+                    Label {
+                        Text(WatchLearnKitStrings.Learn.nextReview(next.formatted(.relative(presentation: .named))))
+                    } icon: {
+                        Image(systemName: "checkmark.seal")
+                            .foregroundStyle(Stage.mastered.color)
+                    }
+                    .font(.footnote)
+                }
+
+                ForEach(self.response.words) { word in
+                    WatchWordRow(word: word)
+                }
+            }
+            .toolbar {
+                if self.dueCount > 0 {
+                    ToolbarItem(placement: .bottomBar) {
+                        Button(WatchLearnKitStrings.Words.start) {
+                            self.isTraining = true
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
                 }
             }
         }
     }
 
-    /// Words that came due or arrived from iCloud replace "All Caught Up"; a round or its score stays.
-    private func reloadIfIdle() {
-        guard self.model.isIdle else {
-            return
+    /// Words waiting now: reviews due and the new words today still has room for.
+    private var dueCount: Int {
+        self.forecast.points.first?.count ?? 0
+    }
+
+    private var isWaitingForSync: Bool {
+        guard let syncEngine = self.syncEngine, syncEngine.isRunning else {
+            return false
         }
 
-        Task {
-            await self.model.load()
+        return syncEngine.isFetchingChanges || !self.hasWaitedForSync
+    }
+
+    private var sortedLanguages: [Locale.Language] {
+        self.languages.sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
+    }
+
+    private var languageBinding: Binding<Locale.Language> {
+        Binding {
+            self.settings?.selectedLanguage ?? Locale.Language(identifier: "en")
+        } set: { language in
+            do {
+                try self.vocabulary.updateSettings { $0.selectedLanguage = language }
+            } catch {
+                self.error = error
+            }
+        }
+    }
+
+    /// Follows the language that has words, then reads its list; a newer request replaces this one without an error.
+    private func load() async {
+        do {
+            try await self.vocabulary.selectLanguageWithWords()
+            let language = try await self.vocabulary.settings().selectedLanguage
+            try await self.$response.load(WatchWordsRequest(language: language, stage: self.stage), animation: .default)
+        } catch is CancellationError {
+            return
+        } catch {
+            self.error = error
         }
     }
 
@@ -134,8 +178,9 @@ public struct WatchLearnView: View {
 
 }
 
-/// Today's plan is read again when the language changes and when the first words arrive, as iCloud brings them.
-private struct LoadTrigger: Hashable {
+/// The list is read again when the language or the filter changes, and when the first words arrive from iCloud.
+private struct WordsTrigger: Hashable {
     let language: Locale.Language?
+    let stage: Stage?
     let hasWords: Bool
 }

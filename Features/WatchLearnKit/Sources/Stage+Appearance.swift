@@ -15,4 +15,15 @@ extension Stage {
         }
     }
 
+    var title: String {
+        switch self {
+        case .new:
+            WatchLearnKitStrings.Stage.new
+        case .learning:
+            WatchLearnKitStrings.Stage.learning
+        case .mastered:
+            WatchLearnKitStrings.Stage.mastered
+        }
+    }
+
 }

@@ -1,0 +1,46 @@
+import SwiftUI
+import WordModelKit
+
+/// New · Learning · Mastered with their counts, as on iPhone: a tap shows that stage's words, a second tap all of them.
+struct WatchStageFilter: View {
+
+    let counts: [Stage: Int]
+
+    @Binding var selection: Stage?
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(Stage.allCases, id: \.self) { stage in
+                let isSelected = self.selection == stage
+                Button {
+                    self.selection = isSelected ? nil : stage
+                } label: {
+                    VStack(spacing: 0) {
+                        Text(self.counts[stage] ?? 0, format: .number)
+                            .font(.headline)
+                            .foregroundStyle(stage.color)
+                        Text(stage.title)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+                    .background(stage.color.opacity(isSelected ? 0.3 : 0.12), in: .rect(cornerRadius: 10))
+                    .overlay {
+                        if isSelected {
+                            RoundedRectangle(cornerRadius: 10)
+                                .strokeBorder(stage.color, lineWidth: 1.5)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
+        }
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets())
+    }
+
+}

@@ -36,3 +36,13 @@
 "learn.message.low1" = "複習一下單字，再來挑戰！";
 "learn.message.low2" = "加油，你做得到！";
 "learn.message.low3" = "每一局都讓你更進一步！";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "正在從 iCloud 載入你的單字…";
+/* Button under the list of words on Apple Watch that starts a practice session. */
+"words.start" = "開始練習";
+/* Stage of a word never studied. */
+"stage.new" = "新單字";
+/* Stage of a word being learned. */
+"stage.learning" = "學習中";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "已掌握";

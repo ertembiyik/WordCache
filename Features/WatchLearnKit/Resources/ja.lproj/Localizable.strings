@@ -36,3 +36,13 @@
 "learn.message.low1" = "単語を見直して、また挑戦しよう！";
 "learn.message.low2" = "その調子、きっとできます！";
 "learn.message.low3" = "ラウンドごとに上達しています！";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "iCloudから単語を読み込み中…";
+/* Button under the list of words on Apple Watch that starts a practice session. */
+"words.start" = "練習を始める";
+/* Stage of a word never studied. */
+"stage.new" = "新規";
+/* Stage of a word being learned. */
+"stage.learning" = "学習中";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "習得済み";

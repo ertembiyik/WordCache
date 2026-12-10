@@ -1,8 +1,8 @@
 import SwiftUI
 import WordModelKit
 
-/// A card fills the screen and turns on a tap; once turned, two buttons answer it. Double Tap does the usual next thing:
-/// turns the card, then answers "know".
+/// A card turns on a tap; the two buttons under it answer it at any time. Double Tap does the usual next thing: turns the
+/// card, then answers "know".
 struct WatchCardView: View {
 
     let card: WatchLearnModel.Card
