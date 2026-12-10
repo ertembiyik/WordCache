@@ -1,4 +1,5 @@
 public import Dependencies
+import FactoryKit
 import Foundation
 import OSLog
 import SQLiteData
@@ -6,7 +7,7 @@ import SQLiteData
 extension DependencyValues {
 
     /// Opens the app's database (in memory under tests and previews), migrates it, makes sure the settings row exists
-    /// and starts syncing words and reviews with the person's private iCloud database.
+    /// and, unless iCloud Sync is off in Settings, starts syncing words and reviews with the person's private iCloud database.
     public mutating func bootstrapDatabase() throws {
         var configuration = Configuration()
         #if DEBUG
@@ -22,16 +23,20 @@ extension DependencyValues {
         #endif
         let database = try SQLiteData.defaultDatabase(configuration: configuration)
         try Schema.migrator().migrate(database)
-        try database.write { db in
-            guard try AppSettings.find().fetchCount(db) == 0 else {
-                return
+        let settings = try database.write { db in
+            if let settings = try AppSettings.find().fetchOne(db) {
+                return settings
             }
 
-            try AppSettings.insert { AppSettings.default(locale: .current) }.execute(db)
+            let settings = AppSettings.default(locale: .current)
+            try AppSettings.insert { settings }.execute(db)
+            return settings
         }
         self.defaultDatabase = database
         do {
-            self.defaultSyncEngine = try Schema.syncEngine(for: database)
+            let syncEngine = try Schema.syncEngine(for: database, startImmediately: settings.iCloudSyncEnabled ? nil : false)
+            self.defaultSyncEngine = syncEngine
+            Container.shared.syncEngine.register { syncEngine }
         } catch {
             // A build without the iCloud entitlement (a contributor's own signing) runs without sync.
             Logger.database.error("iCloud sync is off: \(error, privacy: .public)")
@@ -44,8 +49,8 @@ enum Schema {
 
     /// Words and their reviews sync; `AppSettings` stays on the device: a new install's default row would count as
     /// the newest edit and overwrite the person's settings everywhere.
-    static func syncEngine(for database: any DatabaseWriter) throws -> SyncEngine {
-        try SyncEngine(for: database, tables: Word.self, Review.self)
+    static func syncEngine(for database: any DatabaseWriter, startImmediately: Bool? = nil) throws -> SyncEngine {
+        try SyncEngine(for: database, tables: Word.self, Review.self, startImmediately: startImmediately)
     }
 
     static func migrator() -> DatabaseMigrator {
@@ -157,6 +162,15 @@ enum Schema {
                     WHERE lower("\(column)") IN ('english', 'spanish', 'french', 'russian')
                     """)
             }
+        }
+
+        migrator.registerMigration("Add the iCloud sync setting") { db in
+            try #sql(
+                """
+                ALTER TABLE "appSettings" ADD COLUMN "iCloudSyncEnabled" INTEGER NOT NULL DEFAULT 1
+                """
+            )
+            .execute(db)
         }
 
         return migrator

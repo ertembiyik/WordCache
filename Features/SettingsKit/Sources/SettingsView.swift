@@ -23,6 +23,8 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     @Injected(\Container.vocabulary) private var vocabulary
 
+    @Injected(\Container.cloudSync) private var cloudSync
+
     private let statisticsPage: () -> StatisticsPage
 
     public init(@ViewBuilder statisticsPage: @escaping () -> StatisticsPage) {
@@ -68,6 +70,12 @@ public struct SettingsView<StatisticsPage: View>: View {
         Section {
             NavigationLink(value: SettingsDestination.statistics) {
                 Label(SettingsKitStrings.Settings.statistics, tile: "chart.bar.fill", color: .systemGreen)
+            }
+
+            if self.cloudSync.isAvailable, let settings {
+                Toggle(isOn: self.cloudSyncBinding(settings)) {
+                    Label(SettingsKitStrings.Settings.iCloudSync, tile: "icloud.fill", color: .systemCyan)
+                }
             }
         }
     }
@@ -147,6 +155,21 @@ public struct SettingsView<StatisticsPage: View>: View {
             try self.vocabulary.updateSettings { $0.hasSeenOnboarding = false }
         } catch {
             self.error = error
+        }
+    }
+
+    private func cloudSyncBinding(_ settings: AppSettings) -> Binding<Bool> {
+        Binding {
+            settings.iCloudSyncEnabled
+        } set: { isEnabled in
+            Haptics.selection()
+            Task {
+                do {
+                    try await self.cloudSync.setEnabled(isEnabled)
+                } catch {
+                    self.error = error
+                }
+            }
         }
     }
 

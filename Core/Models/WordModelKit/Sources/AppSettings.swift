@@ -33,6 +33,9 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
     /// False until the introduction has been finished or skipped; Settings sets it back to replay it.
     public var hasSeenOnboarding: Bool
 
+    /// Off stops syncing on this device; what's already here and in iCloud stays.
+    public var iCloudSyncEnabled: Bool
+
     public init(id: String = Self.id,
                 selectedLanguage: Locale.Language,
                 translationLanguage: Locale.Language,
@@ -41,7 +44,8 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
                 remindersEnabled: Bool = false,
                 reminderMinute: Int = 19 * 60,
                 reminderWeekdays: Weekdays = .all,
-                hasSeenOnboarding: Bool = false) {
+                hasSeenOnboarding: Bool = false,
+                iCloudSyncEnabled: Bool = true) {
         self.id = id
         self.selectedLanguage = selectedLanguage
         self.translationLanguage = translationLanguage
@@ -51,6 +55,7 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
         self.reminderMinute = reminderMinute
         self.reminderWeekdays = reminderWeekdays
         self.hasSeenOnboarding = hasSeenOnboarding
+        self.iCloudSyncEnabled = iCloudSyncEnabled
     }
 
     public static func find() -> Where<AppSettings> {

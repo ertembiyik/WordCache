@@ -12,6 +12,8 @@
 "settings.off" = "Выкл.";
 /* Settings row that opens the statistics. */
 "settings.statistics" = "Статистика";
+/* Settings toggle: sync words and reviews through the person's own iCloud. */
+"settings.iCloudSync" = "Синхронизация с iCloud";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Пройти знакомство снова";
 /* Settings row that asks the person to rate the app on the App Store. */

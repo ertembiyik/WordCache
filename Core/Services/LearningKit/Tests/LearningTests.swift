@@ -135,4 +135,18 @@ struct LearningTests {
         expectNoDifference(year.total(.mastered), 2)
     }
 
+    @Test
+    func `Turning iCloud sync off stops the engine and is remembered; on starts it again`() async throws {
+        @Dependency(\.defaultSyncEngine) var engine
+        let cloudSync = CloudSync(engine: engine, vocabulary: Vocabulary(database: self.database))
+
+        try await cloudSync.setEnabled(false)
+        #expect(!engine.isRunning)
+        #expect(try await self.database.read { db in try AppSettings.find().fetchOne(db)?.iCloudSyncEnabled } == false)
+
+        try await cloudSync.setEnabled(true)
+        #expect(engine.isRunning)
+        #expect(try await self.database.read { db in try AppSettings.find().fetchOne(db)?.iCloudSyncEnabled } == true)
+    }
+
 }

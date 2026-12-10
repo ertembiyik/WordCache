@@ -3,12 +3,12 @@
 **Purpose:** the database: tables, migrations, shared queries.
 **Tier:** Models (nonisolated)
 **Project deps:** SQLiteData, FactoryKit
-**Public Factory keys:** `Container.database` (reads `@Dependency(\.defaultDatabase)`: the one owner is SQLiteData)
+**Public Factory keys:** `Container.database` (reads `@Dependency(\.defaultDatabase)`: the one owner is SQLiteData), `Container.syncEngine` (the engine `bootstrapDatabase()` made, nil without the iCloud entitlement)
 **Entry points:**
-- `DependencyValues.bootstrapDatabase()` — opens SQLiteData's `defaultDatabase` (in memory under tests and previews), migrates (`Schema`), inserts the settings row, traces queries in DEBUG, and sets `defaultSyncEngine` (`Schema.syncEngine`: `Word` and `Review`; without the iCloud entitlement it logs and runs unsynced). The app calls it in `prepareDependencies`; tests use the `.dependencies { try $0.bootstrapDatabase() }` trait.
+- `DependencyValues.bootstrapDatabase()` — opens SQLiteData's `defaultDatabase` (in memory under tests and previews), migrates (`Schema`), inserts the settings row, traces queries in DEBUG, and sets `defaultSyncEngine` (`Schema.syncEngine`: `Word` and `Review`; without the iCloud entitlement it logs and runs unsynced; with iCloud Sync off in Settings the engine is made but not started). The app calls it in `prepareDependencies`; tests use the `.dependencies { try $0.bootstrapDatabase() }` trait.
 - `Word` — a saved word; `memory: Memory` is its FSRS state stored inline (`@Selection` column group); `stage` derives New / Learning / Mastered; `masteredAt` is when it last became mastered (`nil` otherwise), for statistics.
 - `Review` — one answer; streaks and today's new-word count read these.
-- `AppSettings` — the single settings row (`AppSettings.find()`), always present; `hasSeenOnboarding` decides whether the app shows the introduction.
+- `AppSettings` — the single settings row (`AppSettings.find()`), always present; `hasSeenOnboarding` decides whether the app shows the introduction; `iCloudSyncEnabled` (on by default) decides whether `bootstrapDatabase()` starts the sync engine.
 - `Word.active/archived/due/unstudied(in:)`, `Review.introductions(since:)` — the shared queries.
 - `Locale.Language` — `displayName`, `titleWithFlag`, `flag` (from the likely region), `QueryBindable` as its minimal identifier.
 

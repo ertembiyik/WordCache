@@ -12,4 +12,9 @@ extension Container {
         }
     }
 
+    /// The sync engine `bootstrapDatabase()` made; nil in a build without the iCloud entitlement.
+    public var syncEngine: Factory<SyncEngine?> {
+        self { nil }
+    }
+
 }
