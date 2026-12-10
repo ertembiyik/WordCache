@@ -48,7 +48,7 @@ struct SupportSheet: View {
                             self.row(tip)
                         }
                     }
-                    .background(Color(uiColor: .tertiarySystemFill), in: .rect(cornerRadius: 24))
+                    .background(Color.tertiarySystemFill, in: .rect(cornerRadius: 24))
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
@@ -60,7 +60,7 @@ struct SupportSheet: View {
                 } label: {
                     if self.isBuying {
                         ProgressView()
-                            .tint(Color(uiColor: .systemBackground))
+                            .tint(Color.systemBackground)
                     } else {
                         Text(SettingsKitStrings.Support.confirm(self.selected.price))
                     }
@@ -72,9 +72,9 @@ struct SupportSheet: View {
                 .padding(.bottom, 16)
             }
             .navigationTitle(SettingsKitStrings.Support.sheetTitle)
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .sheetClose) {
                     Button(role: .close) {
                         self.dismiss()
                     }
@@ -92,6 +92,9 @@ struct SupportSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+        #if os(macOS)
+        .frame(width: 420, height: 440)
+        #endif
         .interactiveDismissDisabled(self.isBuying)
     }
 

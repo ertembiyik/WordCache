@@ -33,7 +33,7 @@ public struct OnboardingView: View {
                 ))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(uiColor: .systemBackground))
+        .background(Color.systemBackground)
         .animation(.smooth(duration: 0.35), value: self.model.phase.step)
         .task {
             self.model.loadLanguages()

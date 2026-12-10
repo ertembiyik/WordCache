@@ -32,3 +32,9 @@
 "words.empty.mastered.title" = "習得済みの単語はまだありません";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "約3週間覚えていられた単語は習得済みになります。";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "単語";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "訳を表示";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "+をクリックして最初の単語を追加しましょう。";

@@ -30,3 +30,5 @@
 "learn.archive" = "Archivieren";
 /* Long-press action on a flashcard that deletes the word. */
 "learn.delete" = "Löschen";
+/* Description shown on a Mac when there are no words to practise. + is the toolbar button that adds a word. */
+"learn.empty.macDescription" = "Klicke in der Symbolleiste auf +, um ein Wort hinzuzufügen.";

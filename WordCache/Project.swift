@@ -14,10 +14,10 @@ let project = Project(
     targets: [
         .target(
             name: "WordCache",
-            destinations: [.iPhone, .iPad],
+            destinations: appDestinations,
             product: .app,
             bundleId: "$(BUNDLE_ID)",
-            deploymentTargets: deploymentTargets,
+            deploymentTargets: deploymentTargets(for: appDestinations),
             infoPlist: .extendingDefault(with: [
                 "CFBundleDisplayName": "$(BUNDLE_DISPLAY_NAME)",
                 // Releases set both from the tag (`ios:release`); the xcconfig holds the defaults for other builds.
@@ -30,6 +30,7 @@ let project = Project(
                 "InstagramAppID": "$(INSTAGRAM_APP_ID)",
                 "RevenueCatAPIKey": "$(REVENUECAT_API_KEY)",
                 "NSSpeechRecognitionUsageDescription": "WordCache turns the word you say into text on your device.",
+                "LSApplicationCategoryType": "public.app-category.education",
                 "UILaunchScreen": [:],
                 // iCloud wakes the app with a silent push when another device changes a word.
                 "UIBackgroundModes": ["remote-notification"],
@@ -45,11 +46,7 @@ let project = Project(
                 ],
             ]),
             buildableFolders: ["Sources", "Resources"],
-            entitlements: .dictionary([
-                "aps-environment": "$(APS_ENVIRONMENT)",
-                "com.apple.developer.icloud-container-identifiers": ["$(ICLOUD_CONTAINER)"],
-                "com.apple.developer.icloud-services": ["CloudKit"],
-            ]),
+            // iOS.entitlements, or Mac.entitlements with the sandbox: `CODE_SIGN_ENTITLEMENTS` in Common.xcconfig.
             dependencies: [
                 .project(target: "WordModelKit", path: "../Core/Models/WordModelKit"),
                 .project(target: "LearningKit", path: "../Core/Services/LearningKit"),
@@ -63,6 +60,7 @@ let project = Project(
                 .project(target: "SettingsKit", path: "../Features/SettingsKit"),
                 .project(target: "StatsKit", path: "../Features/StatsKit"),
                 .project(target: "OnboardingKit", path: "../Features/OnboardingKit"),
+                .project(target: "MCPServerKit", path: "../Core/Services/MCPServerKit", condition: .when([.macos])),
                 .external(name: "SQLiteData"),
                 .external(name: "FactoryKit"),
             ],

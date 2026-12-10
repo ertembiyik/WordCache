@@ -130,9 +130,7 @@ public final class Dictation {
     private func startAudio(format: AVAudioFormat,
                             inputs: AsyncStream<AnalyzerInput>.Continuation,
                             levels: @escaping @Sendable (Float) -> Void) throws {
-        let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker])
-        try session.setActive(true, options: .notifyOthersOnDeactivation)
+        try AudioSession.startRecording()
 
         let input = self.engine.inputNode
         let inputFormat = input.outputFormat(forBus: 0)
@@ -183,7 +181,7 @@ public final class Dictation {
         self.engine.stop()
         self.inputContinuation?.finish()
         do {
-            try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            try AudioSession.stopRecording()
         } catch {
             Logger.speech.notice("Couldn't release the audio session: \(error, privacy: .public)")
         }

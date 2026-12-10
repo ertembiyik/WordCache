@@ -9,7 +9,7 @@ IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning. Read 
 `[WordCache iOS Docs Index]|root: .docs`
 `|delivery:{commands.md}`
 `|localization:{localization.md}`
-`|modules:{WordCache,Core/Models/WordModelKit,Core/Services/LearningKit,Core/Services/SpeechKit,Core/Services/RemindersKit,Core/Services/TipJarKit,Core/UI/ComponentKit,Features/WordsKit,Features/LearnKit,Features/CaptureKit,Features/SettingsKit,Features/StatsKit,Features/OnboardingKit}`
+`|modules:{WordCache,Core/Models/WordModelKit,Core/Services/LearningKit,Core/Services/SpeechKit,Core/Services/RemindersKit,Core/Services/TipJarKit,Core/Services/MCPServerKit,Core/UI/ComponentKit,Features/WordsKit,Features/LearnKit,Features/CaptureKit,Features/SettingsKit,Features/StatsKit,Features/OnboardingKit}`
 
 - `.docs/commands.md` — setup, generate, build, test, lint, format, licenses, release.
 - `.docs/localization.md` — the 15 languages, how strings and App Intents text are translated, and the right-to-left rules.
@@ -19,6 +19,7 @@ IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning. Read 
 - `Core/Services/SpeechKit/AGENTS.md` — `Pronouncer` (system voices) and `Dictation` (on-device `SpeechAnalyzer` with `SpeechTranscriber`, falling back to `DictationTranscriber`).
 - `Core/Services/RemindersKit/AGENTS.md` — `Reminders`: local review reminders planned a week ahead, only on days with words due.
 - `Core/Services/TipJarKit/AGENTS.md` — `TipJarManager`: tips for the app, sold through RevenueCat.
+- `Core/Services/MCPServerKit/AGENTS.md` — `MCPServer`: the Mac app's MCP server on the loopback interface, and its five `wordcache_` tools.
 - `Core/UI/ComponentKit/AGENTS.md` — settings tiles, the primary button, card swiper and flashcard, spoiler, stage glyph, count tile, dashed divider, haptics, language menu.
 - `Features/WordsKit/AGENTS.md` — the Words tab.
 - `Features/LearnKit/AGENTS.md` — the Learn tab: sessions, summary, reminder offer.

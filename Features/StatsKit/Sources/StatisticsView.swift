@@ -69,9 +69,9 @@ public struct StatisticsView: View {
         }
         .softEdges()
         .navigationTitle(StatsKitStrings.Statistics.title)
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: .barTrailing) {
                 // With nothing worth sharing the button stays, dimmed, and says what it's waiting for.
                 Button(StatsKitStrings.Statistics.Share.title, systemImage: "square.and.arrow.up") {
                     if self.cards.isEmpty {

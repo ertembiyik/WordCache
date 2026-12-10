@@ -29,25 +29,38 @@ struct ArchivedWordsView: View {
                         .foregroundStyle(.secondary)
                 }
                 .swipeActions(allowsFullSwipe: false) {
-                    Button(role: .destructive) {
-                        self.perform { try self.vocabulary.delete([word.id]) }
-                    } label: {
-                        Label(WordsKitStrings.Words.delete, systemImage: "trash")
-                    }
-
-                    Button {
-                        self.perform { try self.vocabulary.setArchived(false, ids: [word.id]) }
-                    } label: {
-                        Label(WordsKitStrings.Words.restore, systemImage: "arrow.uturn.backward")
-                    }
-                    .tint(.blue)
+                    self.deleteButton(word)
+                    self.restoreButton(word)
+                        .tint(.blue)
                 }
+                #if os(macOS)
+                .contextMenu {
+                    self.restoreButton(word)
+                    self.deleteButton(word)
+                }
+                #endif
             }
         }
         .softEdges()
         .navigationTitle(WordsKitStrings.Words.archived)
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
         .errorAlert(self.$error)
+    }
+
+    private func deleteButton(_ word: Word) -> some View {
+        Button(role: .destructive) {
+            self.perform { try self.vocabulary.delete([word.id]) }
+        } label: {
+            Label(WordsKitStrings.Words.delete, systemImage: "trash")
+        }
+    }
+
+    private func restoreButton(_ word: Word) -> some View {
+        Button {
+            self.perform { try self.vocabulary.setArchived(false, ids: [word.id]) }
+        } label: {
+            Label(WordsKitStrings.Words.restore, systemImage: "arrow.uturn.backward")
+        }
     }
 
     private func perform(_ change: () throws -> Void) {

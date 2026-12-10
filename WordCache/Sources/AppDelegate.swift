@@ -1,18 +1,25 @@
 import FactoryKit
 import RemindersKit
 import TipJarKit
-import UIKit
 import UserNotifications
+#if os(macOS)
+import AppKit
+import MCPServerKit
+#else
+import UIKit
+#endif
 
-final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+final class AppDelegate: NSObject, UNUserNotificationCenterDelegate {
 
     var navigation: AppNavigation?
 
-    func application(_: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+    private func didFinishLaunching() {
         UNUserNotificationCenter.current().delegate = self
         // Lets RevenueCat finish a tip an earlier launch left unfinished.
         Container.shared.tipJarManager().configure()
-        return true
+        #if os(macOS)
+        Container.shared.mcpServer().startIfEnabled()
+        #endif
     }
 
     /// A reminder tapped opens today's practice.
@@ -31,3 +38,22 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     }
 
 }
+
+#if os(macOS)
+extension AppDelegate: NSApplicationDelegate {
+
+    func applicationDidFinishLaunching(_: Notification) {
+        self.didFinishLaunching()
+    }
+
+}
+#else
+extension AppDelegate: UIApplicationDelegate {
+
+    func application(_: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        self.didFinishLaunching()
+        return true
+    }
+
+}
+#endif

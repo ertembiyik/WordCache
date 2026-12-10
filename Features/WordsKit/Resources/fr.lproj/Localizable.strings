@@ -32,3 +32,9 @@
 "words.empty.mastered.title" = "Aucun mot maîtrisé pour l'instant";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "Un mot est maîtrisé quand vous l'avez retenu pendant environ trois semaines.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "Mots";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "Afficher les traductions";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "Cliquez sur + pour ajouter votre premier mot.";

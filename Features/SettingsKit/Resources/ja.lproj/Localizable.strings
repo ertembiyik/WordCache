@@ -128,3 +128,19 @@
 "support.loadFailed.title" = "チップを読み込めませんでした";
 /* Under that title. */
 "support.loadFailed.message" = "接続を確認して、もう一度お試しください。";
+/* Title of the first tab of the Mac's Settings window, with the settings that have no tab of their own. */
+"settings.general" = "一般";
+/* Mac only. Title of the Settings tab and of its switch that lets AI apps on this Mac use WordCache through the Model Context Protocol. MCP is a name; keep it in Latin letters. */
+"mcp.title" = "MCPサーバ";
+/* Mac only. Explains the MCP Server switch. Claude is the name of an AI app. */
+"mcp.footer" = "WordCacheを開いている間、このMac上のClaudeなどのAIアプリが単語の追加、検索、復習の記録を行えます。Macの外には何も送られません。";
+/* Mac only. Label over the web address AI apps connect to. */
+"mcp.address" = "アドレス";
+/* Mac only. Label over the Terminal command that adds WordCache to Claude Code, an AI app. Claude Code is a name. */
+"mcp.connect.title" = "Claude Codeに追加";
+/* Mac only. Under the command that adds WordCache to Claude Code. Terminal is the Mac app. */
+"mcp.connect.footer" = "このコマンドをターミナルで実行します。ほかのAIアプリは上のアドレスに接続します。";
+/* Mac only. Button that copies the address or the command. */
+"mcp.copy" = "コピー";
+/* Mac only. Shown when the MCP server is switched on but couldn't start. */
+"mcp.failed" = "サーバを開始できませんでした。ほかのアプリがポートを使用しています。それらを終了してから、もう一度オンにしてください。";

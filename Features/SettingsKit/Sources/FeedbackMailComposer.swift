@@ -1,3 +1,4 @@
+#if os(iOS)
 import MessageUI
 import SwiftUI
 
@@ -40,12 +41,4 @@ struct FeedbackMailComposer: UIViewControllerRepresentable {
     func updateUIViewController(_: MFMailComposeViewController, context _: Context) { }
 
 }
-
-/// A log read for one feedback email.
-struct FeedbackLog: Identifiable {
-
-    let id = UUID()
-
-    let data: Data
-
-}
+#endif

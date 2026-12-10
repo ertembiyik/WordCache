@@ -32,3 +32,9 @@
 "words.empty.mastered.title" = "Ancora nessuna parola imparata";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "Una parola è imparata quando la ricordi per circa tre settimane.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "Parole";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "Mostra traduzioni";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "Fai clic su + per aggiungere la tua prima parola.";

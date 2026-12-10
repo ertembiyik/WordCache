@@ -32,3 +32,9 @@
 "words.empty.mastered.title" = "अभी कोई सीखा हुआ शब्द नहीं";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "लगभग तीन हफ़्ते तक याद रखने पर शब्द सीखा हुआ माना जाता है।";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "शब्द";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "अनुवाद दिखाएँ";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "अपना पहला शब्द जोड़ने के लिए + पर क्लिक करें।";

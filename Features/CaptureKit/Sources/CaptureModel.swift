@@ -6,7 +6,6 @@ import Observation
 import OSLog
 import SpeechKit
 import Translation
-import UIKit
 import WordModelKit
 
 /// One capture sheet: a word typed or said in one language, translated on-device into the other, saved on Add.

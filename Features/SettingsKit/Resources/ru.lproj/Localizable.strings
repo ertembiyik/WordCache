@@ -128,3 +128,19 @@
 "support.loadFailed.title" = "Не удалось загрузить чаевые";
 /* Under that title. */
 "support.loadFailed.message" = "Проверьте подключение и попробуйте ещё раз.";
+/* Title of the first tab of the Mac's Settings window, with the settings that have no tab of their own. */
+"settings.general" = "Основные";
+/* Mac only. Title of the Settings tab and of its switch that lets AI apps on this Mac use WordCache through the Model Context Protocol. MCP is a name; keep it in Latin letters. */
+"mcp.title" = "MCP-сервер";
+/* Mac only. Explains the MCP Server switch. Claude is the name of an AI app. */
+"mcp.footer" = "ИИ-приложения на этом Mac, например Claude, могут добавлять слова, искать их и записывать повторения, пока WordCache открыт. Ничто не покидает ваш Mac.";
+/* Mac only. Label over the web address AI apps connect to. */
+"mcp.address" = "Адрес";
+/* Mac only. Label over the Terminal command that adds WordCache to Claude Code, an AI app. Claude Code is a name. */
+"mcp.connect.title" = "Добавить в Claude Code";
+/* Mac only. Under the command that adds WordCache to Claude Code. Terminal is the Mac app. */
+"mcp.connect.footer" = "Выполните эту команду в Терминале. Другие ИИ-приложения подключаются по адресу выше.";
+/* Mac only. Button that copies the address or the command. */
+"mcp.copy" = "Скопировать";
+/* Mac only. Shown when the MCP server is switched on but couldn't start. */
+"mcp.failed" = "Не удалось запустить сервер: его порты заняты другими приложениями. Закройте их и включите его снова.";

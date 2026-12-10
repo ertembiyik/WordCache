@@ -32,3 +32,9 @@
 "words.empty.mastered.title" = "Henüz öğrenilmiş kelime yok";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "Yaklaşık üç hafta boyunca hatırladığınız kelime öğrenilmiş sayılır.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "Kelimeler";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "Çevirileri Göster";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "İlk kelimenizi eklemek için + simgesine tıklayın.";

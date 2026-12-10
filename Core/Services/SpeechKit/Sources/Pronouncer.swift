@@ -35,10 +35,8 @@ public final class Pronouncer {
 
     @concurrent
     private static func prepare(language: Locale.Language) async -> String? {
-        let session = AVAudioSession.sharedInstance()
         do {
-            try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
-            try session.setActive(true)
+            try AudioSession.startSpeaking()
         } catch {
             Logger.speech.notice("Couldn't set up audio for speaking: \(error, privacy: .public)")
         }

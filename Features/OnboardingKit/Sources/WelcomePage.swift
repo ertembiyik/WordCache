@@ -42,7 +42,7 @@ struct WelcomePage: View {
         .staggerTask(count: 3, shownCount: self.$shownCount)
     }
 
-    private func row(_ title: String, _ description: String, tile: String, color: UIColor) -> some View {
+    private func row(_ title: String, _ description: String, tile: String, color: PlatformColor) -> some View {
         HStack(alignment: .top, spacing: 16) {
             SettingsIcon(tile, color: color)
                 .scaleEffect(1.3)

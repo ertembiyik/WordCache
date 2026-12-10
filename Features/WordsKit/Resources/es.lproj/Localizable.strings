@@ -32,3 +32,9 @@
 "words.empty.mastered.title" = "Aún no hay palabras dominadas";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "Una palabra está dominada cuando la has recordado durante unas tres semanas.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "Palabras";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "Mostrar traducciones";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "Haz clic en + para añadir tu primera palabra.";

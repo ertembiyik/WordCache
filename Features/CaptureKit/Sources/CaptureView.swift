@@ -3,7 +3,6 @@ import Foundation
 import LearningKit
 public import SwiftUI
 import Translation
-import UIKit
 import WordModelKit
 
 /// Add a word: type it (or hold the microphone and say it), Return translates it on-device, then Add new Word.
@@ -77,7 +76,7 @@ public struct CaptureView: View {
                 await self.model.translate(using: session)
             }
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .barLeading) {
                     Menu {
                         LanguagePicker(
                             languages: self.languages.filter { $0.id != self.model.outputLanguage.id },
@@ -95,7 +94,7 @@ public struct CaptureView: View {
                             .foregroundStyle(.foreground)
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .sheetClose) {
                     Button(role: .close) {
                         self.model.cancelListening()
                         self.dismiss()
@@ -118,7 +117,7 @@ public struct CaptureView: View {
                         } label: {
                             if self.model.isTranslating {
                                 ProgressView()
-                                    .tint(Color(uiColor: .systemBackground))
+                                    .tint(Color.systemBackground)
                             } else {
                                 Text(CaptureKitStrings.Capture.add)
                             }
@@ -163,6 +162,10 @@ public struct CaptureView: View {
             }
             .errorAlert(self.$model.error)
         }
+        #if os(macOS)
+        // A Mac sheet takes the size of its content, and this content has none of its own.
+        .frame(width: 480, height: 420)
+        #endif
     }
 
 }
@@ -193,7 +196,9 @@ private struct LanguageInputRow: View {
             .font(.system(size: self.fontSize, weight: .bold, design: .rounded))
             .foregroundStyle(.primary)
             .tint(.primary)
+            #if os(iOS)
             .textInputAutocapitalization(.never)
+            #endif
             .submitLabel(.done)
             .focused(self.$focusedField, equals: self.field)
             .containerRelativeFrame(.horizontal, alignment: .center) { length, _ in
@@ -222,9 +227,7 @@ private struct LanguageInputRow: View {
             return Self.largestSize
         }
 
-        let font = UIFont.systemFont(ofSize: Self.largestSize, weight: .bold)
-        let rounded = font.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: Self.largestSize) } ?? font
-        let needed = (self.text as NSString).size(withAttributes: [.font: rounded]).width
+        let needed = RoundedBoldText.width(of: self.text, size: Self.largestSize)
         guard needed > self.width else {
             return Self.largestSize
         }

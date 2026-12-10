@@ -1,3 +1,4 @@
+#if os(iOS)
 import ComponentKit
 import SwiftUI
 import WordModelKit
@@ -40,3 +41,4 @@ struct StagePicker: View {
     }
 
 }
+#endif

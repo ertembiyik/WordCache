@@ -42,7 +42,7 @@ struct LanguageWheel: View {
         .frame(height: self.rowHeight * (Self.rowsAround * 2 + 1))
         .background {
             Capsule()
-                .fill(Color(uiColor: .secondarySystemFill))
+                .fill(Color.secondarySystemFill)
                 .frame(height: self.rowHeight)
                 .padding(.horizontal, 24)
         }

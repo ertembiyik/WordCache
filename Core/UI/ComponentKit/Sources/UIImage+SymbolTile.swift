@@ -1,3 +1,4 @@
+#if canImport(UIKit)
 public import UIKit
 
 extension UIImage {
@@ -86,3 +87,4 @@ extension UIImage {
         UIFontMetrics(forTextStyle: .body).scaledValue(for: 29, compatibleWith: traitCollection).rounded()
     }
 }
+#endif

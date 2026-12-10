@@ -32,3 +32,9 @@
 "words.empty.mastered.title" = "لا توجد كلمات متقنة بعد";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "تصبح الكلمة متقنة بعد أن تتذكرها لمدة ثلاثة أسابيع تقريبًا.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "الكلمات";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "إظهار الترجمات";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "انقر على + لإضافة كلمتك الأولى.";

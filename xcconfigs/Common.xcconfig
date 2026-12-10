@@ -9,6 +9,9 @@ CODE_SIGN_STYLE = Automatic
 ICLOUD_CONTAINER = iCloud.$(BUNDLE_ID)
 APS_ENVIRONMENT = production
 APS_ENVIRONMENT[config=Debug] = development
+// The Mac app is sandboxed and names its capabilities under other keys.
+CODE_SIGN_ENTITLEMENTS = iOS.entitlements
+CODE_SIGN_ENTITLEMENTS[sdk=macosx*] = Mac.entitlements
 // Overridden by `mise run ios:release` with the tag's version and the upload time.
 MARKETING_VERSION = 1.0
 CURRENT_PROJECT_VERSION = 1

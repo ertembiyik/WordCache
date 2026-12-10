@@ -32,3 +32,9 @@
 "words.empty.mastered.title" = "Пока нет выученных слов";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "Слово считается выученным, когда вы помните его около трёх недель.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "Слова";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "Показать переводы";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "Нажмите +, чтобы добавить первое слово.";
