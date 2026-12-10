@@ -20,8 +20,6 @@
 "settings.replayIntroduction" = "إعادة عرض المقدمة";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "تقييم WordCache";
-/* Link under Settings that opens the app's source code on GitHub. */
-"settings.sourceCode" = "الشيفرة المصدرية";
 /* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "سياسة الخصوصية";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
@@ -36,7 +34,65 @@
 "reminders.openSettings" = "فتح الإعدادات";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "الإشعارات متوقفة لـ WordCache. شغّلها في الإعدادات لتصلك التذكيرات.";
-/* Settings row and page title: choose the app's Home Screen icon. */
-"settings.appIcon" = "أيقونة التطبيق";
-/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
-"appIcon.numbered" = "أيقونة %d";
+/* Title of the Appearance page and of its Settings row. */
+"appearance.title" = "المظهر";
+/* Header over the choice of light or dark. */
+"appearance.colorScheme" = "نظام الألوان";
+/* Under the Color Scheme header. */
+"appearance.colorScheme.detail" = "شغّل الوضع الداكن، أو دع WordCache يطابق إعدادات جهازك.";
+/* Color scheme choice: follow the device. */
+"appearance.system" = "النظام";
+/* Color scheme choice: always light. */
+"appearance.light" = "فاتح";
+/* Color scheme choice: always dark. */
+"appearance.dark" = "داكن";
+/* Header over the list of app icons. */
+"appearance.appIcon" = "أيقونة التطبيق";
+/* App icon name: the default, a card peeling from one script to another. */
+"appearance.appIcon.translation" = "الترجمة";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.translation.detail" = "كلمة ووجهها الآخر";
+/* App icon name: a blank card peeling. */
+"appearance.appIcon.blank" = "فارغة";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blank.detail" = "لم يُكتب شيء بعد";
+/* App icon name: a card with a line on each side. */
+"appearance.appIcon.lines" = "سطور";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.lines.detail" = "كلمة وجوابها";
+/* App icon name: a blue card with orange under it. */
+"appearance.appIcon.blue" = "الأزرق";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blue.detail" = "وتحته برتقالي";
+/* App icon name: a blue card peeling to a dot. */
+"appearance.appIcon.dot" = "نقطة";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.dot.detail" = "اقلبها";
+/* App icon name: a dark card over orange and blue. */
+"appearance.appIcon.midnight" = "منتصف الليل";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.midnight.detail" = "للمراجعات المتأخرة";
+/* App icon name: cream, green and blue layers. */
+"appearance.appIcon.green" = "الأخضر";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.green.detail" = "ثلاث طبقات";
+/* App icon name: a ribbon letter W. */
+"appearance.appIcon.letter" = "حرف W";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.letter.detail" = "من WordCache";
+/* App icon name: a letter a with an accent. */
+"appearance.appIcon.accent" = "الحركة";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.accent.detail" = "انتبه للعلامة";
+/* App icon name: a split-flap card. */
+"appearance.appIcon.flip" = "اللوحة";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.flip.detail" = "مثل لوحة المغادرة";
+/* App icon name: two translucent cards. */
+"appearance.appIcon.glass" = "زجاج";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.glass.detail" = "بطاقتان شفافتان";
+/* Settings row: opens the page for reporting a problem or an idea. */
+"settings.feedback" = "إرسال ملاحظات";
+/* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
+"settings.github" = "WordCache على GitHub";

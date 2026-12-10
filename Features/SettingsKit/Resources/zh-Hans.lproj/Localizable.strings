@@ -20,8 +20,6 @@
 "settings.replayIntroduction" = "重新观看介绍";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "为 WordCache 评分";
-/* Link under Settings that opens the app's source code on GitHub. */
-"settings.sourceCode" = "源代码";
 /* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "隐私政策";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
@@ -36,7 +34,65 @@
 "reminders.openSettings" = "打开设置";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "WordCache 的通知已关闭。请在“设置”中打开通知以接收提醒。";
-/* Settings row and page title: choose the app's Home Screen icon. */
-"settings.appIcon" = "App 图标";
-/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
-"appIcon.numbered" = "图标 %d";
+/* Title of the Appearance page and of its Settings row. */
+"appearance.title" = "外观";
+/* Header over the choice of light or dark. */
+"appearance.colorScheme" = "配色方案";
+/* Under the Color Scheme header. */
+"appearance.colorScheme.detail" = "开启深色模式，或让 WordCache 跟随设备的设置。";
+/* Color scheme choice: follow the device. */
+"appearance.system" = "系统";
+/* Color scheme choice: always light. */
+"appearance.light" = "浅色";
+/* Color scheme choice: always dark. */
+"appearance.dark" = "深色";
+/* Header over the list of app icons. */
+"appearance.appIcon" = "App 图标";
+/* App icon name: the default, a card peeling from one script to another. */
+"appearance.appIcon.translation" = "翻译";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.translation.detail" = "一个词和它的另一面";
+/* App icon name: a blank card peeling. */
+"appearance.appIcon.blank" = "空白";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blank.detail" = "还什么都没写";
+/* App icon name: a card with a line on each side. */
+"appearance.appIcon.lines" = "横线";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.lines.detail" = "一个词和它的答案";
+/* App icon name: a blue card with orange under it. */
+"appearance.appIcon.blue" = "蓝色";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blue.detail" = "底下是橙色";
+/* App icon name: a blue card peeling to a dot. */
+"appearance.appIcon.dot" = "圆点";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.dot.detail" = "翻过来";
+/* App icon name: a dark card over orange and blue. */
+"appearance.appIcon.midnight" = "午夜";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.midnight.detail" = "适合深夜复习";
+/* App icon name: cream, green and blue layers. */
+"appearance.appIcon.green" = "绿色";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.green.detail" = "三层叠加";
+/* App icon name: a ribbon letter W. */
+"appearance.appIcon.letter" = "W";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.letter.detail" = "代表 WordCache";
+/* App icon name: a letter a with an accent. */
+"appearance.appIcon.accent" = "重音";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.accent.detail" = "留意符号";
+/* App icon name: a split-flap card. */
+"appearance.appIcon.flip" = "翻牌";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.flip.detail" = "像出发信息牌";
+/* App icon name: two translucent cards. */
+"appearance.appIcon.glass" = "玻璃";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.glass.detail" = "两张透明卡片";
+/* Settings row: opens the page for reporting a problem or an idea. */
+"settings.feedback" = "发送反馈";
+/* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
+"settings.github" = "GitHub 上的 WordCache";

@@ -20,8 +20,6 @@
 "settings.replayIntroduction" = "Replay Introduction";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "Rate WordCache";
-/* Link under Settings that opens the app's source code on GitHub. */
-"settings.sourceCode" = "Source Code";
 /* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "Privacy Policy";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
@@ -36,7 +34,65 @@
 "reminders.openSettings" = "Open Settings";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "Notifications are off for WordCache. Turn them on in Settings to get reminders.";
-/* Settings row and page title: choose the app's Home Screen icon. */
-"settings.appIcon" = "App Icon";
-/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
-"appIcon.numbered" = "Icon %d";
+/* Title of the Appearance page and of its Settings row. */
+"appearance.title" = "Appearance";
+/* Header over the choice of light or dark. */
+"appearance.colorScheme" = "Color Scheme";
+/* Under the Color Scheme header. */
+"appearance.colorScheme.detail" = "Turn on dark mode, or let WordCache match your device's settings.";
+/* Color scheme choice: follow the device. */
+"appearance.system" = "System";
+/* Color scheme choice: always light. */
+"appearance.light" = "Light";
+/* Color scheme choice: always dark. */
+"appearance.dark" = "Dark";
+/* Header over the list of app icons. */
+"appearance.appIcon" = "App Icon";
+/* App icon name: the default, a card peeling from one script to another. */
+"appearance.appIcon.translation" = "Translation";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.translation.detail" = "A word and its other side";
+/* App icon name: a blank card peeling. */
+"appearance.appIcon.blank" = "Blank";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blank.detail" = "Nothing written yet";
+/* App icon name: a card with a line on each side. */
+"appearance.appIcon.lines" = "Lines";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.lines.detail" = "A word and its answer";
+/* App icon name: a blue card with orange under it. */
+"appearance.appIcon.blue" = "Blue";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blue.detail" = "With orange underneath";
+/* App icon name: a blue card peeling to a dot. */
+"appearance.appIcon.dot" = "Dot";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.dot.detail" = "Turn it over";
+/* App icon name: a dark card over orange and blue. */
+"appearance.appIcon.midnight" = "Midnight";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.midnight.detail" = "For late reviews";
+/* App icon name: cream, green and blue layers. */
+"appearance.appIcon.green" = "Green";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.green.detail" = "Three layers deep";
+/* App icon name: a ribbon letter W. */
+"appearance.appIcon.letter" = "W";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.letter.detail" = "For WordCache";
+/* App icon name: a letter a with an accent. */
+"appearance.appIcon.accent" = "Accent";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.accent.detail" = "Mind the mark";
+/* App icon name: a split-flap card. */
+"appearance.appIcon.flip" = "Flip";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.flip.detail" = "Like a departure board";
+/* App icon name: two translucent cards. */
+"appearance.appIcon.glass" = "Glass";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.glass.detail" = "Two cards, see-through";
+/* Settings row: opens the page for reporting a problem or an idea. */
+"settings.feedback" = "Send Feedback";
+/* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
+"settings.github" = "WordCache on GitHub";

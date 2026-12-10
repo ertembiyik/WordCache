@@ -20,8 +20,6 @@
 "settings.replayIntroduction" = "Tanıtımı yeniden izle";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "WordCache'i puanla";
-/* Link under Settings that opens the app's source code on GitHub. */
-"settings.sourceCode" = "Kaynak kodu";
 /* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "Gizlilik politikası";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
@@ -36,7 +34,65 @@
 "reminders.openSettings" = "Ayarlar'ı aç";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "WordCache için bildirimler kapalı. Anımsatıcı almak için bildirimleri Ayarlar'dan açın.";
-/* Settings row and page title: choose the app's Home Screen icon. */
-"settings.appIcon" = "Uygulama Simgesi";
-/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
-"appIcon.numbered" = "Simge %d";
+/* Title of the Appearance page and of its Settings row. */
+"appearance.title" = "Görünüm";
+/* Header over the choice of light or dark. */
+"appearance.colorScheme" = "Renk Düzeni";
+/* Under the Color Scheme header. */
+"appearance.colorScheme.detail" = "Koyu modu aç ya da WordCache cihazının ayarlarına uysun.";
+/* Color scheme choice: follow the device. */
+"appearance.system" = "Sistem";
+/* Color scheme choice: always light. */
+"appearance.light" = "Açık";
+/* Color scheme choice: always dark. */
+"appearance.dark" = "Koyu";
+/* Header over the list of app icons. */
+"appearance.appIcon" = "Uygulama Simgesi";
+/* App icon name: the default, a card peeling from one script to another. */
+"appearance.appIcon.translation" = "Çeviri";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.translation.detail" = "Bir kelime ve öbür yüzü";
+/* App icon name: a blank card peeling. */
+"appearance.appIcon.blank" = "Boş";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blank.detail" = "Henüz bir şey yazılmadı";
+/* App icon name: a card with a line on each side. */
+"appearance.appIcon.lines" = "Satırlar";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.lines.detail" = "Bir kelime ve cevabı";
+/* App icon name: a blue card with orange under it. */
+"appearance.appIcon.blue" = "Mavi";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blue.detail" = "Altında turuncu var";
+/* App icon name: a blue card peeling to a dot. */
+"appearance.appIcon.dot" = "Nokta";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.dot.detail" = "Çevir";
+/* App icon name: a dark card over orange and blue. */
+"appearance.appIcon.midnight" = "Gece Yarısı";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.midnight.detail" = "Geç saat tekrarları için";
+/* App icon name: cream, green and blue layers. */
+"appearance.appIcon.green" = "Yeşil";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.green.detail" = "Üç katman";
+/* App icon name: a ribbon letter W. */
+"appearance.appIcon.letter" = "W";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.letter.detail" = "WordCache için";
+/* App icon name: a letter a with an accent. */
+"appearance.appIcon.accent" = "Aksan";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.accent.detail" = "İşarete dikkat";
+/* App icon name: a split-flap card. */
+"appearance.appIcon.flip" = "Tabela";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.flip.detail" = "Kalkış panosu gibi";
+/* App icon name: two translucent cards. */
+"appearance.appIcon.glass" = "Cam";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.glass.detail" = "İki saydam kart";
+/* Settings row: opens the page for reporting a problem or an idea. */
+"settings.feedback" = "Geri bildirim gönder";
+/* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
+"settings.github" = "GitHub’da WordCache";

@@ -21,6 +21,18 @@ struct RootView: View {
 
     @Injected(\Container.reminders) private var reminders
 
+    /// Nil follows the device.
+    private var colorScheme: ColorScheme? {
+        switch self.settings?.appearance {
+        case .light:
+            .light
+        case .dark:
+            .dark
+        case .system, nil:
+            nil
+        }
+    }
+
     var body: some View {
         ZStack {
             if self.settings?.hasSeenOnboarding == false {
@@ -31,6 +43,7 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
+        .preferredColorScheme(self.colorScheme)
         .animation(.smooth(duration: 0.35), value: self.settings?.hasSeenOnboarding)
         .onChange(of: self.settings?.hasSeenOnboarding) { _, hasSeen in
             // Settings asked to replay the introduction: its sheet makes way.
