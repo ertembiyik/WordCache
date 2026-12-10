@@ -36,3 +36,11 @@
 "reminders.openSettings" = "Ouvrir Réglages";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "Les notifications sont désactivées pour WordCache. Activez-les dans Réglages pour recevoir des rappels.";
+/* Settings row and page title: choose the app's Home Screen icon. */
+"settings.appIcon" = "Icône de l’app";
+/* App icon choice: a black case holding three cards (the default). */
+"appIcon.sleeve" = "Étui";
+/* App icon choice: the front of a card-catalogue drawer. */
+"appIcon.drawer" = "Tiroir";
+/* App icon choice: a card shaped like a speech bubble. */
+"appIcon.speech" = "Bulle";

@@ -2,7 +2,7 @@
 
 BUNDLE_ID = com.ertembiyik.dev.WordCache
 BUNDLE_DISPLAY_NAME = WordCache Dev
-APP_ICON_ASSET_NAME = AppIconDev
+APP_ICON_ASSET_NAME = AppIcon
 
 // Your own team and bundle id for running on a device (git-ignored, see RUNNING.md).
 #include? "Local.xcconfig"

@@ -17,6 +17,8 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     @State private var error: any Error?
 
+    @State private var appIcon = AppIcon.current
+
     @Environment(\.dismiss) private var dismiss
 
     @Environment(\.requestReview) private var requestReview
@@ -57,6 +59,9 @@ public struct SettingsView<StatisticsPage: View>: View {
 
                 case .reminders:
                     ReminderSettingsView()
+
+                case .appIcon:
+                    AppIconSettingsView(current: self.$appIcon)
                 }
             }
             .task {
@@ -121,6 +126,16 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     private var appSection: some View {
         Section {
+            if UIApplication.shared.supportsAlternateIcons {
+                NavigationLink(value: SettingsDestination.appIcon) {
+                    LabeledContent {
+                        Text(self.appIcon.title)
+                    } label: {
+                        Label(SettingsKitStrings.Settings.appIcon, tileArtwork: self.appIcon.preview)
+                    }
+                }
+            }
+
             Button {
                 self.replayIntroduction()
             } label: {
@@ -196,4 +211,5 @@ public struct SettingsView<StatisticsPage: View>: View {
 enum SettingsDestination: Hashable {
     case statistics
     case reminders
+    case appIcon
 }

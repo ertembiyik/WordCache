@@ -1,6 +1,8 @@
 // Shared by every configuration of the app target. Module targets get their Swift settings from
 // Tuist/ProjectDescriptionHelpers/Settings.swift.
 ASSETCATALOG_COMPILER_APPICON_NAME = $(APP_ICON_ASSET_NAME)
+// SettingsKit's `AppIcon` lists the same names.
+ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIcon-Drawer AppIcon-Speech
 DEVELOPMENT_TEAM = MD55Y22MQS
 CODE_SIGN_STYLE = Automatic
 // Each bundle id syncs to its own iCloud container, so a contributor's own bundle id gets its own.

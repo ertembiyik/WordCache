@@ -36,3 +36,11 @@
 "reminders.openSettings" = "सेटिंग्स खोलें";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "WordCache के लिए सूचनाएँ बंद हैं। रिमाइंडर पाने के लिए उन्हें सेटिंग्स में चालू करें।";
+/* Settings row and page title: choose the app's Home Screen icon. */
+"settings.appIcon" = "ऐप आइकन";
+/* App icon choice: a black case holding three cards (the default). */
+"appIcon.sleeve" = "कार्ड कवर";
+/* App icon choice: the front of a card-catalogue drawer. */
+"appIcon.drawer" = "दराज़";
+/* App icon choice: a card shaped like a speech bubble. */
+"appIcon.speech" = "बोल कार्ड";
