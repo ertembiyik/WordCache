@@ -4,7 +4,7 @@ import SQLiteData
 import SwiftUI
 import WordModelKit
 
-/// The words page: the selected language's words under the stage filter, with the language to pick in the corner when
+/// The words page: the selected language's words under the stage filter, with the language to pick in the trailing corner when
 /// there are several. A tap on a word shows its translation.
 struct WatchWordsView: View {
 
@@ -36,11 +36,10 @@ struct WatchWordsView: View {
                 }
             }
         }
-        .navigationTitle(WatchLearnKitStrings.Words.title)
-        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            WatchPageTitle(title: WatchLearnKitStrings.Words.title)
             if self.languages.count > 1 {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         self.isPickingLanguage = true
                     } label: {

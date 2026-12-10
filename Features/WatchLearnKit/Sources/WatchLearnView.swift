@@ -38,6 +38,11 @@ public struct WatchLearnView: View {
 
     @State private var tab = Tab.statistics
 
+    /// Whether the statistics ring has drawn itself since the app was opened.
+    @State private var isRingDrawn = false
+
+    @Environment(\.scenePhase) private var scenePhase
+
     /// False until iCloud has answered once, or has been given long enough to.
     @State private var hasWaitedForSync = false
 
@@ -55,7 +60,7 @@ public struct WatchLearnView: View {
                 // One stack around the pages: each page gives it its title, its corner buttons and its background.
                 NavigationStack {
                     TabView(selection: self.$tab) {
-                        WatchRingsView(counts: self.response.counts)
+                        WatchRingsView(counts: self.response.counts, isDrawn: self.$isRingDrawn)
                             .tag(Tab.statistics)
                         WatchSessionView(isSelected: self.tab == .game)
                             .tag(Tab.game)
@@ -92,6 +97,12 @@ public struct WatchLearnView: View {
         .onChange(of: self.syncEngine?.isFetchingChanges ?? false) { wasFetching, isFetching in
             if wasFetching, !isFetching {
                 self.hasWaitedForSync = true
+            }
+        }
+        .onChange(of: self.scenePhase) { _, phase in
+            // Lowering the wrist only dims the app; leaving it is what makes the next time an opening.
+            if phase == .background {
+                self.isRingDrawn = false
             }
         }
         .onChange(of: self.forecast, initial: true) {

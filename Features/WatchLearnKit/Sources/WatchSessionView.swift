@@ -13,8 +13,9 @@ struct WatchSessionView: View {
     var body: some View {
         self.content
             .containerBackground(self.tint.gradient.opacity(0.3), for: .tabView)
-            .navigationTitle(WatchLearnKitStrings.Learn.title)
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                WatchPageTitle(title: WatchLearnKitStrings.Learn.title)
+            }
             // Swiping here starts from today's plan, unless a round is under way or its score is still up.
             .task(id: self.isSelected) {
                 if self.isSelected, self.model.canStartOver {
