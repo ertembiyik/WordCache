@@ -17,7 +17,6 @@ extension UIImage {
                             side: CGFloat? = nil,
                             glyphScale: CGFloat = 0.6,
                             tintsGlyph: Bool = true,
-                            rim: UIColor = UIColor.white.withAlphaComponent(0.14),
                             traitCollection: UITraitCollection = .current) -> UIImage {
         let side = side ?? self.defaultSide(for: traitCollection)
         let format = UIGraphicsImageRendererFormat(for: traitCollection)
@@ -50,7 +49,7 @@ extension UIImage {
                 )
             }
             shape.lineWidth = 2 / format.scale
-            rim.setStroke()
+            UIColor.white.withAlphaComponent(0.14).setStroke()
             shape.stroke()
             context.cgContext.restoreGState()
             guard let glyph, glyph.size.width > 0, glyph.size.height > 0 else {
@@ -73,7 +72,6 @@ extension UIImage {
 
     public static func symbolTile(systemName: String,
                                   color: UIColor,
-                                  glyphColor: UIColor = .white,
                                   side: CGFloat? = nil,
                                   traitCollection: UITraitCollection = .current) -> UIImage {
         let side = side ?? self.defaultSide(for: traitCollection)
@@ -81,19 +79,7 @@ extension UIImage {
             systemName: systemName,
             withConfiguration: UIImage.SymbolConfiguration(pointSize: side * 0.55, weight: .semibold),
         )
-        guard glyphColor != .white else {
-            return self.tile(glyph: symbol, fill: .color(color), side: side, traitCollection: traitCollection)
-        }
-
-        // A light tile needs a dark rim to stand out on a white row.
-        return self.tile(
-            glyph: symbol?.withTintColor(glyphColor.resolvedColor(with: traitCollection), renderingMode: .alwaysOriginal),
-            fill: .color(color),
-            side: side,
-            tintsGlyph: false,
-            rim: UIColor.black.withAlphaComponent(0.12),
-            traitCollection: traitCollection,
-        )
+        return self.tile(glyph: symbol, fill: .color(color), side: side, traitCollection: traitCollection)
     }
 
     private static func defaultSide(for traitCollection: UITraitCollection) -> CGFloat {

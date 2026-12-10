@@ -4,7 +4,7 @@
 **Tier:** UI (MainActor)
 **Project deps:** WordModelKit
 **Entry points:**
-- `SettingsIcon` / `Label(_:tile:color:glyphColor:)` — settings icons drawn like app icons (`UIImage.symbolTile`: 29 pt scaled with Dynamic Type, corner radius `side × 0.2237`, sheen and rim).
+- `SettingsIcon` / `Label(_:tile:color:)` — settings icons drawn like app icons (`UIImage.symbolTile`: 29 pt scaled with Dynamic Type, corner radius `side × 0.2237`, sheen and rim). `Label(_:tileArtwork:)` takes artwork that already is a tile (the iCloud icon).
 - `PrimaryButtonStyle` (`.primary`), `CardSwipeView` with `FlashcardView` (a card that flips, sized by its container), `StageIcon` and `Stage.title` / `Stage.color`, `CountTile`, `DashedDivider`, `spoiler(isOn:)`, `shake(attempts:)`, `LanguageTitleMenu`, `LanguagePicker`, `softEdges()`, `Haptics`, `errorAlert(_:)`, `onFirstAppear(_:)`.
 
 ## Rules

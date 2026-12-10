@@ -74,7 +74,7 @@ public struct SettingsView<StatisticsPage: View>: View {
 
             if self.cloudSync.isAvailable, let settings {
                 Toggle(isOn: self.cloudSyncBinding(settings)) {
-                    Label(SettingsKitStrings.Settings.iCloudSync, tile: "icloud.fill", color: .white, glyphColor: .systemBlue)
+                    Label(SettingsKitStrings.Settings.iCloudSync, tileArtwork: SettingsKitAsset.iCloud.swiftUIImage)
                 }
             }
         }
