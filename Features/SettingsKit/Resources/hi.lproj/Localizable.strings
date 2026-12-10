@@ -106,3 +106,25 @@
 "feedback.failed" = "आपका फ़ीडबैक भेजा नहीं जा सका";
 /* Button that closes an alert. */
 "common.ok" = "ठीक है";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "WordCache को सपोर्ट करें";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "हमें सपोर्ट करें";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache मुफ़्त है, बिना विज्ञापन और बिना किसी बंद सुविधा के। टिप उस समय को सहारा देती है जो इसमें लगता है। टिप एक बार की ख़रीद है और कुछ अनलॉक नहीं करती।";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "%@ की टिप दें";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "टिप पूरी नहीं हो सकी";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "मंज़ूरी का इंतज़ार है";
+/* Under that title. */
+"support.pending.message" = "मंज़ूरी मिलते ही टिप पूरी हो जाएगी।";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "टिप के लिए धन्यवाद! आप WordCache को सबके लिए मुफ़्त रखने में मदद कर रहे हैं।";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "टिप लोड नहीं हो सकीं";
+/* Under that title. */
+"support.loadFailed.message" = "अपना कनेक्शन जाँचें और फिर से कोशिश करें।";

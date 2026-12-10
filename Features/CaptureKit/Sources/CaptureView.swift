@@ -3,6 +3,7 @@ import Foundation
 import LearningKit
 public import SwiftUI
 import Translation
+import UIKit
 import WordModelKit
 
 /// Add a word: type it (or hold the microphone and say it), Return translates it on-device, then Add new Word.
@@ -178,19 +179,57 @@ private struct LanguageInputRow: View {
 
     let onCommit: () -> Void
 
+    @State private var width: CGFloat = 0
+
+    private static let largestSize: CGFloat = 44
+
+    /// Below this a long entry wraps onto more lines instead of shrinking further.
+    private static let smallestSize: CGFloat = 24
+
     var body: some View {
-        TextField(self.placeholder, text: self.$text)
-            .onSubmit(self.onCommit)
+        TextField(self.placeholder, text: self.$text, axis: .vertical)
+            .lineLimit(1...4)
             .multilineTextAlignment(.center)
-            .minimumScaleFactor(0.01)
-            .font(.system(size: 44, weight: .bold, design: .rounded))
+            .font(.system(size: self.fontSize, weight: .bold, design: .rounded))
             .foregroundStyle(.primary)
             .tint(.primary)
             .textInputAutocapitalization(.never)
+            .submitLabel(.done)
             .focused(self.$focusedField, equals: self.field)
             .containerRelativeFrame(.horizontal, alignment: .center) { length, _ in
                 length * 0.7
             }
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.width
+            } action: { width in
+                self.width = width
+            }
+            .onChange(of: self.text) { _, text in
+                // A field that grows takes Return as a new line; here it still means done.
+                guard text.contains("\n") else {
+                    return
+                }
+
+                self.text = text.replacing("\n", with: "")
+                self.onCommit()
+            }
+            .animation(.snappy(duration: 0.15), value: self.fontSize)
+    }
+
+    /// The largest size at which the entry fits on one line, down to `smallestSize`.
+    private var fontSize: CGFloat {
+        guard self.width > 0, !self.text.isEmpty else {
+            return Self.largestSize
+        }
+
+        let font = UIFont.systemFont(ofSize: Self.largestSize, weight: .bold)
+        let rounded = font.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: Self.largestSize) } ?? font
+        let needed = (self.text as NSString).size(withAttributes: [.font: rounded]).width
+        guard needed > self.width else {
+            return Self.largestSize
+        }
+
+        return max(Self.smallestSize, (Self.largestSize * self.width / needed).rounded(.down))
     }
 
 }

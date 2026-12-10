@@ -106,3 +106,25 @@
 "feedback.failed" = "Feedback konnte nicht gesendet werden";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "WordCache unterstützen";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "Uns unterstützen";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache ist kostenlos, ohne Werbung und ohne gesperrte Funktionen. Trinkgeld unterstützt die Zeit, die hineinfließt. Ein Trinkgeld ist ein einmaliger Kauf und schaltet nichts frei.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "%@ Trinkgeld geben";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "Trinkgeld konnte nicht abgeschlossen werden";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "Wartet auf Freigabe";
+/* Under that title. */
+"support.pending.message" = "Das Trinkgeld geht durch, sobald es freigegeben ist.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "Danke für das Trinkgeld! Du hilfst, WordCache für alle kostenlos zu halten.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "Trinkgelder konnten nicht geladen werden";
+/* Under that title. */
+"support.loadFailed.message" = "Prüfe deine Verbindung und versuche es erneut.";

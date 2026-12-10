@@ -106,3 +106,25 @@
 "feedback.failed" = "無法傳送你的意見回饋";
 /* Button that closes an alert. */
 "common.ok" = "好";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "支持 WordCache";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "支持我們";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache 免費，沒有廣告，也沒有任何鎖定的功能。小費用於支持投入其中的時間。小費是一次性購買，不會解鎖任何內容。";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "打賞 %@";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "無法完成打賞";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "等待核准";
+/* Under that title. */
+"support.pending.message" = "核准後即可完成打賞。";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@，%2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "感謝你的小費！你在幫助 WordCache 對所有人保持免費。";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "無法載入打賞選項";
+/* Under that title. */
+"support.loadFailed.message" = "請檢查網路連線後再試一次。";

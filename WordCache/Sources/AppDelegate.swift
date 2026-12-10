@@ -1,4 +1,6 @@
+import FactoryKit
 import RemindersKit
+import TipJarKit
 import UIKit
 import UserNotifications
 
@@ -8,6 +10,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     func application(_: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        // Lets RevenueCat finish a tip an earlier launch left unfinished.
+        Container.shared.tipJarManager().configure()
         return true
     }
 

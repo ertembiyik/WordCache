@@ -106,3 +106,25 @@
 "feedback.failed" = "تعذّر إرسال ملاحظاتك";
 /* Button that closes an alert. */
 "common.ok" = "حسنًا";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "ادعم WordCache";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "ادعمنا";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "تطبيق WordCache مجاني، بلا إعلانات ولا ميزات مقفلة. الإكراميات تدعم الوقت المبذول فيه. الإكرامية عملية شراء لمرة واحدة ولا تفتح أي شيء.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "أرسل إكرامية بقيمة %@";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "تعذّر إتمام الإكرامية";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "بانتظار الموافقة";
+/* Under that title. */
+"support.pending.message" = "تتم الإكرامية بعد الموافقة عليها.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@، %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "شكرًا على الإكرامية! أنت تساعد في إبقاء WordCache مجانيًا للجميع.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "تعذّر تحميل خيارات الإكرامية";
+/* Under that title. */
+"support.loadFailed.message" = "تحقق من اتصالك وحاول مرة أخرى.";

@@ -11,6 +11,7 @@ let workspace = Workspace(
         "Core/Services/LearningKit",
         "Core/Services/SpeechKit",
         "Core/Services/RemindersKit",
+        "Core/Services/TipJarKit",
         "Core/UI/ComponentKit",
         "Features/WordsKit",
         "Features/LearnKit",

@@ -106,3 +106,25 @@
 "feedback.failed" = "Não foi possível enviar seu feedback";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "Apoie o WordCache";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "Apoie-nos";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "O WordCache é gratuito, sem anúncios e sem nada bloqueado. As gorjetas apoiam o tempo dedicado a ele. Uma gorjeta é uma compra única e não desbloqueia nada.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "Dar uma gorjeta de %@";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "Não foi possível concluir a gorjeta";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "Aguardando aprovação";
+/* Under that title. */
+"support.pending.message" = "A gorjeta será concluída quando for aprovada.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "Obrigado pela gorjeta! Você ajuda a manter o WordCache gratuito para todos.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "Não foi possível carregar as gorjetas";
+/* Under that title. */
+"support.loadFailed.message" = "Verifique sua conexão e tente novamente.";

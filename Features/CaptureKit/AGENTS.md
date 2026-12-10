@@ -11,3 +11,4 @@
 - Hold the microphone to talk and let go to translate; starting never dismisses the keyboard, so the button stays under the finger; slide away to cancel; a quick tap keeps listening until the next tap (and is the VoiceOver action).
 - Typing translates on-device (`.translationTask`) once it pauses for 0.4 s, and fails quietly; Return translates at once, and a failure then moves the cursor to the translation field instead of showing an alert.
 - Add saves and closes the sheet.
+- A long entry shrinks from 44 pt to fit its line, but no further than 24 pt; past that it wraps, up to four lines, and then scrolls. Return still means done, not a new line.

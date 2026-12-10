@@ -106,3 +106,25 @@
 "feedback.failed" = "Не вдалося надіслати відгук";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "Підтримати WordCache";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "Підтримати нас";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache безкоштовний, без реклами й закритих функцій. Чайові підтримують час, який іде на розробку. Це разова покупка, вона нічого не відкриває.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "Залишити чайові: %@";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "Не вдалося надіслати чайові";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "Очікує схвалення";
+/* Under that title. */
+"support.pending.message" = "Чайові пройдуть, щойно їх схвалять.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "Дякуємо за чайові! Ви допомагаєте WordCache залишатися безкоштовним для всіх.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "Не вдалося завантажити чайові";
+/* Under that title. */
+"support.loadFailed.message" = "Перевірте з’єднання й спробуйте ще раз.";

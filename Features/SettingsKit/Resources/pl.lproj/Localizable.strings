@@ -106,3 +106,25 @@
 "feedback.failed" = "Nie udało się wysłać opinii";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Tips for the app: the Settings row that opens the Support sheet. Never "Donate". */
+"support.title" = "Wesprzyj WordCache";
+/* The Support sheet's shorter title (one line beside the close button). */
+"support.sheetTitle" = "Wesprzyj nas";
+/* What a tip is, at the top of the Support sheet. */
+"support.message" = "WordCache jest darmowy, bez reklam i bez zablokowanych funkcji. Napiwki wspierają czas, który w niego wkładamy. Napiwek to jednorazowy zakup i niczego nie odblokowuje.";
+/* The button that buys the chosen tip; %@ is its price. */
+"support.confirm" = "Zostaw napiwek %@";
+/* Alert when the purchase of a tip fails. */
+"support.failed" = "Nie udało się zostawić napiwku";
+/* Alert title when a tip waits for a parent's approval (Ask to Buy). */
+"support.pending.title" = "Czeka na zgodę";
+/* Under that title. */
+"support.pending.message" = "Napiwek przejdzie, gdy zostanie zatwierdzony.";
+/* VoiceOver name of one tip: its name, then its price. */
+"support.tip.a11y" = "%1$@, %2$@";
+/* Under the Support row after a tip, for the rest of the visit. */
+"support.thanks" = "Dziękujemy za napiwek! Pomagasz utrzymać WordCache darmowym dla wszystkich.";
+/* An alert when the tips couldn't be loaded for the Support sheet. */
+"support.loadFailed.title" = "Nie udało się wczytać napiwków";
+/* Under that title. */
+"support.loadFailed.message" = "Sprawdź połączenie i spróbuj ponownie.";

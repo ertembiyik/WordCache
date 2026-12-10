@@ -21,15 +21,15 @@ struct RootView: View {
 
     @Injected(\Container.reminders) private var reminders
 
-    /// Nil follows the device.
-    private var colorScheme: ColorScheme? {
+    /// Unspecified follows the device.
+    private var interfaceStyle: UIUserInterfaceStyle {
         switch self.settings?.appearance {
         case .light:
             .light
         case .dark:
             .dark
         case .system, nil:
-            nil
+            .unspecified
         }
     }
 
@@ -43,7 +43,14 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
-        .preferredColorScheme(self.colorScheme)
+        // Set on the windows, not as a preferred colour scheme: that one doesn't restyle a sheet that's already open.
+        .onChange(of: self.interfaceStyle, initial: true) { _, style in
+            for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                for window in scene.windows {
+                    window.overrideUserInterfaceStyle = style
+                }
+            }
+        }
         .animation(.smooth(duration: 0.35), value: self.settings?.hasSeenOnboarding)
         .onChange(of: self.settings?.hasSeenOnboarding) { _, hasSeen in
             // Settings asked to replay the introduction: its sheet makes way.
