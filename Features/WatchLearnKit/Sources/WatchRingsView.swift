@@ -1,7 +1,7 @@
 import SwiftUI
 import WordModelKit
 
-/// The first page: one ring split between the stages by their share of the words, around how many words there are, over
+/// The statistics page: one ring split between the stages by their share of the words, around how many words there are, over
 /// each stage's count. It draws itself each time the app comes to the front.
 struct WatchRingsView: View {
 
@@ -21,6 +21,8 @@ struct WatchRingsView: View {
             self.legend
         }
         .padding(.horizontal, 10)
+        .navigationTitle(WatchLearnKitStrings.Statistics.title)
+        .navigationBarTitleDisplayMode(.inline)
         // After the frame that has the words, or the ring would start out drawn.
         .onAppear {
             self.isDrawn = self.canDraw

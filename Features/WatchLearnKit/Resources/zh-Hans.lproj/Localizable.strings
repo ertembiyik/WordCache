@@ -50,5 +50,9 @@
 "words.row.revealHint" = "显示翻译";
 /* VoiceOver hint of a word row whose translation is shown. */
 "words.row.hideHint" = "隐藏翻译";
-/* Under the number of saved words on Apple Watch, e.g. "8 Words". Keep it short. */
+/* Title of the Apple Watch page that lists the words, and the word under the number of saved words, e.g. "8 Words". Keep it short. */
 "words.title" = "单词";
+/* Title of the Apple Watch page with the ring of stages. Keep it short: it shares a line with the time. */
+"statistics.title" = "统计";
+/* Title of the Apple Watch page with the game. Keep it short: it shares a line with the time. */
+"learn.title" = "学习";

@@ -4,7 +4,8 @@ import SQLiteData
 import SwiftUI
 import WordModelKit
 
-/// The words tab: the selected language's words under the stage filter. A tap on a word shows its translation.
+/// The words page: the selected language's words under the stage filter, with the language to pick in the corner when
+/// there are several. A tap on a word shows its translation.
 struct WatchWordsView: View {
 
     let languages: [Locale.Language]
@@ -19,29 +20,55 @@ struct WatchWordsView: View {
 
     @State private var revealedIDs = Set<Word.ID>()
 
+    @State private var isPickingLanguage = false
+
     @Injected(\Container.vocabulary) private var vocabulary
 
     var body: some View {
-        NavigationStack {
-            List {
-                if self.languages.count > 1 {
-                    Picker(WatchLearnKitStrings.Language.title, selection: self.languageBinding) {
-                        ForEach(self.sortedLanguages) { language in
+        List {
+            WatchStageFilter(counts: self.response.counts, selection: self.$stage)
+
+            ForEach(self.response.words) { word in
+                WatchWordRow(word: word, isTranslationHidden: !self.revealedIDs.contains(word.id)) {
+                    if self.revealedIDs.remove(word.id) == nil {
+                        self.revealedIDs.insert(word.id)
+                    }
+                }
+            }
+        }
+        .navigationTitle(WatchLearnKitStrings.Words.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if self.languages.count > 1 {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        self.isPickingLanguage = true
+                    } label: {
+                        Text(self.languageBinding.wrappedValue.flag)
+                    }
+                    .accessibilityLabel(WatchLearnKitStrings.Language.title)
+                    .accessibilityValue(self.languageBinding.wrappedValue.displayName)
+                }
+            }
+        }
+        .sheet(isPresented: self.$isPickingLanguage) {
+            NavigationStack {
+                List(self.sortedLanguages) { language in
+                    Button {
+                        self.languageBinding.wrappedValue = language
+                        self.isPickingLanguage = false
+                    } label: {
+                        HStack {
                             Text(language.titleWithFlag)
-                                .tag(language)
+                            Spacer()
+                            if language == self.languageBinding.wrappedValue {
+                                Image(systemName: "checkmark")
+                                    .foregroundStyle(.tint)
+                            }
                         }
                     }
                 }
-
-                WatchStageFilter(counts: self.response.counts, selection: self.$stage)
-
-                ForEach(self.response.words) { word in
-                    WatchWordRow(word: word, isTranslationHidden: !self.revealedIDs.contains(word.id)) {
-                        if self.revealedIDs.remove(word.id) == nil {
-                            self.revealedIDs.insert(word.id)
-                        }
-                    }
-                }
+                .navigationTitle(WatchLearnKitStrings.Language.title)
             }
         }
     }

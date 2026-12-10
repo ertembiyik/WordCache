@@ -11,25 +11,24 @@ struct WatchSessionView: View {
     @State private var model = WatchLearnModel()
 
     var body: some View {
-        // The stack is there for the background: a page's own container background isn't drawn.
-        NavigationStack {
-            self.content
-                .containerBackground(self.tint.gradient.opacity(0.3), for: .navigation)
-        }
-        // Swiping here starts from today's plan, unless a round is under way or its score is still up.
-        .task(id: self.isSelected) {
-            if self.isSelected, self.model.canStartOver {
-                await self.model.load()
+        self.content
+            .containerBackground(self.tint.gradient.opacity(0.3), for: .tabView)
+            .navigationTitle(WatchLearnKitStrings.Learn.title)
+            .navigationBarTitleDisplayMode(.inline)
+            // Swiping here starts from today's plan, unless a round is under way or its score is still up.
+            .task(id: self.isSelected) {
+                if self.isSelected, self.model.canStartOver {
+                    await self.model.load()
+                }
             }
-        }
-        .alert(
-            WatchLearnKitStrings.Common.error,
-            isPresented: Binding { self.model.error != nil } set: { _ in self.model.error = nil },
-        ) {
-            Button(WatchLearnKitStrings.Common.ok) { }
-        } message: {
-            Text(self.model.error?.localizedDescription ?? "")
-        }
+            .alert(
+                WatchLearnKitStrings.Common.error,
+                isPresented: Binding { self.model.error != nil } set: { _ in self.model.error = nil },
+            ) {
+                Button(WatchLearnKitStrings.Common.ok) { }
+            } message: {
+                Text(self.model.error?.localizedDescription ?? "")
+            }
     }
 
     /// The page takes the card's stage colour, and green once there is nothing left to answer.

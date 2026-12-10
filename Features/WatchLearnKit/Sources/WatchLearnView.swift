@@ -7,14 +7,14 @@ public import SwiftUI
 import WidgetKit
 import WordModelKit
 
-/// The Watch app: three pages the Digital Crown moves between, the stage ring, the words and the game. Until iCloud brings the first words there is only
+/// The Watch app: three pages the Digital Crown moves between, each under its title: the statistics, the game and the words. Until iCloud brings the first words there is only
 /// the empty screen.
 public struct WatchLearnView: View {
 
     private enum Tab: Hashable {
-        case rings
-        case words
+        case statistics
         case game
+        case words
     }
 
     /// How long a first launch waits for iCloud to start bringing words before saying there are none.
@@ -36,7 +36,7 @@ public struct WatchLearnView: View {
 
     @State private var error: any Error?
 
-    @State private var tab = Tab.rings
+    @State private var tab = Tab.statistics
 
     /// False until iCloud has answered once, or has been given long enough to.
     @State private var hasWaitedForSync = false
@@ -52,20 +52,23 @@ public struct WatchLearnView: View {
             if self.languages.isEmpty {
                 WatchWordsEmptyView(isLoading: self.isWaitingForSync)
             } else {
-                TabView(selection: self.$tab) {
-                    WatchRingsView(counts: self.response.counts)
-                        .tag(Tab.rings)
-                    WatchWordsView(
-                        languages: self.languages,
-                        response: self.response,
-                        stage: self.$stage,
-                        error: self.$error,
-                    )
-                    .tag(Tab.words)
-                    WatchSessionView(isSelected: self.tab == .game)
-                        .tag(Tab.game)
+                // One stack around the pages: each page gives it its title, its corner buttons and its background.
+                NavigationStack {
+                    TabView(selection: self.$tab) {
+                        WatchRingsView(counts: self.response.counts)
+                            .tag(Tab.statistics)
+                        WatchSessionView(isSelected: self.tab == .game)
+                            .tag(Tab.game)
+                        WatchWordsView(
+                            languages: self.languages,
+                            response: self.response,
+                            stage: self.$stage,
+                            error: self.$error,
+                        )
+                        .tag(Tab.words)
+                    }
+                    .tabViewStyle(.verticalPage)
                 }
-                .tabViewStyle(.verticalPage)
             }
         }
         .fontDesign(.rounded)

@@ -2,12 +2,12 @@
 
 **Purpose:** the Apple Watch app's screens: today's practice on the wrist.
 **Tier:** Feature (watchOS only)
-**Entry points:** `WatchLearnView()` (the three pages, and the owner of the words request); `WatchRingsView` (the stage ring), `WatchWordsView` (the words), `WatchSessionView` (the game) with `WatchLearnModel`, phases `loading → caughtUp | session → summary`.
+**Entry points:** `WatchLearnView()` (the three pages in one navigation stack, and the owner of the words request); `WatchRingsView` (statistics: the stage ring), `WatchSessionView` (the game), `WatchWordsView` (the words) with `WatchLearnModel`, phases `loading → caughtUp | session → summary`.
 
 ## Rules
 
-- Three vertical pages the Digital Crown moves between, as in the system's own apps: the stage ring, the words, the game. No Start button: three text buttons in a row don't fit a watch, and a bottom bar covers the list.
-- First page: one ring split between the stages by their share of the language's words (New, Learning, Mastered, clockwise from the top, a gap between them), around the number of words, over each stage's glyph and count. One segmented ring, not three concentric ones: the guidelines keep that look for Move, Exercise and Stand. Each time the app comes to the front with its words read, the arcs sweep round from the top to their places and the number counts up.
+- Three vertical pages the Digital Crown moves between, as in the system's own apps, each under its inline title: Statistics, Learn, Words. One `NavigationStack` wraps the `TabView`, and each page gives it its title, corner buttons and background (`.tabView`); a stack inside a page crashes the navigation bar. No Start button: three text buttons in a row don't fit a watch, and a bottom bar covers the list.
+- Statistics: one ring split between the stages by their share of the language's words (New, Learning, Mastered, clockwise from the top, a gap between them), around the number of words, over each stage's glyph and count. One segmented ring, not three concentric ones: the guidelines keep that look for Move, Exercise and Stand. Each time the app comes to the front with its words read, the arcs sweep round from the top to their places and the number counts up.
 - Words: the selected language's words, newest first, under the stage filter (New · Learning · Mastered as on iPhone, each its glyph over its count with the name read by VoiceOver, over a wide All, coloured as the iPhone's count tiles are, filled when selected: a tap filters; All, or a second tap, shows all). A word's translation hides under speckles (`WatchSpoiler`, drawn in a canvas at the iPhone spoiler's density, still under Reduce Motion and Always On) until a tap.
 - Game: turning to it starts from today's plan, unless a round is under way or its score is up; with nothing waiting it says when the next game is.
 - A first launch has no words until iCloud brings them: the empty screen shows a spinner and "Loading your words from iCloud…" while the sync engine fetches, and for 15 seconds before it has fetched once; only then "No words yet".
@@ -17,7 +17,7 @@
 - The Digital Crown scrolls (the list, the summary) and turns the pages; it answers nothing.
 - The card screen's background takes the card's stage colour (blue new, orange learning, green mastered); type is rounded.
 - The end is the score, the message and a blue Play next game, as on iPhone.
-- The Watch adds no words. `AppSettings` doesn't sync, so the Watch keeps its own selected language: `Vocabulary.selectLanguageWithWords()` moves it to the language of the newest word when the selected one has none, and with words in several languages the list starts with a language picker.
+- The Watch adds no words. `AppSettings` doesn't sync, so the Watch keeps its own selected language: `Vocabulary.selectLanguageWithWords()` moves it to the language of the newest word when the selected one has none, and with words in several languages the Words page has the selected language's flag as a corner button, which opens the list of languages.
 - A request replaced by a newer one (`.task(id:)`) ends in `CancellationError`, which is never shown.
 - The home view hands every new `DueForecastRequest` value to `DueForecastStore` and reloads the complication.
 - Not ComponentKit: its views are UIKit-flavoured. The stage colours and the strings shared by meaning with LearnKit and ComponentKit are copied here.
