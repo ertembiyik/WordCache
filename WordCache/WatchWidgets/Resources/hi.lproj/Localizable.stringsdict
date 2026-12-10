@@ -13,9 +13,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>दोहराने के लिए %1$d शब्द</string>
+			<string>खेलने के लिए %1$d शब्द</string>
 			<key>other</key>
-			<string>दोहराने के लिए %1$d शब्द</string>
+			<string>खेलने के लिए %1$d शब्द</string>
 		</dict>
 	</dict>
 </dict>

@@ -13,9 +13,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Tekrar için %1$d kelime</string>
+			<string>Oyun için %1$d kelime</string>
 			<key>other</key>
-			<string>Tekrar için %1$d kelime</string>
+			<string>Oyun için %1$d kelime</string>
 		</dict>
 	</dict>
 </dict>

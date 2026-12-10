@@ -11,7 +11,7 @@
 /* VoiceOver label of the button that answers a card: the person is still learning the word. */
 "card.stillLearning" = "还在学";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "下次复习：%1$@";
+"learn.nextReview" = "下一局：%1$@";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "再玩一局";
 /* Shown when no word is due. */

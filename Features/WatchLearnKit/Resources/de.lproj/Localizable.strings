@@ -11,7 +11,7 @@
 /* VoiceOver label of the button that answers a card: the person is still learning the word. */
 "card.stillLearning" = "Lerne ich noch";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "Nächste Wiederholung %1$@";
+"learn.nextReview" = "Nächste Runde %1$@";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "Nächste Runde";
 /* Shown when no word is due. */

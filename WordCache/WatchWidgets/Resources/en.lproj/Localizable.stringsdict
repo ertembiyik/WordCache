@@ -13,9 +13,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d word to review</string>
+			<string>%1$d word to play</string>
 			<key>other</key>
-			<string>%1$d words to review</string>
+			<string>%1$d words to play</string>
 		</dict>
 	</dict>
 </dict>

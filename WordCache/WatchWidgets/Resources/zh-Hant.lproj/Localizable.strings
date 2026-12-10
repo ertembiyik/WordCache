@@ -1,8 +1,8 @@
 /* Name of the Apple Watch complication in the complication gallery. */
-"widget.name" = "待複習單字";
+"widget.name" = "待玩單字";
 /* Description of the Apple Watch complication in the complication gallery. */
-"widget.description" = "有多少單字可以複習了。";
+"widget.description" = "有多少單字可以玩了。";
 /* Shown on the complication when no word is due. */
 "widget.caughtUp" = "全部完成";
 /* On the complication, when the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"widget.nextReview" = "下次複習：%1$@";
+"widget.nextReview" = "下一局：%1$@";

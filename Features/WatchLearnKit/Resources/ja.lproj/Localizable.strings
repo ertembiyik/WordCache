@@ -11,7 +11,7 @@
 /* VoiceOver label of the button that answers a card: the person is still learning the word. */
 "card.stillLearning" = "まだ学習中";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "次の復習：%1$@";
+"learn.nextReview" = "次のゲーム：%1$@";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "次のゲーム";
 /* Shown when no word is due. */
