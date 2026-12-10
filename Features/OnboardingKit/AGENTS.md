@@ -1,14 +1,14 @@
 # OnboardingKit
 
-**Purpose:** the introduction shown until `AppSettings.hasSeenOnboarding` is set: what the app does, the language the person speaks, a first word to pick, one real review, and when that word comes back.
+**Purpose:** the introduction shown until `AppSettings.hasSeenOnboarding` is set: what the app does, the language the person speaks, the language they learn, a first word to pick, one real review, and when that word comes back.
 **Tier:** Feature
-**Entry points:** `OnboardingView()`; `OnboardingModel` with phases `welcome → language → pick → practice → schedule` (`language → schedule` when there's no starter word to offer).
+**Entry points:** `OnboardingView()`; `OnboardingModel` with phases `welcome → speak → learn → pick → practice → schedule` (`learn → schedule` when there's no starter word to offer).
 
 ## Rules
 
 - Nothing is faked: the picked word is saved, the swipe is an FSRS grade, and the schedule is `Scheduler.pathToMastered` for that word.
-- The language step saves `translationLanguage` from `LanguageWheel` (flags, rounded type, the middle row is the selection), which starts at the current setting: the phone's language on a first run. Picking the language being learned switches that one to `AppSettings.learnedLanguage(speaking:)`.
-- `StarterWords` holds six words in eight languages; a language pair outside it, or a vocabulary that already has all six, skips the pick and the practice.
+- Two language steps on `LanguageWheel` (flags, rounded type, the middle row is the selection): the spoken language saves `translationLanguage` and opens on the phone's language; the learned one saves `selectedLanguage`, leaves out the spoken language, and says more languages can be added later. The model loads the languages before the first wheel shows: a wheel whose list grows loses its place. The wheel ignores the middle row until it has opened on its selection.
+- `StarterWords` holds six words in every language Apple's translation offers (Chinese in both scripts), so the first word is in the learned language; a language outside it, or a vocabulary that already has all six, skips the pick and the practice.
 - Skip and the last button both set `hasSeenOnboarding`; the app shows the tabs once it's set. Settings clears it to replay the introduction.
 - The welcome's rows and the schedule's rows arrive one after another (`staggered` / `staggerTask`).
 - The practice card is the Learn tab's `FlashcardView` in a `CardSwipeView`; rows are plain with `DashedDivider`s, like the Words tab.

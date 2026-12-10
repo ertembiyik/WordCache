@@ -2,8 +2,12 @@ import ComponentKit
 import SwiftUI
 import WordModelKit
 
-/// The language the person speaks, on a wheel that starts at the one they have now (the phone's, the first time).
+/// A question answered on a wheel of languages.
 struct LanguagePage: View {
+
+    private let title: String
+
+    private let subtitle: String
 
     private let languages: [Locale.Language]
 
@@ -11,24 +15,20 @@ struct LanguagePage: View {
 
     @State private var selection: Locale.Language.ID
 
-    /// `languages` may still be loading; `current` is always offered.
-    init(languages: [Locale.Language], current: Locale.Language, onContinue: @escaping (Locale.Language) -> Void) {
-        let phone = Locale.current.language
-        let sameLanguage = languages.filter { $0.languageCode == current.languageCode }
-        let preselected = sameLanguage.first { $0.id == current.id }
-            ?? sameLanguage.first { $0.maximalIdentifier == phone.maximalIdentifier }
-            ?? sameLanguage.first
-        self.languages = preselected == nil ? [current] + languages : languages
+    init(title: String,
+         subtitle: String,
+         languages: [Locale.Language],
+         preselected: Locale.Language,
+         onContinue: @escaping (Locale.Language) -> Void) {
+        self.title = title
+        self.subtitle = subtitle
+        self.languages = languages
         self.onContinue = onContinue
-        self._selection = State(initialValue: (preselected ?? current).id)
+        self._selection = State(initialValue: preselected.id)
     }
 
     var body: some View {
-        OnboardingPage(
-            title: OnboardingKitStrings.Onboarding.Language.title,
-            subtitle: OnboardingKitStrings.Onboarding.Language.subtitle,
-            subtitleLines: 2,
-        ) {
+        OnboardingPage(title: self.title, subtitle: self.subtitle, subtitleLines: 2) {
             LanguageWheel(languages: self.languages, selection: self.$selection)
                 .frame(maxHeight: .infinity)
         } footer: {

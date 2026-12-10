@@ -10,6 +10,8 @@ struct LanguageWheel: View {
 
     @Binding var selection: Locale.Language.ID
 
+    @State private var hasOpened = false
+
     @ScaledMetric(relativeTo: .title2) private var rowHeight: CGFloat = 52
 
     /// Rows shown above and below the selected one.
@@ -20,6 +22,7 @@ struct LanguageWheel: View {
             self.wheel(proxy)
                 .onAppear {
                     proxy.scrollTo(self.selection, anchor: .center)
+                    self.hasOpened = true
                 }
         }
     }
@@ -47,7 +50,8 @@ struct LanguageWheel: View {
             // The row in the middle: the margins leave the first row there when the offset is zero.
             Int(((geometry.contentOffset.y + geometry.contentInsets.top) / self.rowHeight).rounded())
         } action: { _, index in
-            guard self.languages.indices.contains(index), self.languages[index].id != self.selection else {
+            // Before the wheel has opened on the selection its first row is in the middle; that is not a choice.
+            guard self.hasOpened, self.languages.indices.contains(index), self.languages[index].id != self.selection else {
                 return
             }
 

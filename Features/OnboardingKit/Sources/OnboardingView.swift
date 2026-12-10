@@ -1,5 +1,4 @@
 import ComponentKit
-import LearningKit
 import SQLiteData
 public import SwiftUI
 import WordModelKit
@@ -12,8 +11,6 @@ public struct OnboardingView: View {
     @FetchAll private var words: [Word]
 
     @State private var model = OnboardingModel()
-
-    @State private var languages = [Locale.Language]()
 
     public init() { }
 
@@ -38,7 +35,7 @@ public struct OnboardingView: View {
         .background(Color(uiColor: .systemBackground))
         .animation(.smooth(duration: 0.35), value: self.model.phase.step)
         .task {
-            self.languages = await SupportedLanguages.load()
+            self.model.loadLanguages()
         }
         .errorAlert(self.$model.error)
     }
@@ -48,26 +45,45 @@ public struct OnboardingView: View {
         switch self.model.phase {
         case .welcome:
             WelcomePage {
-                self.model.start()
-            }
-
-        case .language:
-            if let settings = self.settings {
-                LanguagePage(languages: self.languages, current: settings.translationLanguage) { language in
-                    self.model.speak(language, settings: settings, savedTerms: Set(self.words.map(\.term)))
-                }
-                // Starts over on the right row if the languages arrive after the page.
-                .id(self.languages.count)
-            }
-
-        case .pick(let starters):
-            PickPage(starters: starters) { starter in
                 guard let settings = self.settings else {
                     return
                 }
 
+                Task {
+                    await self.model.start(settings: settings)
+                }
+            }
+
+        case .speak(let languages, let preselected):
+            LanguagePage(
+                title: OnboardingKitStrings.Onboarding.Speak.title,
+                subtitle: OnboardingKitStrings.Onboarding.Speak.subtitle,
+                languages: languages,
+                preselected: preselected,
+            ) { language in
+                guard let settings = self.settings else {
+                    return
+                }
+
+                Task {
+                    await self.model.speak(language, settings: settings)
+                }
+            }
+
+        case .learn(let languages, let preselected):
+            LanguagePage(
+                title: OnboardingKitStrings.Onboarding.Learn.title,
+                subtitle: OnboardingKitStrings.Onboarding.Learn.subtitle,
+                languages: languages,
+                preselected: preselected,
+            ) { language in
+                self.model.learn(language, savedTerms: Set(self.words.map(\.term)))
+            }
+
+        case .pick(let starters):
+            PickPage(starters: starters) { starter in
                 Haptics.selection()
-                self.model.pick(starter, settings: settings)
+                self.model.pick(starter)
             }
 
         case .practice(let word):

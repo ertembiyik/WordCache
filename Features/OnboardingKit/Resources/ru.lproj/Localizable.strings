@@ -18,10 +18,14 @@
 "onboarding.welcome.comeBack.title" = "Слово вернётся вовремя";
 /* Introduction: how spaced repetition works. */
 "onboarding.welcome.comeBack.description" = "Каждое слово возвращается как раз перед тем, как вы его забудете.";
-/* Introduction: title over the wheel of languages. */
-"onboarding.language.title" = "На каком языке вы говорите?";
-/* Introduction: under the title over the wheel of languages. */
-"onboarding.language.subtitle" = "На него переводятся ваши слова. Позже это можно изменить в настройках.";
+/* Introduction: title over the wheel of languages the person may speak. */
+"onboarding.speak.title" = "На каком языке вы говорите?";
+/* Introduction: under the title over the wheel of languages the person may speak. */
+"onboarding.speak.subtitle" = "На него переводятся ваши слова. Позже это можно изменить в настройках.";
+/* Introduction: title over the wheel of languages to learn. */
+"onboarding.learn.title" = "Какой язык вы учите?";
+/* Introduction: under the title over the wheel of languages to learn. */
+"onboarding.learn.subtitle" = "Начните с одного. Языков можно добавить сколько угодно.";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "Выберите первое слово";
 /* Introduction: under the title over the words to pick from. */

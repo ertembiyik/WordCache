@@ -10,8 +10,10 @@ final class OnboardingModel {
 
     enum Phase: Equatable {
         case welcome
-        /// Choosing the language the person speaks, which words are translated into.
-        case language
+        /// Choosing the language the person speaks, which words are translated into; the wheel opens on `preselected`.
+        case speak([Locale.Language], preselected: Locale.Language)
+        /// Choosing the language to learn, among those the person doesn't speak.
+        case learn([Locale.Language], preselected: Locale.Language)
         case pick([StarterWord])
         case practice(Word)
         /// When the word comes back if it's remembered every time; the last date is the review that makes it mastered.
@@ -21,14 +23,16 @@ final class OnboardingModel {
             switch self {
             case .welcome:
                 0
-            case .language:
+            case .speak:
                 1
-            case .pick:
+            case .learn:
                 2
-            case .practice:
+            case .pick:
                 3
-            case .schedule:
+            case .practice:
                 4
+            case .schedule:
+                5
             }
         }
     }
@@ -41,27 +45,63 @@ final class OnboardingModel {
 
     private let scheduler = Scheduler()
 
-    func start() {
-        self.phase = .language
+    /// Started with the welcome, so the wheels get their whole list at once: one that grows later loses its place.
+    @ObservationIgnored private var languages: Task<[Locale.Language], Never>?
+
+    @ObservationIgnored private var spoken = Locale.current.language
+
+    @ObservationIgnored private var learned = Locale.current.language
+
+    func loadLanguages() {
+        self.languages = self.languages ?? Task {
+            await SupportedLanguages.load()
+        }
     }
 
-    /// Saves the language the person speaks, then goes on to the starter words they don't have yet, or straight to
-    /// the schedule when there are none. Someone who speaks the language they were set to learn gets another to learn.
-    func speak(_ language: Locale.Language, settings: AppSettings, savedTerms: Set<String>) {
-        let learned = settings.selectedLanguage.languageCode == language.languageCode
+    /// Leaves the welcome for the wheel of spoken languages, opened on the phone's language.
+    func start(settings: AppSettings) async {
+        self.loadLanguages()
+        let languages = await self.languages?.value ?? []
+        let preselected = Self.match(Locale.current.language, among: languages)
+            ?? Self.match(settings.translationLanguage, among: languages)
+            ?? settings.translationLanguage
+        self.phase = .speak(Self.including(preselected, in: languages), preselected: preselected)
+    }
+
+    /// Saves the spoken language and goes on to the languages left to learn, opened on the one being learned now.
+    func speak(_ language: Locale.Language, settings: AppSettings) async {
+        // Skipping from the next step must not leave someone learning the language they speak.
+        let current = settings.selectedLanguage.languageCode == language.languageCode
             ? AppSettings.learnedLanguage(speaking: language)
             : settings.selectedLanguage
         do {
             try self.vocabulary.updateSettings {
                 $0.translationLanguage = language
-                $0.selectedLanguage = learned
+                $0.selectedLanguage = current
             }
         } catch {
             self.error = error
             return
         }
 
-        let starters = StarterWords.words(learned: learned, translation: language)
+        self.spoken = language
+        let languages = (await self.languages?.value ?? []).filter { $0.languageCode != language.languageCode }
+        let preselected = Self.match(current, among: languages) ?? current
+        self.phase = .learn(Self.including(preselected, in: languages), preselected: preselected)
+    }
+
+    /// Saves the language to learn, then goes on to the starter words the person doesn't have yet, or straight to the
+    /// schedule when there are none.
+    func learn(_ language: Locale.Language, savedTerms: Set<String>) {
+        do {
+            try self.vocabulary.updateSettings { $0.selectedLanguage = language }
+        } catch {
+            self.error = error
+            return
+        }
+
+        self.learned = language
+        let starters = StarterWords.words(learned: language, translation: self.spoken)
             .filter { !savedTerms.contains($0.term) }
         if starters.isEmpty {
             self.showSchedule(after: nil)
@@ -70,13 +110,13 @@ final class OnboardingModel {
         }
     }
 
-    func pick(_ starter: StarterWord, settings: AppSettings) {
+    func pick(_ starter: StarterWord) {
         do {
             let word = try self.vocabulary.add(
                 term: starter.term,
                 translation: starter.translation,
-                sourceLanguage: settings.selectedLanguage,
-                targetLanguage: settings.translationLanguage,
+                sourceLanguage: self.learned,
+                targetLanguage: self.spoken,
             )
             self.phase = .practice(word)
         } catch {
@@ -114,6 +154,18 @@ final class OnboardingModel {
         } catch {
             self.error = error
         }
+    }
+
+    /// The listed language that is `language`: the same one, else its regional variant, else any of its variants.
+    private static func match(_ language: Locale.Language, among languages: [Locale.Language]) -> Locale.Language? {
+        let variants = languages.filter { $0.languageCode == language.languageCode }
+        return variants.first { $0.id == language.id }
+            ?? variants.first { $0.maximalIdentifier == language.maximalIdentifier }
+            ?? variants.first
+    }
+
+    private static func including(_ language: Locale.Language, in languages: [Locale.Language]) -> [Locale.Language] {
+        languages.contains { $0.id == language.id } ? languages : [language] + languages
     }
 
 }
