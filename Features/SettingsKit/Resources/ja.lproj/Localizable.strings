@@ -20,8 +20,6 @@
 "settings.replayIntroduction" = "紹介をもう一度見る";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "WordCacheを評価";
-/* Link under Settings that opens the app's source code on GitHub. */
-"settings.sourceCode" = "ソースコード";
 /* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "プライバシーポリシー";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
@@ -36,7 +34,65 @@
 "reminders.openSettings" = "設定を開く";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "WordCacheの通知はオフになっています。リマインダーを受け取るには「設定」でオンにしてください。";
-/* Settings row and page title: choose the app's Home Screen icon. */
-"settings.appIcon" = "アプリアイコン";
-/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
-"appIcon.numbered" = "アイコン %d";
+/* Title of the Appearance page and of its Settings row. */
+"appearance.title" = "外観";
+/* Header over the choice of light or dark. */
+"appearance.colorScheme" = "カラースキーム";
+/* Under the Color Scheme header. */
+"appearance.colorScheme.detail" = "ダークモードをオンにするか、WordCacheをデバイスの設定に合わせます。";
+/* Color scheme choice: follow the device. */
+"appearance.system" = "システム";
+/* Color scheme choice: always light. */
+"appearance.light" = "ライト";
+/* Color scheme choice: always dark. */
+"appearance.dark" = "ダーク";
+/* Header over the list of app icons. */
+"appearance.appIcon" = "Appアイコン";
+/* App icon name: the default, a card peeling from one script to another. */
+"appearance.appIcon.translation" = "翻訳";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.translation.detail" = "単語とその裏側";
+/* App icon name: a blank card peeling. */
+"appearance.appIcon.blank" = "白紙";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blank.detail" = "まだ何も書かれていません";
+/* App icon name: a card with a line on each side. */
+"appearance.appIcon.lines" = "ライン";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.lines.detail" = "単語とその答え";
+/* App icon name: a blue card with orange under it. */
+"appearance.appIcon.blue" = "ブルー";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blue.detail" = "下はオレンジ";
+/* App icon name: a blue card peeling to a dot. */
+"appearance.appIcon.dot" = "ドット";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.dot.detail" = "めくってみよう";
+/* App icon name: a dark card over orange and blue. */
+"appearance.appIcon.midnight" = "ミッドナイト";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.midnight.detail" = "夜ふかしの復習に";
+/* App icon name: cream, green and blue layers. */
+"appearance.appIcon.green" = "グリーン";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.green.detail" = "3層重ね";
+/* App icon name: a ribbon letter W. */
+"appearance.appIcon.letter" = "W";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.letter.detail" = "WordCacheのW";
+/* App icon name: a letter a with an accent. */
+"appearance.appIcon.accent" = "アクセント";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.accent.detail" = "記号を忘れずに";
+/* App icon name: a split-flap card. */
+"appearance.appIcon.flip" = "フラップ";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.flip.detail" = "出発案内板のように";
+/* App icon name: two translucent cards. */
+"appearance.appIcon.glass" = "ガラス";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.glass.detail" = "透ける2枚のカード";
+/* Settings row: opens the page for reporting a problem or an idea. */
+"settings.feedback" = "フィードバックを送信";
+/* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
+"settings.github" = "GitHubのWordCache";

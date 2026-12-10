@@ -23,6 +23,8 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     @Environment(\.requestReview) private var requestReview
 
+    @Environment(\.openURL) private var openURL
+
     @Injected(\Container.vocabulary) private var vocabulary
 
     @Injected(\Container.cloudSync) private var cloudSync
@@ -41,6 +43,7 @@ public struct SettingsView<StatisticsPage: View>: View {
                     self.learningSection(settings)
                 }
                 self.appSection
+                self.linksSection
             }
             .softEdges()
             .navigationTitle(SettingsKitStrings.Settings.title)
@@ -60,8 +63,8 @@ public struct SettingsView<StatisticsPage: View>: View {
                 case .reminders:
                     ReminderSettingsView()
 
-                case .appIcon:
-                    AppIconSettingsView(current: self.$appIcon)
+                case .appearance:
+                    AppearanceSettingsView(appIcon: self.$appIcon)
                 }
             }
             .task {
@@ -126,10 +129,8 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     private var appSection: some View {
         Section {
-            if UIApplication.shared.supportsAlternateIcons {
-                NavigationLink(value: SettingsDestination.appIcon) {
-                    Label(SettingsKitStrings.Settings.appIcon, tileArtwork: self.appIcon.preview)
-                }
+            NavigationLink(value: SettingsDestination.appearance) {
+                Label(SettingsKitStrings.Appearance.title, tile: "circle.lefthalf.filled", color: .systemGray)
             }
 
             Button {
@@ -137,11 +138,28 @@ public struct SettingsView<StatisticsPage: View>: View {
             } label: {
                 Label(SettingsKitStrings.Settings.replayIntroduction, tile: "hand.wave.fill", color: .systemTeal)
             }
+        }
+        .tint(.primary)
+    }
+
+    private var linksSection: some View {
+        Section {
+            Button {
+                self.openURL(AppLinks.feedback)
+            } label: {
+                Label(SettingsKitStrings.Settings.feedback, tile: "envelope.fill", color: .systemPurple)
+            }
 
             Button {
                 self.requestReview()
             } label: {
-                Label(SettingsKitStrings.Settings.rate, tile: "star.fill", color: .systemYellow)
+                self.outward(Label(SettingsKitStrings.Settings.rate, tile: "star.fill", color: .systemYellow))
+            }
+
+            Button {
+                self.openURL(AppLinks.repository)
+            } label: {
+                self.outward(Label(SettingsKitStrings.Settings.github, tileArtwork: Self.githubTile))
             }
         } footer: {
             VStack(spacing: 4) {
@@ -155,13 +173,26 @@ public struct SettingsView<StatisticsPage: View>: View {
         .tint(.primary)
     }
 
-    /// "Privacy Policy · Source Code", each a link that opens in the browser.
+    /// A row that leaves the app says so with an arrow.
+    private func outward(_ label: some View) -> some View {
+        HStack {
+            label
+            Spacer(minLength: 12)
+            Image(systemName: "arrow.up.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private static var githubTile: Image {
+        Image(uiImage: UIImage.tile(glyph: SettingsKitAsset.githubGlyph.image, fill: .color(.black)))
+    }
+
     private static var links: AttributedString {
         var privacy = AttributedString(SettingsKitStrings.Settings.privacyPolicy)
         privacy.link = AppLinks.privacyPolicy
-        var source = AttributedString(SettingsKitStrings.Settings.sourceCode)
-        source.link = AppLinks.repository
-        return privacy + AttributedString(" · ") + source
+        return privacy
     }
 
     /// The app shows the introduction whenever it hasn't been seen, in place of the tabs and this sheet.
@@ -207,5 +238,5 @@ public struct SettingsView<StatisticsPage: View>: View {
 enum SettingsDestination: Hashable {
     case statistics
     case reminders
-    case appIcon
+    case appearance
 }

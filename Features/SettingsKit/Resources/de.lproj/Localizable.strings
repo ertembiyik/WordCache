@@ -20,8 +20,6 @@
 "settings.replayIntroduction" = "Einführung wiederholen";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "WordCache bewerten";
-/* Link under Settings that opens the app's source code on GitHub. */
-"settings.sourceCode" = "Quellcode";
 /* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "Datenschutzerklärung";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
@@ -36,7 +34,65 @@
 "reminders.openSettings" = "Einstellungen öffnen";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "Mitteilungen für WordCache sind deaktiviert. Aktiviere sie in den Einstellungen, um Erinnerungen zu erhalten.";
-/* Settings row and page title: choose the app's Home Screen icon. */
-"settings.appIcon" = "App-Symbol";
-/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
-"appIcon.numbered" = "Symbol %d";
+/* Title of the Appearance page and of its Settings row. */
+"appearance.title" = "Darstellung";
+/* Header over the choice of light or dark. */
+"appearance.colorScheme" = "Farbschema";
+/* Under the Color Scheme header. */
+"appearance.colorScheme.detail" = "Aktiviere den Dunkelmodus oder lass WordCache den Einstellungen deines Geräts folgen.";
+/* Color scheme choice: follow the device. */
+"appearance.system" = "System";
+/* Color scheme choice: always light. */
+"appearance.light" = "Hell";
+/* Color scheme choice: always dark. */
+"appearance.dark" = "Dunkel";
+/* Header over the list of app icons. */
+"appearance.appIcon" = "App-Symbol";
+/* App icon name: the default, a card peeling from one script to another. */
+"appearance.appIcon.translation" = "Übersetzung";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.translation.detail" = "Ein Wort und seine Rückseite";
+/* App icon name: a blank card peeling. */
+"appearance.appIcon.blank" = "Leer";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blank.detail" = "Noch nichts geschrieben";
+/* App icon name: a card with a line on each side. */
+"appearance.appIcon.lines" = "Zeilen";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.lines.detail" = "Ein Wort und seine Antwort";
+/* App icon name: a blue card with orange under it. */
+"appearance.appIcon.blue" = "Blau";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blue.detail" = "Mit Orange darunter";
+/* App icon name: a blue card peeling to a dot. */
+"appearance.appIcon.dot" = "Punkt";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.dot.detail" = "Dreh sie um";
+/* App icon name: a dark card over orange and blue. */
+"appearance.appIcon.midnight" = "Mitternacht";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.midnight.detail" = "Für späte Wiederholungen";
+/* App icon name: cream, green and blue layers. */
+"appearance.appIcon.green" = "Grün";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.green.detail" = "Drei Schichten";
+/* App icon name: a ribbon letter W. */
+"appearance.appIcon.letter" = "W";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.letter.detail" = "Für WordCache";
+/* App icon name: a letter a with an accent. */
+"appearance.appIcon.accent" = "Akzent";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.accent.detail" = "Auf das Zeichen achten";
+/* App icon name: a split-flap card. */
+"appearance.appIcon.flip" = "Klappe";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.flip.detail" = "Wie eine Anzeigetafel";
+/* App icon name: two translucent cards. */
+"appearance.appIcon.glass" = "Glas";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.glass.detail" = "Zwei durchsichtige Karten";
+/* Settings row: opens the page for reporting a problem or an idea. */
+"settings.feedback" = "Feedback senden";
+/* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
+"settings.github" = "WordCache auf GitHub";

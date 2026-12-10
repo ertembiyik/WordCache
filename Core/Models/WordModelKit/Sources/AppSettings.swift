@@ -36,6 +36,8 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
     /// Off stops syncing on this device; what's already here and in iCloud stays.
     public var iCloudSyncEnabled: Bool
 
+    public var appearance: Appearance
+
     public init(id: String = Self.id,
                 selectedLanguage: Locale.Language,
                 translationLanguage: Locale.Language,
@@ -45,7 +47,8 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
                 reminderMinute: Int = 20 * 60,
                 reminderWeekdays: Weekdays = .all,
                 hasSeenOnboarding: Bool = false,
-                iCloudSyncEnabled: Bool = true) {
+                iCloudSyncEnabled: Bool = true,
+                appearance: Appearance = .system) {
         self.id = id
         self.selectedLanguage = selectedLanguage
         self.translationLanguage = translationLanguage
@@ -56,6 +59,7 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
         self.reminderWeekdays = reminderWeekdays
         self.hasSeenOnboarding = hasSeenOnboarding
         self.iCloudSyncEnabled = iCloudSyncEnabled
+        self.appearance = appearance
     }
 
     public static func find() -> Where<AppSettings> {

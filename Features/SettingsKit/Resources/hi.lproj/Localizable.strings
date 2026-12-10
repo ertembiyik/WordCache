@@ -20,8 +20,6 @@
 "settings.replayIntroduction" = "परिचय फिर से देखें";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "WordCache को रेट करें";
-/* Link under Settings that opens the app's source code on GitHub. */
-"settings.sourceCode" = "सोर्स कोड";
 /* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "गोपनीयता नीति";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
@@ -36,7 +34,65 @@
 "reminders.openSettings" = "सेटिंग्स खोलें";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "WordCache के लिए सूचनाएँ बंद हैं। रिमाइंडर पाने के लिए उन्हें सेटिंग्स में चालू करें।";
-/* Settings row and page title: choose the app's Home Screen icon. */
-"settings.appIcon" = "ऐप आइकन";
-/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
-"appIcon.numbered" = "आइकन %d";
+/* Title of the Appearance page and of its Settings row. */
+"appearance.title" = "दिखावट";
+/* Header over the choice of light or dark. */
+"appearance.colorScheme" = "कलर स्कीम";
+/* Under the Color Scheme header. */
+"appearance.colorScheme.detail" = "डार्क मोड चालू करें, या WordCache को अपने डिवाइस की सेटिंग्स के अनुसार चलने दें।";
+/* Color scheme choice: follow the device. */
+"appearance.system" = "सिस्टम";
+/* Color scheme choice: always light. */
+"appearance.light" = "लाइट";
+/* Color scheme choice: always dark. */
+"appearance.dark" = "डार्क";
+/* Header over the list of app icons. */
+"appearance.appIcon" = "ऐप आइकन";
+/* App icon name: the default, a card peeling from one script to another. */
+"appearance.appIcon.translation" = "अनुवाद";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.translation.detail" = "एक शब्द और उसका दूसरा पहलू";
+/* App icon name: a blank card peeling. */
+"appearance.appIcon.blank" = "खाली";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blank.detail" = "अभी कुछ नहीं लिखा";
+/* App icon name: a card with a line on each side. */
+"appearance.appIcon.lines" = "पंक्तियाँ";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.lines.detail" = "एक शब्द और उसका जवाब";
+/* App icon name: a blue card with orange under it. */
+"appearance.appIcon.blue" = "नीला";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blue.detail" = "नीचे नारंगी";
+/* App icon name: a blue card peeling to a dot. */
+"appearance.appIcon.dot" = "बिंदु";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.dot.detail" = "इसे पलटें";
+/* App icon name: a dark card over orange and blue. */
+"appearance.appIcon.midnight" = "आधी रात";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.midnight.detail" = "देर रात के अभ्यास के लिए";
+/* App icon name: cream, green and blue layers. */
+"appearance.appIcon.green" = "हरा";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.green.detail" = "तीन परतें";
+/* App icon name: a ribbon letter W. */
+"appearance.appIcon.letter" = "W";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.letter.detail" = "WordCache के लिए";
+/* App icon name: a letter a with an accent. */
+"appearance.appIcon.accent" = "मात्रा";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.accent.detail" = "चिह्न का ध्यान रखें";
+/* App icon name: a split-flap card. */
+"appearance.appIcon.flip" = "पट्ट";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.flip.detail" = "प्रस्थान बोर्ड की तरह";
+/* App icon name: two translucent cards. */
+"appearance.appIcon.glass" = "काँच";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.glass.detail" = "दो पारदर्शी कार्ड";
+/* Settings row: opens the page for reporting a problem or an idea. */
+"settings.feedback" = "फ़ीडबैक भेजें";
+/* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
+"settings.github" = "GitHub पर WordCache";

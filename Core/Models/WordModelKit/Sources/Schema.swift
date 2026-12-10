@@ -173,6 +173,15 @@ enum Schema {
             .execute(db)
         }
 
+        migrator.registerMigration("Add the appearance setting") { db in
+            try #sql(
+                """
+                ALTER TABLE "appSettings" ADD COLUMN "appearance" TEXT NOT NULL DEFAULT 'system'
+                """
+            )
+            .execute(db)
+        }
+
         return migrator
     }
 

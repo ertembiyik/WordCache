@@ -20,8 +20,6 @@
 "settings.replayIntroduction" = "Ver la introducción de nuevo";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "Valorar WordCache";
-/* Link under Settings that opens the app's source code on GitHub. */
-"settings.sourceCode" = "Código fuente";
 /* Link under Settings that opens the privacy policy. */
 "settings.privacyPolicy" = "Política de privacidad";
 /* Footer at the bottom of Settings. %1$@ is the version (e.g. 1.2), %2$@ the build number. */
@@ -36,7 +34,65 @@
 "reminders.openSettings" = "Abrir Ajustes";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
 "reminders.deniedFooter" = "Las notificaciones de WordCache están desactivadas. Actívalas en Ajustes para recibir recordatorios.";
-/* Settings row and page title: choose the app's Home Screen icon. */
-"settings.appIcon" = "Icono de la app";
-/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
-"appIcon.numbered" = "Icono %d";
+/* Title of the Appearance page and of its Settings row. */
+"appearance.title" = "Apariencia";
+/* Header over the choice of light or dark. */
+"appearance.colorScheme" = "Esquema de color";
+/* Under the Color Scheme header. */
+"appearance.colorScheme.detail" = "Activa el modo oscuro o deja que WordCache siga los ajustes de tu dispositivo.";
+/* Color scheme choice: follow the device. */
+"appearance.system" = "Sistema";
+/* Color scheme choice: always light. */
+"appearance.light" = "Claro";
+/* Color scheme choice: always dark. */
+"appearance.dark" = "Oscuro";
+/* Header over the list of app icons. */
+"appearance.appIcon" = "Icono de la app";
+/* App icon name: the default, a card peeling from one script to another. */
+"appearance.appIcon.translation" = "Traducción";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.translation.detail" = "Una palabra y su otra cara";
+/* App icon name: a blank card peeling. */
+"appearance.appIcon.blank" = "En blanco";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blank.detail" = "Aún sin escribir";
+/* App icon name: a card with a line on each side. */
+"appearance.appIcon.lines" = "Líneas";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.lines.detail" = "Una palabra y su respuesta";
+/* App icon name: a blue card with orange under it. */
+"appearance.appIcon.blue" = "Azul";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.blue.detail" = "Con naranja debajo";
+/* App icon name: a blue card peeling to a dot. */
+"appearance.appIcon.dot" = "Punto";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.dot.detail" = "Dale la vuelta";
+/* App icon name: a dark card over orange and blue. */
+"appearance.appIcon.midnight" = "Medianoche";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.midnight.detail" = "Para repasos tardíos";
+/* App icon name: cream, green and blue layers. */
+"appearance.appIcon.green" = "Verde";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.green.detail" = "Tres capas";
+/* App icon name: a ribbon letter W. */
+"appearance.appIcon.letter" = "W";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.letter.detail" = "Por WordCache";
+/* App icon name: a letter a with an accent. */
+"appearance.appIcon.accent" = "Acento";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.accent.detail" = "Ojo con la tilde";
+/* App icon name: a split-flap card. */
+"appearance.appIcon.flip" = "Panel";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.flip.detail" = "Como un panel de salidas";
+/* App icon name: two translucent cards. */
+"appearance.appIcon.glass" = "Cristal";
+/* Under that app icon's name, a short playful line. */
+"appearance.appIcon.glass.detail" = "Dos tarjetas transparentes";
+/* Settings row: opens the page for reporting a problem or an idea. */
+"settings.feedback" = "Enviar comentarios";
+/* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
+"settings.github" = "WordCache en GitHub";
