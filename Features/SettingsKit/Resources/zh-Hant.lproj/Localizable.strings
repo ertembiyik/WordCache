@@ -38,9 +38,5 @@
 "reminders.deniedFooter" = "WordCache 的通知已關閉。請在「設定」中開啟通知以接收提醒。";
 /* Settings row and page title: choose the app's Home Screen icon. */
 "settings.appIcon" = "App 圖像";
-/* App icon choice: a black case holding three cards (the default). */
-"appIcon.sleeve" = "卡套";
-/* App icon choice: the front of a card-catalogue drawer. */
-"appIcon.drawer" = "抽屜";
-/* App icon choice: a card shaped like a speech bubble. */
-"appIcon.speech" = "對話卡片";
+/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
+"appIcon.numbered" = "圖像 %d";

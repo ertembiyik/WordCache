@@ -38,9 +38,5 @@
 "reminders.deniedFooter" = "Уведомления для WordCache выключены. Включите их в Настройках, чтобы получать напоминания.";
 /* Settings row and page title: choose the app's Home Screen icon. */
 "settings.appIcon" = "Значок приложения";
-/* App icon choice: a black case holding three cards (the default). */
-"appIcon.sleeve" = "Футляр";
-/* App icon choice: the front of a card-catalogue drawer. */
-"appIcon.drawer" = "Ящик";
-/* App icon choice: a card shaped like a speech bubble. */
-"appIcon.speech" = "Реплика";
+/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
+"appIcon.numbered" = "Значок %d";

@@ -38,9 +38,5 @@
 "reminders.deniedFooter" = "WordCacheの通知はオフになっています。リマインダーを受け取るには「設定」でオンにしてください。";
 /* Settings row and page title: choose the app's Home Screen icon. */
 "settings.appIcon" = "アプリアイコン";
-/* App icon choice: a black case holding three cards (the default). */
-"appIcon.sleeve" = "カードケース";
-/* App icon choice: the front of a card-catalogue drawer. */
-"appIcon.drawer" = "引き出し";
-/* App icon choice: a card shaped like a speech bubble. */
-"appIcon.speech" = "吹き出し";
+/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
+"appIcon.numbered" = "アイコン %d";

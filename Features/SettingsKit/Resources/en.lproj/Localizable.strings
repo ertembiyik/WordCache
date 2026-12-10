@@ -38,9 +38,5 @@
 "reminders.deniedFooter" = "Notifications are off for WordCache. Turn them on in Settings to get reminders.";
 /* Settings row and page title: choose the app's Home Screen icon. */
 "settings.appIcon" = "App Icon";
-/* App icon choice: a black case holding three cards (the default). */
-"appIcon.sleeve" = "Card Sleeve";
-/* App icon choice: the front of a card-catalogue drawer. */
-"appIcon.drawer" = "Drawer";
-/* App icon choice: a card shaped like a speech bubble. */
-"appIcon.speech" = "Speech Card";
+/* VoiceOver name of one choice in the grid of app icons; the number is its position. */
+"appIcon.numbered" = "Icon %d";

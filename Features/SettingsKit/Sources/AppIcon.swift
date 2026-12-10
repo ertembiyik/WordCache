@@ -1,54 +1,39 @@
 import SwiftUI
 import UIKit
 
-/// The icons a person can give the app. Names must match `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`.
-enum AppIcon: CaseIterable, Identifiable {
-    case sleeve
-    case drawer
-    case speech
+/// The icons a person can give the app, by the number of their artwork. Each but the default has an icon named
+/// `AppIcon-<number>` in `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`.
+struct AppIcon: Identifiable, Hashable {
+
+    /// The app's own icon.
+    static let standard = AppIcon(number: 2)
+
+    /// The default first, then the rest in order.
+    static let all = [Self.standard] + (1...13).filter { $0 != Self.standard.number }.map(AppIcon.init)
 
     @MainActor
     static var current: AppIcon {
         let name = UIApplication.shared.alternateIconName
-        return Self.allCases.first { $0.alternateIconName == name } ?? .sleeve
+        return Self.all.first { $0.alternateIconName == name } ?? Self.standard
     }
 
-    var id: Self {
-        self
+    let number: Int
+
+    var id: Int {
+        self.number
     }
 
     /// Nil is the app's own icon.
     var alternateIconName: String? {
-        switch self {
-        case .sleeve:
-            nil
-        case .drawer:
-            "AppIcon-Drawer"
-        case .speech:
-            "AppIcon-Speech"
-        }
-    }
-
-    var title: String {
-        switch self {
-        case .sleeve:
-            SettingsKitStrings.AppIcon.sleeve
-        case .drawer:
-            SettingsKitStrings.AppIcon.drawer
-        case .speech:
-            SettingsKitStrings.AppIcon.speech
-        }
+        self == Self.standard ? nil : "AppIcon-\(self.paddedNumber)"
     }
 
     var preview: Image {
-        switch self {
-        case .sleeve:
-            SettingsKitAsset.appIconSleeve.swiftUIImage
-        case .drawer:
-            SettingsKitAsset.appIconDrawer.swiftUIImage
-        case .speech:
-            SettingsKitAsset.appIconSpeech.swiftUIImage
-        }
+        SettingsKitImages(name: "appIcon\(self.paddedNumber)").swiftUIImage
+    }
+
+    private var paddedNumber: String {
+        self.number < 10 ? "0\(self.number)" : "\(self.number)"
     }
 
 }

@@ -128,11 +128,7 @@ public struct SettingsView<StatisticsPage: View>: View {
         Section {
             if UIApplication.shared.supportsAlternateIcons {
                 NavigationLink(value: SettingsDestination.appIcon) {
-                    LabeledContent {
-                        Text(self.appIcon.title)
-                    } label: {
-                        Label(SettingsKitStrings.Settings.appIcon, tileArtwork: self.appIcon.preview)
-                    }
+                    Label(SettingsKitStrings.Settings.appIcon, tileArtwork: self.appIcon.preview)
                 }
             }
 
