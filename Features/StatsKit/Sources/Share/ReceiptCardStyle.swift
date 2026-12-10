@@ -81,15 +81,20 @@ struct ReceiptCardStyle: View {
             Text(title)
                 .fontWeight(isTotal ? .regular : .bold)
                 .textCase(isTotal ? .uppercase : nil)
-                .layoutPriority(1)
-            Line()
-                .stroke(Self.ink.opacity(0.35), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [0.1, 5]))
-                .frame(minWidth: 10)
+                .layoutPriority(2)
+            Spacer(minLength: 10)
                 .frame(height: 1)
-            // Only the translation gives way when a pair is too long for the line, so the words stay one size.
+                .overlay {
+                    Line()
+                        .stroke(
+                            Self.ink.opacity(0.35),
+                            style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [0.1, 5]),
+                        )
+                }
+            // Room goes to the word, then to the translation, and the dots take what is left: a stack would
+            // otherwise split it evenly and cut the translation short beside a long row of dots.
             Text(value)
                 .fontWeight(isTotal ? .bold : .regular)
-                .minimumScaleFactor(isTotal ? 1 : 0.75)
                 .layoutPriority(1)
         }
         .font(.system(size: isTotal ? 17 : 14, design: .monospaced))

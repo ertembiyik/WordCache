@@ -15,6 +15,8 @@ struct StatisticsRequest: FetchKeyRequest, Hashable {
         /// The newest words added and mastered in the period, for the cards people share.
         var newWords = [Word]()
         var masteredWords = [Word]()
+        /// The newest words of all, for a period that added none.
+        var recentWords = [Word]()
         /// Days in a row with a review in this language.
         var streak = 0
     }
@@ -60,6 +62,7 @@ struct StatisticsRequest: FetchKeyRequest, Hashable {
                 .order { $0.masteredAt.desc() }
                 .limit(Self.cardWordLimit)
                 .fetchAll(db),
+            recentWords: try words.order { $0.createdAt.desc() }.limit(Self.cardWordLimit).fetchAll(db),
             streak: Streak.days(
                 reviewedAt: try reviews.select { review, _ in review.reviewedAt }.fetchAll(db),
                 now: now,
