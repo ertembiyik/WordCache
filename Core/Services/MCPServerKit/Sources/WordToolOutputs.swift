@@ -85,4 +85,46 @@ enum WordToolOutputs {
 
     }
 
+    struct Languages: Codable, Equatable, Sendable {
+
+        struct Language: Codable, Equatable, Sendable {
+
+            /// BCP 47.
+            let code: String
+
+            /// In English.
+            let name: String
+
+            /// Words saved in it, archived ones left out.
+            let words: Int
+
+            /// "installed" (a word can be added without a translation), "not_installed" (the Mac could, once the
+            /// person downloads the language) or "unsupported".
+            let onDeviceTranslation: String
+
+            enum CodingKeys: String, CodingKey {
+                case code
+                case name
+                case words
+                case onDeviceTranslation = "on_device_translation"
+            }
+
+        }
+
+        /// The language being learned that tools use when none is named.
+        let selectedLanguage: String
+
+        /// The language translations are in.
+        let translationLanguage: String
+
+        let languages: [Language]
+
+        enum CodingKeys: String, CodingKey {
+            case selectedLanguage = "selected_language"
+            case translationLanguage = "translation_language"
+            case languages
+        }
+
+    }
+
 }

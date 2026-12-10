@@ -82,7 +82,12 @@ public final class MCPServer {
     private func start() {
         self.stop()
         self.state = .starting
-        let tools = WordTools(vocabulary: self.vocabulary, database: self.database, translate: OnDeviceTranslator.translate)
+        let tools = WordTools(
+            vocabulary: self.vocabulary,
+            database: self.database,
+            translate: OnDeviceTranslator.translate,
+            translationLanguages: OnDeviceTranslator.languages(translatingTo:),
+        )
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         self.starting = Task {
             // The router checks each request's Host against the port, which is only known once a port is free.

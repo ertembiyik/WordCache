@@ -26,7 +26,8 @@ enum WordToolError: LocalizedError, Equatable {
 
         case .translationUnavailable(let from, let to):
             "This Mac has no on-device translation from \(from) to \(to) installed, so the word was not added. "
-                + "Call wordcache_add_word again with `translation` set."
+                + "Call wordcache_add_word again with `translation` set. "
+                + "wordcache_list_languages shows which languages translate on device."
 
         case .invalidWordID(let id):
             "\"\(id)\" is not a word id. Pass the `id` of a word from wordcache_search_words or wordcache_list_due_words."

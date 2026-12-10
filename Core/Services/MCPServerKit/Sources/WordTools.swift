@@ -10,11 +10,22 @@ struct WordTools: Sendable {
     /// Translates text between two languages on device, or throws when it can't without asking the person.
     typealias Translate = @Sendable (_ text: String, _ source: Locale.Language, _ target: Locale.Language) async throws -> String
 
+    /// A language the Mac can translate from on device, and whether it can right now without a download.
+    struct OnDeviceLanguage: Equatable, Sendable {
+        let language: Locale.Language
+        let isInstalled: Bool
+    }
+
+    /// The languages that translate into a language on device.
+    typealias TranslationLanguages = @Sendable (_ target: Locale.Language) async -> [OnDeviceLanguage]
+
     private let vocabulary: Vocabulary
 
     private let database: any DatabaseReader
 
     private let translate: Translate
+
+    private let translationLanguages: TranslationLanguages
 
     private let now: @Sendable () -> Date
 
@@ -23,11 +34,13 @@ struct WordTools: Sendable {
     init(vocabulary: Vocabulary,
          database: any DatabaseReader,
          translate: @escaping Translate,
+         translationLanguages: @escaping TranslationLanguages,
          now: @escaping @Sendable () -> Date = { Date() },
          calendar: Calendar = .current) {
         self.vocabulary = vocabulary
         self.database = database
         self.translate = translate
+        self.translationLanguages = translationLanguages
         self.now = now
         self.calendar = calendar
     }
@@ -157,6 +170,36 @@ struct WordTools: Sendable {
                 newWordsWaiting: try Word.unstudied(in: language).fetchCount(db),
             )
         }
+    }
+
+    func listLanguages(_ input: WordToolInputs.ListLanguages) async throws -> WordToolOutputs.Languages {
+        let settings = try await self.vocabulary.settings()
+        let target = try Self.language(input.translationLanguage) ?? settings.translationLanguage
+        let onDevice = await self.translationLanguages(target)
+        let saved = try await self.database.read { db in
+            try Word.where { !$0.isArchived }.select(\.sourceLanguage).fetchAll(db)
+        }
+        let wordCounts = Dictionary(saved.map { ($0.minimalIdentifier, 1) }, uniquingKeysWith: +)
+        let installed = Dictionary(onDevice.map { ($0.language.minimalIdentifier, $0.isInstalled) }) { first, _ in first }
+
+        // English names, like the rest of what a tool says.
+        let english = Locale(identifier: "en")
+        let codes = Set(wordCounts.keys).union(installed.keys).union([settings.selectedLanguage.minimalIdentifier])
+        let languages = codes
+            .map { code in
+                WordToolOutputs.Languages.Language(
+                    code: code,
+                    name: english.localizedString(forIdentifier: code) ?? code,
+                    words: wordCounts[code] ?? 0,
+                    onDeviceTranslation: installed[code].map { $0 ? "installed" : "not_installed" } ?? "unsupported",
+                )
+            }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        return WordToolOutputs.Languages(
+            selectedLanguage: settings.selectedLanguage.minimalIdentifier,
+            translationLanguage: target.minimalIdentifier,
+            languages: languages,
+        )
     }
 
     func statistics(_ input: WordToolInputs.GetStatistics) async throws -> WordToolOutputs.Statistics {

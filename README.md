@@ -60,11 +60,12 @@ use it while it is on ([PRIVACY.md](PRIVACY.md)).
 
 | Tool | What it does |
 |---|---|
-| `wordcache_add_word` | Saves a word or short phrase as a new card. Without a translation the Mac translates it on device, if that language pair is installed. |
+| `wordcache_add_word` | Saves a word or short phrase as a new card. The AI app can give the translation; without one the Mac translates on device, if that language pair is installed. |
 | `wordcache_search_words` | Lists a language's words, newest first, optionally by text and by stage (new, learning, mastered). |
 | `wordcache_list_due_words` | Lists the words due by the end of today and counts the new ones still waiting. |
 | `wordcache_record_review` | Records that you remembered or forgot one word, as a swipe in the app does. |
 | `wordcache_get_statistics` | Summarises a language: words added, reviews and words mastered over a week, month or year, the stage counts, what is due and your streak. |
+| `wordcache_list_languages` | Lists the languages you have words in and the ones the Mac can translate on device, and says which need a translation from the AI app. |
 
 No tool deletes or edits a word.
 

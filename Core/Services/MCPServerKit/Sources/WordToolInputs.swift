@@ -65,4 +65,14 @@ enum WordToolInputs {
 
     }
 
+    struct ListLanguages: Codable, Equatable, Sendable {
+
+        var translationLanguage: String?
+
+        enum CodingKeys: String, CodingKey {
+            case translationLanguage = "translation_language"
+        }
+
+    }
+
 }

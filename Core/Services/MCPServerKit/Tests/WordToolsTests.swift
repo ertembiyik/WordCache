@@ -41,9 +41,53 @@ struct WordToolsTests {
 
                 return "the dog"
             },
+            translationLanguages: { _ in
+                [
+                    WordTools.OnDeviceLanguage(language: Locale.Language(identifier: "de"), isInstalled: true),
+                    WordTools.OnDeviceLanguage(language: Locale.Language(identifier: "ja"), isInstalled: false),
+                ]
+            },
             now: { now },
             calendar: calendar,
         )
+    }
+
+    @Test
+    func `Languages are those with words and those the Mac translates, each with its count and translation state`() async throws {
+        let tools = try self.tools()
+        _ = try await tools.addWord(.init(term: "die Katze", translation: "the cat"))
+        _ = try await tools.addWord(.init(term: "el gato", language: "es", translation: "the cat"))
+
+        let languages = try await tools.listLanguages(.init())
+        expectNoDifference(
+            languages,
+            WordToolOutputs.Languages(
+                selectedLanguage: "de",
+                translationLanguage: "en",
+                languages: [
+                    .init(code: "de", name: "German", words: 1, onDeviceTranslation: "installed"),
+                    .init(code: "ja", name: "Japanese", words: 0, onDeviceTranslation: "not_installed"),
+                    .init(code: "es", name: "Spanish", words: 1, onDeviceTranslation: "unsupported"),
+                ],
+            ),
+        )
+    }
+
+    @Test
+    func `Every tool's result has what its output schema requires`() async throws {
+        let catalog = WordToolCatalog(tools: try self.tools())
+        let word = try await catalog.tools.addWord(.init(term: "die Katze", translation: "the cat"))
+        let arguments: [String: [String: Value]] = [
+            "wordcache_add_word": ["term": "der Hund"],
+            "wordcache_record_review": ["word_id": .string(word.id), "result": "remembered"],
+        ]
+        for tool in WordToolCatalog.definitions {
+            let result = try await catalog.call(.init(name: tool.name, arguments: arguments[tool.name]))
+            expectNoDifference(result.isError ?? false, false, "\(tool.name)")
+            let required = try #require(tool.outputSchema?.objectValue?["required"]?.arrayValue).compactMap(\.stringValue)
+            let returned = try #require(result.structuredContent?.objectValue).keys
+            expectNoDifference(Set(required).subtracting(returned), [], "\(tool.name)")
+        }
     }
 
     @Test
@@ -256,10 +300,11 @@ struct WordToolsTests {
                 "wordcache_list_due_words",
                 "wordcache_record_review",
                 "wordcache_get_statistics",
+                "wordcache_list_languages",
             ],
         )
-        expectNoDifference(tools.map(\.annotations.readOnlyHint), [false, true, true, false, true])
-        expectNoDifference(tools.map(\.annotations.destructiveHint), [false, false, false, false, false])
+        expectNoDifference(tools.map(\.annotations.readOnlyHint), [false, true, true, false, true, true])
+        expectNoDifference(tools.map(\.annotations.destructiveHint), [false, false, false, false, false, false])
         #expect(tools.allSatisfy { $0.description?.isEmpty == false })
     }
 
