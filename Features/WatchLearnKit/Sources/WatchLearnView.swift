@@ -7,11 +7,12 @@ public import SwiftUI
 import WidgetKit
 import WordModelKit
 
-/// The Watch app: two pages to swipe between, the words and the game. Until iCloud brings the first words there is only
+/// The Watch app: three pages the Digital Crown moves between, the stage rings, the words and the game. Until iCloud brings the first words there is only
 /// the empty screen.
 public struct WatchLearnView: View {
 
     private enum Tab: Hashable {
+        case rings
         case words
         case game
     }
@@ -25,12 +26,22 @@ public struct WatchLearnView: View {
             .select(\.sourceLanguage)
     ) private var languages: [Locale.Language]
 
+    @FetchOne(AppSettings.find()) private var settings: AppSettings?
+
+    @Fetch private var response = WatchWordsRequest.Value()
+
     @Fetch(DueForecastRequest()) private var forecast = DueForecast()
 
-    @State private var tab = Tab.words
+    @State private var stage: Stage?
+
+    @State private var error: any Error?
+
+    @State private var tab = Tab.rings
 
     /// False until iCloud has answered once, or has been given long enough to.
     @State private var hasWaitedForSync = false
+
+    @Injected(\Container.vocabulary) private var vocabulary
 
     @Injected(\Container.syncEngine) private var syncEngine
 
@@ -42,14 +53,33 @@ public struct WatchLearnView: View {
                 WatchWordsEmptyView(isLoading: self.isWaitingForSync)
             } else {
                 TabView(selection: self.$tab) {
-                    WatchWordsView(languages: self.languages)
-                        .tag(Tab.words)
+                    WatchRingsView(counts: self.response.counts)
+                        .tag(Tab.rings)
+                    WatchWordsView(
+                        languages: self.languages,
+                        response: self.response,
+                        stage: self.$stage,
+                        error: self.$error,
+                    )
+                    .tag(Tab.words)
                     WatchSessionView(isSelected: self.tab == .game)
                         .tag(Tab.game)
                 }
+                .tabViewStyle(.verticalPage)
             }
         }
         .fontDesign(.rounded)
+        .task(id: WordsTrigger(language: self.settings?.selectedLanguage, stage: self.stage, hasWords: !self.languages.isEmpty)) {
+            await self.load()
+        }
+        .alert(
+            WatchLearnKitStrings.Common.error,
+            isPresented: Binding { self.error != nil } set: { _ in self.error = nil },
+        ) {
+            Button(WatchLearnKitStrings.Common.ok) { }
+        } message: {
+            Text(self.error?.localizedDescription ?? "")
+        }
         .task {
             do {
                 try await Task.sleep(for: Self.firstSyncPatience)
@@ -74,6 +104,19 @@ public struct WatchLearnView: View {
         return syncEngine.isFetchingChanges || !self.hasWaitedForSync
     }
 
+    /// Follows the language that has words, then reads its list; a newer request replaces this one without an error.
+    private func load() async {
+        do {
+            try await self.vocabulary.selectLanguageWithWords()
+            let language = try await self.vocabulary.settings().selectedLanguage
+            try await self.$response.load(WatchWordsRequest(language: language, stage: self.stage), animation: .default)
+        } catch is CancellationError {
+            return
+        } catch {
+            self.error = error
+        }
+    }
+
     /// The complication reads the forecast from the app group's file; it has no database of its own.
     private func handOver(_ forecast: DueForecast) {
         guard !forecast.points.isEmpty else {
@@ -89,4 +132,11 @@ public struct WatchLearnView: View {
         }
     }
 
+}
+
+/// The list is read again when the language or the filter changes, and when the first words arrive from iCloud.
+private struct WordsTrigger: Hashable {
+    let language: Locale.Language?
+    let stage: Stage?
+    let hasWords: Bool
 }

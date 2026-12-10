@@ -21,6 +21,8 @@ struct WatchSummaryView: View {
                     .multilineTextAlignment(.center)
 
                 Button(WatchLearnKitStrings.Learn.playNext, action: self.onPlayAgain)
+                    .buttonStyle(.borderedProminent)
+                    .tint(.blue)
                     .handGestureShortcut(.primaryAction, isEnabled: self.isSelected)
                     .padding(.top, 8)
             }

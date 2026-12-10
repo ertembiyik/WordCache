@@ -33,16 +33,9 @@ struct WatchStageFilter: View {
                             .lineLimit(1)
                             .minimumScaleFactor(0.6)
                     }
-                    .foregroundStyle(stage.color)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
-                    .background(stage.color.opacity(isSelected ? 0.3 : 0.12), in: .rect(cornerRadius: 10))
-                    .overlay {
-                        if isSelected {
-                            RoundedRectangle(cornerRadius: 10)
-                                .strokeBorder(stage.color, lineWidth: 1.5)
-                        }
-                    }
+                    .tile(color: stage.color, isSelected: isSelected)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(stage.title)
@@ -61,15 +54,27 @@ struct WatchStageFilter: View {
                 Text(WatchLearnKitStrings.Words.all)
                     .lineLimit(1)
                 Text(self.counts.values.reduce(0, +), format: .number)
-                    .foregroundStyle(.secondary)
+                    .fontWeight(.bold)
             }
-            .font(.footnote.weight(.semibold))
+            .font(.footnote.weight(.medium))
             .frame(maxWidth: .infinity)
             .padding(.vertical, 5)
-            .background(Color.primary.opacity(isSelected ? 0.3 : 0.12), in: .rect(cornerRadius: 10))
+            .tile(color: .primary, isSelected: isSelected)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+}
+
+extension View {
+
+    /// The iPhone count tile's look: tinted, and filled with the colour when selected, its content in the background's.
+    fileprivate func tile(color: Color, isSelected: Bool) -> some View {
+        self
+            .foregroundStyle(isSelected ? Color.black : color)
+            .background(isSelected ? color : color.opacity(0.12), in: .rect(cornerRadius: 10))
+            .contentShape(.rect(cornerRadius: 10))
     }
 
 }

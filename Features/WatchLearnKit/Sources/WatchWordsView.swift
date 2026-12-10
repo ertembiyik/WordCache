@@ -9,15 +9,15 @@ struct WatchWordsView: View {
 
     let languages: [Locale.Language]
 
+    let response: WatchWordsRequest.Value
+
+    @Binding var stage: Stage?
+
+    @Binding var error: any Error?
+
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
-    @Fetch private var response = WatchWordsRequest.Value()
-
-    @State private var stage: Stage?
-
     @State private var revealedIDs = Set<Word.ID>()
-
-    @State private var error: any Error?
 
     @Injected(\Container.vocabulary) private var vocabulary
 
@@ -44,17 +44,6 @@ struct WatchWordsView: View {
                 }
             }
         }
-        .task(id: WordsTrigger(language: self.settings?.selectedLanguage, stage: self.stage)) {
-            await self.load()
-        }
-        .alert(
-            WatchLearnKitStrings.Common.error,
-            isPresented: Binding { self.error != nil } set: { _ in self.error = nil },
-        ) {
-            Button(WatchLearnKitStrings.Common.ok) { }
-        } message: {
-            Text(self.error?.localizedDescription ?? "")
-        }
     }
 
     private var sortedLanguages: [Locale.Language] {
@@ -73,23 +62,4 @@ struct WatchWordsView: View {
         }
     }
 
-    /// Follows the language that has words, then reads its list; a newer request replaces this one without an error.
-    private func load() async {
-        do {
-            try await self.vocabulary.selectLanguageWithWords()
-            let language = try await self.vocabulary.settings().selectedLanguage
-            try await self.$response.load(WatchWordsRequest(language: language, stage: self.stage), animation: .default)
-        } catch is CancellationError {
-            return
-        } catch {
-            self.error = error
-        }
-    }
-
-}
-
-/// The list is read again when the language or the filter changes.
-private struct WordsTrigger: Hashable {
-    let language: Locale.Language?
-    let stage: Stage?
 }
