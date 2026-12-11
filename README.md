@@ -1,12 +1,16 @@
+<p align="center">
+  <img src=".github/assets/hero.jpg" width="960" alt="Look it up once. Keep it for good. WordCache's word list on an iPhone, sorted into new, learning and mastered, with word cards in German, French, Japanese and Spanish around it.">
+</p>
+
 <h1 align="center">WordCache</h1>
 
 <p align="center">
-  Look up a word once, keep it for good: an offline vocabulary app for iPhone, iPad and Mac.
+  Look up a word once, keep it for good: an offline vocabulary app for iPhone, iPad, Mac and Apple Watch.
 </p>
 
 <p align="center">
   <a href="RUNNING.md">
-    <img src=".github/assets/chips/platforms.svg" alt="For iPhone, iPad and Mac" />
+    <img src=".github/assets/chips/platforms.svg" alt="For iPhone, iPad, Mac and Apple Watch" />
   </a>
   <a href="https://github.com/ertembiyik/WordCache/actions/workflows/ios.yml">
     <img src="https://github.com/ertembiyik/WordCache/actions/workflows/ios.yml/badge.svg?branch=main" alt="CI status" />
@@ -34,7 +38,7 @@ moment you're about to forget it.
 - **Reminders:** an optional daily reminder, only on days with words to review.
 - **Offline and private:** no account of ours, no server of ours, no analytics. Everything works offline.
 - **Synced:** your words and progress sync between your devices through your own private iCloud.
-- **Everywhere:** iPhone, iPad and Mac, 15 languages, light and dark.
+- **Everywhere:** iPhone, iPad, Mac and Apple Watch, 15 languages, light and dark.
 - **Open to your AI apps:** on a Mac, an optional local MCP server lets apps such as Claude Code add words, look them
   up and record reviews. It is off by default and never leaves the Mac.
 
