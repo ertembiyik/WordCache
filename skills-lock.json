@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "revenuecat": {
+      "commit": "1a5b21fe6831b25cb2cc1545de7abd639f8c6fa3",
+      "computedHash": "e8f33463a4c39a0b6d3081081d96e050f8707c1e58c34e9fe8315a5524ac6829",
+      "skillPath": "revenuecat/skills/revenuecat/SKILL.md",
+      "source": "RevenueCat/ai-toolkit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
