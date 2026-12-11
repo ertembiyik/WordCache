@@ -1,6 +1,15 @@
 import ProjectDescription
 import ProjectDescriptionHelpers
 
+/// The project's xcconfigs name the iPhone app's icons; the Watch targets have one of their own, or none.
+let watchTargetSettings = Settings.settings(
+    base: swift6Settings.merging(mainActorIsolation).merging([
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES": "",
+    ]),
+    defaultSettings: .recommended(excluding: ["ASSETCATALOG_COMPILER_APPICON_NAME"]),
+)
+
 let project = Project(
     name: "WordCache",
     options: projectOptions(),
@@ -65,12 +74,71 @@ let project = Project(
                 .project(target: "OnboardingKit", path: "../Features/OnboardingKit"),
                 .external(name: "SQLiteData"),
                 .external(name: "FactoryKit"),
+                .target(name: "WordCacheWatch", condition: .when([.ios])),
             ],
             settings: .settings(
                 base: swift6Settings.merging(mainActorIsolation),
                 defaultSettings: .recommended(excluding: ["ASSETCATALOG_COMPILER_APPICON_NAME"]),
             ),
-        )
+        ),
+        .target(
+            name: "WordCacheWatch",
+            destinations: [.appleWatch],
+            product: .app,
+            bundleId: "$(WATCH_BUNDLE_ID)",
+            deploymentTargets: .watchOS("26.0"),
+            infoPlist: .extendingDefault(with: [
+                "CFBundleDisplayName": "$(BUNDLE_DISPLAY_NAME)",
+                "CFBundleShortVersionString": "$(MARKETING_VERSION)",
+                "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
+                "ITSAppUsesNonExemptEncryption": false,
+                "WKApplication": true,
+                "WKCompanionAppBundleIdentifier": "$(BUNDLE_ID)",
+                // iCloud wakes the Watch app with a silent push when another device changes a word.
+                "WKBackgroundModes": ["remote-notification"],
+                "AppGroupIdentifier": "$(APP_GROUP)",
+            ]),
+            // The DEBUG sample words are the iPhone app's.
+            sources: ["Sources/SampleWords.swift"],
+            buildableFolders: ["Watch/Sources", "Watch/Resources"],
+            entitlements: .dictionary([
+                "aps-environment": "$(APS_ENVIRONMENT)",
+                "com.apple.developer.icloud-container-identifiers": ["$(ICLOUD_CONTAINER)"],
+                "com.apple.developer.icloud-services": ["CloudKit"],
+                "com.apple.security.application-groups": ["$(APP_GROUP)"],
+            ]),
+            dependencies: [
+                .project(target: "WordModelKit", path: "../Core/Models/WordModelKit"),
+                .project(target: "LearningKit", path: "../Core/Services/LearningKit"),
+                .project(target: "WatchLearnKit", path: "../Features/WatchLearnKit"),
+                .external(name: "SQLiteData"),
+                .external(name: "FactoryKit"),
+                .target(name: "WordCacheWatchWidgets"),
+            ],
+            settings: watchTargetSettings,
+        ),
+        .target(
+            name: "WordCacheWatchWidgets",
+            destinations: [.appleWatch],
+            product: .appExtension,
+            bundleId: "$(WATCH_BUNDLE_ID).widgets",
+            deploymentTargets: .watchOS("26.0"),
+            infoPlist: .extendingDefault(with: [
+                "CFBundleDisplayName": "$(BUNDLE_DISPLAY_NAME)",
+                "CFBundleShortVersionString": "$(MARKETING_VERSION)",
+                "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
+                "NSExtension": ["NSExtensionPointIdentifier": "com.apple.widgetkit-extension"],
+                "AppGroupIdentifier": "$(APP_GROUP)",
+            ]),
+            buildableFolders: ["WatchWidgets/Sources", "WatchWidgets/Resources"],
+            entitlements: .dictionary([
+                "com.apple.security.application-groups": ["$(APP_GROUP)"]
+            ]),
+            dependencies: [
+                .project(target: "DueForecastKit", path: "../Core/Models/DueForecastKit")
+            ],
+            settings: watchTargetSettings,
+        ),
     ],
     resourceSynthesizers: resourceSynthesizers,
 )

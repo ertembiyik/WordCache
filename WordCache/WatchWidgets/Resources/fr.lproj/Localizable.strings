@@ -1,0 +1,8 @@
+/* Name of the Apple Watch complication in the complication gallery. */
+"widget.name" = "Mots à jouer";
+/* Description of the Apple Watch complication in the complication gallery. */
+"widget.description" = "Le nombre de mots prêts pour une partie.";
+/* Shown on the complication when no word is due. */
+"widget.caughtUp" = "Tout est à jour";
+/* On the complication, when the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"widget.nextReview" = "Prochaine partie %1$@";

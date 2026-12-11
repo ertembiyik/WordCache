@@ -1,0 +1,58 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "حدث خطأ ما";
+/* Button that closes an alert. */
+"common.ok" = "حسنًا";
+/* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
+"language.title" = "اللغة";
+/* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */
+"card.flip" = "إظهار الترجمة";
+/* VoiceOver label of the button that answers a card: the person knows the word. */
+"card.know" = "أعرفها";
+/* VoiceOver label of the button that answers a card: the person is still learning the word. */
+"card.stillLearning" = "ما زلت أتعلّمها";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "الجولة التالية %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "الجولة التالية";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "أنهيت كل شيء";
+/* Title shown on Apple Watch when there are no words. */
+"learn.empty.title" = "لا توجد كلمات بعد";
+/* Description shown on Apple Watch when there are no words. Words can only be added on iPhone; WordCache is the app's name. */
+"learn.empty.description" = "أضف كلمات في WordCache على iPhone. ستصل إلى هنا عبر iCloud.";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "عمل رائع!";
+"learn.message.perfect2" = "نتيجة مثالية!";
+"learn.message.perfect3" = "جولة بلا أخطاء!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "أحسنت!";
+"learn.message.good2" = "جولة قوية!";
+"learn.message.good3" = "استمر هكذا!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "محاولة جيدة!";
+"learn.message.okay2" = "واصل التدريب!";
+"learn.message.okay3" = "أنت تقترب!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "راجع الكلمات ثم عُد وانطلق!";
+"learn.message.low2" = "واصل، يمكنك فعلها!";
+"learn.message.low3" = "كل جولة تجعلك أفضل!";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "جارٍ تحميل كلماتك من iCloud…";
+/* Stage of a word never studied. */
+"stage.new" = "جديدة";
+/* Stage of a word being learned. */
+"stage.learning" = "قيد التعلّم";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "متقنة";
+/* Button under the stage counts on Apple Watch that shows words of every stage. */
+"words.all" = "الكل";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "يُظهر الترجمة";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "يُخفي الترجمة";
+/* Title of the Apple Watch page that lists the words, and the word under the number of saved words, e.g. "8 Words". Keep it short. */
+"words.title" = "الكلمات";
+/* Title of the Apple Watch page with the ring of stages. Keep it short: it shares a line with the time. */
+"statistics.title" = "الإحصاءات";
+/* Title of the Apple Watch page with the game. Keep it short: it shares a line with the time. */
+"learn.title" = "تعلّم";

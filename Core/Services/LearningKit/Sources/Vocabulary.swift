@@ -104,6 +104,36 @@ public struct Vocabulary: Sendable {
         }
     }
 
+    /// Languages with words to practise, the one with the newest word first.
+    public func languagesWithWords() async throws -> [Locale.Language] {
+        try await self.database.read { db in
+            try Self.languagesWithWords(db)
+        }
+    }
+
+    /// For a device that can't add words (Apple Watch): when the selected language has no words to practise, selects
+    /// the one with the newest word, which is most likely what the person is learning on their iPhone.
+    public func selectLanguageWithWords() async throws {
+        try await self.database.write { db in
+            let languages = try Self.languagesWithWords(db)
+            var settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
+            guard let newest = languages.first, !languages.contains(settings.selectedLanguage) else {
+                return
+            }
+
+            settings.selectedLanguage = newest
+            try AppSettings.upsert { settings }.execute(db)
+        }
+    }
+
+    private static func languagesWithWords(_ db: Database) throws -> [Locale.Language] {
+        try Word.where { !$0.isArchived }
+            .group(by: \.sourceLanguage)
+            .order { $0.createdAt.max().desc() }
+            .select(\.sourceLanguage)
+            .fetchAll(db)
+    }
+
     public func updateSettings(_ change: @Sendable (inout AppSettings) -> Void) throws {
         try self.database.write { db in
             var settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)

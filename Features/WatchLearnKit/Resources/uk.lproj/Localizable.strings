@@ -1,0 +1,58 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "Щось пішло не так";
+/* Button that closes an alert. */
+"common.ok" = "OK";
+/* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
+"language.title" = "Мова";
+/* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */
+"card.flip" = "Показати переклад";
+/* VoiceOver label of the button that answers a card: the person knows the word. */
+"card.know" = "Знаю";
+/* VoiceOver label of the button that answers a card: the person is still learning the word. */
+"card.stillLearning" = "Ще вчу";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "Наступна гра %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Наступна гра";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "Усе повторено";
+/* Title shown on Apple Watch when there are no words. */
+"learn.empty.title" = "Поки немає слів";
+/* Description shown on Apple Watch when there are no words. Words can only be added on iPhone; WordCache is the app's name. */
+"learn.empty.description" = "Додавайте слова у WordCache на iPhone. Вони з’являться тут через iCloud.";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Чудова робота!";
+"learn.message.perfect2" = "Ідеальний результат!";
+"learn.message.perfect3" = "Жодної помилки!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Добре!";
+"learn.message.good2" = "Сильний раунд!";
+"learn.message.good3" = "Так тримати!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "Непогано!";
+"learn.message.okay2" = "Продовжуйте тренуватися!";
+"learn.message.okay3" = "Ви на правильному шляху!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Повторіть слова й повертайтеся!";
+"learn.message.low2" = "Продовжуйте, у вас вийде!";
+"learn.message.low3" = "Кожен раунд робить вас кращими!";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "Завантажуємо ваші слова з iCloud…";
+/* Stage of a word never studied. */
+"stage.new" = "Нові";
+/* Stage of a word being learned. */
+"stage.learning" = "Вивчаю";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Вивчено";
+/* Button under the stage counts on Apple Watch that shows words of every stage. */
+"words.all" = "Усі";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "Показує переклад";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "Приховує переклад";
+/* Title of the Apple Watch page that lists the words, and the word under the number of saved words, e.g. "8 Words". Keep it short. */
+"words.title" = "Слова";
+/* Title of the Apple Watch page with the ring of stages. Keep it short: it shares a line with the time. */
+"statistics.title" = "Статистика";
+/* Title of the Apple Watch page with the game. Keep it short: it shares a line with the time. */
+"learn.title" = "Вчити";
