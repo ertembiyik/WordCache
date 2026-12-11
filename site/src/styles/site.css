@@ -106,7 +106,7 @@ p { text-wrap: pretty; }
 .more a::after, .mcp-copy a::after { content: " →"; }
 
 /* Bottoms on one line; each device is shifted down by the empty margin under it in Apple's bezel file. */
-.lineup { position: relative; margin-top: 24px; aspect-ratio: 100 / 42; }
+.lineup { position: relative; max-width: 95%; margin: 24px auto 0; aspect-ratio: 100 / 42; }
 .device { position: absolute; bottom: 0; translate: 0 var(--drop); }
 .device img { -webkit-user-drag: none; user-select: none; }
 .shot { position: absolute; object-fit: cover; background: #000; }
@@ -120,7 +120,7 @@ p { text-wrap: pretty; }
 .device-iphone { left: 74.5%; width: 14.5%; aspect-ratio: 1000 / 2041; --drop: 0.7%; }
 .device-iphone .shot { left: 5.1%; top: 2.2%; width: 89.8%; height: 95.6%; border-radius: 14% / 6.45%; }
 /* Watch 422×514 at (99, 213) of 620×940. */
-.device-watch { left: 90.5%; width: 9.5%; aspect-ratio: 620 / 940; --drop: 2.3%; }
+.device-watch { left: 85.5%; width: 9.5%; aspect-ratio: 620 / 940; --drop: 2.3%; }
 .device-watch .shot { left: 15.968%; top: 22.66%; width: 68.065%; height: 54.681%; border-radius: 19%; }
 
 .languages { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 500; color: var(--dim); }
