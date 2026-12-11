@@ -9,8 +9,11 @@ import learn from "../assets/screens/learn.png";
 import statistics from "../assets/screens/statistics.png";
 import mac from "../assets/screens/mac.png";
 import watch from "../assets/screens/watch.png";
+import ipad from "../assets/screens/ipad.png";
 import macBezel from "../assets/apple/macbook-air-silver.webp";
 import watchBezel from "../assets/apple/watch-ultra-black.webp";
+import ipadBezel from "../assets/apple/ipad-air-space-gray.webp";
+import iphoneBezel from "../assets/apple/iphone-black.webp";
 
 const github = "https://github.com/ertembiyik/WordCache";
 const privacy = `${github}/blob/main/PRIVACY.md`;
@@ -200,16 +203,22 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
             <h2>On every screen you own.</h2>
             <p>Add a word on your Mac, play a round on your iPhone, finish it from your wrist. Light and dark, in 15 languages.</p>
           </div>
-          <div class="devices">
-            <figure class="macbook">
-              <div class="macbook-screen">
-                <Image src={mac} alt="WordCache on a Mac: a practice card with Still learning, Show Translation and Know buttons" widths={[480, 720, 960, 1440]} sizes="(max-width: 900px) 62vw, 480px" quality={80} draggable="false" />
-              </div>
-              <Image class="frame" src={macBezel} alt="" widths={[640, 960, 1280, 1920, 2400]} sizes="(max-width: 900px) 100vw, 820px" draggable="false" />
+          <div class="lineup">
+            <figure class="device device-mac">
+              <Image class="shot" src={mac} alt="WordCache on a Mac: the word list with a sidebar of new, learning and mastered words" widths={[640, 960, 1440, 1920]} sizes="(max-width: 1012px) 48vw, 470px" quality={80} draggable="false" />
+              <Image class="frame" src={macBezel} alt="" widths={[640, 960, 1280, 1920, 2400]} sizes="(max-width: 1012px) 64vw, 622px" draggable="false" />
             </figure>
-            <figure class="watch">
-              <Image class="watch-shot" src={watch} alt="WordCache on Apple Watch: a ring of new, learning and mastered words" widths={[211, 422]} sizes="(max-width: 900px) 95px, 150px" draggable="false" />
-              <Image class="frame" src={watchBezel} alt="" widths={[310, 620]} sizes="(max-width: 900px) 140px, 220px" draggable="false" />
+            <figure class="device device-ipad">
+              <Image class="shot" src={ipad} alt="WordCache on an iPad in dark mode: a practice card" widths={[480, 800, 1200, 1600]} sizes="(max-width: 1012px) 41vw, 400px" quality={80} draggable="false" />
+              <Image class="frame" src={ipadBezel} alt="" widths={[480, 900, 1350, 1800]} sizes="(max-width: 1012px) 45vw, 437px" draggable="false" />
+            </figure>
+            <figure class="device device-iphone">
+              <Image class="shot" src={statistics} alt="WordCache on an iPhone: the statistics page" widths={[130, 260, 390]} sizes="(max-width: 1012px) 13vw, 127px" quality={80} draggable="false" />
+              <Image class="frame" src={iphoneBezel} alt="" widths={[150, 300, 450]} sizes="(max-width: 1012px) 15vw, 141px" draggable="false" />
+            </figure>
+            <figure class="device device-watch">
+              <Image class="shot" src={watch} alt="WordCache on Apple Watch: a ring of new, learning and mastered words" widths={[70, 140, 211]} sizes="(max-width: 1012px) 7vw, 63px" draggable="false" />
+              <Image class="frame" src={watchBezel} alt="" widths={[100, 200, 310]} sizes="(max-width: 1012px) 10vw, 92px" draggable="false" />
             </figure>
           </div>
           <ul class="languages" lang="mul">

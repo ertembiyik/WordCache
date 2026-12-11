@@ -105,17 +105,23 @@ p { text-wrap: pretty; }
 .more a { color: var(--blue); }
 .more a::after, .mcp-copy a::after { content: " →"; }
 
-.devices { position: relative; margin-top: 56px; padding-right: 9%; }
-.macbook, .watch { position: relative; }
-.macbook { aspect-ratio: 3400 / 2240; }
-/* Screen cut-outs measured from Apple's bezel files: MacBook 2560×1664 at (420, 288) of 3400×2240. */
-.macbook-screen { position: absolute; left: 12.353%; top: 12.857%; width: 75.294%; height: 74.286%; display: grid; place-items: center; background: #d2d2d7; }
-.macbook-screen img { width: 76%; height: auto; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.3)); }
+/* Bottoms on one line; each device is shifted down by the empty margin under it in Apple's bezel file. */
+.lineup { position: relative; margin-top: 24px; aspect-ratio: 100 / 42; }
+.device { position: absolute; bottom: 0; translate: 0 var(--drop); }
+.device img { -webkit-user-drag: none; user-select: none; }
+.shot { position: absolute; object-fit: cover; background: #000; }
 .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.devices img { -webkit-user-drag: none; user-select: none; }
+/* Screen cut-outs measured from the bezel files: MacBook 2560×1664 at (420, 288) of 3400×2240. */
+.device-mac { left: 0; width: 64%; aspect-ratio: 3400 / 2240; --drop: 3.2%; }
+.device-mac .shot { left: 12.353%; top: 12.857%; width: 75.294%; height: 74.286%; }
+/* iPad 2732×2048 at (124, 126) of 2980×2300. */
+.device-ipad { left: 36%; width: 45%; aspect-ratio: 2980 / 2300; --drop: 1.3%; }
+.device-ipad .shot { left: 4.161%; top: 5.478%; width: 91.678%; height: 89.043%; border-radius: 1.6% / 2.1%; }
+.device-iphone { left: 74.5%; width: 14.5%; aspect-ratio: 1000 / 2041; --drop: 0.7%; }
+.device-iphone .shot { left: 5.1%; top: 2.2%; width: 89.8%; height: 95.6%; border-radius: 14% / 6.45%; }
 /* Watch 422×514 at (99, 213) of 620×940. */
-.watch { position: absolute; right: 0; bottom: 4%; width: 22%; aspect-ratio: 620 / 940; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.18)); }
-.watch-shot { position: absolute; left: 15.968%; top: 22.66%; width: 68.065%; height: 54.681%; border-radius: 19%; background: #000; }
+.device-watch { left: 90.5%; width: 9.5%; aspect-ratio: 620 / 940; --drop: 2.3%; }
+.device-watch .shot { left: 15.968%; top: 22.66%; width: 68.065%; height: 54.681%; border-radius: 19%; }
 
 .languages { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 500; color: var(--dim); }
 
