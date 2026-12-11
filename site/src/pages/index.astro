@@ -40,11 +40,11 @@ const steps = [
 
 // Each review resets what you remember and stretches the gap to the next one (illustrative, not data).
 const reviews = [
-  { at: 40, label: "Today" },
-  { at: 150, label: "Tomorrow" },
-  { at: 310, label: "In 4 days" },
-  { at: 520, label: "In 2 weeks" },
-  { at: 800, label: "In 2 months" },
+  { at: 40, label: "Today", color: "var(--new)" },
+  { at: 150, label: "Tomorrow", color: "var(--learning)" },
+  { at: 310, label: "In 4 days", color: "var(--learning)" },
+  { at: 520, label: "In 2 weeks", color: "var(--learning)" },
+  { at: 800, label: "In 2 months", color: "var(--mastered)" },
 ];
 const curveEnd = 1000;
 const top = 30;
@@ -75,7 +75,7 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#fbf5e6" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
     <title>WordCache: look it up once, keep it for good</title>
     <meta name="description" content={description} />
@@ -92,9 +92,10 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(app)} />
   </head>
   <body>
+    <a class="skip" href="#top">Skip to content</a>
     <header class="nav">
       <div class="wrap nav-row">
-        <a class="brand" href="#top"><Image src={icon} width={32} densities={[1, 2, 3]} alt="" loading="eager" decoding="sync" />WordCache</a>
+        <a class="brand" href="#top"><Image src={icon} width={32} densities={[1, 2, 3]} alt="" loading="eager" decoding="sync" /><span translate="no">WordCache</span></a>
         <nav class="nav-links" aria-label="Site">
           <a href="#how">How it works</a>
           <a href="#private">Privacy</a>
@@ -105,7 +106,7 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero wrap">
         <h1>Look it up once.<br /><em>Keep it for good.</em></h1>
         <p class="lede">You look a word up, and a minute later it’s gone. WordCache turns that lookup into a card, and brings it back right before you’d forget it.</p>
@@ -124,7 +125,7 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
               <i>{card.meaning}</i>
             </div>
           ))}
-          <Screen class="stage-phone" src={words} alt="The Words tab in WordCache: German words sorted into new, learning and mastered" eager sizes="(max-width: 900px) 245px, 314px" />
+          <Screen class="stage-phone" src={words} alt="The Words tab in WordCache: German words sorted into new, learning and mastered" eager sizes="(max-width: 900px) 284px, 372px" />
         </div>
       </section>
 
@@ -147,7 +148,7 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
         </div>
       </section>
 
-      <section class="chapter blue" id="memory">
+      <section class="chapter dark" id="memory">
         <div class="wrap">
           <div class="chapter-head">
             <h2>Back right before you’d forget.</h2>
@@ -158,10 +159,10 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
               <svg viewBox="0 0 1000 220" role="img" aria-label="Memory of a word drops after each review, more slowly every time, so reviews move from tomorrow to four days, two weeks and two months apart.">
                 <line x1="0" y1={floor} x2={curveEnd} y2={floor} class="curve-floor" />
                 <path d={curve} class="curve-line" />
-                {reviews.map(({ at, label }) => (
+                {reviews.map(({ at, label, color }) => (
                   <g>
                     <line x1={at} y1={top} x2={at} y2={floor} class="curve-drop" />
-                    <circle cx={at} cy={top} r="7" class="curve-dot" />
+                    <circle cx={at} cy={top} r="8" class="curve-dot" style={`--c: ${color}`} />
                     <text x={at} y={floor + 34} class="curve-label">{label}</text>
                   </g>
                 ))}
