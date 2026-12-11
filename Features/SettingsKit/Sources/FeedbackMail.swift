@@ -11,7 +11,7 @@ import AppKit
 /// until the person presses Send in the system's mail sheet (iOS) or in the message Mail opens (Mac).
 enum FeedbackMail {
 
-    static let address = "spotmap@ertembiyik.com"
+    static let address = "support@wordcache.app"
 
     private static let subject = "WordCache Feedback"
 
