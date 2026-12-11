@@ -19,8 +19,8 @@ struct WeekdayPicker: View {
                     Text(self.calendar.veryShortStandaloneWeekdaySymbols[weekday - 1])
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity, minHeight: 36)
-                        .foregroundStyle(isOn ? Color(uiColor: .systemBackground) : .primary)
-                        .background(isOn ? Color.primary : Color(uiColor: .tertiarySystemFill), in: .circle)
+                        .foregroundStyle(isOn ? Color.systemBackground : .primary)
+                        .background(isOn ? Color.primary : Color.tertiarySystemFill, in: .circle)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(self.calendar.standaloneWeekdaySymbols[weekday - 1])

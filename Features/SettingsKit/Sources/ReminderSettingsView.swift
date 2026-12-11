@@ -24,7 +24,7 @@ struct ReminderSettingsView: View {
     @Injected(\Container.reminders) private var reminders
 
     var body: some View {
-        List {
+        SettingsForm {
             if let settings {
                 self.permissionSection
 
@@ -61,7 +61,7 @@ struct ReminderSettingsView: View {
         }
         .softEdges()
         .navigationTitle(SettingsKitStrings.Settings.reminders)
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
         .animation(.default, value: self.settings?.remindersEnabled)
         .task(id: self.scenePhase) {
             guard self.scenePhase == .active else {
@@ -78,7 +78,7 @@ struct ReminderSettingsView: View {
         if self.permission == .denied {
             Section {
                 Button(SettingsKitStrings.Reminders.openSettings) {
-                    guard let url = URL(string: UIApplication.openNotificationSettingsURLString) else {
+                    guard let url = Self.notificationSettingsURL else {
                         return
                     }
 
@@ -88,6 +88,15 @@ struct ReminderSettingsView: View {
                 Text(SettingsKitStrings.Reminders.deniedFooter)
             }
         }
+    }
+
+    /// The app's own notification settings on iOS; the Notifications pane of System Settings on a Mac.
+    private static var notificationSettingsURL: URL? {
+        #if os(iOS)
+        URL(string: UIApplication.openNotificationSettingsURLString)
+        #else
+        URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension")
+        #endif
     }
 
     private func setRemindersEnabled(_ isOn: Bool) {

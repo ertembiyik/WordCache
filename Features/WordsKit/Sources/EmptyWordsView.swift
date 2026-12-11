@@ -12,10 +12,14 @@ struct EmptyWordsView: View {
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
-    /// The + sits at the bottom trailing corner, as on iPhone. A regular-width iPad puts the tab bar at the top, where
-    /// the arrow has nothing to point at.
+    /// The + sits at the bottom trailing corner, as on iPhone. A regular-width iPad puts the tab bar at the top, and a Mac
+    /// has the + in its toolbar, where the arrow has nothing to point at.
     private var isAddButtonAtBottom: Bool {
+        #if os(iOS)
         UIDevice.current.userInterfaceIdiom != .pad || self.horizontalSizeClass == .compact
+        #else
+        false
+        #endif
     }
 
     var body: some View {
@@ -57,11 +61,18 @@ struct EmptyWordsView: View {
     private var description: String {
         switch self.stage {
         case nil:
+            #if os(iOS)
             WordsKitStrings.Words.Empty.description
+            #else
+            WordsKitStrings.Words.Empty.macDescription
+            #endif
+
         case .new:
             WordsKitStrings.Words.Empty.New.description
+
         case .learning:
             WordsKitStrings.Words.Empty.Learning.description
+
         case .mastered:
             WordsKitStrings.Words.Empty.Mastered.description
         }

@@ -5,10 +5,13 @@ import SQLiteData
 import SwiftUI
 import WordModelKit
 
-/// Light or dark, and which icon the app wears; the system confirms an icon change with its own alert.
+/// Light or dark, and which icon the app wears; the system confirms an icon change with its own alert. A Mac app's
+/// icon can't be changed by the person, so there the page is the colour scheme alone.
 struct AppearanceSettingsView: View {
 
+    #if os(iOS)
     @Binding var appIcon: AppIcon
+    #endif
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
@@ -32,6 +35,7 @@ struct AppearanceSettingsView: View {
                     }
                 }
 
+                #if os(iOS)
                 if UIApplication.shared.supportsAlternateIcons {
                     VStack(alignment: .leading, spacing: 8) {
                         self.header(SettingsKitStrings.Appearance.appIcon, detail: nil)
@@ -43,6 +47,7 @@ struct AppearanceSettingsView: View {
                         }
                     }
                 }
+                #endif
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
@@ -50,8 +55,10 @@ struct AppearanceSettingsView: View {
         .readableContentMargins()
         .softEdges()
         .navigationTitle(SettingsKitStrings.Appearance.title)
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
+        #if os(iOS)
         .animation(.snappy(duration: 0.2), value: self.appIcon)
+        #endif
         .animation(.snappy(duration: 0.2), value: self.settings?.appearance)
         .errorAlert(self.$error)
     }
@@ -105,6 +112,7 @@ struct AppearanceSettingsView: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
+    #if os(iOS)
     private func row(_ icon: AppIcon) -> some View {
         Button {
             self.select(icon)
@@ -157,6 +165,7 @@ struct AppearanceSettingsView: View {
             }
         }
     }
+    #endif
 
     private static func symbol(of appearance: Appearance) -> String {
         switch appearance {

@@ -14,6 +14,17 @@ mise run ios:run                  # builds, installs and launches on the booted 
 `ios:run` uses the booted simulator, or boots an iPhone on Xcode's own iOS runtime when none is; with several booted,
 pick one with `SIMULATOR=<udid>`. Or open `WordCache.xcworkspace` and run the `WordCache` scheme.
 
+## On your Mac
+
+```sh
+mise run mac:run                  # builds the Mac app, signs it to run locally and opens it
+```
+
+The same app target builds a native Mac app. `mac:run` needs no Apple Developer account; the app it opens doesn't
+sync with iCloud, which needs a provisioning profile. Its MCP server (Settings → MCP Server) lets AI apps on the
+same Mac use your words: it is off until you turn it on, and the pane shows its address and the command that adds it
+to Claude Code.
+
 ## On your own iPhone
 
 Create `xcconfigs/Local.xcconfig` (it's git-ignored) with your team and a bundle id of your own. The app's iCloud

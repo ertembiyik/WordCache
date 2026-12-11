@@ -32,3 +32,13 @@
 "words.empty.mastered.title" = "Brak opanowanych słów";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "Słowo jest opanowane, gdy pamiętasz je przez około trzy tygodnie.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "Słowa";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "Pokaż tłumaczenia";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "Kliknij +, aby dodać pierwsze słowo.";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "Brak zarchiwizowanych słów";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "Zarchiwizowane słowa zostają tutaj, poza ćwiczeniami.";

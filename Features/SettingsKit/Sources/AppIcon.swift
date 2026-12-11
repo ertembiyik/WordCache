@@ -1,3 +1,4 @@
+#if os(iOS)
 import SwiftUI
 import UIKit
 
@@ -94,3 +95,4 @@ enum AppIcon: Int, CaseIterable, Identifiable {
     }
 
 }
+#endif

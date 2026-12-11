@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#MISE description="Build the Debug Mac app signed to run locally (no iCloud sync) and open it (launch arguments after --)"
+set -euo pipefail
+
+cd "$MISE_PROJECT_ROOT"
+
+[[ -d WordCache.xcworkspace ]] || { tuist install && tuist generate --no-open; }
+derived="${TMPDIR:-/tmp}/wordcache-mac"
+mkdir -p "$derived"
+
+# iCloud and push need a provisioning profile; without them the app runs unsynced, as it does for any contributor.
+entitlements="$derived/Local.entitlements"
+cp WordCache/Mac.entitlements "$entitlements"
+for key in com.apple.developer.aps-environment com.apple.developer.icloud-container-identifiers \
+    com.apple.developer.icloud-services; do
+    /usr/libexec/PlistBuddy -c "Delete :$key" "$entitlements"
+done
+
+# Signed after the build, the app alone: a build-wide setting would sandbox the Swift macros too, and they'd stop working.
+xcodebuild -workspace WordCache.xcworkspace -scheme WordCache -configuration Debug \
+    -destination "platform=macOS,arch=$(uname -m)" -derivedDataPath "$derived" -quiet build CODE_SIGNING_ALLOWED=NO
+app="$derived/Build/Products/Debug/WordCache.app"
+find "$app/Contents/Frameworks" -maxdepth 1 -name '*.framework' -exec codesign --force --sign - {} +
+codesign --force --sign - --entitlements "$entitlements" "$app"
+open -n "$app" --args "$@"

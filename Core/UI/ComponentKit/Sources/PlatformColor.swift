@@ -1,5 +1,20 @@
+#if os(macOS)
+public import AppKit
+
+/// The system's colour and image types, under one name on iOS and macOS.
+public typealias PlatformColor = NSColor
+
+public typealias PlatformImage = NSImage
+#else
 public import UIKit
 
+/// The system's colour and image types, under one name on iOS and macOS.
+public typealias PlatformColor = UIColor
+
+public typealias PlatformImage = UIImage
+#endif
+
+#if canImport(UIKit)
 extension UIColor {
     nonisolated public func mixed(with other: UIColor, amount: CGFloat) -> UIColor {
         var red: CGFloat = 0
@@ -22,3 +37,4 @@ extension UIColor {
         )
     }
 }
+#endif

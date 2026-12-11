@@ -34,6 +34,8 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
 
     private var onTap: ((Item) -> Void)?
 
+    private var command: CardSwipeCommand?
+
     /// Cards on their way off screen, and which way.
     @State private var flying = [Item.ID: Flight]()
 
@@ -99,6 +101,18 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         } action: { width in
             self.width = width
         }
+        .onChange(of: self.command) { _, command in
+            guard let command, let next = self.nextItem else {
+                return
+            }
+
+            switch command.action {
+            case .tap:
+                self.onTap?(next)
+            case .swipe(let direction):
+                self.fly(next, direction: direction, from: .zero, velocity: .zero)
+            }
+        }
         .onChange(of: self.items) {
             // A card taken out of the stack mustn't bring the swiped ones back.
             let ids = Set(self.items.map(\.id))
@@ -163,7 +177,7 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     /// A flick counts even short of the threshold: where the card would coast to decides.
     private func dragEnded(translation: CGSize, predicted: CGSize, velocity: CGSize) {
         self.thresholdPassed = false
-        let next = self.items.first { self.flying[$0.id] == nil && !self.gone.contains($0.id) }
+        let next = self.nextItem
         if hypot(translation.width, translation.height) < Self.tapSlop,
            hypot(predicted.width, predicted.height) < Self.tapSlop * 3 {
             if let next {
@@ -178,7 +192,15 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
             return
         }
 
-        let direction = CardSwipeDirection(offset: decisive)
+        self.fly(item, direction: CardSwipeDirection(offset: decisive), from: translation, velocity: velocity)
+    }
+
+    /// The top card, read from state rather than the last render.
+    private var nextItem: Item? {
+        self.items.first { self.flying[$0.id] == nil && !self.gone.contains($0.id) }
+    }
+
+    private func fly(_ item: Item, direction: CardSwipeDirection, from translation: CGSize, velocity: CGSize) {
         let (flight, animation) = self.flight(from: translation, velocity: velocity, direction: direction)
         withAnimation(animation) {
             self.flying[item.id] = flight
@@ -240,6 +262,13 @@ extension CardSwipeView {
         return copy
     }
 
+    /// Acts on each new command as if the top card had been tapped or swiped.
+    public func commanded(by command: CardSwipeCommand?) -> CardSwipeView {
+        var copy = self
+        copy.command = command
+        return copy
+    }
+
     public func onThresholdPassed(_ action: @escaping () -> Void) -> CardSwipeView {
         var copy = self
         copy.onThresholdPassed = action
@@ -248,7 +277,7 @@ extension CardSwipeView {
 
 }
 
-public enum CardSwipeDirection: Sendable {
+public enum CardSwipeDirection: Equatable, Sendable {
     case left
     case right
     case idle

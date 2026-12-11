@@ -32,3 +32,13 @@
 "words.empty.mastered.title" = "No mastered words yet";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "A word is mastered once you've remembered it for about three weeks.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "Words";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "Show Translations";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "Click + to add your first word.";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "No archived words";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "Words you archive stay here, out of practice.";

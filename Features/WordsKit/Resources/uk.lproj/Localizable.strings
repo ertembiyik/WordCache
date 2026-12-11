@@ -32,3 +32,13 @@
 "words.empty.mastered.title" = "Поки немає вивчених слів";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "Слово вважається вивченим, коли ви пам’ятаєте його близько трьох тижнів.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "Слова";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "Показати переклади";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "Натисніть +, щоб додати перше слово.";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "В архіві немає слів";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "Слова з архіву зберігаються тут і не потрапляють у тренування.";

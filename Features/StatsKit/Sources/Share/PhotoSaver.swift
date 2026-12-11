@@ -1,3 +1,4 @@
+#if os(iOS)
 import Foundation
 import Photos
 
@@ -24,3 +25,4 @@ enum PhotoSaver {
     }
 
 }
+#endif

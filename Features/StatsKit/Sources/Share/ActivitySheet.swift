@@ -1,3 +1,4 @@
+#if os(iOS)
 import SwiftUI
 import UIKit
 
@@ -13,3 +14,4 @@ struct ActivitySheet: UIViewControllerRepresentable {
     func updateUIViewController(_: UIActivityViewController, context _: Context) { }
 
 }
+#endif

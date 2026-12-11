@@ -44,7 +44,7 @@ public struct CountTile: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 10)
             .padding(.horizontal, 4)
-            .foregroundStyle(self.isSelected ? Color(uiColor: .systemBackground) : self.color)
+            .foregroundStyle(self.isSelected ? Color.systemBackground : self.color)
             .background(self.isSelected ? self.color : self.color.opacity(0.12), in: .rect(cornerRadius: 14))
             .contentShape(.rect(cornerRadius: 14))
         }

@@ -36,6 +36,8 @@ let package = Package(
 
         .package(url: "https://github.com/RevenueCat/purchases-ios", from: "5.96.0"),
 
+        .package(url: "https://github.com/modelcontextprotocol/swift-sdk", from: "0.12.1"),
+
         // Transitive; capped to releases at least two weeks old when last updated. Raise with the next update.
         .package(url: "https://github.com/groue/GRDB.swift", "7.11.1"..<"7.12.0"),
         .package(url: "https://github.com/apple/swift-collections", "1.7.6"..<"1.7.7"),

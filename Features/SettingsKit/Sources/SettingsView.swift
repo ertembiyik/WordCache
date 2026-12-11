@@ -10,7 +10,8 @@ import TipJarKit
 import WordModelKit
 
 /// Settings: short groups of rows with app-icon tiles and no headers (yours, learning, the app), then the links and version.
-/// The statistics page comes from the app, since features don't import each other.
+/// The statistics page comes from the app, since features don't import each other. On a Mac this is the Settings
+/// window: the same groups under General, and Reminders, Appearance and the MCP server as its other tabs.
 public struct SettingsView<StatisticsPage: View>: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
@@ -19,7 +20,9 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     @State private var error: any Error?
 
+    #if os(iOS)
     @State private var appIcon = AppIcon.current
+    #endif
 
     @State private var isPreparingFeedback = false
 
@@ -56,9 +59,10 @@ public struct SettingsView<StatisticsPage: View>: View {
         self.statisticsPage = statisticsPage
     }
 
+    #if os(iOS)
     public var body: some View {
         NavigationStack {
-            List {
+            SettingsForm {
                 self.yoursSection
                 if let settings {
                     self.learningSection(settings)
@@ -92,44 +96,72 @@ public struct SettingsView<StatisticsPage: View>: View {
             .task {
                 self.languages = await SupportedLanguages.load()
             }
-            .errorAlert(self.$error)
             .sheet(item: self.$feedbackLog) { log in
                 FeedbackMailComposer(log: log) {
                     self.isShowingFeedbackFailure = true
                 }
                 .ignoresSafeArea()
             }
-            .alert(SettingsKitStrings.Feedback.NoMail.title, isPresented: self.$isShowingNoMail) {
-                Button(SettingsKitStrings.Feedback.NoMail.copy) {
-                    UIPasteboard.general.string = FeedbackMail.address
-                }
-                Button(SettingsKitStrings.Common.ok, role: .cancel) { }
-            } message: {
-                Text(SettingsKitStrings.Feedback.NoMail.message(FeedbackMail.address))
-            }
-            .sheet(item: self.$tips) { choices in
-                SupportSheet(tips: choices.tips) {
-                    withAnimation {
-                        self.hasTipped = true
+            .modifier(self.dialogs)
+        }
+    }
+    #else
+    public var body: some View {
+        TabView {
+            Tab(SettingsKitStrings.Settings.general, systemImage: "gearshape") {
+                SettingsForm {
+                    self.yoursSection
+                    if let settings {
+                        self.learningSection(settings)
                     }
+                    self.appSection
+                    self.supportSection
+                    self.linksSection
                 }
+                .buttonStyle(.plain)
             }
-            .alert(SettingsKitStrings.Support.LoadFailed.title, isPresented: self.$isShowingTipsFailure) {
-                Button(SettingsKitStrings.Common.ok, role: .cancel) { }
-            } message: {
-                Text(SettingsKitStrings.Support.LoadFailed.message)
+
+            Tab(SettingsKitStrings.Settings.reminders, systemImage: "bell.badge") {
+                ReminderSettingsView()
             }
-            .alert(SettingsKitStrings.Feedback.failed, isPresented: self.$isShowingFeedbackFailure) {
-                Button(SettingsKitStrings.Common.ok, role: .cancel) { }
+
+            Tab(SettingsKitStrings.Appearance.title, systemImage: "circle.lefthalf.filled") {
+                AppearanceSettingsView()
+            }
+
+            Tab(SettingsKitStrings.Mcp.title, systemImage: "point.3.connected.trianglepath.dotted") {
+                MCPSettingsView()
             }
         }
+        .scenePadding(.bottom)
+        .frame(width: 540)
+        .frame(minHeight: 420)
+        .task {
+            self.languages = await SupportedLanguages.load()
+        }
+        .modifier(self.dialogs)
+    }
+    #endif
+
+    /// The alerts and the tip sheet, the same on both platforms.
+    private var dialogs: some ViewModifier {
+        SettingsDialogs(
+            error: self.$error,
+            isShowingNoMail: self.$isShowingNoMail,
+            tips: self.$tips,
+            hasTipped: self.$hasTipped,
+            isShowingTipsFailure: self.$isShowingTipsFailure,
+            isShowingFeedbackFailure: self.$isShowingFeedbackFailure,
+        )
     }
 
     private var yoursSection: some View {
         Section {
+            #if os(iOS)
             NavigationLink(value: SettingsDestination.statistics) {
                 Label(SettingsKitStrings.Settings.statistics, tile: "chart.bar.fill", color: .systemGreen)
             }
+            #endif
 
             if self.cloudSync.isAvailable, let settings {
                 Toggle(isOn: self.cloudSyncBinding(settings)) {
@@ -166,6 +198,7 @@ public struct SettingsView<StatisticsPage: View>: View {
                 range: AppSettings.cardsPerSessionRange,
             )
 
+            #if os(iOS)
             NavigationLink(value: SettingsDestination.reminders) {
                 LabeledContent {
                     Text(settings.remindersEnabled
@@ -175,14 +208,17 @@ public struct SettingsView<StatisticsPage: View>: View {
                     Label(SettingsKitStrings.Settings.reminders, tile: "bell.badge.fill", color: .systemRed)
                 }
             }
+            #endif
         }
     }
 
     private var appSection: some View {
         Section {
+            #if os(iOS)
             NavigationLink(value: SettingsDestination.appearance) {
                 Label(SettingsKitStrings.Appearance.title, tile: "circle.lefthalf.filled", color: .systemGray)
             }
+            #endif
 
             Button {
                 self.replayIntroduction()
@@ -236,7 +272,11 @@ public struct SettingsView<StatisticsPage: View>: View {
             Button {
                 self.openURL(AppLinks.repository)
             } label: {
-                self.outward(Label(SettingsKitStrings.Settings.github, tileArtwork: Self.githubTile))
+                self.outward(Label(
+                    SettingsKitStrings.Settings.github,
+                    tileGlyph: SettingsKitAsset.githubGlyph.image,
+                    color: .black,
+                ))
             }
         } footer: {
             VStack(spacing: 4) {
@@ -257,8 +297,10 @@ public struct SettingsView<StatisticsPage: View>: View {
             Spacer(minLength: 12)
             if isBusy {
                 ProgressView()
+                    .controlSize(.small)
             }
         }
+        .contentShape(.rect)
     }
 
     /// A row that leaves the app says so with an arrow.
@@ -271,10 +313,7 @@ public struct SettingsView<StatisticsPage: View>: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
-    }
-
-    private static var githubTile: Image {
-        Image(uiImage: UIImage.tile(glyph: SettingsKitAsset.githubGlyph.image, fill: .color(.black)))
+        .contentShape(.rect)
     }
 
     private static var links: AttributedString {
@@ -306,10 +345,12 @@ public struct SettingsView<StatisticsPage: View>: View {
     }
 
     /// Mail's own sheet with the log attached; without a Mail account, another mail app; without one, the address.
+    /// A Mac opens a message in its mail app instead, with the same log.
     private func sendFeedback() {
+        #if os(iOS)
         guard FeedbackMail.canCompose else {
             Task {
-                if let url = FeedbackMail.mailtoURL, await UIApplication.shared.open(url) {
+                if await FeedbackMail.openMailto() {
                     return
                 }
 
@@ -323,6 +364,21 @@ public struct SettingsView<StatisticsPage: View>: View {
             self.feedbackLog = FeedbackLog(data: await FeedbackMail.runLog())
             self.isPreparingFeedback = false
         }
+        #else
+        self.isPreparingFeedback = true
+        Task {
+            let log = await FeedbackMail.runLog()
+            self.isPreparingFeedback = false
+            if FeedbackMail.compose(log: log) {
+                return
+            }
+            if await FeedbackMail.openMailto() {
+                return
+            }
+
+            self.isShowingNoMail = true
+        }
+        #endif
     }
 
     /// The app shows the introduction whenever it hasn't been seen, in place of the tabs and this sheet.
@@ -364,6 +420,19 @@ public struct SettingsView<StatisticsPage: View>: View {
     }
 
 }
+
+#if os(macOS)
+extension SettingsView where StatisticsPage == EmptyView {
+
+    /// The Mac's Settings window; statistics have their own place in the main window's sidebar.
+    public init() {
+        self.init {
+            EmptyView()
+        }
+    }
+
+}
+#endif
 
 enum SettingsDestination: Hashable {
     case statistics

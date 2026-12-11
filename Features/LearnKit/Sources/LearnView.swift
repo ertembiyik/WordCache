@@ -6,7 +6,8 @@ public import SwiftUI
 import WordModelKit
 
 /// Today's practice for the selected language: due words, then new ones. Swipe right if you know it, left if you don't.
-/// What sits under the summary's button comes from the app, since features don't import each other.
+/// What sits under the summary's button comes from the app, since features don't import each other. On a Mac it is the
+/// window's content with no stack or language menu of its own: the app's window has both.
 public struct LearnView<SummaryAccessory: View>: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
@@ -18,11 +19,15 @@ public struct LearnView<SummaryAccessory: View>: View {
     /// Cards turned to their translation.
     @State private var flippedIDs = Set<Word.ID>()
 
+    /// The Mac's keys and buttons answer through this; nothing sets it on iOS.
+    @State private var command: CardSwipeCommand?
+
     @Injected(\Container.vocabulary) private var vocabulary
 
-    private let onOpenSettings: () -> Void
-
     private let summaryAccessory: () -> SummaryAccessory
+
+    #if os(iOS)
+    private let onOpenSettings: () -> Void
 
     public init(onOpenSettings: @escaping () -> Void, @ViewBuilder summaryAccessory: @escaping () -> SummaryAccessory) {
         self.onOpenSettings = onOpenSettings
@@ -34,7 +39,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             VStack(spacing: 0) {
                 self.content
             }
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
             .toolbar {
                 LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
                 ToolbarItem(placement: .topBarTrailing) {
@@ -50,6 +55,21 @@ public struct LearnView<SummaryAccessory: View>: View {
             .errorAlert(self.$model.error)
         }
     }
+    #else
+    public init(@ViewBuilder summaryAccessory: @escaping () -> SummaryAccessory) {
+        self.summaryAccessory = summaryAccessory
+    }
+
+    public var body: some View {
+        VStack(spacing: 0) {
+            self.content
+        }
+        .task(id: self.settings?.selectedLanguage) {
+            await self.model.load()
+        }
+        .errorAlert(self.$model.error)
+    }
+    #endif
 
     @ViewBuilder
     private var content: some View {
@@ -86,6 +106,7 @@ public struct LearnView<SummaryAccessory: View>: View {
                     }
                 }
             }
+            .commanded(by: self.command)
             .onTap { word in
                 self.flip(word)
             }
@@ -100,11 +121,23 @@ public struct LearnView<SummaryAccessory: View>: View {
                     await self.model.finish()
                 }
             }
+            #if os(macOS)
+            // A card, not a wall: the window can be any size.
+            .frame(maxHeight: 520)
+            .frame(maxHeight: .infinity)
+            #endif
             .padding(.bottom, 20)
             .onChange(of: session.id, initial: true) {
                 self.flippedIDs = []
             }
             .id(session.id)
+
+            #if os(macOS)
+            PracticeControls { action in
+                self.command = CardSwipeCommand(action)
+            }
+            .padding(.bottom, 24)
+            #endif
 
         case .summary(let summary):
             LearnSessionSummaryView(summary: summary) {
@@ -117,6 +150,7 @@ public struct LearnView<SummaryAccessory: View>: View {
         }
     }
 
+    #if os(iOS)
     private var languageBinding: Binding<Locale.Language> {
         Binding {
             self.settings?.selectedLanguage ?? Locale.Language(identifier: "en")
@@ -128,6 +162,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             }
         }
     }
+    #endif
 
     private func flip(_ word: Word) {
         Haptics.selection()
@@ -142,12 +177,20 @@ private struct CaughtUpView: View {
 
     let stats: LearningStats
 
+    private static var emptyDescription: String {
+        #if os(iOS)
+        LearnKitStrings.Learn.Empty.description
+        #else
+        LearnKitStrings.Learn.Empty.macDescription
+        #endif
+    }
+
     var body: some View {
         if self.stats.wordCount == 0 {
             ContentUnavailableView(
                 LearnKitStrings.Learn.Empty.title,
                 systemImage: "doc.append",
-                description: Text(LearnKitStrings.Learn.Empty.description),
+                description: Text(Self.emptyDescription),
             )
         } else {
             ContentUnavailableView {

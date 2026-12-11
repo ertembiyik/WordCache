@@ -82,7 +82,7 @@ private struct CardSideView: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: 20)
-            .fill(Color(uiColor: .secondarySystemGroupedBackground))
+            .fill(Color.secondarySystemGroupedBackground)
             .overlay(
                 RoundedRectangle(cornerRadius: 20)
                     .strokeBorder(.separator.opacity(0.5), lineWidth: 2)

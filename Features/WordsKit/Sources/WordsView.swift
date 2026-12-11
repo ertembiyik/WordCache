@@ -1,7 +1,7 @@
+#if os(iOS)
 import ComponentKit
 import FactoryKit
 import LearningKit
-import SpeechKit
 import SQLiteData
 public import SwiftUI
 import WordModelKit
@@ -34,8 +34,6 @@ public struct WordsView: View {
     @State private var filtersHeight: CGFloat = 0
 
     @Injected(\Container.vocabulary) private var vocabulary
-
-    @Injected(\Container.pronouncer) private var pronouncer
 
     private let onOpenSettings: () -> Void
 
@@ -77,35 +75,16 @@ public struct WordsView: View {
                 }
 
                 ForEach(self.response.words) { word in
-                    WordRow(
+                    WordListRow(
                         word: word,
                         isTranslationHidden: self.isTranslationHidden && !self.revealedIDs.contains(word.id),
-                    ) {
-                        Haptics.selection()
-                        if self.revealedIDs.remove(word.id) == nil {
-                            self.revealedIDs.insert(word.id)
-                        }
-                    }
-                    .contextMenu {
-                        Button(WordsKitStrings.Words.pronounce, systemImage: "speaker.wave.2") {
-                            self.pronouncer.speak(word.term, language: word.sourceLanguage)
-                        }
-                    }
-                    .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) {
-                            self.perform { try self.vocabulary.delete([word.id]) }
-                        } label: {
-                            Label(WordsKitStrings.Words.delete, systemImage: "trash")
-                        }
-
-                        Button {
-                            self.perform { try self.vocabulary.setArchived(true, ids: [word.id]) }
-                        } label: {
-                            Label(WordsKitStrings.Words.archive, systemImage: "archivebox")
-                        }
-                        .tint(.indigo)
-                    }
-                    .plainRow()
+                        onToggleReveal: {
+                            if self.revealedIDs.remove(word.id) == nil {
+                                self.revealedIDs.insert(word.id)
+                            }
+                        },
+                        error: self.$error,
+                    )
                 }
             }
             .listStyle(.plain)
@@ -118,10 +97,10 @@ public struct WordsView: View {
                 }
             }
             .softEdges()
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
             .toolbar {
                 LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .barTrailing) {
                     Button(WordsKitStrings.Words.settings, systemImage: "gear", action: self.onOpenSettings)
                 }
             }
@@ -175,19 +154,4 @@ public struct WordsView: View {
     }
 
 }
-
-extension View {
-
-    /// A row of the plain list: page margins, no system separator, a dashed hairline underneath.
-    fileprivate func plainRow(hasDivider: Bool = true) -> some View {
-        self
-            .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
-            .listRowSeparator(.hidden)
-            .overlay(alignment: .bottom) {
-                if hasDivider {
-                    DashedDivider()
-                }
-            }
-    }
-
-}
+#endif

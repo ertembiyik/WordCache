@@ -1,3 +1,4 @@
+#if os(iOS)
 import UIKit
 
 /// Opens Instagram's story composer with the card as the background. Instagram only accepts this from an app with
@@ -30,3 +31,4 @@ enum InstagramStory {
     }
 
 }
+#endif

@@ -12,7 +12,7 @@ public struct PrimaryButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(.body, design: .rounded, weight: .semibold))
-            .foregroundStyle(Color(uiColor: .systemBackground))
+            .foregroundStyle(Color.systemBackground)
             .frame(maxWidth: .infinity, minHeight: 52)
             .glassEffect(.regular.tint(self.tint).interactive(), in: .capsule)
             .contentShape(.capsule)

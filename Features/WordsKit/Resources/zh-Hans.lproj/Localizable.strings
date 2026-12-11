@@ -32,3 +32,13 @@
 "words.empty.mastered.title" = "还没有已掌握的单词";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "记住一个单词约三周后，它就算掌握了。";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "单词";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "显示翻译";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "点按 + 添加第一个单词。";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "没有已归档的单词";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "归档的单词会保留在这里，不再出现在练习中。";

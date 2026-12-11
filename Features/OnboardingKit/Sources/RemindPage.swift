@@ -104,7 +104,7 @@ struct RemindPage: View {
         }
         .frame(maxWidth: .infinity)
         .frame(minHeight: 64)
-        .foregroundStyle(isSelected ? Color(uiColor: .systemBackground) : .primary)
+        .foregroundStyle(isSelected ? Color.systemBackground : .primary)
         .background(isSelected ? Color.primary : Color.primary.opacity(0.06), in: .rect(cornerRadius: 20))
         .contentShape(.rect(cornerRadius: 20))
         .onTapGesture {

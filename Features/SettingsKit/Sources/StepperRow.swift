@@ -8,7 +8,7 @@ struct StepperRow: View {
 
     let tile: String
 
-    let color: UIColor
+    let color: PlatformColor
 
     @Binding var value: Int
 

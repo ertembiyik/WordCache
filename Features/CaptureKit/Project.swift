@@ -3,6 +3,7 @@ import ProjectDescriptionHelpers
 
 let project = moduleProject(
     name: "CaptureKit",
+    destinations: appDestinations,
     dependencies: [
         .project(target: "WordModelKit", path: "../../Core/Models/WordModelKit"),
         .project(target: "LearningKit", path: "../../Core/Services/LearningKit"),

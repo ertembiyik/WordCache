@@ -1,3 +1,4 @@
+#if os(iOS)
 import CoreMotion
 import SwiftUI
 
@@ -49,3 +50,4 @@ private struct FaceDownModifier: ViewModifier {
     }
 
 }
+#endif

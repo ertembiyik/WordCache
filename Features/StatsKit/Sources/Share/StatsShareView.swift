@@ -1,3 +1,4 @@
+#if os(iOS)
 import ComponentKit
 import SwiftUI
 
@@ -118,22 +119,16 @@ struct StatsShareView: View {
         }
     }
 
-    /// Renders the card on show at three times its design size, 1080 by 1920.
     private func withImage(_ action: (CardImage) -> Void) {
         guard let card = self.cards.first(where: { $0.id == self.selection }) ?? self.cards.first else {
             return
         }
 
-        let content = StatsCardView(card: card)
-            .environment(\.locale, self.locale)
-            .environment(\.layoutDirection, self.layoutDirection)
-        let renderer = ImageRenderer(content: content)
-        renderer.scale = 3
-        guard let png = renderer.uiImage?.pngData() else {
+        guard let image = CardImage(rendering: card, locale: self.locale, layoutDirection: self.layoutDirection) else {
             return
         }
 
-        action(CardImage(png: png))
+        action(image)
     }
 
     private func confirm(_ confirmation: Confirmation) {
@@ -150,23 +145,4 @@ struct StatsShareView: View {
     }
 
 }
-
-/// The card scaled to fit the page, with the corners of something you could hold.
-private struct CardPreview: View {
-
-    let card: StatsCard
-
-    var body: some View {
-        GeometryReader { proxy in
-            let size = StatsCardView.size
-            let scale = min(proxy.size.width / size.width, proxy.size.height / size.height)
-            StatsCardView(card: self.card)
-                .clipShape(.rect(cornerRadius: 30))
-                .scaleEffect(scale)
-                .frame(width: size.width * scale, height: size.height * scale)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .accessibilityHidden(true)
-    }
-
-}
+#endif

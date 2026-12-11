@@ -37,7 +37,7 @@ public struct StageIcon: View {
                 Circle()
                 Image(systemName: "checkmark")
                     .font(.system(size: self.side * 0.5, weight: .heavy))
-                    .foregroundStyle(Color(uiColor: .systemBackground))
+                    .foregroundStyle(Color.systemBackground)
             }
         }
         .foregroundStyle(self.stage.color)

@@ -1,3 +1,4 @@
+#if os(iOS)
 import MessageUI
 import SwiftUI
 
@@ -33,3 +34,4 @@ struct MessageComposer: UIViewControllerRepresentable {
     func updateUIViewController(_: MFMessageComposeViewController, context _: Context) { }
 
 }
+#endif

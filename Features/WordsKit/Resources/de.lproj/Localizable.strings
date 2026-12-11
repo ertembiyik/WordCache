@@ -32,3 +32,13 @@
 "words.empty.mastered.title" = "Noch keine gelernten Wörter";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "Ein Wort gilt als gelernt, wenn du es dir etwa drei Wochen lang gemerkt hast.";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "Wörter";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "Übersetzungen anzeigen";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "Klicke auf +, um dein erstes Wort hinzuzufügen.";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "Keine archivierten Wörter";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "Archivierte Wörter bleiben hier und werden nicht mehr geübt.";

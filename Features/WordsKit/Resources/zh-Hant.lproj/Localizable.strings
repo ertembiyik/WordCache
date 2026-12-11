@@ -32,3 +32,13 @@
 "words.empty.mastered.title" = "還沒有已掌握的單字";
 /* Description shown when the Mastered filter has no words. */
 "words.empty.mastered.description" = "記住一個單字約三週後，就算掌握了。";
+/* Title of the Mac window while it lists every word. */
+"words.title" = "單字";
+/* Mac toolbar switch that shows every word's translation instead of hiding it. */
+"words.showTranslations" = "顯示翻譯";
+/* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
+"words.empty.macDescription" = "按一下 + 加入第一個單字。";
+/* Title shown when no words are archived. */
+"words.empty.archived.title" = "沒有已封存的單字";
+/* Description shown when no words are archived. Archived words are kept but no longer practiced. */
+"words.empty.archived.description" = "封存的單字會保留在這裡，不再出現在練習中。";
