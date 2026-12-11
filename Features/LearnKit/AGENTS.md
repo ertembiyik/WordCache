@@ -15,4 +15,4 @@
 - Sessions come from `Vocabulary.sessionPlan()` (due words, then new ones); each swipe is an FSRS grade.
 - Nothing due: "All Caught Up" with the next review time; no words at all: "No words yet".
 - The title is the language menu (`LanguageTitleMenu`), always large.
-- The summary shows whatever the app hands `LearnView` as `summaryAccessory` under its button (the app gives it StatsKit's share offer).
+- The summary shows whatever the app hands `LearnView` as `summaryAccessory` beside its button, or under it when the two don't fit in a row (the app gives it StatsKit's share offer).
