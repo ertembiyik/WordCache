@@ -23,21 +23,23 @@ struct LearnSessionSummaryView<Accessory: View>: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 8)
 
-            Button {
-                self.onPlayAgain()
-            } label: {
-                Text(LearnKitStrings.Learn.playNext)
-                    .font(.system(size: 17, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
-                    .padding(.vertical, 8)
-                    .padding(.horizontal, 20)
-                    .fixedSize()
-            }
-            .buttonStyle(.glass)
-            .padding(.top, 16)
+            SummaryActionsLayout {
+                Button {
+                    self.onPlayAgain()
+                } label: {
+                    Text(LearnKitStrings.Learn.playNext)
+                        .font(.system(size: 17, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.primary)
+                        .padding(.vertical, 8)
+                        .padding(.horizontal, 20)
+                        .fixedSize()
+                }
+                .buttonStyle(.glass)
 
-            self.accessory
-                .padding(.top, 12)
+                self.accessory
+            }
+            .padding(.top, 16)
+            .padding(.horizontal, 24)
 
             Spacer()
         }
