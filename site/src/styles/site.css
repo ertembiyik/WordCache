@@ -16,6 +16,8 @@
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
   --radius: 28px;
   color-scheme: light;
+  /* Lets the FAQ answers animate to their own height. */
+  interpolate-size: allow-keywords;
 }
 
 * { box-sizing: border-box; }
@@ -40,8 +42,8 @@ p { text-wrap: pretty; }
   .nav-links a:hover, .footer-links a:hover { color: var(--ink); }
   .button:hover { background: #2c2c2e; }
 }
-.skip { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 600; }
-.skip:focus { top: 12px; }
+.skip { position: absolute; left: 16px; top: 12px; translate: 0 -200%; transition: translate 0.16s var(--out); z-index: 100; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 600; }
+.skip:focus { translate: 0 0; }
 
 .button { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding-inline: 22px; border-radius: 16px; background: var(--ink); color: var(--paper); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; transition: transform 0.16s var(--out), background-color 0.15s ease; }
 .button:active { transform: scale(0.97); }
@@ -95,6 +97,15 @@ p { text-wrap: pretty; }
 .curve-line { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
 .curve-drop { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.5; }
 .curve-dot { fill: var(--c); }
+/* The curve draws itself as it scrolls into view; without scroll timelines it is simply drawn. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .curve-line { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
+    .curve-dot, .curve-label { animation: appear linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
+  }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 .curve-label { fill: #fff; font-size: 17px; font-weight: 600; text-anchor: middle; }
 .curve g:first-of-type .curve-label { text-anchor: start; transform: translateX(-10px); }
 .curve figcaption { margin-top: 28px; font-size: 15px; color: var(--night-dim); }
@@ -141,6 +152,8 @@ p { text-wrap: pretty; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; flex: none; font-size: 26px; font-weight: 400; line-height: 1; color: var(--dim); transition: rotate 0.2s var(--out); }
 .faq details[open] summary::after { rotate: 45deg; }
+.faq details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size 0.25s var(--out), opacity 0.2s ease, content-visibility 0.25s allow-discrete; }
+.faq details[open]::details-content { block-size: auto; opacity: 1; }
 .faq summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
 .faq p { max-width: 720px; padding-bottom: 24px; font-size: 17px; line-height: 1.5; color: var(--dim); }
 
@@ -183,6 +196,7 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   .flash { animation: none; }
   .button { transition: none; }
-  .faq summary::after { transition: none; }
+  .faq summary::after, .skip { transition: none; }
+  .faq details::details-content { transition: opacity 0.2s ease; }
 }
 .missing { min-height: 100svh; padding-block: 25svh 80px; }
