@@ -1,7 +1,7 @@
 /* Toolbar button that opens Settings. */
 "learn.settings" = "Impostazioni";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "Prossimo ripasso %1$@";
+"learn.nextReview" = "Prossima partita %1$@";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "Prossima partita";
 /* Shown when no word is due. */

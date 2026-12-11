@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Heure";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache ne vous rappelle que les jours où des mots sont à réviser.";
+"reminders.footer" = "WordCache ne vous rappelle que les jours où des mots sont prêts pour une partie.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Ouvrir Réglages";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -71,7 +71,7 @@
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Minuit";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Pour les révisions tardives";
+"appearance.appIcon.midnight.detail" = "Pour les parties tardives";
 /* App icon name: cream, green and blue layers. */
 "appearance.appIcon.green" = "Vert";
 /* Under that app icon's name, a short playful line. */

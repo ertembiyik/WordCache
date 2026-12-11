@@ -13,7 +13,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>other</key>
-			<string>復習する単語が%1$d個あります。</string>
+			<string>ゲームできる単語が%1$d個あります。</string>
 		</dict>
 	</dict>
 </dict>

@@ -13,7 +13,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>other</key>
-			<string>有 %1$d 个单词可以复习了。</string>
+			<string>有 %1$d 个单词可以玩了。</string>
 		</dict>
 	</dict>
 </dict>

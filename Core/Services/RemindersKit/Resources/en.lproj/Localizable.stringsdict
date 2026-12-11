@@ -13,9 +13,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d word is ready for review.</string>
+			<string>%1$d word is ready for a game.</string>
 			<key>other</key>
-			<string>%1$d words are ready for review.</string>
+			<string>%1$d words are ready for a game.</string>
 		</dict>
 	</dict>
 </dict>
