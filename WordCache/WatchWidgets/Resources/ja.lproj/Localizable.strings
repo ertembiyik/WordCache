@@ -1,0 +1,8 @@
+/* Name of the Apple Watch complication in the complication gallery. */
+"widget.name" = "ゲームできる単語";
+/* Description of the Apple Watch complication in the complication gallery. */
+"widget.description" = "ゲームできる単語の数。";
+/* Shown on the complication when no word is due. */
+"widget.caughtUp" = "すべて完了";
+/* On the complication, when the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"widget.nextReview" = "次のゲーム：%1$@";

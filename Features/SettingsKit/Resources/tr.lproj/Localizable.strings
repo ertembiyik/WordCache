@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Saat";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache yalnızca tekrar edilecek kelime olan günlerde anımsatır.";
+"reminders.footer" = "WordCache yalnızca oyun için hazır kelime olan günlerde anımsatır.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Ayarlar'ı aç";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -71,7 +71,7 @@
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Gece Yarısı";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Geç saat tekrarları için";
+"appearance.appIcon.midnight.detail" = "Geç saat oyunları için";
 /* App icon name: cream, green and blue layers. */
 "appearance.appIcon.green" = "Yeşil";
 /* Under that app icon's name, a short playful line. */

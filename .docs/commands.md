@@ -23,7 +23,7 @@ mise run ios:test                          # the WordCache scheme's tests on a s
 mise run ios:test -- -only-testing:LearningKitTests
 ```
 
-`mise run ios:install-device` builds Debug and installs it on the one connected iPhone (`DEVICE=<udid>` picks one), signed with an installed development profile of the configured team for the dev bundle id that carries its iCloud container and push (`PROFILE=<path>` picks one). `-seedSampleWords` (Debug only) fills an empty database with German words at every stage.
+`mise run ios:install-device` builds Debug and installs it on the one connected iPhone (`DEVICE=<udid>` picks one), signed with an installed development profile of the configured team for the dev bundle id that carries its iCloud container and push (`PROFILE=<path>` picks one). It installs the iPhone app without its Watch app, whose two targets need profiles of their own. `-seedSampleWords` (Debug only) fills an empty database with German words at every stage, on iPhone and on Apple Watch.
 
 `mac:run` builds the same app target for macOS without signing, then signs the app alone, ad hoc, with
 `WordCache/Mac.entitlements` less iCloud and push (those need a provisioning profile), so it runs sandboxed and
@@ -43,6 +43,14 @@ The same with plain `xcodebuild`:
 ```sh
 xcodebuild -workspace WordCache.xcworkspace -scheme WordCache \
   -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
+The Apple Watch app is the `WordCacheWatch` scheme; the `WordCache` scheme builds it too, since the iPhone app embeds
+it. It needs the watchOS simulator runtime to run (`xcodebuild -downloadPlatform watchOS -buildVersion <version>`):
+
+```sh
+xcodebuild -workspace WordCache.xcworkspace -scheme WordCacheWatch \
+  -destination 'generic/platform=watchOS Simulator' build
 ```
 
 ## Checks

@@ -1,7 +1,7 @@
 /* Toolbar button that opens Settings. */
 "learn.settings" = "Ayarlar";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "Sonraki tekrar: %1$@";
+"learn.nextReview" = "Sonraki oyun: %1$@";
 /* Button after a session that starts the next one. */
 "learn.playNext" = "Sonraki oyun";
 /* Shown when no word is due. */

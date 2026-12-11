@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "الوقت";
 /* Footer under the reminder settings. */
-"reminders.footer" = "لا يذكّرك WordCache إلا في الأيام التي توجد فيها كلمات للمراجعة.";
+"reminders.footer" = "لا يذكّرك WordCache إلا في الأيام التي توجد فيها كلمات جاهزة للعب.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "فتح الإعدادات";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -71,7 +71,7 @@
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "منتصف الليل";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "للمراجعات المتأخرة";
+"appearance.appIcon.midnight.detail" = "للجولات المتأخرة";
 /* App icon name: cream, green and blue layers. */
 "appearance.appIcon.green" = "الأخضر";
 /* Under that app icon's name, a short playful line. */

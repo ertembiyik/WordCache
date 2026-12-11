@@ -1,0 +1,8 @@
+/* Name of the Apple Watch complication in the complication gallery. */
+"widget.name" = "كلمات للعب";
+/* Description of the Apple Watch complication in the complication gallery. */
+"widget.description" = "عدد الكلمات الجاهزة للعب.";
+/* Shown on the complication when no word is due. */
+"widget.caughtUp" = "أنهيت كل شيء";
+/* On the complication, when the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"widget.nextReview" = "الجولة التالية %1$@";

@@ -1,0 +1,58 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "問題が発生しました";
+/* Button that closes an alert. */
+"common.ok" = "OK";
+/* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
+"language.title" = "言語";
+/* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */
+"card.flip" = "翻訳を表示";
+/* VoiceOver label of the button that answers a card: the person knows the word. */
+"card.know" = "わかる";
+/* VoiceOver label of the button that answers a card: the person is still learning the word. */
+"card.stillLearning" = "まだ学習中";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "次のゲーム：%1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "次のゲーム";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "すべて完了";
+/* Title shown on Apple Watch when there are no words. */
+"learn.empty.title" = "まだ単語がありません";
+/* Description shown on Apple Watch when there are no words. Words can only be added on iPhone; WordCache is the app's name. */
+"learn.empty.description" = "iPhoneのWordCacheで単語を追加してください。iCloud経由でここに届きます。";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "よくできました！";
+"learn.message.perfect2" = "満点です！";
+"learn.message.perfect3" = "ノーミスです！";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "いい調子！";
+"learn.message.good2" = "いいラウンドでした！";
+"learn.message.good3" = "この調子！";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "がんばりました！";
+"learn.message.okay2" = "練習を続けましょう！";
+"learn.message.okay3" = "あと少し！";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "単語を見直して、また挑戦しよう！";
+"learn.message.low2" = "その調子、きっとできます！";
+"learn.message.low3" = "ラウンドごとに上達しています！";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "iCloudから単語を読み込み中…";
+/* Stage of a word never studied. */
+"stage.new" = "新規";
+/* Stage of a word being learned. */
+"stage.learning" = "学習中";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "習得済み";
+/* Button under the stage counts on Apple Watch that shows words of every stage. */
+"words.all" = "すべて";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "翻訳を表示します";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "翻訳を隠します";
+/* Title of the Apple Watch page that lists the words, and the word under the number of saved words, e.g. "8 Words". Keep it short. */
+"words.title" = "単語";
+/* Title of the Apple Watch page with the ring of stages. Keep it short: it shares a line with the time. */
+"statistics.title" = "統計";
+/* Title of the Apple Watch page with the game. Keep it short: it shares a line with the time. */
+"learn.title" = "学習";

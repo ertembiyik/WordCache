@@ -1,0 +1,58 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "Bir sorun oluştu";
+/* Button that closes an alert. */
+"common.ok" = "Tamam";
+/* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
+"language.title" = "Dil";
+/* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */
+"card.flip" = "Çeviriyi göster";
+/* VoiceOver label of the button that answers a card: the person knows the word. */
+"card.know" = "Biliyorum";
+/* VoiceOver label of the button that answers a card: the person is still learning the word. */
+"card.stillLearning" = "Hâlâ öğreniyorum";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "Sonraki oyun: %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "Sonraki oyun";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "Hepsi tamam";
+/* Title shown on Apple Watch when there are no words. */
+"learn.empty.title" = "Henüz kelime yok";
+/* Description shown on Apple Watch when there are no words. Words can only be added on iPhone; WordCache is the app's name. */
+"learn.empty.description" = "iPhone'undaki WordCache'te kelime ekle. iCloud üzerinden buraya gelirler.";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "Harika iş!";
+"learn.message.perfect2" = "Kusursuz skor!";
+"learn.message.perfect3" = "Hatasız tur!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "Güzel iş!";
+"learn.message.good2" = "Güçlü bir tur!";
+"learn.message.good3" = "Böyle devam!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "İyi deneme!";
+"learn.message.okay2" = "Pratik yapmaya devam!";
+"learn.message.okay3" = "Yaklaşıyorsunuz!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "Kelimeleri çalışın, sonra tekrar deneyin!";
+"learn.message.low2" = "Devam edin, başarabilirsiniz!";
+"learn.message.low3" = "Her tur sizi daha iyi yapıyor!";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "Kelimelerin iCloud'dan yükleniyor…";
+/* Stage of a word never studied. */
+"stage.new" = "Yeni";
+/* Stage of a word being learned. */
+"stage.learning" = "Öğreniliyor";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "Öğrenildi";
+/* Button under the stage counts on Apple Watch that shows words of every stage. */
+"words.all" = "Tümü";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "Çeviriyi gösterir";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "Çeviriyi gizler";
+/* Title of the Apple Watch page that lists the words, and the word under the number of saved words, e.g. "8 Words". Keep it short. */
+"words.title" = "Kelimeler";
+/* Title of the Apple Watch page with the ring of stages. Keep it short: it shares a line with the time. */
+"statistics.title" = "İstatistikler";
+/* Title of the Apple Watch page with the game. Keep it short: it shares a line with the time. */
+"learn.title" = "Öğren";

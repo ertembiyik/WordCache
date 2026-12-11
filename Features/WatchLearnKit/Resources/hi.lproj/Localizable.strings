@@ -1,0 +1,58 @@
+/* Title of an alert that shows something going wrong. */
+"common.error" = "कुछ गड़बड़ हो गई";
+/* Button that closes an alert. */
+"common.ok" = "ठीक है";
+/* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
+"language.title" = "भाषा";
+/* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */
+"card.flip" = "अनुवाद दिखाएँ";
+/* VoiceOver label of the button that answers a card: the person knows the word. */
+"card.know" = "पता है";
+/* VoiceOver label of the button that answers a card: the person is still learning the word. */
+"card.stillLearning" = "अभी सीख रहे हैं";
+/* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
+"learn.nextReview" = "अगला गेम %1$@";
+/* Button after a session that starts the next one. */
+"learn.playNext" = "अगला गेम";
+/* Shown when no word is due. */
+"learn.caughtUp.title" = "सब पूरा हो गया";
+/* Title shown on Apple Watch when there are no words. */
+"learn.empty.title" = "अभी कोई शब्द नहीं";
+/* Description shown on Apple Watch when there are no words. Words can only be added on iPhone; WordCache is the app's name. */
+"learn.empty.description" = "अपने iPhone पर WordCache में शब्द जोड़ें। वे iCloud के ज़रिए यहाँ आ जाएँगे।";
+/* Encouragement after a session with every word remembered. */
+"learn.message.perfect1" = "बहुत बढ़िया!";
+"learn.message.perfect2" = "पूरे अंक!";
+"learn.message.perfect3" = "बिना गलती का राउंड!";
+/* Encouragement after a session with most words remembered. */
+"learn.message.good1" = "अच्छा काम!";
+"learn.message.good2" = "शानदार राउंड!";
+"learn.message.good3" = "ऐसे ही जारी रखें!";
+/* Encouragement after a session with about half the words remembered. */
+"learn.message.okay1" = "अच्छी कोशिश!";
+"learn.message.okay2" = "अभ्यास जारी रखें!";
+"learn.message.okay3" = "आप पहुँचने वाले हैं!";
+/* Encouragement after a session with few words remembered. */
+"learn.message.low1" = "शब्द दोहराएँ और पूरे जोश से लौटें!";
+"learn.message.low2" = "जारी रखें, आप कर सकते हैं!";
+"learn.message.low3" = "हर राउंड आपको बेहतर बनाता है!";
+/* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
+"words.loading" = "iCloud से आपके शब्द लोड हो रहे हैं…";
+/* Stage of a word never studied. */
+"stage.new" = "नए";
+/* Stage of a word being learned. */
+"stage.learning" = "सीख रहे हैं";
+/* Stage of a word remembered for three weeks or more. */
+"stage.mastered" = "सीखे हुए";
+/* Button under the stage counts on Apple Watch that shows words of every stage. */
+"words.all" = "सभी";
+/* VoiceOver hint of a word row whose translation is hidden. */
+"words.row.revealHint" = "अनुवाद दिखाता है";
+/* VoiceOver hint of a word row whose translation is shown. */
+"words.row.hideHint" = "अनुवाद छिपाता है";
+/* Title of the Apple Watch page that lists the words, and the word under the number of saved words, e.g. "8 Words". Keep it short. */
+"words.title" = "शब्द";
+/* Title of the Apple Watch page with the ring of stages. Keep it short: it shares a line with the time. */
+"statistics.title" = "आँकड़े";
+/* Title of the Apple Watch page with the game. Keep it short: it shares a line with the time. */
+"learn.title" = "सीखें";

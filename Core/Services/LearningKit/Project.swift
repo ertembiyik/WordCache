@@ -6,6 +6,7 @@ let project = moduleProject(
     destinations: allDestinations,
     dependencies: [
         .project(target: "WordModelKit", path: "../../Models/WordModelKit"),
+        .project(target: "DueForecastKit", path: "../../Models/DueForecastKit"),
         .external(name: "SQLiteData"),
         .external(name: "FactoryKit"),
         .external(name: "FSRS"),
@@ -13,6 +14,7 @@ let project = moduleProject(
     hasTests: true,
     testDependencies: [
         .project(target: "WordModelKit", path: "../../Models/WordModelKit"),
+        .project(target: "DueForecastKit", path: "../../Models/DueForecastKit"),
         .external(name: "DependenciesTestSupport"),
         .external(name: "CustomDump"),
     ],
