@@ -106,6 +106,18 @@ p { text-wrap: pretty; }
 .more a { color: var(--blue); }
 .more a::after, .mcp-copy a::after { content: " →"; }
 
+.devices { position: relative; margin-top: 56px; padding-right: 9%; }
+.macbook, .watch { position: relative; }
+.macbook { aspect-ratio: 3400 / 2240; }
+/* Screen cut-outs measured from Apple's bezel files: MacBook 2560×1664 at (420, 288) of 3400×2240. */
+.macbook-screen { position: absolute; left: 12.353%; top: 12.857%; width: 75.294%; height: 74.286%; display: grid; place-items: center; background: #d2d2d7; }
+.macbook-screen img { width: 76%; height: auto; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.3)); }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.devices img { -webkit-user-drag: none; user-select: none; }
+/* Watch 422×514 at (99, 213) of 620×940. */
+.watch { position: absolute; right: 0; bottom: 4%; width: 22%; aspect-ratio: 620 / 940; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.18)); }
+.watch-shot { position: absolute; left: 15.968%; top: 22.66%; width: 68.065%; height: 54.681%; border-radius: 19%; background: #000; }
+
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .chips li { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; color: var(--dim); }
 .chips.big { margin-top: 48px; }
