@@ -128,7 +128,7 @@ import` reads), and replace both secrets before it expires.
 ## Website
 
 `site/` is [wordcache.app](https://wordcache.app): one static Astro page served as Cloudflare Workers assets
-(`site/wrangler.jsonc`, custom domain `wordcache.app` in the WordCache Cloudflare account). The screenshots in
+(`site/cloudflare.config.ts`, custom domain `wordcache.app` in the WordCache Cloudflare account). The screenshots in
 `site/src/assets/screens` are simulator captures with `-seedSampleWords`; the phone bezel is Apple's
 (`site/src/assets/apple/NOTE.md`).
 
@@ -137,5 +137,5 @@ cd site
 bun install
 bun run dev      # local server
 bun run check    # astro check
-bun run deploy   # build, then wrangler deploy to wordcache.app
+bun run deploy   # build, then cf deploy to wordcache.app
 ```
