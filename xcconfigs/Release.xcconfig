@@ -3,3 +3,5 @@
 BUNDLE_ID = com.ertembiyik.WordCache
 BUNDLE_DISPLAY_NAME = WordCache
 APP_ICON_ASSET_NAME = AppIcon
+// RevenueCat's public SDK key for the App Store app (TipJarKit). Public by design; never a secret key.
+REVENUECAT_API_KEY = appl_oJSjkVTjVbefBpVczivQxPNOqfF
