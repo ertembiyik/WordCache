@@ -49,7 +49,9 @@ p { text-wrap: pretty; }
 
 .hero { padding-top: 72px; text-align: center; }
 .hero h1 { font-size: clamp(44px, 7vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -0.045em; }
-.hero h1 em { font-style: normal; color: #a1a1a6; }
+/* #86868b is 3.6:1 on white: enough for text this large. */
+.hero h1 em { font-style: normal; color: #86868b; }
+.eyebrow { display: block; margin-bottom: 18px; font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
 .lede { max-width: 640px; margin: 24px auto 0; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.45; color: var(--dim); }
 .actions { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 32px; }
 .fine { font-size: 14px; color: var(--dim); }
@@ -133,6 +135,26 @@ p { text-wrap: pretty; }
 .mcp-code { min-width: 0; padding: 20px 22px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); font-family: var(--mono); font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 .mcp-code span { color: var(--night-dim); user-select: none; }
 
+.faq { margin-top: 40px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; cursor: pointer; list-style: none; touch-action: manipulation; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-size: 26px; font-weight: 400; line-height: 1; color: var(--dim); transition: rotate 0.2s var(--out); }
+.faq details[open] summary::after { rotate: 45deg; }
+.faq summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
+.faq p { max-width: 720px; padding-bottom: 24px; font-size: 17px; line-height: 1.5; color: var(--dim); }
+
+.prose { max-width: 720px; padding-block: 56px 96px; }
+.prose h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.04; font-weight: 700; letter-spacing: -0.04em; }
+.prose h2 { margin-top: 44px; font-size: 26px; font-weight: 650; letter-spacing: -0.03em; }
+.prose p, .prose ul { margin-top: 16px; font-size: 17px; line-height: 1.55; }
+.prose ul { padding-left: 22px; list-style: disc; }
+.prose li + li { margin-top: 10px; }
+.prose a { color: var(--blue); }
+.prose-table { overflow-x: auto; }
+.prose table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.prose th, .prose td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+
 .footer { padding-block: 48px max(48px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
 .footer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; color: var(--dim); }
@@ -161,5 +183,6 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   .flash { animation: none; }
   .button { transition: none; }
+  .faq summary::after { transition: none; }
 }
 .missing { min-height: 100svh; padding-block: 25svh 80px; }

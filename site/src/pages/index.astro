@@ -17,12 +17,21 @@ import ipadBezel from "../assets/apple/ipad-air-space-gray.webp";
 import iphoneBezel from "../assets/apple/iphone-black.webp";
 
 const github = "https://github.com/ertembiyik/WordCache";
-const privacy = `${github}/blob/main/PRIVACY.md`;
+const privacy = "/privacy/";
 const support = "support@wordcache.app";
-const title = "WordCache: look it up once, keep it for good";
+const title = "WordCache: Private Vocabulary Flashcards, Open Source";
 const shareAlt = "WordCache: look it up once, keep it for good. The Words screen on an iPhone.";
-const description = "Look up a word once, keep it for good. WordCache saves the words you look up and brings each one back right before you'd forget it. Offline, private and open source.";
+const description = "WordCache is a free, open-source vocabulary app for iPhone, iPad, Mac and Apple Watch. Save the words you look up as flashcards; spaced repetition brings them back.";
 
+const faq = [
+  { question: "Is WordCache free?", answer: "Yes. The app is free and has no ads or subscription. If you like it, you can leave an optional tip inside the app." },
+  { question: "What is spaced repetition?", answer: "A way to memorise with fewer reviews: each word comes back just before you would forget it, and every time you remember it the gap to the next review grows. WordCache schedules reviews with FSRS, a modern open-source algorithm." },
+  { question: "Does it work offline?", answer: "Yes. Translation, speech and practice all run on your device. The first time you use a language, your device may download that language from Apple; after that no connection is needed." },
+  { question: "Where are my words stored?", answer: "In a database on your device. If you are signed in to iCloud, they also sync through your own private iCloud so they appear on your other devices. There is no WordCache account and no WordCache server." },
+  { question: "Which devices does it run on?", answer: "iPhone, iPad, Mac and Apple Watch. The Mac app is a native Mac app, and the Watch app lets you practise from your wrist." },
+  { question: "Which languages does it support?", answer: "You can save words in the languages Apple's on-device translation supports. The app itself is available in 15 languages, including English, Spanish, German, French, Japanese, Chinese and Arabic." },
+  { question: "Is it really open source?", answer: "Yes. The whole app is on GitHub under the Apache License 2.0, so you can read the code, build it yourself or contribute." },
+];
 const languageCodes = ["en", "ar", "zh-Hans", "zh-Hant", "fr", "de", "hi", "it", "ja", "pl", "pt", "ru", "es", "tr", "uk"];
 const shareImage = new URL("/og.png", Astro.site).href;
 const structuredData = {
@@ -51,6 +60,16 @@ const structuredData = {
       availableLanguage: languageCodes,
       sameAs: [github],
       softwareHelp: { "@type": "CreativeWork", url: `${github}#readme` },
+      author: { "@type": "Person", name: "Ertem Biyik", url: "https://ertembiyik.com" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wordcache.app/#faq",
+      mainEntity: faq.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
     },
   ],
 };
@@ -147,7 +166,7 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
 
     <main id="top" tabindex="-1">
       <section class="hero wrap">
-        <h1>Look it up once.<br /><em>Keep it for good.</em></h1>
+        <h1><span class="eyebrow">Vocabulary flashcards with spaced repetition</span>Look it up once.<br /><em>Keep it for good.</em></h1>
         <p class="lede">You look a word up, and a minute later it’s gone. WordCache turns that lookup into a card, and brings it back right before you’d forget it.</p>
         <div class="actions">
           <a class="button" href={github}>
@@ -266,6 +285,22 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
             </div>
             <pre class="mcp-code" aria-label="Terminal command"><code><span>$</span> claude mcp add --transport http wordcache http://127.0.0.1:28645/mcp</code></pre>
           </article>
+        </div>
+      </section>
+
+      <section class="chapter" id="questions">
+        <div class="wrap">
+          <div class="chapter-head">
+            <h2>Questions, answered.</h2>
+          </div>
+          <div class="faq">
+            {faq.map(({ question, answer }) => (
+              <details>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </main>
