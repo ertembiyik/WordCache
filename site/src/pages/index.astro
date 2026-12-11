@@ -216,7 +216,7 @@ const languages = ["English", "العربية", "简体中文", "繁體中文", 
             <div class="curve-scroll">
               <svg viewBox="0 0 1000 220" role="img" aria-label="Memory of a word drops after each review, more slowly every time, so reviews move from tomorrow to four days, two weeks and two months apart.">
                 <line x1="0" y1={floor} x2={curveEnd} y2={floor} class="curve-floor" />
-                <path d={curve} class="curve-line" />
+                <path d={curve} class="curve-line" pathLength="1" />
                 {reviews.map(({ at, label, color }) => (
                   <g>
                     <line x1={at} y1={top} x2={at} y2={floor} class="curve-drop" />
