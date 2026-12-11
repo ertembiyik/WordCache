@@ -1,0 +1,24 @@
+{
+  "name": "wordcache-site",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview",
+    "deploy": "astro build && cf deploy dist"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.5",
+    "astro": "7.4.12"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "cf": "1.0.0",
+    "sharp": "0.35.5",
+    "typescript": "~6.0.3"
+  }
+}

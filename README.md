@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <a href="https://wordcache.app">wordcache.app</a> ·
   <a href="RUNNING.md">Running it locally</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="PRIVACY.md">Privacy</a>

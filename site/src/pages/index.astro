@@ -1,0 +1,230 @@
+---
+import "../styles/site.css";
+import { Image } from "astro:assets";
+import Screen from "../components/Screen.astro";
+import icon from "../assets/icons/app.png";
+import words from "../assets/screens/words.png";
+import capture from "../assets/screens/capture.png";
+import learn from "../assets/screens/learn.png";
+import statistics from "../assets/screens/statistics.png";
+
+const github = "https://github.com/ertembiyik/WordCache";
+const privacy = `${github}/blob/main/PRIVACY.md`;
+const support = "support@wordcache.app";
+const description = "Look up a word once, keep it for good. WordCache saves the words you look up and brings each one back right before you'd forget it. Offline, private and open source.";
+
+const app = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "WordCache",
+  url: "https://wordcache.app/",
+  description,
+  operatingSystem: "iOS, iPadOS, macOS, watchOS",
+  applicationCategory: "EducationalApplication",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  image: new URL("/apple-touch-icon.png", Astro.site).href,
+};
+
+const heroCards = [
+  { word: "die Sehnsucht", meaning: "longing", flag: "🇩🇪" },
+  { word: "flâner", meaning: "to stroll", flag: "🇫🇷" },
+  { word: "懐かしい", meaning: "nostalgic", flag: "🇯🇵" },
+  { word: "la madrugada", meaning: "the small hours", flag: "🇪🇸" },
+];
+
+const steps = [
+  { src: capture, alt: "The Add a Word sheet in WordCache with a word and its translation", title: "Catch it", body: "Type a word, or hold the microphone and say it. Your device translates it and saves it as a card." },
+  { src: learn, alt: "A practice card in WordCache", title: "Play a round", body: "Short swipe sessions. Right if you knew it, left if you didn’t. Hear any word read aloud." },
+  { src: statistics, alt: "The statistics page in WordCache", title: "Watch it stick", body: "Words move from new to learning to mastered, and your streak grows with them." },
+];
+
+// Each review resets what you remember and stretches the gap to the next one (illustrative, not data).
+const reviews = [
+  { at: 40, label: "Today" },
+  { at: 150, label: "Tomorrow" },
+  { at: 310, label: "In 4 days" },
+  { at: 520, label: "In 2 weeks" },
+  { at: 800, label: "In 2 months" },
+];
+const curveEnd = 1000;
+const top = 30;
+const floor = 150;
+const curve = reviews
+  .map(({ at }, i) => {
+    const next = reviews[i + 1]?.at ?? curveEnd;
+    const span = next - at;
+    // The last gap runs off the chart, so its line stops partway down.
+    const end = i === reviews.length - 1 ? top + 46 : floor - 14;
+    return `M${at} ${top} C${at + span * 0.25} ${top + 18}, ${at + span * 0.6} ${end - 14}, ${next} ${end}`;
+  })
+  .join(" ");
+
+const promises = [
+  { key: "No account.", note: "Open it and start. There is nothing to sign up for." },
+  { key: "No server of ours.", note: "Your words live on your devices and sync through your own private iCloud." },
+  { key: "No analytics.", note: "Nothing is tracked, measured or sold. The privacy manifest says so too." },
+  { key: "No signal needed.", note: "Translation, speech and practice all run on the device." },
+];
+
+const platforms = ["iPhone", "iPad", "Mac", "Apple Watch"];
+const languages = ["English", "العربية", "简体中文", "繁體中文", "Français", "Deutsch", "हिन्दी", "Italiano", "日本語", "Polski", "Português", "Русский", "Español", "Türkçe", "Українська"];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf5e6" />
+    <meta name="color-scheme" content="light" />
+    <title>WordCache: look it up once, keep it for good</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://wordcache.app/" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WordCache" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://wordcache.app/" />
+    <meta property="og:image" content={new URL("/og.png", Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(app)} />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-row">
+        <a class="brand" href="#top"><Image src={icon} width={32} densities={[1, 2, 3]} alt="" loading="eager" decoding="sync" />WordCache</a>
+        <nav class="nav-links" aria-label="Site">
+          <a href="#how">How it works</a>
+          <a href="#private">Privacy</a>
+          <a href="#everywhere">Devices</a>
+          <a href={`mailto:${support}`}>Support</a>
+        </nav>
+        <a class="pill pill-small" href={github}>GitHub</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <h1>Look it up once.<br /><em>Keep it for good.</em></h1>
+        <p class="lede">You look a word up, and a minute later it’s gone. WordCache turns that lookup into a card, and brings it back right before you’d forget it.</p>
+        <div class="actions">
+          <a class="pill" href={github}>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+            Open source on GitHub
+          </a>
+          <span class="fine">Free. For iPhone, iPad, Mac and Apple Watch.</span>
+        </div>
+
+        <div class="stage">
+          {heroCards.map((card, i) => (
+            <div class={`flash flash-${i + 1}`} aria-hidden="true">
+              <b>{card.word}<span>{card.flag}</span></b>
+              <i>{card.meaning}</i>
+            </div>
+          ))}
+          <Screen class="stage-phone" src={words} alt="The Words tab in WordCache: German words sorted into new, learning and mastered" eager sizes="(max-width: 900px) 245px, 314px" />
+        </div>
+      </section>
+
+      <section class="chapter" id="how">
+        <div class="wrap">
+          <div class="chapter-head">
+            <h2>Three small habits, one long memory.</h2>
+            <p>No courses and no lessons. Only the words you actually ran into, kept until they’re yours.</p>
+          </div>
+          <ol class="steps">
+            {steps.map((step, i) => (
+              <li class="step">
+                <Screen src={step.src} alt={step.alt} />
+                <span class="step-n">{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="chapter blue" id="memory">
+        <div class="wrap">
+          <div class="chapter-head">
+            <h2>Back right before you’d forget.</h2>
+            <p>Memory fades on a curve. WordCache uses FSRS, a modern spaced-repetition scheduler, to show each word at the last good moment. Every time you remember, the next gap gets longer.</p>
+          </div>
+          <figure class="curve">
+            <div class="curve-scroll">
+              <svg viewBox="0 0 1000 220" role="img" aria-label="Memory of a word drops after each review, more slowly every time, so reviews move from tomorrow to four days, two weeks and two months apart.">
+                <line x1="0" y1={floor} x2={curveEnd} y2={floor} class="curve-floor" />
+                <path d={curve} class="curve-line" />
+                {reviews.map(({ at, label }) => (
+                  <g>
+                    <line x1={at} y1={top} x2={at} y2={floor} class="curve-drop" />
+                    <circle cx={at} cy={top} r="7" class="curve-dot" />
+                    <text x={at} y={floor + 34} class="curve-label">{label}</text>
+                  </g>
+                ))}
+              </svg>
+            </div>
+            <figcaption>A daily reminder is optional, and only arrives on days when a game is ready.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="private">
+        <div class="wrap">
+          <div class="chapter-head">
+            <h2>Your words are nobody else’s business.</h2>
+            <p>WordCache has no backend to send them to. The code is public, so you don’t have to take that on trust.</p>
+          </div>
+          <ul class="promises">
+            {promises.map((promise) => (
+              <li class="promise">
+                <h3>{promise.key}</h3>
+                <p>{promise.note}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="more"><a href={privacy}>Read the privacy policy</a></p>
+        </div>
+      </section>
+
+      <section class="chapter" id="everywhere">
+        <div class="wrap">
+          <div class="chapter-head">
+            <h2>On every screen you own.</h2>
+            <p>Add a word on your Mac, play a round on your iPhone, finish it from your wrist. Light and dark, in 15 languages.</p>
+          </div>
+          <ul class="chips big">
+            {platforms.map((platform) => <li>{platform}</li>)}
+          </ul>
+          <ul class="chips" lang="mul">
+            {languages.map((language) => <li>{language}</li>)}
+          </ul>
+
+          <article class="mcp">
+            <div class="mcp-copy">
+              <h3>Open to your AI apps</h3>
+              <p>On a Mac, an optional local MCP server lets apps such as Claude Code add words, look them up and record reviews. It is off by default and never leaves the Mac.</p>
+              <a href={`${github}#mcp-server-mac`}>How to turn it on</a>
+            </div>
+            <pre class="mcp-code" aria-label="Terminal command"><code><span>$</span> claude mcp add --transport http wordcache http://127.0.0.1:28645/mcp</code></pre>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <a class="brand" href="#top"><Image src={icon} width={28} densities={[1, 2, 3]} alt="" />WordCache</a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href={github}>GitHub</a>
+          <a href={privacy}>Privacy</a>
+          <a href={`mailto:${support}`}>{support}</a>
+        </nav>
+      </div>
+      <p class="wrap legal">Open source under the Apache License 2.0. iPhone, iPad, Mac and Apple Watch are trademarks of Apple Inc.</p>
+    </footer>
+  </body>
+</html>
