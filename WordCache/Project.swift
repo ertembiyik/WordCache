@@ -93,7 +93,7 @@ let project = Project(
                 "WKApplication": true,
                 "WKCompanionAppBundleIdentifier": "$(BUNDLE_ID)",
                 // iCloud wakes the Watch app with a silent push when another device changes a word.
-                "WKBackgroundModes": ["remote-notification"],
+                "UIBackgroundModes": ["remote-notification"],
                 "AppGroupIdentifier": "$(APP_GROUP)",
             ]),
             // The DEBUG sample words are the iPhone app's.
