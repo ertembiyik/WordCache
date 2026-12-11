@@ -54,6 +54,6 @@ WordCache collects no data from anyone, children included.
 
 If this policy changes, the new version is published in this file, with its history in the repository. Questions:
 open an issue at [github.com/ertembiyik/WordCache](https://github.com/ertembiyik/WordCache/issues), or, for
-anything private, use the repository's private reporting form ([SECURITY.md](SECURITY.md)).
+anything private, use the repository's private reporting form ([SECURITY.md](https://github.com/ertembiyik/WordCache/blob/main/SECURITY.md)).
 
 Last updated: 10 December 2026.

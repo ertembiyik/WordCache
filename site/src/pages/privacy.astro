@@ -1,0 +1,41 @@
+---
+import "../styles/site.css";
+import { Image } from "astro:assets";
+import icon from "../assets/icons/app.png";
+import { Content } from "../../../PRIVACY.md";
+
+const description = "WordCache's privacy policy: no account, no server of ours, no analytics in the app. Your words stay on your device and in your own iCloud.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <title>Privacy Policy | WordCache</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://wordcache.app/privacy/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WordCache" />
+    <meta property="og:title" content="Privacy Policy | WordCache" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://wordcache.app/privacy/" />
+  </head>
+  <body>
+    <a class="skip" href="#top">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-row">
+        <a class="brand" href="/"><Image src={icon} width={32} densities={[1, 2, 3]} alt="" loading="eager" decoding="sync" /><span translate="no">WordCache</span></a>
+        <a class="button button-small" href="/">Home</a>
+      </div>
+    </header>
+    <main id="top" tabindex="-1" class="wrap prose">
+      <Content />
+    </main>
+  </body>
+</html>
