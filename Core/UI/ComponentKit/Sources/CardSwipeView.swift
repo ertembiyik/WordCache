@@ -42,8 +42,12 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     /// Cards that have left the screen.
     @State private var gone = Set<Item.ID>()
 
-    /// The live drag; SwiftUI resets it when the gesture ends or is cancelled, so a card can never be left stranded.
-    @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.3, bounce: 0))) private var drag = CGSize.zero
+    /// The top card's drag. A release clears it in the same transaction that starts the flight (`fly`) or the return, so
+    /// the card underneath never sees a frame with one changed and not the other: that frame is a visible jump.
+    @State private var drag = CGSize.zero
+
+    /// SwiftUI resets it when the gesture ends or is cancelled; a cancel has no `onEnded`, so this is what sends the card back.
+    @GestureState private var isDragging = false
 
     @State private var thresholdPassed = false
 
@@ -82,10 +86,11 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         .gesture(
             // One gesture from the first touch: a child tap gesture would make the drag wait until the tap fails.
             DragGesture(minimumDistance: 0)
-                .updating(self.$drag) { value, drag, _ in
-                    drag = value.translation
+                .updating(self.$isDragging) { _, isDragging, _ in
+                    isDragging = true
                 }
                 .onChanged { value in
+                    self.drag = value.translation
                     self.dragChanged(value.translation)
                 }
                 .onEnded { value in
@@ -100,6 +105,11 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
             proxy.size.width
         } action: { width in
             self.width = width
+        }
+        .onChange(of: self.isDragging) { _, isDragging in
+            if !isDragging {
+                self.settle()
+            }
         }
         .onChange(of: self.command) { _, command in
             guard let command, let next = self.nextItem else {
@@ -180,6 +190,7 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         let next = self.nextItem
         if hypot(translation.width, translation.height) < Self.tapSlop,
            hypot(predicted.width, predicted.height) < Self.tapSlop * 3 {
+            self.settle()
             if let next {
                 self.onTap?(next)
             }
@@ -189,10 +200,22 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         let decisive = abs(translation.width) >= self.triggerThreshold ? translation.width : predicted.width
         // `next` comes from state, not the last render: a fast second swipe can arrive before the stack redraws.
         guard abs(decisive) >= self.triggerThreshold, let item = next else {
+            self.settle()
             return
         }
 
         self.fly(item, direction: CardSwipeDirection(offset: decisive), from: translation, velocity: velocity)
+    }
+
+    /// Sends a card that wasn't swiped back to the stack.
+    private func settle() {
+        guard self.drag != .zero else {
+            return
+        }
+
+        withAnimation(.spring(duration: 0.3, bounce: 0)) {
+            self.drag = .zero
+        }
     }
 
     /// The top card, read from state rather than the last render.
@@ -204,6 +227,7 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         let (flight, animation) = self.flight(from: translation, velocity: velocity, direction: direction)
         withAnimation(animation) {
             self.flying[item.id] = flight
+            self.drag = .zero
         } completion: {
             self.flying[item.id] = nil
             self.gone.insert(item.id)
