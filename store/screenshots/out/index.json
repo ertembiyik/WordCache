@@ -213,7 +213,11 @@
       "ru/ipad/03-answer.png",
       "ru/ipad/04-statistics.png"
     ],
-    "watch": []
+    "watch": [
+      "ru/watch/01-statistics.png",
+      "ru/watch/02-game.png",
+      "ru/watch/03-words.png"
+    ]
   },
   "es": {
     "iphone": [
