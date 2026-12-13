@@ -47,12 +47,7 @@ struct PackPage: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         VStack(spacing: 8) {
-                            PackCover(
-                                word: self.response.cover,
-                                count: self.response.counts.values.reduce(0, +),
-                                tint: pack.coverTint,
-                            )
-                            .frame(maxWidth: 176)
+                            PackCover(starterKey: pack.starterKey, title: pack.title).frame(maxWidth: 138)
                             PackByline(author: pack.author, learn: pack.learn, speak: pack.speak)
                         }.frame(maxWidth: .infinity).padding(.bottom, 20)
                         StagePicker(counts: self.response.counts, selection: self.$stage).padding(.bottom, 10)
@@ -99,8 +94,18 @@ struct PackPage: View {
                         }
                     }
                     .softEdges().safeAreaBar(edge: .bottom) {
-                        Button(ComponentKitStrings.Pack.study(self.response.due), action: self.study)
-                            .buttonStyle(.primary).disabled(self.response.due == 0).padding().readableWidth()
+                        Button(action: self.study) {
+                            Text(ComponentKitStrings.Pack.study(self.response.due))
+                                .font(.system(.body, design: .rounded, weight: .semibold))
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.glass)
+                        .controlSize(.extraLarge)
+                        .buttonBorderShape(.capsule)
+                        .disabled(self.response.due == 0)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 12)
+                        .readableWidth()
                     }
                     .confirmationDialog(WordsKitStrings.Packs.delete, isPresented: self.$deleting, titleVisibility: .visible) {
                         Button(WordsKitStrings.Packs.keep) { self.action = .delete(false) }

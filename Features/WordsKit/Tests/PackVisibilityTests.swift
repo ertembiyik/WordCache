@@ -29,10 +29,8 @@ struct PackVisibilityTests {
             try await self.database.read { db in
                 let list = try PacksRequest().fetch(db)
                 let row = try #require(list.first)
-                expectNoDifference(row.cover, "Ei")
                 expectNoDifference([row.total, row.fresh, row.learning, row.mastered], [2, 1, 1, 0])
                 let page = try PackRequest(id: snapshot.pack.id, stage: .learning).fetch(db)
-                expectNoDifference(page.cover, row.cover)
                 expectNoDifference(page.words.count, 1)
                 expectNoDifference(page.counts[.new], 1)
                 let words = try WordsRequest(language: language, stage: nil).fetch(db)

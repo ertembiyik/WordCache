@@ -29,11 +29,7 @@ public struct PackImportView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    PackCover(
-                        word: self.document.cards.first?.word,
-                        count: self.document.cards.count,
-                        tint: PackTile.tint(for: self.starterKey ?? self.document.title),
-                    ).frame(maxWidth: 212).padding(.bottom, 14)
+                    PackCover(starterKey: self.starterKey, title: self.document.title).frame(maxWidth: 154).padding(.bottom, 14)
                     Text(self.document.title).font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .multilineTextAlignment(.center)
                     PackByline(author: self.document.author, learn: self.document.learn, speak: self.document.speak).padding(
@@ -57,7 +53,7 @@ public struct PackImportView: View {
             }
             .softEdges().safeAreaBar(edge: .bottom) {
                 Button(WordsKitStrings.Packs.add) { self.saving = true }
-                    .buttonStyle(.primary).padding().readableWidth()
+                    .buttonStyle(.primary).padding(.horizontal, 20).padding(.vertical, 12).readableWidth()
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(WordsKitStrings.Packs.cancel) { self.dismiss() } }

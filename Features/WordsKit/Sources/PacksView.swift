@@ -39,8 +39,7 @@ public struct PacksView<Study: View>: View {
         StarterPack.offered(learn: settings.selectedLanguage, speak: settings.translationLanguage).filter { starter in
             let document = starter.document
             return !self.packs.contains { row in
-                let pack = row.pack
-                return pack.starterKey == starter.id && pack.learn == document.learn && pack.speak == document.speak
+                StarterPack.matches(row.pack, key: starter.id, learn: document.learn, speak: document.speak)
             }
         }
     }
@@ -55,9 +54,8 @@ public struct PacksView<Study: View>: View {
                             ForEach(self.packs, id: \.pack.id) { row in
                                 Button { self.path.append(.pack(row.pack.id)) } label: {
                                     PackTile(
-                                        tint: row.pack.coverTint,
+                                        starterKey: row.pack.starterKey,
                                         title: row.pack.title,
-                                        word: row.cover,
                                         count: row.total,
                                         mastered: row.mastered,
                                         byline: row.pack.author.map { WordsKitStrings.Packs.from($0) },
@@ -74,9 +72,8 @@ public struct PacksView<Study: View>: View {
                                 ForEach(starters) { starter in
                                     Button { self.sheet = .starter(starter) } label: {
                                         PackTile(
-                                            tint: PackTile.tint(for: starter.id),
+                                            starterKey: starter.id,
                                             title: starter.document.title,
-                                            word: starter.document.cards.first?.word,
                                             count: starter.document.cards.count,
                                         )
                                     }.buttonStyle(.plain)
@@ -120,11 +117,5 @@ public struct PacksView<Study: View>: View {
 
     private var columns: [GridItem] {
         [.init(.adaptive(minimum: self.typeSize.isAccessibilitySize ? 260 : 138), spacing: 12, alignment: .top)]
-    }
-}
-
-extension WordPack {
-    var coverTint: CardTint {
-        PackTile.tint(for: self.starterKey ?? self.title)
     }
 }

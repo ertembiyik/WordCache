@@ -2,62 +2,74 @@ public import SwiftUI
 
 public struct PackCover: View {
     @Environment(\.colorScheme) private var scheme
-    private let word: String?
-    private let count: Int
-    private let tint: CardTint
+    private let color: Color
+    private let symbol: String
 
-    public init(word: String?, count: Int, tint: CardTint) {
-        self.word = word
-        self.count = count
-        self.tint = tint
+    public init(starterKey: String?, title: String) {
+        switch starterKey {
+        case "everyday": (self.color, self.symbol) = (.yellow, "sun.max.fill")
+        case "food": (self.color, self.symbol) = (.orange, "fork.knife")
+        case "travel": (self.color, self.symbol) = (.blue, "airplane")
+        case "home": (self.color, self.symbol) = (.mint, "house.fill")
+        case "work": (self.color, self.symbol) = (.purple, "briefcase.fill")
+        case "feelings": (self.color, self.symbol) = (.pink, "heart.fill")
+        default:
+            let palette: [Color] = [.indigo, .teal, .cyan, .orange, .purple, .pink]
+            self.color = palette[title.utf8.reduce(0) { $0 + Int($1) } % palette.count]
+            self.symbol = "rectangle.stack.fill"
+        }
     }
 
     public var body: some View {
         GeometryReader { proxy in
-            let height = proxy.size.height
-            let colors = self.sideColors
-            ZStack {
-                if self.count >= 3 {
-                    self.card(colors.0, height: height * 0.78)
-                        .rotationEffect(.degrees(-13))
-                        .offset(x: -height * 0.28, y: height * 0.04)
-                }
-                if self.count >= 2 {
-                    self.card(colors.1, height: height * 0.78)
-                        .rotationEffect(.degrees(13))
-                        .offset(x: height * (self.count == 2 ? 0.15 : 0.28), y: height * 0.04)
-                }
-                self.card(self.tint, height: height * 0.84)
-                    .overlay {
-                        Text(self.word ?? "").font(.system(size: height * 0.125, weight: .bold, design: .rounded))
-                            .lineLimit(3).minimumScaleFactor(0.6).multilineTextAlignment(.center)
-                            .padding(height * 0.055)
+            let width = proxy.size.width
+            let radius = width * 0.115
+            let shape = RoundedRectangle(cornerRadius: radius)
+            ZStack(alignment: .bottom) {
+                shape.fill(self.color.gradient)
+                    .frame(height: width * 0.68)
+                    .overlay(alignment: .topLeading) {
+                        RoundedRectangle(cornerRadius: radius * 0.7)
+                            .fill(self.color)
+                            .frame(width: width * 0.46, height: width * 0.22)
+                            .offset(y: -width * 0.08)
                     }
-                    .rotationEffect(.degrees(self.count == 2 ? -7 : 0))
-                    .offset(x: self.count == 2 ? -height * 0.15 : 0, y: -height * 0.035)
+                    .brightness(-0.12)
+                self.sheet(width: width, angle: -5)
+                self.sheet(width: width, angle: 4)
+                shape.fill(self.color)
+                    .overlay {
+                        shape.fill(.linearGradient(
+                            colors: [.white.opacity(self.scheme == .dark ? 0.22 : 0.45), .white.opacity(0.04)],
+                            startPoint: .top,
+                            endPoint: .bottom,
+                        ))
+                    }
+                    .overlay { shape.strokeBorder(.white.opacity(0.32), lineWidth: width * 0.012) }
+                    .shadow(color: .black.opacity(0.14), radius: width * 0.025, y: -width * 0.01)
+                    .overlay {
+                        Image(systemName: self.symbol)
+                            .font(.system(size: width * 0.26, weight: .semibold))
+                            .foregroundStyle(.white.opacity(0.94))
+                            .shadow(color: .black.opacity(0.13), radius: 1, y: 1)
+                    }
+                    .frame(height: width * 0.55)
             }
-            .frame(width: proxy.size.width, height: height)
+            .frame(width: width, height: proxy.size.height, alignment: .bottom)
+            .compositingGroup()
+            .saturation(0.8)
+            .shadow(color: .black.opacity(0.13), radius: width * 0.025, y: width * 0.025)
         }
-        .aspectRatio(1.45, contentMode: .fit)
+        .aspectRatio(1.25, contentMode: .fit)
         .accessibilityHidden(true)
     }
 
-    private var sideColors: (CardTint, CardTint) {
-        switch self.tint {
-        case .butter: (.rose, .sky)
-        case .peach: (.butter, .mint)
-        case .rose: (.lilac, .peach)
-        case .lilac: (.sky, .rose)
-        case .sky: (.mint, .lilac)
-        case .mint: (.sky, .butter)
-        }
-    }
-
-    private func card(_ tint: CardTint, height: CGFloat) -> some View {
-        let shape = RoundedRectangle(cornerRadius: height * 0.15)
-        return shape.fill(tint.fill(for: self.scheme))
-            .overlay { shape.strokeBorder(tint.bezel(for: self.scheme), lineWidth: height * 0.028) }
-            .frame(width: height * 0.76, height: height)
-            .shadow(color: .black.opacity(0.12), radius: height * 0.045, y: height * 0.025)
+    private func sheet(width: CGFloat, angle: Double) -> some View {
+        RoundedRectangle(cornerRadius: width * 0.06)
+            .fill(.white.gradient)
+            .frame(width: width * 0.82, height: width * 0.54)
+            .shadow(color: .black.opacity(0.2), radius: 1)
+            .rotationEffect(.degrees(angle))
+            .padding(.bottom, width * 0.09)
     }
 }

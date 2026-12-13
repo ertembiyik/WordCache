@@ -1,46 +1,32 @@
 public import SwiftUI
 
 public struct PackTile: View {
-    private let tint: CardTint
+    private let starterKey: String?
     private let title: String
-    private let word: String?
     private let count: Int
     private let selected: Bool
     private let mastered: Int?
     private let byline: String?
 
-    public init(tint: CardTint,
+    public init(starterKey: String?,
                 title: String,
-                word: String?,
                 count: Int,
                 selected: Bool = false,
                 mastered: Int? = nil,
                 byline: String? = nil) {
-        self.tint = tint
+        self.starterKey = starterKey
         self.title = title
-        self.word = word
         self.count = count
         self.selected = selected
         self.mastered = mastered
         self.byline = byline
     }
 
-    public static func tint(for key: String) -> CardTint {
-        switch key {
-        case "food": .peach
-        case "travel": .sky
-        case "home": .mint
-        case "work": .lilac
-        case "feelings": .rose
-        case "everyday": .butter
-        default: CardTint.allCases[key.utf8.reduce(0) { $0 + Int($1) } % CardTint.allCases.count]
-        }
-    }
-
     public var body: some View {
         VStack(spacing: 3) {
-            PackCover(word: self.word, count: self.count, tint: self.tint)
-                .frame(maxWidth: 164)
+            PackCover(starterKey: self.starterKey, title: self.title)
+                .frame(maxWidth: 124)
+                .padding(.bottom, 9)
                 .overlay(alignment: .topTrailing) {
                     if self.selected {
                         Image(systemName: "checkmark.circle.fill")
