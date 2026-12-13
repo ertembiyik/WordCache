@@ -48,6 +48,11 @@ struct PackPage: View {
                         VStack(spacing: 8) {
                             PackCover(starterKey: pack.starterKey, title: pack.title, color: pack.color, icon: pack.icon)
                                 .frame(maxWidth: 124)
+                            Text(pack.title)
+                                .font(.system(.title, design: .rounded, weight: .bold))
+                                .multilineTextAlignment(.center)
+                                .accessibilityAddTraits(.isHeader)
+                                .padding(.top, 4)
                             PackByline(author: pack.author, learn: pack.learn, speak: pack.speak)
                             let words = ComponentKitStrings.Pack.words(self.response.words.count)
                             let mastered = ComponentKitStrings.Pack.mastered(self.response.mastered)
@@ -69,7 +74,7 @@ struct PackPage: View {
                             DashedDivider()
                         }
                     }.padding(.horizontal, 20).readableWidth()
-                }.disabled(self.action != nil).navigationTitle(pack.title).inlineNavigationTitle()
+                }.disabled(self.action != nil)
                     .toolbar {
                         ToolbarItem(placement: .barTrailing) {
                             if self.action == .share {
@@ -116,6 +121,12 @@ struct PackPage: View {
                 ProgressView()
             }
         }
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .tabBar)
+        #else
+        .navigationTitle(self.response.pack?.title ?? "")
+        #endif
         .task(id: request) {
             do { try await self.$response.load(request) }
             catch is CancellationError { return }
