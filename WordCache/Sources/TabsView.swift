@@ -29,8 +29,8 @@ struct TabsView: View {
             }
 
             Tab(WordCacheStrings.Tab.packs, systemImage: "rectangle.stack", value: AppNavigation.Tab.packs) {
-                PacksView(title: WordCacheStrings.Tab.packs, path: self.$navigation.packPath) { id in
-                    LearnView(packID: id) { EmptyView() }
+                PacksView(title: WordCacheStrings.Tab.packs, path: self.$navigation.packPath) { id, suggestion in
+                    LearnView(packID: id) { suggestion }
                 }
             }
 

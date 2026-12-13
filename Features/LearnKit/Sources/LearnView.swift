@@ -169,7 +169,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             #endif
 
         case .summary(let summary):
-            LearnSessionSummaryView(summary: summary) {
+            LearnSessionSummaryView(summary: summary, isPack: self.model.packID != nil) {
                 self.dealsIn = true
                 Task {
                     await self.model.load()

@@ -115,3 +115,15 @@
 "cover.pink" = "Rosa";
 /* VoiceOver label for a pack cover color. */
 "cover.purple" = "Morado";
+/* Heading above suggested packs. */
+"packs.forYou" = "Para ti";
+/* Heading above suggested packs. */
+"packs.tryNext" = "Prueba ahora";
+/* Language of the words to learn. */
+"packs.source" = "De";
+/* Language of the translations. */
+"packs.target" = "A";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "Mis palabras";
+/* Pick a custom folder color. */
+"cover.custom" = "Color personalizado";

@@ -115,3 +115,15 @@
 "cover.pink" = "Рожевий";
 /* VoiceOver label for a pack cover color. */
 "cover.purple" = "Фіолетовий";
+/* Heading above suggested packs. */
+"packs.forYou" = "Для вас";
+/* Heading above suggested packs. */
+"packs.tryNext" = "Спробуйте далі";
+/* Language of the words to learn. */
+"packs.source" = "З мови";
+/* Language of the translations. */
+"packs.target" = "На мову";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "Мої слова";
+/* Pick a custom folder color. */
+"cover.custom" = "Власний колір";

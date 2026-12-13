@@ -115,3 +115,15 @@
 "cover.pink" = "Rose";
 /* VoiceOver label for a pack cover color. */
 "cover.purple" = "Violet";
+/* Heading above suggested packs. */
+"packs.forYou" = "Pour vous";
+/* Heading above suggested packs. */
+"packs.tryNext" = "À essayer ensuite";
+/* Language of the words to learn. */
+"packs.source" = "De";
+/* Language of the translations. */
+"packs.target" = "Vers";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "Mes mots";
+/* Pick a custom folder color. */
+"cover.custom" = "Couleur personnalisée";

@@ -115,3 +115,15 @@
 "cover.pink" = "粉紅色";
 /* VoiceOver label for a pack cover color. */
 "cover.purple" = "紫色";
+/* Heading above suggested packs. */
+"packs.forYou" = "為你推薦";
+/* Heading above suggested packs. */
+"packs.tryNext" = "接著試試";
+/* Language of the words to learn. */
+"packs.source" = "原文語言";
+/* Language of the translations. */
+"packs.target" = "譯文語言";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "我的單字";
+/* Pick a custom folder color. */
+"cover.custom" = "自訂顏色";

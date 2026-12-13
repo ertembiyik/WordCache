@@ -115,3 +115,15 @@
 "cover.pink" = "وردي";
 /* VoiceOver label for a pack cover color. */
 "cover.purple" = "بنفسجي";
+/* Heading above suggested packs. */
+"packs.forYou" = "لك";
+/* Heading above suggested packs. */
+"packs.tryNext" = "جرّب الآن";
+/* Language of the words to learn. */
+"packs.source" = "من";
+/* Language of the translations. */
+"packs.target" = "إلى";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "كلماتي";
+/* Pick a custom folder color. */
+"cover.custom" = "لون مخصص";

@@ -21,7 +21,7 @@ struct PublishedPackLink: View {
         VStack(spacing: 16) {
             Text(self.url.absoluteString).textSelection(.enabled)
             HStack {
-                Button(WordsKitStrings.Packs.cancel) { self.dismiss() }
+                Button(WordsKitStrings.Packs.cancel, systemImage: "xmark") { self.dismiss() }.labelStyle(.iconOnly)
                 ShareLink(item: self.url) { Label(WordsKitStrings.Packs.link, systemImage: "link") }
             }
         }.padding(24)

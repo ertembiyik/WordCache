@@ -11,6 +11,7 @@ extension WordPack.Tint {
         case .orange: WordsKitStrings.Cover.orange
         case .pink: WordsKitStrings.Cover.pink
         case .purple: WordsKitStrings.Cover.purple
+        case .rgb: WordsKitStrings.Cover.custom
         }
     }
 }

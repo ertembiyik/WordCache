@@ -3,6 +3,7 @@ import SwiftUI
 struct LearnSessionSummaryView<Accessory: View>: View {
 
     let summary: LearnModel.Summary
+    let isPack: Bool
 
     let onPlayAgain: () -> Void
 
@@ -24,23 +25,29 @@ struct LearnSessionSummaryView<Accessory: View>: View {
                 .padding(.top, 8)
 
             SummaryActionsLayout {
-                Button {
-                    self.onPlayAgain()
-                } label: {
-                    Text(LearnKitStrings.Learn.playNext)
-                        .font(.system(size: 17, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.primary)
-                        .padding(.vertical, 8)
-                        .padding(.horizontal, 20)
-                        .fixedSize()
+                if self.summary.canReplay {
+                    Button {
+                        self.onPlayAgain()
+                    } label: {
+                        Text(LearnKitStrings.Learn.playNext)
+                            .font(.system(size: 17, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.primary)
+                            .padding(.vertical, 8)
+                            .padding(.horizontal, 20)
+                            .fixedSize()
+                    }
+                    .buttonStyle(.glass)
                 }
-                .buttonStyle(.glass)
-
-                self.accessory
+                if !self.isPack {
+                    self.accessory
+                }
             }
             .padding(.top, 16)
             .padding(.horizontal, 24)
 
+            if self.isPack {
+                self.accessory.frame(maxWidth: 380).padding(.horizontal, 20)
+            }
             Spacer()
         }
     }

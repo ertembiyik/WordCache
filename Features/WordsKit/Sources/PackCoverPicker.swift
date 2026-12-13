@@ -3,22 +3,44 @@ import SwiftUI
 import WordModelKit
 
 struct PackCoverPicker: View {
+    @Environment(\.self) private var environment
     @Binding var color: WordPack.Tint
     @Binding var icon: WordPack.Icon
+
+    private var selectionColor: Color {
+        if case .rgb = self.color {
+            return .primary
+        }
+        return self.color.swatch
+    }
 
     var body: some View {
         VStack(spacing: 12) {
             PackCover(starterKey: nil, title: "", color: self.color, icon: self.icon)
                 .frame(width: 100)
-            self.choices(WordPack.Tint.allCases, selection: self.$color) { tint in
+            self.choices(WordPack.Tint.presets, selection: self.$color) { tint in
                 tint.swatch.clipShape(.circle).frame(width: 30, height: 30).accessibilityElement()
                     .accessibilityLabel(tint.name)
             }
             self.choices(WordPack.Icon.allCases, selection: self.$icon) { icon in
                 Image(systemName: icon.rawValue).font(.title3)
-                    .foregroundStyle(icon == self.icon ? self.color.swatch : Color.secondary)
+                    .foregroundStyle(icon == self.icon ? self.selectionColor : Color.secondary)
             }
+            Divider()
+            ColorPicker(WordsKitStrings.Cover.custom, selection: self.customColor, supportsOpacity: false)
         }.padding(.vertical, 6)
+    }
+
+    var customColor: Binding<Color> {
+        Binding {
+            self.color.swatch
+        } set: { color in
+            let resolved = color.resolve(in: self.environment)
+            func byte(_ channel: Float) -> UInt8 {
+                UInt8((min(max(channel, 0), 1) * 255).rounded())
+            }
+            self.color = .rgb(byte(resolved.red), byte(resolved.green), byte(resolved.blue))
+        }
     }
 
     private func choices<Value: Hashable>(_ values: [Value],
@@ -44,7 +66,7 @@ struct PackCoverPicker: View {
                     label(value).frame(width: 44, height: 44)
                         .overlay {
                             if selected {
-                                Circle().strokeBorder(self.color.swatch, lineWidth: 2).padding(2)
+                                Circle().strokeBorder(self.selectionColor, lineWidth: 2).padding(2)
                             }
                         }.contentShape(.rect)
                 }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])

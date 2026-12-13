@@ -12,6 +12,8 @@ extension WordPack.Tint {
         case .orange: .orange
         case .pink: .pink
         case .purple: .purple
+        case .rgb(let red, let green, let blue):
+            Color(.sRGB, red: Double(red) / 255, green: Double(green) / 255, blue: Double(blue) / 255)
         }
     }
 }
@@ -22,6 +24,14 @@ public struct PackCover: View {
     private let icon: WordPack.Icon
     private var color: Color {
         self.tint.swatch
+    }
+
+    private var ink: Color {
+        if case .rgb(let red, let green, let blue) = self.tint,
+           3 * Int(red) + 6 * Int(green) + Int(blue) > 1700 {
+            return .black.opacity(0.65)
+        }
+        return .white.opacity(0.94)
     }
 
     public init(starterKey: String?, title: String, color: WordPack.Tint? = nil, icon: WordPack.Icon? = nil) {
@@ -37,6 +47,21 @@ public struct PackCover: View {
         case "reactions": theme = (.indigo, .chat)
         case "nuance": theme = (.orange, .leaf)
         case "idioms": theme = (.purple, .bolt)
+        case "cafe": theme = (.orange, .coffee)
+        case "concert": theme = (.indigo, .music)
+        case "lost": theme = (.blue, .globe)
+        case "friends": theme = (.pink, .chat)
+        case "cooking": theme = (.mint, .food)
+        case "film": theme = (.purple, .star)
+        case "messages": theme = (.teal, .bolt)
+        case "market": theme = (.orange, .house)
+        case "outdoors": theme = (.mint, .leaf)
+        case "stories": theme = (.blue, .book)
+        case "boundaries": theme = (.indigo, .chat)
+        case "pitch": theme = (.purple, .work)
+        case "support": theme = (.pink, .heart)
+        case "humor": theme = (.yellow, .sun)
+        case "secondhand": theme = (.teal, .stack)
         default:
             let palette: [WordPack.Tint] = [.indigo, .teal, .blue, .orange, .purple, .pink]
             theme = (palette[title.utf8.reduce(0) { $0 + Int($1) } % palette.count], .stack)
@@ -75,14 +100,14 @@ public struct PackCover: View {
                     .overlay {
                         Image(systemName: self.icon.rawValue)
                             .font(.system(size: width * 0.26, weight: .semibold))
-                            .foregroundStyle(.white.opacity(0.94))
+                            .foregroundStyle(self.ink)
                             .shadow(color: .black.opacity(0.13), radius: 1, y: 1)
                     }
                     .frame(height: width * 0.55)
             }
             .frame(width: width, height: proxy.size.height, alignment: .bottom)
             .compositingGroup()
-            .saturation(0.8)
+            .saturation(WordPack.Tint.presets.contains(self.tint) ? 0.8 : 1)
             .shadow(color: .black.opacity(0.13), radius: width * 0.025, y: width * 0.025)
         }
         .aspectRatio(1.25, contentMode: .fit)

@@ -23,14 +23,15 @@ struct PackEditor: View {
     @State private var saving = false
     @State private var error: any Error?
 
-    let learn: String
-    let speak: String
+    @State private var learn: Locale.Language
+    @State private var speak: Locale.Language
+    @State private var languages = [Locale.Language]()
     let original: PackSnapshot?
     let saved: (UUID) -> Void
 
     init(learn: String, speak: String, original: PackSnapshot? = nil, saved: @escaping (UUID) -> Void) {
-        self.learn = learn
-        self.speak = speak
+        self._learn = State(initialValue: Locale.Language(identifier: learn))
+        self._speak = State(initialValue: Locale.Language(identifier: speak))
         self.original = original
         self.saved = saved
         let pack = original?.pack
@@ -40,10 +41,18 @@ struct PackEditor: View {
         self._author = State(initialValue: original?.pack.author ?? "")
         self._times = State(initialValue: original?.pack.minutes.map { ReminderTime.date(minute: $0) } ?? [])
         self._selected = State(initialValue: Set(original?.words.map(\.id) ?? []))
-        self._available = FetchAll(Word.where {
-            $0.sourceLanguage.eq(Locale.Language(identifier: learn)) && $0.targetLanguage.eq(Locale.Language(identifier: speak))
+        self._available = FetchAll(Self.words(learn: .init(identifier: learn), speak: .init(identifier: speak)))
+    }
+
+    private static func words(learn: Locale.Language, speak: Locale.Language) -> SelectOf<Word> {
+        Word.where {
+            $0.sourceLanguage.eq(learn) && $0.targetLanguage.eq(speak)
                 && !$0.isArchived && $0.packID.is(nil)
-        }.order { $0.createdAt.desc() })
+        }.order { $0.createdAt.desc() }
+    }
+
+    private var matches: [Word] {
+        self.available.filter { $0.sourceLanguage.id == self.learn.id && $0.targetLanguage.id == self.speak.id }
     }
 
     var body: some View {
@@ -53,12 +62,30 @@ struct PackEditor: View {
                     TextField(WordsKitStrings.Packs.title, text: self.$title)
                     TextField(WordsKitStrings.Packs.author, text: self.$author)
                 } header: {
-                    PackByline(author: nil, learn: self.learn, speak: self.speak).textCase(nil)
+                    if self.original != nil {
+                        PackByline(author: nil, learn: self.learn.id, speak: self.speak.id).textCase(nil)
+                    }
+                }
+                if self.original == nil {
+                    Section {
+                        LanguagePicker(languages: self.languages, selection: self.language(self.$learn, other: self.$speak)) {
+                            Text(WordsKitStrings.Packs.source)
+                        }
+                        LanguagePicker(languages: self.languages, selection: self.language(self.$speak, other: self.$learn)) {
+                            Text(WordsKitStrings.Packs.target)
+                        }
+                    }.pickerStyle(.menu)
                 }
                 Section { PackCoverPicker(color: self.$color, icon: self.$icon) }
                 Section { self.suggestions }
                 Section(ComponentKitStrings.Pack.words(self.selected.count + self.typed.count)) {
                     self.words
+                    if let original = self.original {
+                        self.rows(original.words)
+                    }
+                }
+                if !self.matches.isEmpty {
+                    Section(WordsKitStrings.Packs.myWords) { self.rows(self.matches) }
                 }
             }
             .formStyle(.grouped)
@@ -66,15 +93,29 @@ struct PackEditor: View {
             .softEdges()
             .navigationTitle(self.original == nil ? WordsKitStrings.Packs.create : WordsKitStrings.Packs.edit)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(WordsKitStrings.Packs.cancel) { self.dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(WordsKitStrings.Packs.cancel, systemImage: "xmark") { self.dismiss() }.labelStyle(.iconOnly)
+                }
             }
             .safeAreaBar(edge: .bottom) {
                 Button(WordsKitStrings.Packs.save) { self.saving = true }
                     .buttonStyle(.primary).padding().readableWidth()
-                    .disabled(self.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                    .disabled((self.original == nil && StarterPack.sameLanguage(self.learn, self.speak)) || self.title
+                        .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
                         (self.selected.isEmpty && self.typed.isEmpty) || !self.term.isEmpty || !self.translation.isEmpty)
             }
             .disabled(self.saving)
+            .task {
+                if self.original == nil {
+                    self.languages = await SupportedLanguages.load()
+                }
+            }
+            .task(id: [self.learn.id, self.speak.id]) {
+                do {
+                    try await self.$available.load(Self.words(learn: self.learn, speak: self.speak))
+                } catch is CancellationError { return }
+                catch { self.error = error }
+            }
             .task(id: self.saving) {
                 if self.saving {
                     await self.save()
@@ -82,6 +123,21 @@ struct PackEditor: View {
             }
             .errorAlert(self.$error)
         }.packSheet()
+    }
+
+    private func language(_ selection: Binding<Locale.Language>, other: Binding<Locale.Language>) -> Binding<Locale.Language> {
+        Binding {
+            selection.wrappedValue
+        } set: { value in
+            guard value.id != selection.wrappedValue.id else {
+                return
+            }
+            if StarterPack.sameLanguage(value, other.wrappedValue) {
+                other.wrappedValue = selection.wrappedValue
+            }
+            selection.wrappedValue = value
+            self.selected.removeAll()
+        }
     }
 
     private var suggestions: some View {
@@ -135,19 +191,22 @@ struct PackEditor: View {
                         .labelStyle(.iconOnly).buttonStyle(.borderless)
                 }
             }
-            ForEach((self.original?.words ?? []) + self.available) { word in
-                Button {
-                    if self.selected.remove(word.id) == nil {
-                        self.selected.insert(word.id)
-                    }
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: self.selected.contains(word.id) ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(self.selected.contains(word.id) ? Color.accentColor : Color.secondary)
-                        LabeledContent(word.term, value: word.translation)
-                    }.contentShape(.rect)
-                }.buttonStyle(.plain).accessibilityAddTraits(self.selected.contains(word.id) ? .isSelected : [])
-            }
+        }
+    }
+
+    private func rows(_ words: [Word]) -> some View {
+        ForEach(words) { word in
+            Button {
+                if self.selected.remove(word.id) == nil {
+                    self.selected.insert(word.id)
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: self.selected.contains(word.id) ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(self.selected.contains(word.id) ? Color.accentColor : Color.secondary)
+                    LabeledContent(word.term, value: word.translation)
+                }.contentShape(.rect)
+            }.buttonStyle(.plain).accessibilityAddTraits(self.selected.contains(word.id) ? .isSelected : [])
         }
     }
 
@@ -174,15 +233,15 @@ struct PackEditor: View {
                 )
                 await self.reminders.reschedule()
             } else {
-                let existing = self.available.filter { self.selected.contains($0.id) }
+                let existing = self.matches.filter { self.selected.contains($0.id) }
                 let cards = existing.map { WordPackDocument.Card(word: $0.term, translation: $0.translation) } + self.typed
                 let document = try WordPackDocument(
                     title: self.title,
                     color: self.color,
                     icon: self.icon,
                     author: author,
-                    learn: self.learn,
-                    speak: self.speak,
+                    learn: self.learn.id,
+                    speak: self.speak.id,
                     reminders: times,
                     cards: cards,
                 )

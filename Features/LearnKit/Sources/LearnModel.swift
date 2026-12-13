@@ -43,6 +43,7 @@ final class LearnModel {
         let score: Int
         let total: Int
         let message: String
+        let canReplay: Bool
     }
 
     let packID: UUID?
@@ -147,10 +148,17 @@ final class LearnModel {
         }
         self.savingGrades = []
 
+        var canReplay = true
+        if let id = self.packID {
+            do {
+                canReplay = try await !self.vocabulary.sessionPlan(packID: id).isEmpty
+            } catch { self.error = error }
+        }
         self.phase = .summary(Summary(
             score: session.score,
             total: session.words.count,
             message: Self.message(score: session.score, total: session.words.count),
+            canReplay: canReplay,
         ))
         await self.reminders.reschedule()
     }

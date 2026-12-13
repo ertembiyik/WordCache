@@ -8,6 +8,7 @@ import WordModelKit
 
 struct PackPage: View {
     let id: UUID
+    let suggestion: PackSuggestion
     let study: () -> Void
     @Injected(\Container.vocabulary) private var vocabulary
     @Injected(\Container.reminders) private var reminders
@@ -58,6 +59,9 @@ struct PackPage: View {
                             let mastered = ComponentKitStrings.Pack.mastered(self.response.mastered)
                             Text(verbatim: "\(words) · \(mastered)").font(.subheadline).foregroundStyle(.secondary)
                         }.frame(maxWidth: .infinity).padding(.bottom, 16)
+                        if self.response.due == 0 {
+                            self.suggestion
+                        }
                         if !pack.times.isEmpty {
                             PackReminderRow(minutes: pack.minutes, enabled: pack.remindersEnabled) { enabled in
                                 try await self.vocabulary.setPackReminders(enabled, pack: pack)

@@ -37,7 +37,7 @@ extension View {
 #if os(iOS)
 /// A recognizer of our own, not `DragGesture`: iOS makes a gesture wait up to 90 ms for the system's own gestures to
 /// step aside before it may begin (measured, iOS 27.2), then starts it from where the finger is by then, so the card
-/// would start late and jump. A recognizer that neither prevents others nor can be prevented doesn't wait.
+/// would start late and jump. The card never waits for another gesture to fail.
 private struct CardPan: UIGestureRecognizerRepresentable {
 
     let onChanged: (CGSize) -> Void
@@ -78,8 +78,19 @@ private final class ImmediateDragGestureRecognizer: UIGestureRecognizer {
     /// Where the finger was over the last moments, for the release velocity.
     private var samples = [(time: TimeInterval, point: CGPoint)]()
 
-    override func canPrevent(_: UIGestureRecognizer) -> Bool {
-        false
+    override func canPrevent(_ other: UIGestureRecognizer) -> Bool {
+        // A right swipe in a pushed study round must not also pop the navigation stack.
+        guard other is UIPanGestureRecognizer else {
+            return false
+        }
+        var responder: UIResponder? = self.view
+        while let current = responder {
+            if let navigation = current as? UINavigationController {
+                return other === navigation.interactiveContentPopGestureRecognizer
+            }
+            responder = current.next
+        }
+        return false
     }
 
     override func canBePrevented(by _: UIGestureRecognizer) -> Bool {

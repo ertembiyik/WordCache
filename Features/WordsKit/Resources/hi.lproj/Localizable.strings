@@ -115,3 +115,15 @@
 "cover.pink" = "गुलाबी";
 /* VoiceOver label for a pack cover color. */
 "cover.purple" = "बैंगनी";
+/* Heading above suggested packs. */
+"packs.forYou" = "आपके लिए";
+/* Heading above suggested packs. */
+"packs.tryNext" = "अब यह आज़माएँ";
+/* Language of the words to learn. */
+"packs.source" = "से";
+/* Language of the translations. */
+"packs.target" = "में";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "मेरे शब्द";
+/* Pick a custom folder color. */
+"cover.custom" = "कस्टम रंग";

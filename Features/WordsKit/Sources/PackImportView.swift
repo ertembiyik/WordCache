@@ -61,7 +61,9 @@ public struct PackImportView: View {
                     .buttonStyle(.primary).padding(.horizontal, 20).padding(.vertical, 12).readableWidth()
             }
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(WordsKitStrings.Packs.cancel) { self.dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(WordsKitStrings.Packs.cancel, systemImage: "xmark") { self.dismiss() }.labelStyle(.iconOnly)
+                }
             }
             .disabled(self.saving)
             .task(id: self.saving) {

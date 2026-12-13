@@ -16,7 +16,7 @@ public struct PacksView<Study: View>: View {
     @Binding private var path: [PackDestination]
     @State private var sheet: Sheet?
     private let title: String
-    private let study: (UUID) -> Study
+    private let study: (UUID, PackSuggestion) -> Study
 
     private enum Sheet: Identifiable {
         case starter(StarterPack)
@@ -29,19 +29,14 @@ public struct PacksView<Study: View>: View {
         }
     }
 
-    public init(title: String, path: Binding<[PackDestination]>, @ViewBuilder study: @escaping (UUID) -> Study) {
+    public init(title: String, path: Binding<[PackDestination]>, @ViewBuilder study: @escaping (UUID, PackSuggestion) -> Study) {
         self.title = title
         self._path = path
         self.study = study
     }
 
-    private func starters(_ settings: AppSettings) -> [StarterPack] {
-        StarterPack.discover(learn: settings.selectedLanguage, speak: settings.translationLanguage).filter { starter in
-            let document = starter.document
-            return !self.packs.contains { row in
-                StarterPack.matches(row.pack, key: starter.id, learn: document.learn, speak: document.speak)
-            }
-        }
+    private func suggestion(_ id: UUID) -> PackSuggestion {
+        PackSuggestion(id: id) { self.sheet = .starter($0) }
     }
 
     public var body: some View {
@@ -52,8 +47,14 @@ public struct PacksView<Study: View>: View {
                         self.library
                     }
                     if let settings = self.settings {
-                        let available = self.starters(settings)
-                        self.featured(available.filter { $0.level == .intermediate })
+                        let discovery = PackDiscovery(
+                            learn: settings.selectedLanguage,
+                            speak: settings.translationLanguage,
+                            rows: self.packs,
+                        )
+                        let available = discovery.remaining
+                        self.featured(discovery.featured)
+                        self.collection(WordsKitStrings.Packs.intermediate, packs: available.filter { $0.level == .intermediate })
                         self.collection(WordsKitStrings.Packs.advanced, packs: available.filter { $0.level == .advanced })
                         self.collection(WordsKitStrings.Packs.starters, packs: available.filter { $0.level == .starter })
                     }
@@ -68,14 +69,14 @@ public struct PacksView<Study: View>: View {
             }
             .navigationDestination(for: PackDestination.self) { destination in
                 switch destination {
-                case .pack(let id): PackPage(id: id) { self.path.append(.study(id)) }
-                case .study(let id): self.study(id)
+                case .pack(let id): PackPage(id: id, suggestion: self.suggestion(id)) { self.path.append(.study(id)) }
+                case .study(let id): self.study(id, self.suggestion(id))
                 }
             }
             .sheet(item: self.$sheet) { sheet in
                 switch sheet {
                 case .starter(let starter):
-                    PackImportView(document: starter.document, starterKey: starter.id) { self.path.append(.pack($0)) }
+                    PackImportView(document: starter.document, starterKey: starter.id) { self.path = [.pack($0)] }
                 case .create:
                     if let settings = self.settings {
                         PackEditor(learn: settings.selectedLanguage.id, speak: settings.translationLanguage.id) {
@@ -114,7 +115,7 @@ public struct PacksView<Study: View>: View {
     private func featured(_ packs: [StarterPack]) -> some View {
         if !packs.isEmpty {
             VStack(alignment: .leading, spacing: 14) {
-                self.heading(WordsKitStrings.Packs.intermediate)
+                self.heading(WordsKitStrings.Packs.forYou)
                 ScrollView(.horizontal) {
                     HStack(spacing: 12) {
                         ForEach(packs) { pack in
@@ -139,31 +140,28 @@ public struct PacksView<Study: View>: View {
         if !packs.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
                 self.heading(heading).padding(.bottom, 4)
-                ForEach(packs) { pack in
-                    if pack.id != packs.first?.id {
-                        Divider().padding(.leading, 90)
-                    }
-                    Button { self.sheet = .starter(pack) } label: {
-                        HStack(spacing: 16) {
-                            PackCover(starterKey: pack.id, title: pack.document.title).frame(width: 74)
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(pack.document.title).font(.system(.headline, design: .rounded))
-                                if pack.level == .advanced, let card = pack.document.cards.first {
-                                    Text(card.word).font(.subheadline).foregroundStyle(.secondary)
-                                    Text(card.translation).font(.caption).foregroundStyle(.secondary)
-                                } else {
-                                    Text(pack.document.cards.prefix(3).map(\.word).joined(separator: " · "))
-                                        .font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+                ScrollView(.horizontal) {
+                    HStack(alignment: .top, spacing: 16) {
+                        ForEach(Array(stride(from: 0, to: packs.count, by: 3)), id: \.self) { start in
+                            VStack(spacing: 0) {
+                                ForEach(packs.dropFirst(start).prefix(3)) { pack in
+                                    if pack.id != packs[start].id {
+                                        Divider().padding(.leading, 84)
+                                    }
+                                    Button { self.sheet = .starter(pack) } label: {
+                                        CatalogRow(pack: pack).padding(.vertical, 12)
+                                    }.buttonStyle(.plain)
                                 }
                             }
-                            Spacer(minLength: 0)
-                            Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
-                                .accessibilityHidden(true)
+                            .containerRelativeFrame(.horizontal) { width, _ in
+                                if packs.count <= 3 {
+                                    return width
+                                }
+                                return width >= 580 ? (width - 16) / 2 : width - 32
+                            }
                         }
-                        .multilineTextAlignment(.leading)
-                        .padding(.vertical, 12).contentShape(.rect)
-                    }.buttonStyle(.plain)
-                }.padding(.horizontal, 20)
+                    }.scrollTargetLayout()
+                }.contentMargins(.horizontal, 20).scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
             }
         }
     }

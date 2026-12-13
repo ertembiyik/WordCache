@@ -44,8 +44,8 @@ struct SidebarView: View {
             .toolbar(removing: self.navigation.tab == .words ? nil : .sidebarToggle)
         } detail: {
             if self.navigation.tab == .packs {
-                PacksView(title: WordCacheStrings.Tab.packs, path: self.$navigation.packPath) { id in
-                    LearnView(packID: id) { EmptyView() }
+                PacksView(title: WordCacheStrings.Tab.packs, path: self.$navigation.packPath) { id, suggestion in
+                    LearnView(packID: id) { suggestion }
                 }
             } else {
                 NavigationStack { self.detail }
