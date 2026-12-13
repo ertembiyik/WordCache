@@ -52,7 +52,11 @@
       "zh-Hans/ipad/03-answer.png",
       "zh-Hans/ipad/04-statistics.png"
     ],
-    "watch": []
+    "watch": [
+      "zh-Hans/watch/01-statistics.png",
+      "zh-Hans/watch/02-game.png",
+      "zh-Hans/watch/03-words.png"
+    ]
   },
   "zh-Hant": {
     "iphone": [
