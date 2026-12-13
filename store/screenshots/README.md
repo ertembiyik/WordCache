@@ -15,5 +15,5 @@ Save unmodified captures as `raw/<code>/<platform>/<slug>.png` using the frame s
 - On iPhone, the schedule comes from the introduction after the first practice card.
 - On a 13-inch iPad, capture Words, the question and Settings → Statistics in portrait at 2064 × 2752. Turn the same card over and capture the answer in dark mode in landscape at 2752 × 2064.
 - The statistics frames use two crops. On iPad in Arabic and Hindi, scroll to the bottom and save a second capture as `totals.png`. Check that the period, stage totals and All Time rows fit in each language.
-- On Apple Watch Ultra 3, capture Statistics, the game with a card and Words at 422 × 514 as `statistics.png`, `game.png` and `words.png`. The Watch contact sheets show each export at actual size.
+- On Apple Watch Ultra 3, capture Statistics, the game with a card and Words at 422 × 514 as `statistics.png`, `game.png` and `words.png`. For Arabic, set the Watch system language to Arabic and restart it before capture so the clock moves to the left, clear of the page title. The Watch contact sheets show each export at actual size.
 - The Mac agents frame uses the MCP Server settings window in dark mode.
