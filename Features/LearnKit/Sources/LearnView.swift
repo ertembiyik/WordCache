@@ -92,7 +92,8 @@ public struct LearnView<SummaryAccessory: View>: View {
                 FlashcardView(
                     front: isReversed ? word.translation : word.term,
                     back: isReversed ? word.term : word.translation,
-                    example: session.examples[word.id],
+                    tint: session.tints[word.id] ?? CardTint(id: word.id),
+                    example: self.example(for: word, in: session),
                     dragProgress: progress,
                     dragDirection: direction,
                     isFlipped: self.flippedIDs.contains(word.id),
@@ -100,7 +101,7 @@ public struct LearnView<SummaryAccessory: View>: View {
                     self.flip(word)
                 }
                 .contextMenu {
-                    if session.examples[word.id] != nil {
+                    if self.example(for: word, in: session) != nil {
                         Button(LearnKitStrings.Learn.removeExample, systemImage: "text.quote") {
                             self.model.removeExample(for: word)
                         }
@@ -186,6 +187,13 @@ public struct LearnView<SummaryAccessory: View>: View {
         }
 
         return false
+    }
+
+    private func example(for word: Word, in session: LearnModel.Session) -> FlashcardExample? {
+        guard let example = session.examples[word.id], let sentence = example.sentence else {
+            return nil
+        }
+        return FlashcardExample(text: sentence, translation: example.translation)
     }
 
     private func flip(_ word: Word) {
