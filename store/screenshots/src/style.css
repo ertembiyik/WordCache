@@ -122,3 +122,8 @@ p:empty, .totals { display:none; }
 :lang(hi).ipad.statistics .totals .screen { top: -390%; }
 :lang(hi).ipad header { top: 3.9%; line-height: 1.2; letter-spacing: normal; }
 :lang(ar).ipad.statistics .totals .screen { top: -410%; }
+
+.watch header { top: 3.6%; font-size: 9.5vw; }
+.watch header[dir="rtl"], :lang(hi).watch header { letter-spacing: normal; }
+.watch .device { aspect-ratio: 422/514; }
+.watch .screen { width: 100%; border-radius: 23% / 18.88%; box-shadow: 0 0 0 5px #090909; }

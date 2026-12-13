@@ -1,4 +1,4 @@
-import { listings } from "./copy";
+import { listings, watchHeadlines } from "./copy";
 import { chromium } from "playwright-core";
 import { $ } from "bun";
 import { pathToFileURL } from "node:url";
@@ -33,6 +33,13 @@ const ipad: Frame[] = [
   ["statistics", statistics[0], statistics[1], "green", 88, 30, -2],
 ];
 
+const [progress, practice, list] = watchHeadlines[language];
+const watch: Frame[] = [
+  ["statistics", progress, "", "green", 80, 15, 0],
+  ["game", practice, "", "orange", 80, 15, 0],
+  ["words", list, "", "blue", 80, 15, 0],
+];
+
 const mac: Frame[] = [
   ["words", "Look it up once.", "Keep it for good.", "blue", 88, 6, -1.5, "Free. No ads. No subscription."],
   ["learn", "Practise", "one card at a time.", "orange", 80, 17, 1],
@@ -43,6 +50,7 @@ const mac: Frame[] = [
 const platforms = {
   iphone: { width: 1320, height: 2868, frames: iphone, bezel: "iphone-black" },
   ipad: { width: 2064, height: 2752, frames: ipad, bezel: null },
+  watch: { width: 422, height: 514, frames: watch, bezel: null },
   mac: { width: 2880, height: 1800, frames: mac, bezel: null },
 };
 
@@ -82,7 +90,7 @@ try {
         else rim?.remove();
         await Promise.all([...document.images].map(image => image.decode()));
         const heading = document.querySelector("header")!;
-        if (name === "ipad") {
+        if (name === "ipad" || name === "watch") {
           heading.style.removeProperty("font-size");
           const lines = heading.querySelectorAll("span, strong");
           const widest = Math.max(...Array.from(lines, line => {
@@ -91,7 +99,8 @@ try {
             return range.getBoundingClientRect().width;
           }));
           const limit = innerWidth * 0.9;
-          if (widest > limit) heading.style.fontSize = `${10 * limit / widest}vw`;
+          const fontSize = parseFloat(getComputedStyle(heading).fontSize);
+          if (widest > limit) heading.style.fontSize = `${fontSize * limit / widest}px`;
         }
         const device = document.querySelector(".device")!.getBoundingClientRect();
         const bounds = heading.getBoundingClientRect();
@@ -105,7 +114,7 @@ try {
       }
     }
     await page.close();
-    await $ `magick montage ${paths} -tile ${frames.length}x1 -background white -geometry x840+8+0 -alpha off -strip PNG24:out/${language}/${name}.png`;
+    await $ `magick montage ${paths} -tile ${frames.length}x1 -background white -geometry x${name === "watch" ? height : 840}+8+0 -alpha off -strip PNG24:out/${language}/${name}.png`;
   }
 } finally {
   await browser.close();
