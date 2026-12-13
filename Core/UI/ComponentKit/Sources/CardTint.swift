@@ -22,6 +22,23 @@ public enum CardTint: CaseIterable, Sendable {
         self = Self.allCases[sum % Self.allCases.count]
     }
 
+    /// A tint for each card of a stack, in the stack's order: a card takes its own tint unless one of the two cards
+    /// before it has it, and then the next free one, so no colour comes twice within three cards in a row.
+    public static func spread(over ids: [UUID]) -> [UUID: CardTint] {
+        var tints = [UUID: CardTint]()
+        var recent = [CardTint]()
+        for id in ids {
+            let own = CardTint(id: id)
+            let start = Self.allCases.firstIndex(of: own) ?? 0
+            let tint = (0..<Self.allCases.count)
+                .map { Self.allCases[(start + $0) % Self.allCases.count] }
+                .first { !recent.contains($0) } ?? own
+            tints[id] = tint
+            recent = Array((recent + [tint]).suffix(2))
+        }
+        return tints
+    }
+
     /// Pale in light appearance, deep in dark, so the label colour reads on both (at least 9:1).
     func fill(for scheme: ColorScheme) -> Color {
         let hex: UInt32 =
@@ -44,6 +61,11 @@ public enum CardTint: CaseIterable, Sendable {
             green: Double((hex >> 8) & 0xFF) / 255,
             blue: Double(hex & 0xFF) / 255,
         )
+    }
+
+    /// The card's rim: a translucent white that lifts the edge off the fill without drawing a line.
+    func bezel(for scheme: ColorScheme) -> Color {
+        .white.opacity(scheme == .dark ? 0.12 : 0.5)
     }
 
 }

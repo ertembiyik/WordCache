@@ -126,6 +126,10 @@ private struct CardSideView<Content: View>: View {
         RoundedRectangle(cornerRadius: 28, style: .continuous)
             .fill(self.tint.fill(for: self.colorScheme))
             .overlay {
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    .strokeBorder(self.tint.bezel(for: self.colorScheme), lineWidth: 4)
+            }
+            .overlay {
                 self.content
             }
     }
