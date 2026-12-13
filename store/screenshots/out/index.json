@@ -35,7 +35,11 @@
       "ar/ipad/03-answer.png",
       "ar/ipad/04-statistics.png"
     ],
-    "watch": []
+    "watch": [
+      "ar/watch/01-statistics.png",
+      "ar/watch/02-game.png",
+      "ar/watch/03-words.png"
+    ]
   },
   "zh-Hans": {
     "iphone": [
