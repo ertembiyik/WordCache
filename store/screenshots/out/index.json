@@ -1,122 +1,187 @@
 {
-  "en": [
-    "en/iphone/01-words.png",
-    "en/iphone/02-capture.png",
-    "en/iphone/03-swipe.png",
-    "en/iphone/04-schedule.png",
-    "en/iphone/05-statistics.png",
-    "en/iphone/06-private.png"
-  ],
-  "ar": [
-    "ar/iphone/01-words.png",
-    "ar/iphone/02-capture.png",
-    "ar/iphone/03-swipe.png",
-    "ar/iphone/04-schedule.png",
-    "ar/iphone/05-statistics.png",
-    "ar/iphone/06-private.png"
-  ],
-  "zh-Hans": [
-    "zh-Hans/iphone/01-words.png",
-    "zh-Hans/iphone/02-capture.png",
-    "zh-Hans/iphone/03-swipe.png",
-    "zh-Hans/iphone/04-schedule.png",
-    "zh-Hans/iphone/05-statistics.png",
-    "zh-Hans/iphone/06-private.png"
-  ],
-  "zh-Hant": [
-    "zh-Hant/iphone/01-words.png",
-    "zh-Hant/iphone/02-capture.png",
-    "zh-Hant/iphone/03-swipe.png",
-    "zh-Hant/iphone/04-schedule.png",
-    "zh-Hant/iphone/05-statistics.png",
-    "zh-Hant/iphone/06-private.png"
-  ],
-  "fr": [
-    "fr/iphone/01-words.png",
-    "fr/iphone/02-capture.png",
-    "fr/iphone/03-swipe.png",
-    "fr/iphone/04-schedule.png",
-    "fr/iphone/05-statistics.png",
-    "fr/iphone/06-private.png"
-  ],
-  "de": [
-    "de/iphone/01-words.png",
-    "de/iphone/02-capture.png",
-    "de/iphone/03-swipe.png",
-    "de/iphone/04-schedule.png",
-    "de/iphone/05-statistics.png",
-    "de/iphone/06-private.png"
-  ],
-  "hi": [
-    "hi/iphone/01-words.png",
-    "hi/iphone/02-capture.png",
-    "hi/iphone/03-swipe.png",
-    "hi/iphone/04-schedule.png",
-    "hi/iphone/05-statistics.png",
-    "hi/iphone/06-private.png"
-  ],
-  "it": [
-    "it/iphone/01-words.png",
-    "it/iphone/02-capture.png",
-    "it/iphone/03-swipe.png",
-    "it/iphone/04-schedule.png",
-    "it/iphone/05-statistics.png",
-    "it/iphone/06-private.png"
-  ],
-  "ja": [
-    "ja/iphone/01-words.png",
-    "ja/iphone/02-capture.png",
-    "ja/iphone/03-swipe.png",
-    "ja/iphone/04-schedule.png",
-    "ja/iphone/05-statistics.png",
-    "ja/iphone/06-private.png"
-  ],
-  "pl": [
-    "pl/iphone/01-words.png",
-    "pl/iphone/02-capture.png",
-    "pl/iphone/03-swipe.png",
-    "pl/iphone/04-schedule.png",
-    "pl/iphone/05-statistics.png",
-    "pl/iphone/06-private.png"
-  ],
-  "pt": [
-    "pt/iphone/01-words.png",
-    "pt/iphone/02-capture.png",
-    "pt/iphone/03-swipe.png",
-    "pt/iphone/04-schedule.png",
-    "pt/iphone/05-statistics.png",
-    "pt/iphone/06-private.png"
-  ],
-  "ru": [
-    "ru/iphone/01-words.png",
-    "ru/iphone/02-capture.png",
-    "ru/iphone/03-swipe.png",
-    "ru/iphone/04-schedule.png",
-    "ru/iphone/05-statistics.png",
-    "ru/iphone/06-private.png"
-  ],
-  "es": [
-    "es/iphone/01-words.png",
-    "es/iphone/02-capture.png",
-    "es/iphone/03-swipe.png",
-    "es/iphone/04-schedule.png",
-    "es/iphone/05-statistics.png",
-    "es/iphone/06-private.png"
-  ],
-  "tr": [
-    "tr/iphone/01-words.png",
-    "tr/iphone/02-capture.png",
-    "tr/iphone/03-swipe.png",
-    "tr/iphone/04-schedule.png",
-    "tr/iphone/05-statistics.png",
-    "tr/iphone/06-private.png"
-  ],
-  "uk": [
-    "uk/iphone/01-words.png",
-    "uk/iphone/02-capture.png",
-    "uk/iphone/03-swipe.png",
-    "uk/iphone/04-schedule.png",
-    "uk/iphone/05-statistics.png",
-    "uk/iphone/06-private.png"
-  ]
+  "en": {
+    "iphone": [
+      "en/iphone/01-words.png",
+      "en/iphone/02-capture.png",
+      "en/iphone/03-swipe.png",
+      "en/iphone/04-schedule.png",
+      "en/iphone/05-statistics.png",
+      "en/iphone/06-private.png"
+    ],
+    "ipad": [
+      "en/ipad/01-words.png",
+      "en/ipad/02-question.png",
+      "en/ipad/03-answer.png",
+      "en/ipad/04-statistics.png"
+    ],
+    "watch": []
+  },
+  "ar": {
+    "iphone": [
+      "ar/iphone/01-words.png",
+      "ar/iphone/02-capture.png",
+      "ar/iphone/03-swipe.png",
+      "ar/iphone/04-schedule.png",
+      "ar/iphone/05-statistics.png",
+      "ar/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "zh-Hans": {
+    "iphone": [
+      "zh-Hans/iphone/01-words.png",
+      "zh-Hans/iphone/02-capture.png",
+      "zh-Hans/iphone/03-swipe.png",
+      "zh-Hans/iphone/04-schedule.png",
+      "zh-Hans/iphone/05-statistics.png",
+      "zh-Hans/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "zh-Hant": {
+    "iphone": [
+      "zh-Hant/iphone/01-words.png",
+      "zh-Hant/iphone/02-capture.png",
+      "zh-Hant/iphone/03-swipe.png",
+      "zh-Hant/iphone/04-schedule.png",
+      "zh-Hant/iphone/05-statistics.png",
+      "zh-Hant/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "fr": {
+    "iphone": [
+      "fr/iphone/01-words.png",
+      "fr/iphone/02-capture.png",
+      "fr/iphone/03-swipe.png",
+      "fr/iphone/04-schedule.png",
+      "fr/iphone/05-statistics.png",
+      "fr/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "de": {
+    "iphone": [
+      "de/iphone/01-words.png",
+      "de/iphone/02-capture.png",
+      "de/iphone/03-swipe.png",
+      "de/iphone/04-schedule.png",
+      "de/iphone/05-statistics.png",
+      "de/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "hi": {
+    "iphone": [
+      "hi/iphone/01-words.png",
+      "hi/iphone/02-capture.png",
+      "hi/iphone/03-swipe.png",
+      "hi/iphone/04-schedule.png",
+      "hi/iphone/05-statistics.png",
+      "hi/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "it": {
+    "iphone": [
+      "it/iphone/01-words.png",
+      "it/iphone/02-capture.png",
+      "it/iphone/03-swipe.png",
+      "it/iphone/04-schedule.png",
+      "it/iphone/05-statistics.png",
+      "it/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "ja": {
+    "iphone": [
+      "ja/iphone/01-words.png",
+      "ja/iphone/02-capture.png",
+      "ja/iphone/03-swipe.png",
+      "ja/iphone/04-schedule.png",
+      "ja/iphone/05-statistics.png",
+      "ja/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "pl": {
+    "iphone": [
+      "pl/iphone/01-words.png",
+      "pl/iphone/02-capture.png",
+      "pl/iphone/03-swipe.png",
+      "pl/iphone/04-schedule.png",
+      "pl/iphone/05-statistics.png",
+      "pl/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "pt": {
+    "iphone": [
+      "pt/iphone/01-words.png",
+      "pt/iphone/02-capture.png",
+      "pt/iphone/03-swipe.png",
+      "pt/iphone/04-schedule.png",
+      "pt/iphone/05-statistics.png",
+      "pt/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "ru": {
+    "iphone": [
+      "ru/iphone/01-words.png",
+      "ru/iphone/02-capture.png",
+      "ru/iphone/03-swipe.png",
+      "ru/iphone/04-schedule.png",
+      "ru/iphone/05-statistics.png",
+      "ru/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "es": {
+    "iphone": [
+      "es/iphone/01-words.png",
+      "es/iphone/02-capture.png",
+      "es/iphone/03-swipe.png",
+      "es/iphone/04-schedule.png",
+      "es/iphone/05-statistics.png",
+      "es/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "tr": {
+    "iphone": [
+      "tr/iphone/01-words.png",
+      "tr/iphone/02-capture.png",
+      "tr/iphone/03-swipe.png",
+      "tr/iphone/04-schedule.png",
+      "tr/iphone/05-statistics.png",
+      "tr/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  },
+  "uk": {
+    "iphone": [
+      "uk/iphone/01-words.png",
+      "uk/iphone/02-capture.png",
+      "uk/iphone/03-swipe.png",
+      "uk/iphone/04-schedule.png",
+      "uk/iphone/05-statistics.png",
+      "uk/iphone/06-private.png"
+    ],
+    "ipad": [],
+    "watch": []
+  }
 }

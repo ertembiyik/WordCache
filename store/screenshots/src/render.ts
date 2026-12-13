@@ -73,13 +73,24 @@ try {
         document.querySelector("strong")!.textContent = second;
         document.querySelector("p")!.textContent = support ?? "";
         for (const image of document.querySelectorAll<HTMLImageElement>(".screen")) {
-          image.src = `../raw/${name === "iphone" || language !== "en" ? language + "/" : ""}${name}/${slug}.png`;
+          image.src = `../raw/${name !== "mac" ? language + "/" : ""}${name}/${slug}.png`;
         }
         const rim = document.querySelector<HTMLImageElement>(".rim");
         if (rim && bezel) rim.src = `../../../site/src/assets/apple/${bezel}.webp`;
         else rim?.remove();
         await Promise.all([...document.images].map(image => image.decode()));
         const heading = document.querySelector("header")!;
+        if (name === "ipad") {
+          heading.style.removeProperty("font-size");
+          const lines = heading.querySelectorAll("span, strong");
+          const widest = Math.max(...Array.from(lines, line => {
+            const range = document.createRange();
+            range.selectNodeContents(line);
+            return range.getBoundingClientRect().width;
+          }));
+          const limit = innerWidth * 0.9;
+          if (widest > limit) heading.style.fontSize = `${10 * limit / widest}vw`;
+        }
         const device = document.querySelector(".device")!.getBoundingClientRect();
         const bounds = heading.getBoundingClientRect();
         if (bounds.left + heading.scrollWidth > innerWidth || (bounds.bottom >= device.top && bounds.right >= device.left)) {
