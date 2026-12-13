@@ -162,7 +162,12 @@
       "es/iphone/05-statistics.png",
       "es/iphone/06-private.png"
     ],
-    "ipad": [],
+    "ipad": [
+      "es/ipad/01-words.png",
+      "es/ipad/02-question.png",
+      "es/ipad/03-answer.png",
+      "es/ipad/04-statistics.png"
+    ],
     "watch": []
   },
   "tr": {
