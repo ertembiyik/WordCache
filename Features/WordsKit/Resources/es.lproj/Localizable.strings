@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "No hay palabras archivadas";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Las palabras que archives se quedan aquí, fuera de la práctica.";
+/* Section for packs in the library. */
+"packs.yours" = "Tus paquetes";
+/* Section for built-in packs. */
+"packs.starters" = "Paquetes iniciales";
+/* Create a pack. */
+"packs.create" = "Nuevo paquete";
+/* Import this pack. */
+"packs.add" = "Añadir paquete";
+/* Edit the title and cards. */
+"packs.edit" = "Editar paquete";
+/* Save the changes locally. */
+"packs.save" = "Guardar";
+/* Dismiss without saving. */
+"packs.cancel" = "Cancelar";
+/* Field for the pack name. */
+"packs.title" = "Título";
+/* Optional name of the pack creator. */
+"packs.author" = "Autor";
+/* Credit the author of the pack. */
+"packs.from" = "de %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "Sugerir horarios de estudio";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "Recordatorios de estudio";
+/* Offer an additional daily time. */
+"packs.second" = "Segunda hora";
+/* New card word field. */
+"packs.word" = "Palabra";
+/* Translation for the new card. */
+"packs.translation" = "Traducción";
+/* Add a typed word to this pack. */
+"packs.addWord" = "Añadir palabra";
+/* Share menu for this pack. */
+"packs.share" = "Compartir paquete";
+/* Upload and share a public link. */
+"packs.link" = "Compartir enlace";
+/* Export as a file without uploading. */
+"packs.file" = "Compartir archivo";
+/* Remove the published copy from the server. */
+"packs.revoke" = "Eliminar enlace compartido";
+/* Delete a pack from the library. */
+"packs.delete" = "Eliminar paquete";
+/* Delete the pack but keep its words. */
+"packs.keep" = "Conservar palabras";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "Eliminar también las palabras";
+/* Notification permission was declined. */
+"packs.denied" = "Permite las notificaciones en Ajustes.";

@@ -146,3 +146,5 @@
 "mcp.failed" = "Não foi possível iniciar o servidor: outros apps estão usando as portas dele. Encerre-os e ative-o novamente.";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "Frases de exemplo";
+/* Include words from packs in the general library. */
+"settings.showPackWords" = "Mostrar palavras dos pacotes em Todas";

@@ -29,6 +29,14 @@ public struct LearnView<SummaryAccessory: View>: View {
 
     private let summaryAccessory: () -> SummaryAccessory
 
+    public init(packID: UUID, @ViewBuilder summaryAccessory: @escaping () -> SummaryAccessory) {
+        self._model = State(initialValue: LearnModel(packID: packID))
+        self.summaryAccessory = summaryAccessory
+        #if os(iOS)
+        self.onOpenSettings = { }
+        #endif
+    }
+
     #if os(iOS)
     private let onOpenSettings: () -> Void
 
@@ -38,25 +46,29 @@ public struct LearnView<SummaryAccessory: View>: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                self.content
-            }
-            .animation(.smooth(duration: 0.3), value: self.isSummary)
-            .inlineNavigationTitle()
-            .toolbar {
-                LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(LearnKitStrings.Learn.settings, systemImage: "gear", action: self.onOpenSettings)
+        if self.model.packID != nil {
+            self.content.task { await self.model.load() }.errorAlert(self.$model.error)
+        } else {
+            NavigationStack {
+                VStack(spacing: 0) {
+                    self.content
                 }
+                .animation(.smooth(duration: 0.3), value: self.isSummary)
+                .inlineNavigationTitle()
+                .toolbar {
+                    LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(LearnKitStrings.Learn.settings, systemImage: "gear", action: self.onOpenSettings)
+                    }
+                }
+                .task(id: [self.settings?.selectedLanguage.id, self.settings?.showPackWords.description]) {
+                    await self.model.load()
+                }
+                .task {
+                    self.languages = await SupportedLanguages.load()
+                }
+                .errorAlert(self.$model.error)
             }
-            .task(id: self.settings?.selectedLanguage) {
-                await self.model.load()
-            }
-            .task {
-                self.languages = await SupportedLanguages.load()
-            }
-            .errorAlert(self.$model.error)
         }
     }
     #else
@@ -69,7 +81,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             self.content
         }
         .animation(.smooth(duration: 0.3), value: self.isSummary)
-        .task(id: self.settings?.selectedLanguage) {
+        .task(id: [self.settings?.selectedLanguage.id, self.settings?.showPackWords.description]) {
             await self.model.load()
         }
         .errorAlert(self.$model.error)

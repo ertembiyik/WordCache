@@ -16,7 +16,7 @@ struct PacksRequest: FetchKeyRequest {
 
     func fetch(_ db: Database) throws -> [Row] {
         try WordPack.group(by: \.id).order { $0.createdAt.desc() }
-            .leftJoin(Word.all) { $0.id.eq($1.packID) && !$1.isArchived }
+            .leftJoin(Word.all) { $1.packID.eq($0.id) && !$1.isArchived }
             .select { packs, words in
                 Row.Columns(
                     pack: packs,
@@ -24,7 +24,7 @@ struct PacksRequest: FetchKeyRequest {
                     fresh: words.id.count(filter: words.memory.state.eq(MemoryState.new)),
                     mastered: words.id
                         .count(filter: words.memory.state.eq(MemoryState.review) && words.memory.stability
-                            .gte(Memory.masteredStability)),
+                            .gte(Optional(Memory.masteredStability))),
                 )
             }.fetchAll(db)
     }

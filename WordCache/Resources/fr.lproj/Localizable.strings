@@ -8,3 +8,13 @@
 "intent.addWord.title" = "Ajouter un mot";
 /* Shortcuts: what the Add a Word action does. */
 "intent.addWord.description" = "Ouvre WordCache en mode écoute pour que vous puissiez dire le mot à retenir.";
+/* Word packs tab. */
+"tab.packs" = "Lots";
+/* Confirm removing words from the named pack. */
+"packAction.remove" = "Retirer les mots de « %@ » ?";
+/* Confirm deleting only the pack. */
+"packAction.delete" = "Supprimer « %@ » et garder les mots ?";
+/* Confirm deleting the pack and all words. */
+"packAction.all" = "Supprimer « %@ » et tous ses mots ?";
+/* Confirm making this pack available by public link. */
+"packAction.share" = "Partager « %@ » sur wordcache.app ?";

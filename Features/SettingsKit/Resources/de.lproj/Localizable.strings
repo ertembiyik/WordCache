@@ -146,3 +146,5 @@
 "mcp.failed" = "Der Server konnte nicht starten: Andere Apps belegen seine Ports. Beende sie und schalte ihn wieder ein.";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "Beispielsätze";
+/* Include words from packs in the general library. */
+"settings.showPackWords" = "Paketwörter in „Alle“ anzeigen";

@@ -146,3 +146,5 @@
 "mcp.failed" = "服务器无法启动：其他 App 正在使用它的端口。请退出这些 App，然后重新打开。";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "例句";
+/* Include words from packs in the general library. */
+"settings.showPackWords" = "在“全部”中显示词包单词";

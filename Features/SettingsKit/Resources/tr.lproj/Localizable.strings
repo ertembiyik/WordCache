@@ -146,3 +146,5 @@
 "mcp.failed" = "Sunucu başlatılamadı: başka uygulamalar portlarını kullanıyor. Onları kapatıp sunucuyu yeniden açın.";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "Örnek Cümleler";
+/* Include words from packs in the general library. */
+"settings.showPackWords" = "Paket kelimelerini Tümü’nde göster";

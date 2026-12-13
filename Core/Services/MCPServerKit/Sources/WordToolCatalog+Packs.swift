@@ -156,7 +156,7 @@ extension WordToolCatalog {
                 let limit = min(200, max(1, input.limit ?? 50))
                 let page = try await self.tools.database.read { db in
                     let total = try WordPack.fetchCount(db)
-                    let packs = try WordPack.order { $0.createdAt.desc() }.limit(limit, offset: offset).fetchAll(db)
+                    let packs = try WordPack.order { $0.createdAt.desc() }.limit(limit).offset(offset).fetchAll(db)
                     let end = offset + packs.count
                     return Page(
                         packs: packs.map { Summary(id: $0.id, title: $0.title, origin: $0.origin.rawValue) },

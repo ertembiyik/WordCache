@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "没有已归档的单词";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "归档的单词会保留在这里，不再出现在练习中。";
+/* Section for packs in the library. */
+"packs.yours" = "我的词包";
+/* Section for built-in packs. */
+"packs.starters" = "入门词包";
+/* Create a pack. */
+"packs.create" = "新建词包";
+/* Import this pack. */
+"packs.add" = "添加词包";
+/* Edit the title and cards. */
+"packs.edit" = "编辑词包";
+/* Save the changes locally. */
+"packs.save" = "保存";
+/* Dismiss without saving. */
+"packs.cancel" = "取消";
+/* Field for the pack name. */
+"packs.title" = "标题";
+/* Optional name of the pack creator. */
+"packs.author" = "作者";
+/* Credit the author of the pack. */
+"packs.from" = "来自 %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "建议学习时间";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "学习提醒";
+/* Offer an additional daily time. */
+"packs.second" = "第二个时间";
+/* New card word field. */
+"packs.word" = "单词";
+/* Translation for the new card. */
+"packs.translation" = "翻译";
+/* Add a typed word to this pack. */
+"packs.addWord" = "添加单词";
+/* Share menu for this pack. */
+"packs.share" = "分享词包";
+/* Upload and share a public link. */
+"packs.link" = "分享链接";
+/* Export as a file without uploading. */
+"packs.file" = "分享文件";
+/* Remove the published copy from the server. */
+"packs.revoke" = "删除分享链接";
+/* Delete a pack from the library. */
+"packs.delete" = "删除词包";
+/* Delete the pack but keep its words. */
+"packs.keep" = "保留单词";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "同时删除单词";
+/* Notification permission was declined. */
+"packs.denied" = "请在设置中允许通知。";

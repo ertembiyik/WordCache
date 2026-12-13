@@ -52,3 +52,9 @@
 "onboarding.remind.custom" = "В другое время";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "Без напоминаний";
+/* Pick the first starter pack. */
+"onboarding.packs.title" = "Выберите первый набор";
+/* Reassure learners about adding words. */
+"onboarding.packs.subtitle" = "Свои слова можно добавить в любой момент.";
+/* Choose a single word instead of a pack. */
+"onboarding.packs.single" = "Начать с одного слова";

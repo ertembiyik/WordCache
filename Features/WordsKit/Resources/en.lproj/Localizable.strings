@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "No archived words";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Words you archive stay here, out of practice.";
+/* Section for packs in the library. */
+"packs.yours" = "Yours";
+/* Section for built-in packs. */
+"packs.starters" = "Starter packs";
+/* Create a pack. */
+"packs.create" = "New Pack";
+/* Import this pack. */
+"packs.add" = "Add Pack";
+/* Edit the title and cards. */
+"packs.edit" = "Edit Pack";
+/* Save the changes locally. */
+"packs.save" = "Save";
+/* Dismiss without saving. */
+"packs.cancel" = "Cancel";
+/* Field for the pack name. */
+"packs.title" = "Title";
+/* Optional name of the pack creator. */
+"packs.author" = "Author";
+/* Credit the author of the pack. */
+"packs.from" = "from %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "Suggest study times";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "Study reminders";
+/* Offer an additional daily time. */
+"packs.second" = "Second time";
+/* New card word field. */
+"packs.word" = "Word";
+/* Translation for the new card. */
+"packs.translation" = "Translation";
+/* Add a typed word to this pack. */
+"packs.addWord" = "Add Word";
+/* Share menu for this pack. */
+"packs.share" = "Share Pack";
+/* Upload and share a public link. */
+"packs.link" = "Share Link";
+/* Export as a file without uploading. */
+"packs.file" = "Share File";
+/* Remove the published copy from the server. */
+"packs.revoke" = "Delete Shared Link";
+/* Delete a pack from the library. */
+"packs.delete" = "Delete Pack";
+/* Delete the pack but keep its words. */
+"packs.keep" = "Keep Words";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "Delete Words Too";
+/* Notification permission was declined. */
+"packs.denied" = "Allow notifications in Settings.";

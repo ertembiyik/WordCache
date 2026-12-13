@@ -12,7 +12,7 @@ mkdir -p "$derived"
 entitlements="$derived/Local.entitlements"
 cp WordCache/Mac.entitlements "$entitlements"
 for key in com.apple.developer.aps-environment com.apple.developer.icloud-container-identifiers \
-    com.apple.developer.icloud-services; do
+    com.apple.developer.icloud-services com.apple.developer.associated-domains; do
     /usr/libexec/PlistBuddy -c "Delete :$key" "$entitlements"
 done
 

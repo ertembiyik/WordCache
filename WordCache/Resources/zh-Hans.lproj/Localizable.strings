@@ -8,3 +8,13 @@
 "intent.addWord.title" = "添加单词";
 /* Shortcuts: what the Add a Word action does. */
 "intent.addWord.description" = "打开 WordCache 并开始聆听，让你说出想记住的单词。";
+/* Word packs tab. */
+"tab.packs" = "词包";
+/* Confirm removing words from the named pack. */
+"packAction.remove" = "从“%@”中移除单词？";
+/* Confirm deleting only the pack. */
+"packAction.delete" = "删除“%@”并保留单词？";
+/* Confirm deleting the pack and all words. */
+"packAction.all" = "删除“%@”及其全部单词？";
+/* Confirm making this pack available by public link. */
+"packAction.share" = "在 wordcache.app 上分享“%@”？";

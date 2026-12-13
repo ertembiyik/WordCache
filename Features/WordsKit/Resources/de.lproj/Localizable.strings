@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "Keine archivierten Wörter";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Archivierte Wörter bleiben hier und werden nicht mehr geübt.";
+/* Section for packs in the library. */
+"packs.yours" = "Deine Pakete";
+/* Section for built-in packs. */
+"packs.starters" = "Starterpakete";
+/* Create a pack. */
+"packs.create" = "Neues Paket";
+/* Import this pack. */
+"packs.add" = "Paket hinzufügen";
+/* Edit the title and cards. */
+"packs.edit" = "Paket bearbeiten";
+/* Save the changes locally. */
+"packs.save" = "Sichern";
+/* Dismiss without saving. */
+"packs.cancel" = "Abbrechen";
+/* Field for the pack name. */
+"packs.title" = "Titel";
+/* Optional name of the pack creator. */
+"packs.author" = "Autor";
+/* Credit the author of the pack. */
+"packs.from" = "von %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "Lernzeiten vorschlagen";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "Lernerinnerungen";
+/* Offer an additional daily time. */
+"packs.second" = "Zweite Uhrzeit";
+/* New card word field. */
+"packs.word" = "Wort";
+/* Translation for the new card. */
+"packs.translation" = "Übersetzung";
+/* Add a typed word to this pack. */
+"packs.addWord" = "Wort hinzufügen";
+/* Share menu for this pack. */
+"packs.share" = "Paket teilen";
+/* Upload and share a public link. */
+"packs.link" = "Link teilen";
+/* Export as a file without uploading. */
+"packs.file" = "Datei teilen";
+/* Remove the published copy from the server. */
+"packs.revoke" = "Geteilten Link löschen";
+/* Delete a pack from the library. */
+"packs.delete" = "Paket löschen";
+/* Delete the pack but keep its words. */
+"packs.keep" = "Wörter behalten";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "Auch Wörter löschen";
+/* Notification permission was declined. */
+"packs.denied" = "Erlaube Mitteilungen in den Einstellungen.";

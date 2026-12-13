@@ -199,6 +199,13 @@ public struct SettingsView<StatisticsPage: View>: View {
                 range: AppSettings.cardsPerSessionRange,
             )
 
+            Toggle(isOn: self.binding(settings, \.showPackWords)) {
+                Label(SettingsKitStrings.Settings.showPackWords, tile: "rectangle.stack.fill", color: .systemBlue)
+            }
+            .onChange(of: settings.showPackWords) {
+                Task { await Container.shared.reminders().reschedule() }
+            }
+
             if ExampleQueue.isAvailable {
                 Toggle(isOn: self.binding(settings, \.exampleSentencesEnabled)) {
                     Label(SettingsKitStrings.Settings.exampleSentences, tile: "text.quote", color: .systemTeal)

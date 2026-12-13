@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "沒有已封存的單字";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "封存的單字會保留在這裡，不再出現在練習中。";
+/* Section for packs in the library. */
+"packs.yours" = "我的單字包";
+/* Section for built-in packs. */
+"packs.starters" = "入門單字包";
+/* Create a pack. */
+"packs.create" = "新增單字包";
+/* Import this pack. */
+"packs.add" = "加入單字包";
+/* Edit the title and cards. */
+"packs.edit" = "編輯單字包";
+/* Save the changes locally. */
+"packs.save" = "儲存";
+/* Dismiss without saving. */
+"packs.cancel" = "取消";
+/* Field for the pack name. */
+"packs.title" = "標題";
+/* Optional name of the pack creator. */
+"packs.author" = "作者";
+/* Credit the author of the pack. */
+"packs.from" = "來自 %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "建議學習時間";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "學習提醒";
+/* Offer an additional daily time. */
+"packs.second" = "第二個時間";
+/* New card word field. */
+"packs.word" = "單字";
+/* Translation for the new card. */
+"packs.translation" = "翻譯";
+/* Add a typed word to this pack. */
+"packs.addWord" = "加入單字";
+/* Share menu for this pack. */
+"packs.share" = "分享單字包";
+/* Upload and share a public link. */
+"packs.link" = "分享連結";
+/* Export as a file without uploading. */
+"packs.file" = "分享檔案";
+/* Remove the published copy from the server. */
+"packs.revoke" = "刪除分享連結";
+/* Delete a pack from the library. */
+"packs.delete" = "刪除單字包";
+/* Delete the pack but keep its words. */
+"packs.keep" = "保留單字";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "一併刪除單字";
+/* Notification permission was declined. */
+"packs.denied" = "請在設定中允許通知。";

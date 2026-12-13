@@ -52,3 +52,9 @@
 "onboarding.remind.custom" = "Başka bir saatte";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "Hatırlatma yok";
+/* Pick the first starter pack. */
+"onboarding.packs.title" = "İlk paketini seç";
+/* Reassure learners about adding words. */
+"onboarding.packs.subtitle" = "İstediğin zaman kendi kelimelerini ekle.";
+/* Choose a single word instead of a pack. */
+"onboarding.packs.single" = "Tek kelimeyle başla";

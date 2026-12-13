@@ -146,3 +146,5 @@
 "mcp.failed" = "Не вдалося запустити сервер: його порти зайняті іншими програмами. Закрийте їх і ввімкніть його знову.";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "Приклади речень";
+/* Include words from packs in the general library. */
+"settings.showPackWords" = "Слова з наборів у розділі «Усі»";

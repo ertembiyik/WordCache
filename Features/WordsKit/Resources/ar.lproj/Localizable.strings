@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "لا توجد كلمات مؤرشفة";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "تبقى الكلمات التي تؤرشفها هنا خارج التدريب.";
+/* Section for packs in the library. */
+"packs.yours" = "مجموعاتك";
+/* Section for built-in packs. */
+"packs.starters" = "مجموعات البداية";
+/* Create a pack. */
+"packs.create" = "مجموعة جديدة";
+/* Import this pack. */
+"packs.add" = "إضافة المجموعة";
+/* Edit the title and cards. */
+"packs.edit" = "تعديل المجموعة";
+/* Save the changes locally. */
+"packs.save" = "حفظ";
+/* Dismiss without saving. */
+"packs.cancel" = "إلغاء";
+/* Field for the pack name. */
+"packs.title" = "العنوان";
+/* Optional name of the pack creator. */
+"packs.author" = "المؤلف";
+/* Credit the author of the pack. */
+"packs.from" = "من %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "‏%1$@ ← %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "اقتراح أوقات للدراسة";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "تذكيرات الدراسة";
+/* Offer an additional daily time. */
+"packs.second" = "وقت ثانٍ";
+/* New card word field. */
+"packs.word" = "الكلمة";
+/* Translation for the new card. */
+"packs.translation" = "الترجمة";
+/* Add a typed word to this pack. */
+"packs.addWord" = "إضافة كلمة";
+/* Share menu for this pack. */
+"packs.share" = "مشاركة المجموعة";
+/* Upload and share a public link. */
+"packs.link" = "مشاركة رابط";
+/* Export as a file without uploading. */
+"packs.file" = "مشاركة ملف";
+/* Remove the published copy from the server. */
+"packs.revoke" = "حذف الرابط المشترك";
+/* Delete a pack from the library. */
+"packs.delete" = "حذف المجموعة";
+/* Delete the pack but keep its words. */
+"packs.keep" = "الاحتفاظ بالكلمات";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "حذف الكلمات أيضًا";
+/* Notification permission was declined. */
+"packs.denied" = "اسمح بالإشعارات في الإعدادات.";

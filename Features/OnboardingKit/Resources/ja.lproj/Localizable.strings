@@ -52,3 +52,9 @@
 "onboarding.remind.custom" = "別の時間";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "リマインダーなし";
+/* Pick the first starter pack. */
+"onboarding.packs.title" = "最初のパックを選択";
+/* Reassure learners about adding words. */
+"onboarding.packs.subtitle" = "自分の単語もいつでも追加できます。";
+/* Choose a single word instead of a pack. */
+"onboarding.packs.single" = "代わりに1語から始める";

@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "В архиве нет слов";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Слова из архива хранятся здесь и не попадают в тренировки.";
+/* Section for packs in the library. */
+"packs.yours" = "Ваши наборы";
+/* Section for built-in packs. */
+"packs.starters" = "Стартовые наборы";
+/* Create a pack. */
+"packs.create" = "Новый набор";
+/* Import this pack. */
+"packs.add" = "Добавить набор";
+/* Edit the title and cards. */
+"packs.edit" = "Изменить набор";
+/* Save the changes locally. */
+"packs.save" = "Сохранить";
+/* Dismiss without saving. */
+"packs.cancel" = "Отмена";
+/* Field for the pack name. */
+"packs.title" = "Название";
+/* Optional name of the pack creator. */
+"packs.author" = "Автор";
+/* Credit the author of the pack. */
+"packs.from" = "от %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "Предложить время занятий";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "Напоминания о занятиях";
+/* Offer an additional daily time. */
+"packs.second" = "Второе время";
+/* New card word field. */
+"packs.word" = "Слово";
+/* Translation for the new card. */
+"packs.translation" = "Перевод";
+/* Add a typed word to this pack. */
+"packs.addWord" = "Добавить слово";
+/* Share menu for this pack. */
+"packs.share" = "Поделиться набором";
+/* Upload and share a public link. */
+"packs.link" = "Поделиться ссылкой";
+/* Export as a file without uploading. */
+"packs.file" = "Поделиться файлом";
+/* Remove the published copy from the server. */
+"packs.revoke" = "Удалить общую ссылку";
+/* Delete a pack from the library. */
+"packs.delete" = "Удалить набор";
+/* Delete the pack but keep its words. */
+"packs.keep" = "Оставить слова";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "Удалить и слова";
+/* Notification permission was declined. */
+"packs.denied" = "Разрешите уведомления в настройках.";

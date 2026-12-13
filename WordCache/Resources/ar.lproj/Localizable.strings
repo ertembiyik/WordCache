@@ -8,3 +8,13 @@
 "intent.addWord.title" = "إضافة كلمة";
 /* Shortcuts: what the Add a Word action does. */
 "intent.addWord.description" = "يفتح WordCache في وضع الاستماع لتتمكّن من نطق الكلمة التي تريد تذكّرها.";
+/* Word packs tab. */
+"tab.packs" = "المجموعات";
+/* Confirm removing words from the named pack. */
+"packAction.remove" = "إزالة الكلمات من «%@»؟";
+/* Confirm deleting only the pack. */
+"packAction.delete" = "حذف «%@» والاحتفاظ بكلماتها؟";
+/* Confirm deleting the pack and all words. */
+"packAction.all" = "حذف «%@» وكل كلماتها؟";
+/* Confirm making this pack available by public link. */
+"packAction.share" = "مشاركة «%@» على wordcache.app؟";

@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "Arşivlenmiş kelime yok";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Arşivlediğiniz kelimeler burada kalır ve pratikte çıkmaz.";
+/* Section for packs in the library. */
+"packs.yours" = "Paketlerin";
+/* Section for built-in packs. */
+"packs.starters" = "Başlangıç paketleri";
+/* Create a pack. */
+"packs.create" = "Yeni paket";
+/* Import this pack. */
+"packs.add" = "Paketi ekle";
+/* Edit the title and cards. */
+"packs.edit" = "Paketi düzenle";
+/* Save the changes locally. */
+"packs.save" = "Kaydet";
+/* Dismiss without saving. */
+"packs.cancel" = "Vazgeç";
+/* Field for the pack name. */
+"packs.title" = "Başlık";
+/* Optional name of the pack creator. */
+"packs.author" = "Yazar";
+/* Credit the author of the pack. */
+"packs.from" = "Hazırlayan %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "Çalışma saatleri öner";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "Çalışma anımsatıcıları";
+/* Offer an additional daily time. */
+"packs.second" = "İkinci saat";
+/* New card word field. */
+"packs.word" = "Kelime";
+/* Translation for the new card. */
+"packs.translation" = "Çeviri";
+/* Add a typed word to this pack. */
+"packs.addWord" = "Kelime ekle";
+/* Share menu for this pack. */
+"packs.share" = "Paketi paylaş";
+/* Upload and share a public link. */
+"packs.link" = "Bağlantı paylaş";
+/* Export as a file without uploading. */
+"packs.file" = "Dosya paylaş";
+/* Remove the published copy from the server. */
+"packs.revoke" = "Paylaşılan bağlantıyı sil";
+/* Delete a pack from the library. */
+"packs.delete" = "Paketi sil";
+/* Delete the pack but keep its words. */
+"packs.keep" = "Kelimeleri tut";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "Kelimeleri de sil";
+/* Notification permission was declined. */
+"packs.denied" = "Ayarlarda bildirimlere izin ver.";

@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "アーカイブした単語はありません";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "アーカイブした単語はここに残り、練習には出てきません。";
+/* Section for packs in the library. */
+"packs.yours" = "マイパック";
+/* Section for built-in packs. */
+"packs.starters" = "スターターパック";
+/* Create a pack. */
+"packs.create" = "新規パック";
+/* Import this pack. */
+"packs.add" = "パックを追加";
+/* Edit the title and cards. */
+"packs.edit" = "パックを編集";
+/* Save the changes locally. */
+"packs.save" = "保存";
+/* Dismiss without saving. */
+"packs.cancel" = "キャンセル";
+/* Field for the pack name. */
+"packs.title" = "タイトル";
+/* Optional name of the pack creator. */
+"packs.author" = "作成者";
+/* Credit the author of the pack. */
+"packs.from" = "作成者：%@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "学習時間を提案";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "学習リマインダー";
+/* Offer an additional daily time. */
+"packs.second" = "2つ目の時間";
+/* New card word field. */
+"packs.word" = "単語";
+/* Translation for the new card. */
+"packs.translation" = "翻訳";
+/* Add a typed word to this pack. */
+"packs.addWord" = "単語を追加";
+/* Share menu for this pack. */
+"packs.share" = "パックを共有";
+/* Upload and share a public link. */
+"packs.link" = "リンクを共有";
+/* Export as a file without uploading. */
+"packs.file" = "ファイルを共有";
+/* Remove the published copy from the server. */
+"packs.revoke" = "共有リンクを削除";
+/* Delete a pack from the library. */
+"packs.delete" = "パックを削除";
+/* Delete the pack but keep its words. */
+"packs.keep" = "単語を残す";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "単語も削除";
+/* Notification permission was declined. */
+"packs.denied" = "設定で通知を許可してください。";

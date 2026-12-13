@@ -45,6 +45,12 @@ final class LearnModel {
         let message: String
     }
 
+    let packID: UUID?
+
+    init(packID: UUID? = nil) {
+        self.packID = packID
+    }
+
     private(set) var phase = Phase.loading
 
     var error: any Error?
@@ -60,9 +66,9 @@ final class LearnModel {
 
     func load() async {
         do {
-            let plan = try await self.vocabulary.sessionPlan()
+            let plan = try await self.vocabulary.sessionPlan(packID: self.packID)
             if plan.isEmpty {
-                self.phase = .caughtUp(try await self.vocabulary.stats())
+                self.phase = .caughtUp(try await self.vocabulary.stats(packID: self.packID))
             } else {
                 self.phase = .session(Session(plan: plan))
             }

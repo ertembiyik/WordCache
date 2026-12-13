@@ -52,3 +52,9 @@
 "onboarding.remind.custom" = "其他時間";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "不提醒";
+/* Pick the first starter pack. */
+"onboarding.packs.title" = "選擇第一個單字包";
+/* Reassure learners about adding words. */
+"onboarding.packs.subtitle" = "隨時加入自己的單字。";
+/* Choose a single word instead of a pack. */
+"onboarding.packs.single" = "從一個單字開始";

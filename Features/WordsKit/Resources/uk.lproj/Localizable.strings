@@ -42,3 +42,53 @@
 "words.empty.archived.title" = "В архіві немає слів";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Слова з архіву зберігаються тут і не потрапляють у тренування.";
+/* Section for packs in the library. */
+"packs.yours" = "Ваші набори";
+/* Section for built-in packs. */
+"packs.starters" = "Початкові набори";
+/* Create a pack. */
+"packs.create" = "Новий набір";
+/* Import this pack. */
+"packs.add" = "Додати набір";
+/* Edit the title and cards. */
+"packs.edit" = "Змінити набір";
+/* Save the changes locally. */
+"packs.save" = "Зберегти";
+/* Dismiss without saving. */
+"packs.cancel" = "Скасувати";
+/* Field for the pack name. */
+"packs.title" = "Назва";
+/* Optional name of the pack creator. */
+"packs.author" = "Автор";
+/* Credit the author of the pack. */
+"packs.from" = "від %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "Запропонувати час занять";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "Нагадування про заняття";
+/* Offer an additional daily time. */
+"packs.second" = "Другий час";
+/* New card word field. */
+"packs.word" = "Слово";
+/* Translation for the new card. */
+"packs.translation" = "Переклад";
+/* Add a typed word to this pack. */
+"packs.addWord" = "Додати слово";
+/* Share menu for this pack. */
+"packs.share" = "Поширити набір";
+/* Upload and share a public link. */
+"packs.link" = "Поширити посилання";
+/* Export as a file without uploading. */
+"packs.file" = "Поширити файл";
+/* Remove the published copy from the server. */
+"packs.revoke" = "Видалити спільне посилання";
+/* Delete a pack from the library. */
+"packs.delete" = "Видалити набір";
+/* Delete the pack but keep its words. */
+"packs.keep" = "Залишити слова";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "Видалити й слова";
+/* Notification permission was declined. */
+"packs.denied" = "Дозвольте сповіщення в параметрах.";

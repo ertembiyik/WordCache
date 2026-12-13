@@ -43,8 +43,12 @@ struct SidebarView: View {
             .navigationSplitViewColumnWidth(min: 180, ideal: 210, max: 300)
             .toolbar(removing: self.navigation.tab == .words ? nil : .sidebarToggle)
         } detail: {
-            NavigationStack {
-                self.detail
+            if self.navigation.tab == .packs {
+                PacksView(title: WordCacheStrings.Tab.packs, path: self.$navigation.packPath) { id in
+                    LearnView(packID: id) { EmptyView() }
+                }
+            } else {
+                NavigationStack { self.detail }
             }
         }
         .toolbar {
@@ -52,6 +56,7 @@ struct SidebarView: View {
             ToolbarItem(placement: .principal) {
                 Picker(selection: self.$navigation.tab) {
                     Text(WordCacheStrings.Tab.words).tag(AppNavigation.Tab.words)
+                    Text(WordCacheStrings.Tab.packs).tag(AppNavigation.Tab.packs)
                     Text(WordCacheStrings.Tab.learn).tag(AppNavigation.Tab.learn)
                     Text(SettingsKitStrings.Settings.statistics).tag(AppNavigation.Tab.statistics)
                 } label: {
@@ -99,6 +104,8 @@ struct SidebarView: View {
         switch self.navigation.tab {
         case .words:
             WordsBrowser(filter: self.navigation.wordsFilter ?? .all)
+
+        case .packs: EmptyView()
 
         case .learn:
             LearnView {

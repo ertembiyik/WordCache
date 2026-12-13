@@ -8,3 +8,13 @@
 "intent.addWord.title" = "Añadir una palabra";
 /* Shortcuts: what the Add a Word action does. */
 "intent.addWord.description" = "Abre WordCache escuchando, para que digas la palabra que quieres recordar.";
+/* Word packs tab. */
+"tab.packs" = "Paquetes";
+/* Confirm removing words from the named pack. */
+"packAction.remove" = "¿Quitar palabras de «%@»?";
+/* Confirm deleting only the pack. */
+"packAction.delete" = "¿Eliminar «%@» y conservar sus palabras?";
+/* Confirm deleting the pack and all words. */
+"packAction.all" = "¿Eliminar «%@» y todas sus palabras?";
+/* Confirm making this pack available by public link. */
+"packAction.share" = "¿Compartir «%@» en wordcache.app?";
