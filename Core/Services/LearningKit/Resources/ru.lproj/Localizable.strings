@@ -1,0 +1,12 @@
+/* Starter pack of everyday expressions. */
+"starter.everyday" = "На каждый день";
+/* Starter pack about food. */
+"starter.food" = "Еда";
+/* Starter pack about travel. */
+"starter.travel" = "Путешествия";
+/* Starter pack about the home. */
+"starter.home" = "Дом";
+/* Starter pack about work. */
+"starter.work" = "Работа";
+/* Starter pack about emotions. */
+"starter.feelings" = "Чувства";

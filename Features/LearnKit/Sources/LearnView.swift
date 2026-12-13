@@ -193,7 +193,7 @@ public struct LearnView<SummaryAccessory: View>: View {
         guard let example = session.examples[word.id], let sentence = example.sentence else {
             return nil
         }
-        return FlashcardExample(text: sentence, translation: example.translation)
+        return FlashcardExample(text: sentence, translation: example.translation, generated: example.source == .generated)
     }
 
     private func flip(_ word: Word) {

@@ -1,5 +1,5 @@
 public import Foundation
-import WordModelKit
+public import WordModelKit
 
 public enum PackLink: Hashable, Sendable {
     case shared(String)

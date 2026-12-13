@@ -1,4 +1,5 @@
 import Foundation
+import LearningKit
 import MCP
 
 /// The tools as MCP describes and calls them: names, descriptions, argument schemas and hints, and the step from a
@@ -15,17 +16,20 @@ struct WordToolCatalog: Sendable {
     }
 
     let tools: WordTools
+    var confirm: PackAction.Confirmation = { _ in false }
+    var client = PackClient()
 
     /// Sent with `initialize`: what the server is and how its tools fit together.
     static let instructions = """
         WordCache is the person's vocabulary app: words they are learning, each with a translation, practised with \
-        spaced repetition. These tools read and add to that vocabulary on this Mac; nothing is sent anywhere else. \
+        spaced repetition. These tools read and add to that vocabulary on this Mac. \
         Tools default to the language selected in the app; pass `language` (a BCP 47 code such as "de") for another, \
         and call wordcache_list_languages to see which there are. \
-        There is no tool that deletes or edits a word: the person does that in the app.
+        Pack tools can edit packs. Removing cards, deleting a pack or sharing a link requires confirmation in the app.
         """
 
-    static let definitions: [Tool] = [
+    static let definitions = wordDefinitions + packDefinitions
+    static let wordDefinitions: [Tool] = [
         Tool(
             name: Name.addWord.rawValue,
             title: "Add a Word",
@@ -213,9 +217,12 @@ struct WordToolCatalog: Sendable {
     /// Runs a tool. What a tool can't do comes back as an error result the model can read and act on; only a tool
     /// that doesn't exist is a protocol error.
     func call(_ parameters: CallTool.Parameters) async throws -> CallTool.Result {
+        if let pack = PackTool(rawValue: parameters.name) {
+            return await self.callPack(pack, parameters)
+        }
         guard let name = Name(rawValue: parameters.name) else {
             throw MCPError.invalidParams(
-                "Unknown tool \"\(parameters.name)\". The tools are: \(Name.allCases.map(\.rawValue).joined(separator: ", "))."
+                "Unknown tool \"\(parameters.name)\". The tools are: \(Self.definitions.map(\.name).joined(separator: ", "))."
             )
         }
 
@@ -243,24 +250,24 @@ struct WordToolCatalog: Sendable {
 
     // MARK: Results
 
-    private static func result(_ output: some Codable) throws -> CallTool.Result {
+    static func result(_ output: some Codable) throws -> CallTool.Result {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         let text = String(decoding: try encoder.encode(output), as: UTF8.self)
         return try CallTool.Result(content: [.text(text: text, annotations: nil, _meta: nil)], structuredContent: output)
     }
 
-    private static func failure(_ message: String) -> CallTool.Result {
+    static func failure(_ message: String) -> CallTool.Result {
         CallTool.Result(content: [.text(text: message, annotations: nil, _meta: nil)], isError: true)
     }
 
     // MARK: Arguments
 
-    private static func decode<Input: Decodable>(_ parameters: CallTool.Parameters) throws -> Input {
+    static func decode<Input: Decodable>(_ parameters: CallTool.Parameters) throws -> Input {
         try JSONDecoder().decode(Input.self, from: JSONEncoder().encode(parameters.arguments ?? [:]))
     }
 
-    private static func describe(_ error: DecodingError) -> String {
+    static func describe(_ error: DecodingError) -> String {
         switch error {
         case .keyNotFound(let key, _):
             "`\(key.stringValue)` is required."
@@ -275,7 +282,7 @@ struct WordToolCatalog: Sendable {
 
     // MARK: Schemas
 
-    private static let readOnly = Tool.Annotations(
+    static let readOnly = Tool.Annotations(
         readOnlyHint: true,
         destructiveHint: false,
         idempotentHint: true,
@@ -283,27 +290,27 @@ struct WordToolCatalog: Sendable {
     )
 
     /// Adds a word or a review: not read-only, and a second call adds a second one.
-    private static let addsData = Tool.Annotations(
+    static let addsData = Tool.Annotations(
         readOnlyHint: false,
         destructiveHint: false,
         idempotentHint: false,
         openWorldHint: false,
     )
 
-    private static let limit: Value = [
+    static let limit: Value = [
         "type": "integer",
         "minimum": .int(WordPage.limitRange.lowerBound),
         "maximum": .int(WordPage.limitRange.upperBound),
         "description": .string("How many words to return. Defaults to \(WordPage.defaultLimit)."),
     ]
 
-    private static let offset: Value = [
+    static let offset: Value = [
         "type": "integer",
         "minimum": 0,
         "description": "How many words to skip: the `next_offset` of the previous page. Defaults to 0.",
     ]
 
-    private static func schema(properties: [String: Value], required: [String] = []) -> Value {
+    static func schema(properties: [String: Value], required: [String] = []) -> Value {
         [
             "type": "object",
             "properties": .object(properties),
@@ -312,16 +319,16 @@ struct WordToolCatalog: Sendable {
         ]
     }
 
-    private static func string(_ description: String) -> Value {
+    static func string(_ description: String) -> Value {
         ["type": "string", "description": .string(description)]
     }
 
-    private static func integer(_ description: String) -> Value {
+    static func integer(_ description: String) -> Value {
         ["type": "integer", "description": .string(description)]
     }
 
     /// An object in a result. Every property is always there unless it is named optional.
-    private static func object(_ properties: [String: Value], optional: Set<String> = []) -> Value {
+    static func object(_ properties: [String: Value], optional: Set<String> = []) -> Value {
         [
             "type": "object",
             "properties": .object(properties),
@@ -329,7 +336,7 @@ struct WordToolCatalog: Sendable {
         ]
     }
 
-    private static let word = Self.object(
+    static let word = Self.object(
         [
             "id": Self.string("The word's id, to pass as `word_id`."),
             "term": Self.string("The word or phrase being learned."),
@@ -349,7 +356,7 @@ struct WordToolCatalog: Sendable {
         optional: ["due_at"],
     )
 
-    private static let page = Self.object(
+    static let page = Self.object(
         [
             "total": Self.integer("Every word that matches, on all pages."),
             "offset": Self.integer("How many words were skipped."),
@@ -360,7 +367,7 @@ struct WordToolCatalog: Sendable {
         optional: ["next_offset"],
     )
 
-    private static func language(_ purpose: String) -> Value {
+    static func language(_ purpose: String) -> Value {
         Self.string("BCP 47 code of the language \(purpose), such as \"de\". Omit for the language selected in the app.")
     }
 

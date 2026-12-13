@@ -7,7 +7,10 @@ public struct FlashcardExample: Hashable, Sendable {
 
     public let translation: String?
 
-    public init(text: String, translation: String?) {
+    public let generated: Bool
+
+    public init(text: String, translation: String?, generated: Bool = true) {
+        self.generated = generated
         self.text = text
         self.translation = translation
     }
@@ -58,7 +61,7 @@ public struct FlashcardView: View {
         guard let example = self.example else {
             return self.back
         }
-        return [self.back, example.text, example.translation, ComponentKitStrings.Flashcard.generated]
+        return [self.back, example.text, example.translation, example.generated ? ComponentKitStrings.Flashcard.generated : nil]
             .compactMap { $0 }.joined(separator: "\n")
     }
 
@@ -189,9 +192,11 @@ private struct CardBackPage: View {
 
                 Spacer(minLength: 0)
 
-                Text(ComponentKitStrings.Flashcard.generated)
-                    .font(.system(.caption, design: .rounded))
-                    .foregroundStyle(.primary.opacity(0.4))
+                if example.generated {
+                    Text(ComponentKitStrings.Flashcard.generated)
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(.primary.opacity(0.4))
+                }
             }
             .multilineTextAlignment(.leading)
             .padding(28)

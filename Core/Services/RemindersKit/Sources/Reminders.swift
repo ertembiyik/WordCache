@@ -16,6 +16,20 @@ public struct Reminders: Sendable {
     /// Identifies WordCache's reminders among pending notifications and in taps.
     public static let identifierPrefix = "review."
 
+    public static func packID(for identifier: String) -> UUID? {
+        let components = identifier.split(separator: ".")
+        guard identifier.hasPrefix(Self.identifierPrefix), components.count == 3 else {
+            return nil
+        }
+        return UUID(uuidString: String(components[1]))
+    }
+
+    private struct Entry: Sendable {
+        let reminder: ReminderPlan.Reminder
+        let subtitle: String
+        let prefix: String
+    }
+
     private let database: any DatabaseWriter
 
     public init(database: any DatabaseWriter) {
@@ -57,10 +71,9 @@ public struct Reminders: Sendable {
             return
         }
 
-        let plan: ReminderPlan
-        let language: Locale.Language
+        let entries: [Entry]
         do {
-            (plan, language) = try await self.database.read { db in
+            entries = try await self.database.read { db in
                 let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
                 let language = settings.selectedLanguage
                 let dueDates = try Word.practice(in: language)
@@ -75,22 +88,46 @@ public struct Reminders: Sendable {
                     now: now,
                     calendar: calendar,
                 )
-                return (plan, language)
+                let daily = plan.reminders.map { Entry(
+                    reminder: $0,
+                    subtitle: language.titleWithFlag,
+                    prefix: Self.identifierPrefix,
+                ) }
+                var entries = [Entry]()
+                for pack in try WordPack.where({ $0.remindersEnabled }).fetchAll(db) {
+                    let words = Word.where { $0.packID.eq(pack.id) }
+                    let active = words.where { !$0.isArchived }
+                    let introductions = Review.introductions(since: calendar.startOfDay(for: now))
+                    let schedule = try PackReminderPlan(
+                        pack: pack,
+                        settings: settings,
+                        dueDates: active.where { $0.memory.state.neq(MemoryState.new) }.select { $0.memory.dueAt }.fetchAll(db),
+                        unstudiedCount: Word.filtered(active, stage: .new).fetchCount(db),
+                        introducedToday: introductions.where { $0.wordID.in(words.select(\.id)) }.fetchCount(db),
+                        now: now,
+                        calendar: calendar,
+                    )
+                    entries += schedule.reminders.map {
+                        Entry(reminder: $0, subtitle: pack.title, prefix: "\(Self.identifierPrefix)\(pack.id).")
+                    }
+                }
+                return daily + entries.sorted { $0.reminder.date < $1.reminder.date }.prefix(64 - daily.count)
             }
         } catch {
             Logger.reminders.error("Couldn't plan reminders: \(error, privacy: .public)")
             return
         }
 
-        for reminder in plan.reminders {
+        for entry in entries {
+            let reminder = entry.reminder
             let content = UNMutableNotificationContent()
             content.title = RemindersKitStrings.Reminder.title
-            content.subtitle = language.titleWithFlag
+            content.subtitle = entry.subtitle
             content.body = RemindersKitStrings.Reminder.body(reminder.wordCount)
             content.sound = .default
             let components = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.date)
             let request = UNNotificationRequest(
-                identifier: "\(Self.identifierPrefix)\(Int(reminder.date.timeIntervalSince1970))",
+                identifier: "\(entry.prefix)\(Int(reminder.date.timeIntervalSince1970))",
                 content: content,
                 trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: false),
             )

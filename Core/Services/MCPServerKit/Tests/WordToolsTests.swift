@@ -74,14 +74,14 @@ struct WordToolsTests {
     }
 
     @Test
-    func `Every tool's result has what its output schema requires`() async throws {
+    func `Every word tool's result has what its output schema requires`() async throws {
         let catalog = WordToolCatalog(tools: try self.tools())
         let word = try await catalog.tools.addWord(.init(term: "die Katze", translation: "the cat"))
         let arguments: [String: [String: Value]] = [
             "wordcache_add_word": ["term": "der Hund"],
             "wordcache_record_review": ["word_id": .string(word.id), "result": "remembered"],
         ]
-        for tool in WordToolCatalog.definitions {
+        for tool in WordToolCatalog.wordDefinitions {
             let result = try await catalog.call(.init(name: tool.name, arguments: arguments[tool.name]))
             expectNoDifference(result.isError ?? false, false, "\(tool.name)")
             let required = try #require(tool.outputSchema?.objectValue?["required"]?.arrayValue).compactMap(\.stringValue)
@@ -290,8 +290,8 @@ struct WordToolsTests {
     }
 
     @Test
-    func `Every tool is prefixed, described and hinted; only adding and reviewing write, and nothing destroys`() {
-        let tools = WordToolCatalog.definitions
+    func `Every word tool is prefixed, described and hinted; only adding and reviewing write, and nothing destroys`() {
+        let tools = WordToolCatalog.wordDefinitions
         expectNoDifference(
             tools.map(\.name),
             [

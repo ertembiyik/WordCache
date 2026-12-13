@@ -72,7 +72,7 @@ public struct Vocabulary: Sendable {
         try await self.database.write { db in
             try Word.find(word.id).update {
                 $0.memory = graded.memory
-                $0.masteredAt = #bind(graded.masteredAt.map { Date.SecondsRepresentation(queryOutput: $0) })
+                $0.masteredAt = #bind(graded.masteredAt)
                 $0.updatedAt = Date.SecondsRepresentation(queryOutput: graded.updatedAt)
             }.execute(db)
             try Review.insert { review }.execute(db)
@@ -87,24 +87,31 @@ public struct Vocabulary: Sendable {
                             at date: Date = Date(),
                             calendar: Calendar = .current) async throws -> SessionPlan {
         try await self.database.read { db in
-            let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
-            let language = settings.selectedLanguage
-            let active = Word.practice(in: language, packID: packID)
-            let due = try active
-                .where {
-                    $0.memory.state.neq(MemoryState.new) && $0.memory.dueAt.lte(Date.SecondsRepresentation(queryOutput: date))
-                }
-                .order { $0.memory.dueAt }.fetchAll(db)
-            let unstudied = try Word.filtered(active, stage: .new).order { $0.createdAt }.fetchAll(db)
-            let scope = packID.map { id in Word.where { $0.packID.eq(id) } } ?? Word.library
-            let introducedToday = try Review.introductions(since: calendar.startOfDay(for: date))
-                .where { $0.wordID.in(scope.select(\.id)) }.fetchCount(db)
-            var plan = SessionPlan(due: due, unstudied: unstudied, introducedToday: introducedToday, settings: settings)
-            let ids = plan.words.map(\.id)
-            let examples = try WordExample.where { $0.wordID.in(ids) && $0.sentence.isNot(nil) }.fetchAll(db)
-            plan.examples = Dictionary(uniqueKeysWithValues: examples.map { ($0.wordID, $0) })
-            return plan
+            try Self.plan(in: db, packID: packID, at: date, calendar: calendar)
         }
+    }
+
+    public static func plan(in db: Database,
+                            packID: UUID?,
+                            at date: Date = Date(),
+                            calendar: Calendar = .current) throws -> SessionPlan {
+        let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
+        let language = settings.selectedLanguage
+        let active = Word.practice(in: language, packID: packID)
+        let due = try active
+            .where {
+                $0.memory.state.neq(MemoryState.new) && $0.memory.dueAt.lte(Date.SecondsRepresentation(queryOutput: date))
+            }
+            .order { $0.memory.dueAt }.fetchAll(db)
+        let unstudied = try Word.filtered(active, stage: .new).order { $0.createdAt }.fetchAll(db)
+        let scope = packID.map { id in Word.where { $0.packID.eq(id) } } ?? Word.library
+        let introducedToday = try Review.introductions(since: calendar.startOfDay(for: date))
+            .where { $0.wordID.in(scope.select(\.id)) }.fetchCount(db)
+        var plan = SessionPlan(due: due, unstudied: unstudied, introducedToday: introducedToday, settings: settings)
+        let ids = plan.words.map(\.id)
+        let examples = try WordExample.where { $0.wordID.in(ids) && $0.sentence.isNot(nil) }.fetchAll(db)
+        plan.examples = Dictionary(uniqueKeysWithValues: examples.map { ($0.wordID, $0) })
+        return plan
     }
 
     public func stats(packID: UUID? = nil) async throws -> LearningStats {

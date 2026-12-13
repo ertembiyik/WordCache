@@ -19,9 +19,9 @@ struct WordTools: Sendable {
     /// The languages that translate into a language on device.
     typealias TranslationLanguages = @Sendable (_ target: Locale.Language) async -> [OnDeviceLanguage]
 
-    private let vocabulary: Vocabulary
+    let vocabulary: Vocabulary
 
-    private let database: any DatabaseReader
+    let database: any DatabaseReader
 
     private let translate: Translate
 
