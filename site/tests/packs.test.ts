@@ -29,6 +29,15 @@ test("keeps each cover field optional without adding defaults to older packs", (
     .toStrictEqual({ ...pack, icon: "bubble.left.and.bubble.right.fill" });
 });
 
+test("requires exactly six ASCII hex digits after the color prefix", () => {
+  for (const color of ["#000000", "#FFFFFF", "#aabbcc", "#1A2b3C"]) {
+    expect(validatePack({ ...pack, color }).color).toBe(color);
+  }
+  for (const color of ["#abc", "#12345", "#1234567", "#12345678", "123456", "#12g456", "#１２３４５６", "#00ff00\n", " #00ff00", ["#00ff00"]]) {
+    expect(() => validatePack({ ...pack, color })).toThrow(InvalidPack);
+  }
+});
+
 test("keeps valid BCP 47 tags in their original form", () => {
   for (const tag of ["de-CH", "pt-BR", "zh-cmn-Hans", "x-local", "i-klingon", "sgn-BE-FR"]) {
     expect(validatePack({ ...pack, learn: tag }).learn).toBe(tag);
@@ -96,6 +105,15 @@ function fixture() {
     client.api.packs[":id"].$delete({ param: { id } }, { headers: { Authorization: `Bearer ${token}` } });
   return { values, client, env, post, get, remove };
 }
+
+test("preserves the original hex color through a shared link", async () => {
+  const { post, get } = fixture();
+  const input = { ...pack, color: "#Af02bE" };
+  const created = await post(JSON.stringify(input));
+  if (created.status !== 201) throw new Error("Expected a new pack");
+  const { id } = await created.json();
+  expect(await (await get(`${id}.json`)).json()).toEqual(input);
+});
 
 test("shares only validated fields, escapes metadata and text, and requires the original token", async () => {
   const { values, post, get, remove } = fixture();

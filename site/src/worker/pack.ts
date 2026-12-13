@@ -46,6 +46,11 @@ function choice<T extends string>(value: unknown, field: string, options: readon
   return match;
 }
 
+function color(value: unknown) {
+  if (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value)) return value;
+  return choice(value, "color", colors);
+}
+
 function reminder(value: unknown) {
   const time = text(value, "reminder", 5);
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
@@ -80,7 +85,7 @@ export function validatePack(value: unknown) {
     wordcache: 1 as const,
     title: text(value.title, "title", 80),
     ...("author" in value && { author: text(value.author, "author", 60) }),
-    ...("color" in value && { color: choice(value.color, "color", colors) }),
+    ...("color" in value && { color: color(value.color) }),
     ...("icon" in value && { icon: choice(value.icon, "icon", icons) }),
     learn: language(value.learn, "learn"),
     speak: language(value.speak, "speak"),
