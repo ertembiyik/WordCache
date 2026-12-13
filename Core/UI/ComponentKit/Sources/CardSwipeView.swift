@@ -47,12 +47,12 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     /// Cards that have left the screen.
     @State private var gone = Set<Item.ID>()
 
-    /// The top card's drag, straight from the gesture; SwiftUI springs it back when the gesture ends or is cancelled.
-    @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.3, bounce: 0))) private var drag = CGSize.zero
+    /// The top card's drag, set in the frame the finger moves (`onCardDrag`).
+    @State private var drag = CGSize.zero
 
-    /// How far the drag has lifted the cards underneath, 0 to 1. Kept apart from `drag`, whose reset is a transaction of
-    /// its own: a release clears this in the transaction that starts the flight (`fly`) or the return (`settle`), so the
-    /// card underneath never sees a frame with one changed and not the other. That frame is a visible jump.
+    /// How far the drag has lifted the cards underneath, 0 to 1. Kept apart from `drag`, which lets go in a transaction
+    /// of its own (`release`): a release clears this in the transaction that starts the flight (`fly`) or the return
+    /// (`settle`), so the card underneath never sees a frame with one changed and not the other. That frame is a jump.
     @State private var lift: CGFloat = 0
 
     @State private var thresholdPassed = false
@@ -90,23 +90,17 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
             }
         }
         .contentShape(.rect)
-        .gesture(
-            // One gesture from the first touch: a child tap gesture would make the drag wait until the tap fails.
-            DragGesture(minimumDistance: 0)
-                .updating(self.$drag) { value, drag, _ in
-                    drag = value.translation
-                }
-                .onChanged { value in
-                    self.dragChanged(value.translation)
-                }
-                .onEnded { value in
-                    self.dragEnded(
-                        translation: value.translation,
-                        predicted: value.predictedEndTranslation,
-                        velocity: value.velocity,
-                    )
-                }
-        )
+        // One gesture from the first touch: a child tap gesture would make the drag wait until the tap fails.
+        .onCardDrag { translation in
+            self.drag = translation
+            self.dragChanged(translation)
+        } onEnded: { release in
+            self.release()
+            self.dragEnded(translation: release.translation, predicted: release.predicted, velocity: release.velocity)
+        } onCancelled: {
+            self.release()
+            self.settle()
+        }
         .onAppear {
             self.isDealt = true
         }
@@ -114,12 +108,6 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
             proxy.size.width
         } action: { width in
             self.width = width
-        }
-        .onChange(of: self.drag == .zero) { _, isIdle in
-            // A cancelled gesture has no `onEnded`.
-            if isIdle {
-                self.settle()
-            }
         }
         .onChange(of: self.command) { _, command in
             guard let command, let next = self.nextItem else {
@@ -237,7 +225,15 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         self.fly(item, direction: CardSwipeDirection(offset: decisive), from: translation, velocity: velocity)
     }
 
-    /// Lowers the cards underneath again when the top card wasn't swiped; the same spring brings the top card back.
+    /// Lets the top card go: it springs back to the stack, and a flight started in the same turn adds to that spring,
+    /// which is what gives the fly-out its kick.
+    private func release() {
+        withAnimation(.spring(duration: 0.3, bounce: 0)) {
+            self.drag = .zero
+        }
+    }
+
+    /// Lowers the cards underneath again when the top card wasn't swiped, on the spring that brings the top card back.
     private func settle() {
         guard self.lift != 0 else {
             return
