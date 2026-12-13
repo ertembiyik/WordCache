@@ -49,16 +49,19 @@ struct PackTests {
 
     @Test
     func conversations() {
+        #expect(StarterPack.discover(learn: .init(identifier: "en-GB"), speak: .init(identifier: "en-US")).isEmpty)
+        #expect(!StarterPack.sameLanguage(.init(identifier: "zh-Hant"), .init(identifier: "zh-Hans")))
         let codes = "ar da de en es fi fr he hi id it ja ko ms nb nl pl pt ru sv th tr uk vi zh zh-Hant"
         for code in codes.split(separator: " ") {
             let language = Locale.Language(identifier: String(code))
             let other = code == "en" ? self.german : self.english
             let packs = StarterPack.discover(learn: language, speak: other).filter { $0.level != .starter }
-            expectNoDifference(packs.map(\.id), ["plans", "reactions", "nuance", "idioms"])
-            for pack in packs {
-                expectNoDifference(pack.document.cards.count, 8)
-                expectNoDifference(Set(pack.document.cards.map(\.word)).count, 8)
-            }
+            expectNoDifference(packs.prefix(4).map(\.id), ["plans", "reactions", "nuance", "idioms"])
+            expectNoDifference(packs.count, 19)
+            let additions = packs.dropFirst(4).flatMap(\.document.cards)
+            expectNoDifference(additions.count, 150)
+            expectNoDifference(Set(additions.map(\.word)).count, 150)
+            expectNoDifference(packs.flatMap(\.document.cards).count, 182)
         }
     }
 
@@ -97,13 +100,16 @@ struct PackTests {
             title: "Breakfast",
             author: nil,
             times: [],
+            color: .rgb(12, 48, 255),
             icon: .coffee,
             attach: [other.id],
             remove: [first.id],
             add: [document.cards[1]],
         )
         let exported = try WordPackDocument.decode(changed.document().data())
-        expectNoDifference(exported.color, .orange)
+        expectNoDifference(exported.color?.rawValue, "#0C30FF")
+        #expect(WordPack.Tint(rawValue: "#FFF") == nil)
+        #expect(WordPack.Tint(rawValue: "#00xx00") == nil)
         expectNoDifference(exported.icon, .coffee)
         expectNoDifference(changed.pack.title, "Breakfast")
         expectNoDifference(changed.words.count, 2)

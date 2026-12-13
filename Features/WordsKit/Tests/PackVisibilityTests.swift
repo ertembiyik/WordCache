@@ -13,6 +13,33 @@ struct PackVisibilityTests {
     @Dependency(\.defaultDatabase) private var database
 
     @Test
+    @MainActor
+    func recommendations() throws {
+        let learn = Locale.Language(identifier: "en")
+        let speak = Locale.Language(identifier: "ru")
+        let catalog = StarterPack.discover(learn: learn, speak: speak)
+        func row(_ starter: StarterPack, fresh: Int = 0) -> PacksRequest.Row {
+            .init(
+                pack: WordPack(document: starter.document, origin: .starter, starterKey: starter.id),
+                total: starter.document.cards.count,
+                fresh: fresh,
+                mastered: 0,
+            )
+        }
+        let food = try #require(catalog.first { $0.id == "food" })
+        let partial = row(food, fresh: 1)
+        #expect(PackDiscovery.next(after: partial.pack.id, rows: [partial]) == nil)
+        let complete = row(food)
+        expectNoDifference(PackDiscovery.next(after: complete.pack.id, rows: [complete])?.id, "cooking")
+        let cooking = try #require(catalog.first { $0.id == "cooking" })
+        expectNoDifference(PackDiscovery.next(after: complete.pack.id, rows: [complete, row(cooking)])?.id, "cafe")
+        let all = catalog.map { row($0) }
+        #expect(PackDiscovery(learn: learn, speak: speak, rows: all).featured.isEmpty)
+        let reverse = PackDiscovery(learn: speak, speak: learn, rows: all)
+        expectNoDifference(reverse.featured.count + reverse.remaining.count, 25)
+    }
+
+    @Test
     func visibility() async throws {
         let vocabulary = Vocabulary(database: self.database)
         let language = Locale.Language(identifier: "de")

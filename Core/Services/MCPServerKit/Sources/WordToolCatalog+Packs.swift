@@ -20,7 +20,8 @@ extension WordToolCatalog {
     static let packDefinitions: [Tool] = {
         let id = Self.string("The pack UUID returned by wordcache_list_packs.")
         let text: Value = ["type": "string"]
-        let color: Value = ["type": "string", "enum": .array(WordPack.Tint.allCases.map { .string($0.rawValue) })]
+        let presets = WordPack.Tint.presets.map(\.rawValue).joined(separator: "|")
+        let color: Value = ["type": "string", "pattern": "^(?:\(presets)|#[0-9a-fA-F]{6})$"]
         let icon: Value = ["type": "string", "enum": .array(WordPack.Icon.allCases.map { .string($0.rawValue) })]
         let times: Value = ["type": "array", "items": text, "maxItems": 2]
         let card = Self.object(

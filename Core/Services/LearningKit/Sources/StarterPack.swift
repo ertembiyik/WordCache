@@ -58,12 +58,19 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
             && entry.languageKey(.init(identifier: pack.speak)) == entry.languageKey(.init(identifier: speak))
     }
 
+    public static func sameLanguage(_ first: Locale.Language, _ second: Locale.Language) -> Bool {
+        first.languageCode == second.languageCode && first.script == second.script
+    }
+
     public static func offered(learn: Locale.Language, speak: Locale.Language) -> [Self] {
         Self.discover(learn: learn, speak: speak).filter { $0.level == .starter }
     }
 
     public static func discover(learn: Locale.Language, speak: Locale.Language) -> [Self] {
-        Self.library.packs.compactMap { entry in
+        guard !Self.sameLanguage(learn, speak) else {
+            return []
+        }
+        return Self.library.packs.compactMap { entry in
             let title: String
             var level = Level.starter
             switch entry.key {
@@ -94,6 +101,66 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
             case "idioms":
                 level = .advanced
                 title = LearningKitStrings.Starter.idioms
+
+            case "cafe":
+                level = .intermediate
+                title = LearningKitStrings.Starter.cafe
+
+            case "concert":
+                level = .intermediate
+                title = LearningKitStrings.Starter.concert
+
+            case "lost":
+                level = .intermediate
+                title = LearningKitStrings.Starter.lost
+
+            case "friends":
+                level = .intermediate
+                title = LearningKitStrings.Starter.friends
+
+            case "cooking":
+                level = .intermediate
+                title = LearningKitStrings.Starter.cooking
+
+            case "film":
+                level = .intermediate
+                title = LearningKitStrings.Starter.film
+
+            case "messages":
+                level = .intermediate
+                title = LearningKitStrings.Starter.messages
+
+            case "market":
+                level = .intermediate
+                title = LearningKitStrings.Starter.market
+
+            case "outdoors":
+                level = .intermediate
+                title = LearningKitStrings.Starter.outdoors
+
+            case "stories":
+                level = .advanced
+                title = LearningKitStrings.Starter.stories
+
+            case "boundaries":
+                level = .advanced
+                title = LearningKitStrings.Starter.boundaries
+
+            case "pitch":
+                level = .advanced
+                title = LearningKitStrings.Starter.pitch
+
+            case "support":
+                level = .advanced
+                title = LearningKitStrings.Starter.support
+
+            case "humor":
+                level = .advanced
+                title = LearningKitStrings.Starter.humor
+
+            case "secondhand":
+                level = .intermediate
+                title = LearningKitStrings.Starter.secondhand
 
             default: return nil
             }

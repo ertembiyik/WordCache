@@ -18,3 +18,33 @@
 "starter.nuance" = "الاختلاف بلباقة";
 /* Conversation pack title. */
 "starter.idioms" = "تعبيرات اصطلاحية";
+/* Title of a themed conversation pack. */
+"starter.cafe" = "استراحة قهوة";
+/* Title of a themed conversation pack. */
+"starter.concert" = "الصف الأول";
+/* Title of a themed conversation pack. */
+"starter.lost" = "تائه في المدينة";
+/* Title of a themed conversation pack. */
+"starter.friends" = "التعرّف على الناس";
+/* Title of a themed conversation pack. */
+"starter.cooking" = "نطبخ معًا";
+/* Title of a themed conversation pack. */
+"starter.film" = "بدون حرق الأحداث";
+/* Title of a themed conversation pack. */
+"starter.messages" = "المحادثة الخطأ";
+/* Title of a themed conversation pack. */
+"starter.market" = "في السوق";
+/* Title of a themed conversation pack. */
+"starter.outdoors" = "على درب المشي";
+/* Title of a themed conversation pack. */
+"starter.stories" = "احكِ قصة";
+/* Title of a themed conversation pack. */
+"starter.boundaries" = "وضع الحدود";
+/* Title of a themed conversation pack. */
+"starter.pitch" = "اعرض فكرتك";
+/* Title of a themed conversation pack. */
+"starter.support" = "دعم صديق";
+/* Title of a themed conversation pack. */
+"starter.humor" = "أمزح فقط";
+/* Title of a themed conversation pack. */
+"starter.secondhand" = "سوق المستعمل";

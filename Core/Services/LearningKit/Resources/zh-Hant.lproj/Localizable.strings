@@ -18,3 +18,33 @@
 "starter.nuance" = "委婉表達異議";
 /* Conversation pack title. */
 "starter.idioms" = "慣用語";
+/* Title of a themed conversation pack. */
+"starter.cafe" = "咖啡時間";
+/* Title of a themed conversation pack. */
+"starter.concert" = "演唱會前排";
+/* Title of a themed conversation pack. */
+"starter.lost" = "在城裡迷路";
+/* Title of a themed conversation pack. */
+"starter.friends" = "認識新朋友";
+/* Title of a themed conversation pack. */
+"starter.cooking" = "一起做飯";
+/* Title of a themed conversation pack. */
+"starter.film" = "別爆雷";
+/* Title of a themed conversation pack. */
+"starter.messages" = "傳錯群組";
+/* Title of a themed conversation pack. */
+"starter.market" = "逛市場";
+/* Title of a themed conversation pack. */
+"starter.outdoors" = "健行途中";
+/* Title of a themed conversation pack. */
+"starter.stories" = "說個故事";
+/* Title of a themed conversation pack. */
+"starter.boundaries" = "設下界線";
+/* Title of a themed conversation pack. */
+"starter.pitch" = "提出想法";
+/* Title of a themed conversation pack. */
+"starter.support" = "支持朋友";
+/* Title of a themed conversation pack. */
+"starter.humor" = "開個玩笑";
+/* Title of a themed conversation pack. */
+"starter.secondhand" = "二手挖寶";

@@ -3,7 +3,7 @@ public import SQLiteData
 
 @Table("packs")
 public struct WordPack: Identifiable, Hashable, Sendable {
-    public enum Tint: String, CaseIterable, QueryBindable, Codable, Sendable {
+    public enum Tint: RawRepresentable, Hashable, QueryBindable, Codable, Sendable {
         case indigo
         case blue
         case teal
@@ -12,6 +12,47 @@ public struct WordPack: Identifiable, Hashable, Sendable {
         case orange
         case pink
         case purple
+        case rgb(UInt8, UInt8, UInt8)
+
+        public static let presets: [Self] = [.indigo, .blue, .teal, .mint, .yellow, .orange, .pink, .purple]
+
+        public var rawValue: String {
+            switch self {
+            case .indigo: "indigo"
+            case .blue: "blue"
+            case .teal: "teal"
+            case .mint: "mint"
+            case .yellow: "yellow"
+            case .orange: "orange"
+            case .pink: "pink"
+            case .purple: "purple"
+            case .rgb(let red, let green, let blue): String(format: "#%02X%02X%02X", red, green, blue)
+            }
+        }
+
+        public init?(rawValue: String) {
+            if let preset = Self.presets.first(where: { $0.rawValue == rawValue }) {
+                self = preset
+                return
+            }
+            guard rawValue.wholeMatch(of: /#[0-9a-fA-F]{6}/) != nil,
+                  let value = UInt32(rawValue.dropFirst(), radix: 16) else {
+                return nil
+            }
+            self = .rgb(UInt8(value >> 16), UInt8((value >> 8) & 255), UInt8(value & 255))
+        }
+
+        public init(from decoder: any Decoder) throws {
+            guard let tint = try Self(rawValue: decoder.singleValueContainer().decode(String.self)) else {
+                throw WordPackDocument.Failure.invalid
+            }
+            self = tint
+        }
+
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.singleValueContainer()
+            try container.encode(self.rawValue)
+        }
     }
 
     public enum Icon: String, CaseIterable, QueryBindable, Codable, Sendable {
