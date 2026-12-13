@@ -287,7 +287,11 @@
       "tr/ipad/03-answer.png",
       "tr/ipad/04-statistics.png"
     ],
-    "watch": []
+    "watch": [
+      "tr/watch/01-statistics.png",
+      "tr/watch/02-game.png",
+      "tr/watch/03-words.png"
+    ]
   },
   "uk": {
     "iphone": [
