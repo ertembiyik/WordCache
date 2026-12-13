@@ -226,7 +226,11 @@
       "es/ipad/03-answer.png",
       "es/ipad/04-statistics.png"
     ],
-    "watch": []
+    "watch": [
+      "es/watch/01-statistics.png",
+      "es/watch/02-game.png",
+      "es/watch/03-words.png"
+    ]
   },
   "tr": {
     "iphone": [
