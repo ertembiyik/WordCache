@@ -59,7 +59,12 @@
       "zh-Hant/iphone/05-statistics.png",
       "zh-Hant/iphone/06-private.png"
     ],
-    "ipad": [],
+    "ipad": [
+      "zh-Hant/ipad/01-words.png",
+      "zh-Hant/ipad/02-question.png",
+      "zh-Hant/ipad/03-answer.png",
+      "zh-Hant/ipad/04-statistics.png"
+    ],
     "watch": []
   },
   "fr": {
