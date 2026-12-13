@@ -246,7 +246,12 @@
       "uk/iphone/05-statistics.png",
       "uk/iphone/06-private.png"
     ],
-    "ipad": [],
+    "ipad": [
+      "uk/ipad/01-words.png",
+      "uk/ipad/02-question.png",
+      "uk/ipad/03-answer.png",
+      "uk/ipad/04-statistics.png"
+    ],
     "watch": []
   }
 }
