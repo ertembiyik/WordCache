@@ -79,6 +79,10 @@ p:empty, .totals { display:none; }
 .iphone.statistics .device .screen { width:100%; left:0; top:-31%; }
 .iphone.statistics .totals { width:88%; top:56%; left:7%; aspect-ratio:359/198; transform:rotate(3deg); }
 .iphone.statistics .totals .screen { width:100%; left:0; top:-226%; }
+:lang(hi).iphone.statistics .device .screen { top:-33%; }
+:lang(hi).iphone.statistics .totals { aspect-ratio:359/214; }
+:lang(hi).iphone.statistics .totals .screen { top:-216%; }
+:lang(ar).iphone.statistics .totals .screen { top:-229%; }
 .ipad.statistics .device { aspect-ratio:328/118; }
 .ipad.statistics .totals { border-radius:4vw; width:84%; top:60%; left:9%; aspect-ratio:328/106; transform:rotate(2deg); }
 .ipad.statistics .screen { width:178.35%; left:-39.18%; }
