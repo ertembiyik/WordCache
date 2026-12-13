@@ -1,11 +1,13 @@
 # LearningKit
 
-**Purpose:** learning logic and the one writer of words, reviews and settings.
+**Purpose:** learning logic and the one writer of words, reviews, examples and settings.
 **Tier:** Services (nonisolated)
 **Project deps:** WordModelKit, DueForecastKit, SQLiteData, FactoryKit, FSRS (open-spaced-repetition/swift-fsrs, MIT)
 **Public Factory keys:** `Container.vocabulary`, `Container.cloudSync`
 **Entry points:**
 - `Vocabulary` — add, delete, archive/restore (restore starts over as New), `grade(_:_:)` (word + review in one transaction), `sessionPlan()`, `stats()` (word count, next review), `updateSettings(_:)`, `languagesWithWords()` and `selectLanguageWithWords()` (Apple Watch, which adds no words, follows the language of the newest word when its own has none).
+- `Vocabulary.addedWordIDs` publishes after commit. A failed generation becomes eligible once after model recovery. A removal clears both texts and records a final attempt in one transaction.
+- `OnDeviceTranslator` translates with installed language pairs only, without a download prompt.
 - `DueForecastRequest` — the selected language's `DueForecast`, fetched again by `@Fetch` whenever words, reviews or settings change; the Watch app hands it to its complication.
 - `CloudSync` — `setEnabled(_:)` saves `AppSettings.iCloudSyncEnabled` and stops or starts the sync engine; off keeps what is on the device and in iCloud, on again uploads and downloads what changed meanwhile. `isAvailable` is false without the iCloud entitlement.
 - `Scheduler` — FSRS-6, default weights, 90% retention, learning steps 1m/10m, relearning 10m, fuzz on. `.remembered` is FSRS Good, `.forgot` is Again. It sets `Word.masteredAt` when a word becomes mastered and clears it when it lapses; `pathToMastered(for:from:)` is when a word comes back if it is remembered every time.

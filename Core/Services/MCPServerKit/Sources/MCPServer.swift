@@ -86,7 +86,7 @@ public final class MCPServer {
             vocabulary: self.vocabulary,
             database: self.database,
             translate: OnDeviceTranslator.translate,
-            translationLanguages: OnDeviceTranslator.languages(translatingTo:),
+            translationLanguages: WordTools.languages(translatingTo:),
         )
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         self.starting = Task {

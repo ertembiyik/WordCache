@@ -7,7 +7,7 @@ import SQLiteData
 extension DependencyValues {
 
     /// Opens the app's database (in memory under tests and previews), migrates it, makes sure the settings row exists
-    /// and, unless iCloud Sync is off in Settings, starts syncing words and reviews with the person's private iCloud database.
+    /// and, unless iCloud Sync is off in Settings, starts syncing words, examples and reviews with the person's private iCloud database.
     public mutating func bootstrapDatabase() throws {
         var configuration = Configuration()
         #if DEBUG
@@ -17,7 +17,7 @@ extension DependencyValues {
                     return
                 }
 
-                Logger.database.debug("\($0.expandedDescription, privacy: .public)")
+                Logger.database.debug("\($0.expandedDescription, privacy: .private)")
             }
         }
         #endif
@@ -47,10 +47,10 @@ extension DependencyValues {
 
 enum Schema {
 
-    /// Words and their reviews sync; `AppSettings` stays on the device: a new install's default row would count as
+    /// Words, examples and reviews sync; `AppSettings` stays on the device: a new install's default row would count as
     /// the newest edit and overwrite the person's settings everywhere.
     static func syncEngine(for database: any DatabaseWriter, startImmediately: Bool? = nil) throws -> SyncEngine {
-        try SyncEngine(for: database, tables: Word.self, Review.self, startImmediately: startImmediately)
+        try SyncEngine(for: database, tables: Word.self, Review.self, WordExample.self, startImmediately: startImmediately)
     }
 
     static func migrator() -> DatabaseMigrator {
@@ -180,6 +180,23 @@ enum Schema {
                 """
             )
             .execute(db)
+        }
+
+        migrator.registerMigration("Add example sentences") { db in
+            try db.execute(sql: """
+                CREATE TABLE "examples" (
+                  "wordID" TEXT PRIMARY KEY NOT NULL REFERENCES "words"("id") ON DELETE CASCADE,
+                  "sentence" TEXT,
+                  "translation" TEXT,
+                  "source" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT 'generated',
+                  "createdAt" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0
+                ) STRICT;
+                CREATE TABLE "exampleAttempts" (
+                  "wordID" TEXT PRIMARY KEY NOT NULL REFERENCES "words"("id") ON DELETE CASCADE,
+                  "state" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT 'failed'
+                ) STRICT;
+                ALTER TABLE "appSettings" ADD COLUMN "exampleSentencesEnabled" INTEGER NOT NULL ON CONFLICT REPLACE DEFAULT 1;
+                """)
         }
 
         return migrator

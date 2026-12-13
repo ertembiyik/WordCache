@@ -2,10 +2,16 @@ public import Foundation
 public import SQLiteData
 public import WordModelKit
 
-/// The one writer of words, reviews and settings. Screens read the same tables through `@FetchAll` / `@FetchOne`.
+/// The one writer of words, reviews, examples and settings. Screens read the same tables through `@FetchAll` / `@FetchOne`.
 public struct Vocabulary: Sendable {
 
-    private let database: any DatabaseWriter
+    let database: any DatabaseWriter
+
+    private let additions = AsyncStream<Word.ID>.makeStream()
+
+    public var addedWordIDs: AsyncStream<Word.ID> {
+        self.additions.stream
+    }
 
     private let scheduler: Scheduler
 
@@ -33,6 +39,7 @@ public struct Vocabulary: Sendable {
         try self.database.write { db in
             try Word.insert { word }.execute(db)
         }
+        self.additions.continuation.yield(word.id)
         return word
     }
 
