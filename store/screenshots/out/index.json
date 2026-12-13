@@ -162,7 +162,11 @@
       "ja/ipad/03-answer.png",
       "ja/ipad/04-statistics.png"
     ],
-    "watch": []
+    "watch": [
+      "ja/watch/01-statistics.png",
+      "ja/watch/02-game.png",
+      "ja/watch/03-words.png"
+    ]
   },
   "pl": {
     "iphone": [
