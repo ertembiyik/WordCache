@@ -50,12 +50,12 @@ p { text-wrap: pretty; }
 .button:active { transform: scale(0.97); }
 .button-small { height: 36px; padding-inline: 14px; border-radius: 10px; font-size: 14px; }
 
-.hero { padding-top: 72px; text-align: center; }
+.hero { padding-top: 72px; text-align: center; overflow-x: clip; }
 .hero h1 { font-size: clamp(44px, 7vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -0.045em; }
 /* #86868b is 3.6:1 on white: enough for text this large. */
 .hero h1 em { font-style: normal; color: #86868b; }
-.eyebrow { display: block; margin-bottom: 18px; font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
-.lede { max-width: 640px; margin: 24px auto 0; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.45; color: var(--dim); }
+section.hero h1 em { font-size: 0.86em; }
+.lede { max-width: 560px; margin: 24px auto 0; text-wrap: balance; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.45; color: var(--dim); }
 .actions { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 32px; }
 .actions-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .button-quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
@@ -84,7 +84,7 @@ p { text-wrap: pretty; }
 .chapter h2 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.04; font-weight: 700; letter-spacing: -0.04em; }
 .chapter-head p { margin-top: 18px; font-size: 18px; line-height: 1.5; color: var(--dim); }
 
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
 .step { display: flex; flex-direction: column; align-items: center; padding: 40px 28px 36px; border-radius: var(--radius); background: var(--card); text-align: center; }
 .step-n { margin-top: 32px; font-size: 14px; font-weight: 600; color: var(--dim); font-variant-numeric: tabular-nums; }
 .step h3 { margin-top: 6px; font-size: 24px; font-weight: 650; letter-spacing: -0.03em; }
@@ -192,6 +192,34 @@ p { text-wrap: pretty; }
   .steps, .promises, .mcp { grid-template-columns: 1fr; }
   .step .screen { --h: 440px; }
   .mcp { padding: 28px; }
+}
+/* Three 255px phones and their cards need 972px; between the breakpoints they get smaller ones. */
+@media (min-width: 901px) and (max-width: 1012px) {
+  .step { padding-inline: 20px; }
+  .step .screen { --h: 440px; }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .wrap { padding-inline: max(32px, env(safe-area-inset-left, 0px)) max(32px, env(safe-area-inset-right, 0px)); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .step { padding-inline: 16px; }
+  .step .screen { --h: 376px; }
+  .promises { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+@media (max-width: 599px) {
+  .nav-row { height: 64px; }
+  .hero { padding-top: 36px; }
+  .lede { margin-top: 20px; }
+  .actions { margin-top: 24px; }
+  .stage-phone { top: 24px; }
+}
+@media (max-width: 499px) {
+  /* The word cards keep to the page's edges, so no word is cut off. */
+  .flash-1, .flash-3 { left: 0; right: auto; }
+  .flash-2, .flash-4 { right: 0; left: auto; }
+}
+@media (max-width: 439px) {
+  /* 16px and 8px let both hero buttons share a row on a 375px phone. */
+  .actions-row .button { gap: 8px; padding-inline: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
