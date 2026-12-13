@@ -1,6 +1,6 @@
 {
   "extends": "astro/tsconfigs/strictest",
-  "compilerOptions": { "types": ["astro/client", "bun"], "verbatimModuleSyntax": true },
-  "include": ["./.cloudflare/types/index.d.ts", "./vite.config.ts", "./tests/**/*", "./src/**/*", "./astro.config.ts", "./cloudflare.config.ts", "./.astro/types.d.ts"],
-  "exclude": ["node_modules", "dist"]
+  "compilerOptions": { "types": ["astro/client"], "verbatimModuleSyntax": true },
+  "include": ["./src/**/*", "./astro.config.ts", "./cloudflare.config.ts", "./.astro/types.d.ts"],
+  "exclude": ["node_modules", "dist", "src/worker"]
 }

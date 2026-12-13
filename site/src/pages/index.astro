@@ -2,6 +2,7 @@
 import "../styles/site.css";
 import { Image } from "astro:assets";
 import Screen from "../components/Screen.astro";
+import { appStore, appStoreID } from "../app-store";
 import icon from "../assets/icons/app.png";
 import words from "../assets/screens/words.png";
 import capture from "../assets/screens/capture.png";
@@ -17,8 +18,6 @@ import ipadBezel from "../assets/apple/ipad-air-space-gray.webp";
 import iphoneBezel from "../assets/apple/iphone-black.webp";
 
 const github = "https://github.com/ertembiyik/WordCache";
-const appStoreID = "6845969538";
-const appStore = `https://apps.apple.com/app/id${appStoreID}`;
 const privacy = "/privacy/";
 const support = "support@wordcache.app";
 const title = "WordCache: Private Vocabulary Flashcards, Open Source";
