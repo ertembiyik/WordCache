@@ -127,7 +127,12 @@
       "it/iphone/05-statistics.png",
       "it/iphone/06-private.png"
     ],
-    "ipad": [],
+    "ipad": [
+      "it/ipad/01-words.png",
+      "it/ipad/02-question.png",
+      "it/ipad/03-answer.png",
+      "it/ipad/04-statistics.png"
+    ],
     "watch": []
   },
   "ja": {
