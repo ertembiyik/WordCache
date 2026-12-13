@@ -73,7 +73,12 @@
       "de/iphone/05-statistics.png",
       "de/iphone/06-private.png"
     ],
-    "ipad": [],
+    "ipad": [
+      "de/ipad/01-words.png",
+      "de/ipad/02-question.png",
+      "de/ipad/03-answer.png",
+      "de/ipad/04-statistics.png"
+    ],
     "watch": []
   },
   "hi": {
