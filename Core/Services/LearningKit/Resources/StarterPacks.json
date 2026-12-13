@@ -3461,6 +3461,1066 @@
           "微笑"
         ]
       }
+    },
+    {
+      "key": "plans",
+      "words": {
+        "ar": [
+          "ما زلنا على موعدنا الليلة؟",
+          "أنا معكم",
+          "هل تناسبك السابعة؟",
+          "ممكن نؤجلها ساعة؟",
+          "طرأ شيء",
+          "نخليها مرة ثانية؟",
+          "سأتأخر عشر دقائق",
+          "أنا على بُعد شارعين"
+        ],
+        "da": [
+          "Har vi stadig en aftale i aften?",
+          "Jeg er med",
+          "Passer klokken syv dig?",
+          "Kan vi mødes en time senere?",
+          "Der er kommet noget i vejen",
+          "Skal vi tage den en anden dag?",
+          "Jeg bliver ti minutter forsinket",
+          "Jeg er to gader væk"
+        ],
+        "de": [
+          "Bleibt’s bei heute Abend?",
+          "Ich bin dabei",
+          "Passt dir sieben Uhr?",
+          "Können wir uns eine Stunde später treffen?",
+          "Mir ist was dazwischengekommen",
+          "Können wir das ein andermal machen?",
+          "Ich komme zehn Minuten später",
+          "Ich bin noch zwei Straßen entfernt"
+        ],
+        "en": [
+          "Are we still on for tonight?",
+          "I’m down",
+          "Does seven work for you?",
+          "Can we push it back an hour?",
+          "Something came up",
+          "Can I take a rain check?",
+          "I’m running ten minutes late",
+          "I’m two blocks away"
+        ],
+        "es": [
+          "¿Sigue en pie lo de esta noche?",
+          "Me apunto",
+          "¿Te van bien las siete?",
+          "¿Podemos quedar una hora más tarde?",
+          "Me ha surgido algo",
+          "¿Lo dejamos para otro día?",
+          "Llego diez minutos tarde",
+          "Estoy a dos calles"
+        ],
+        "fi": [
+          "Nähdäänhän vielä tänä iltana?",
+          "Mä oon mukana",
+          "Käykö sulle seitsemältä?",
+          "Voidaanko siirtää sitä tunnilla eteenpäin?",
+          "Mulle tuli este",
+          "Otetaanko joku toinen päivä?",
+          "Oon kymmenen minuuttia myöhässä",
+          "Oon kahden korttelin päässä"
+        ],
+        "fr": [
+          "C’est toujours bon pour ce soir ?",
+          "Ça me dit",
+          "Ça te va à sept heures ?",
+          "On peut se voir une heure plus tard ?",
+          "J’ai eu un empêchement",
+          "On remet ça à une autre fois ?",
+          "J’ai dix minutes de retard",
+          "Je suis à deux rues"
+        ],
+        "he": [
+          "עדיין נפגשים הערב?",
+          "אני בעניין",
+          "שבע מתאים לך?",
+          "אפשר לדחות בשעה?",
+          "צץ לי משהו",
+          "אפשר לדחות לפעם אחרת?",
+          "יהיה לי איחור של עשר דקות",
+          "אני במרחק שני רחובות"
+        ],
+        "hi": [
+          "आज शाम का प्लान पक्का है ना?",
+          "मैं भी साथ हूँ",
+          "सात बजे ठीक रहेगा?",
+          "एक घंटा बाद मिल सकते हैं?",
+          "अचानक कुछ काम आ गया",
+          "फिर कभी मिलें?",
+          "मुझे दस मिनट की देर हो जाएगी",
+          "बस दो गलियाँ दूर हूँ"
+        ],
+        "id": [
+          "Nanti malam masih jadi, kan?",
+          "Aku ikut",
+          "Jam tujuh bisa?",
+          "Bisa mundur sejam?",
+          "Mendadak ada urusan",
+          "Lain kali aja, ya?",
+          "Aku telat sepuluh menit",
+          "Aku tinggal dua blok lagi"
+        ],
+        "it": [
+          "È confermato per stasera?",
+          "Ci sto",
+          "Ti va bene alle sette?",
+          "Possiamo fare un’ora dopo?",
+          "Ho avuto un imprevisto",
+          "Facciamo un’altra volta?",
+          "Sono in ritardo di dieci minuti",
+          "Sono a due isolati"
+        ],
+        "ja": [
+          "今夜の予定、変わりない？",
+          "行く行く！",
+          "7時で大丈夫？",
+          "1時間遅らせてもいい？",
+          "急用が入っちゃった",
+          "また今度でもいい？",
+          "10分遅れそう",
+          "あと2ブロックだよ"
+        ],
+        "ko": [
+          "오늘 저녁에 우리 만나는 거 맞지?",
+          "나도 갈래",
+          "일곱 시 괜찮아?",
+          "한 시간만 늦출 수 있을까?",
+          "갑자기 일이 생겼어",
+          "다음에 봐도 될까?",
+          "십 분 정도 늦을 것 같아",
+          "두 블록만 더 가면 돼"
+        ],
+        "ms": [
+          "Malam ni masih jadi, kan?",
+          "Aku ikut",
+          "Pukul tujuh boleh?",
+          "Boleh kita jumpa sejam lewat sikit?",
+          "Tiba-tiba ada hal",
+          "Kita jumpa lain kali boleh?",
+          "Aku lambat sepuluh minit",
+          "Tinggal dua blok lagi"
+        ],
+        "nb": [
+          "Har vi fortsatt en avtale i kveld?",
+          "Jeg er med",
+          "Passer det klokka sju?",
+          "Kan vi utsette det en time?",
+          "Det kom noe i veien",
+          "Kan vi ta det en annen gang?",
+          "Jeg blir ti minutter forsinket",
+          "Jeg er to kvartaler unna"
+        ],
+        "nl": [
+          "Gaat het vanavond nog door?",
+          "Ik doe mee",
+          "Komt zeven uur je uit?",
+          "Kunnen we een uur later afspreken?",
+          "Er is iets tussengekomen",
+          "Zullen we het een andere keer doen?",
+          "Ik ben tien minuten te laat",
+          "Ik ben nog twee straten verderop"
+        ],
+        "pl": [
+          "Dzisiejszy wieczór nadal aktualny?",
+          "Wchodzę w to",
+          "Pasuje ci siódma?",
+          "Możemy spotkać się godzinę później?",
+          "Coś mi wypadło",
+          "Może innym razem?",
+          "Spóźnię się dziesięć minut",
+          "Jestem dwie przecznice stąd"
+        ],
+        "pt": [
+          "Ainda tá de pé pra hoje à noite?",
+          "Eu topo",
+          "Às sete tá bom pra você?",
+          "Dá pra marcar uma hora mais tarde?",
+          "Surgiu um imprevisto",
+          "Pode ficar pra outro dia?",
+          "Vou me atrasar dez minutos",
+          "Tô a dois quarteirões daí"
+        ],
+        "ru": [
+          "На вечер всё в силе?",
+          "Я за",
+          "В семь тебе удобно?",
+          "Можем на час попозже?",
+          "У меня тут дело появилось",
+          "Давай в другой раз?",
+          "Я опоздаю на десять минут",
+          "Мне ещё два квартала"
+        ],
+        "sv": [
+          "Ses vi fortfarande i kväll?",
+          "Jag är på",
+          "Funkar sju för dig?",
+          "Kan vi ta det en timme senare?",
+          "Det kom något emellan",
+          "Kan vi ta det en annan gång?",
+          "Jag blir tio minuter sen",
+          "Jag är två kvarter bort"
+        ],
+        "th": [
+          "คืนนี้ยังนัดกันอยู่ใช่ไหม",
+          "เอาด้วย",
+          "หนึ่งทุ่มสะดวกไหม",
+          "ขอเลื่อนไปอีกชั่วโมงได้ไหม",
+          "พอดีมีธุระด่วน",
+          "ขอเป็นวันอื่นได้ไหม",
+          "จะไปสายสิบนาทีนะ",
+          "อีกสองช่วงตึกก็ถึงแล้ว"
+        ],
+        "tr": [
+          "Bu akşamki plan hâlâ geçerli mi?",
+          "Ben varım",
+          "Yedi sana uyar mı?",
+          "Bir saat daha geç buluşabilir miyiz?",
+          "Bir işim çıktı",
+          "Başka bir güne bıraksak olur mu?",
+          "On dakika gecikeceğim",
+          "İki sokak kaldı"
+        ],
+        "uk": [
+          "На сьогоднішній вечір усе в силі?",
+          "Я за",
+          "Тобі зручно о сьомій?",
+          "Можемо зустрітися на годину пізніше?",
+          "У мене з’явилися термінові справи",
+          "Може, іншим разом?",
+          "Я запізнюся на десять хвилин",
+          "Мені ще два квартали"
+        ],
+        "vi": [
+          "Tối nay vẫn gặp nhau chứ?",
+          "Mình đi với",
+          "Bảy giờ được không?",
+          "Lùi lại một tiếng được không?",
+          "Mình có việc đột xuất",
+          "Hẹn hôm khác được không?",
+          "Mình sẽ đến muộn mười phút",
+          "Còn hai dãy nhà nữa là mình tới"
+        ],
+        "zh": [
+          "今晚还约吗？",
+          "算我一个",
+          "七点你方便吗？",
+          "能推迟一个小时吗？",
+          "临时有点事",
+          "改天再约行吗？",
+          "我要晚到十分钟",
+          "还有两个街区就到了"
+        ],
+        "zh-Hant": [
+          "今晚還有要約嗎？",
+          "算我一個",
+          "七點你方便嗎？",
+          "可以晚一個小時嗎？",
+          "臨時有點事",
+          "改天再約好嗎？",
+          "我會晚到十分鐘",
+          "再過兩個街口就到了"
+        ]
+      }
+    },
+    {
+      "key": "reactions",
+      "words": {
+        "ar": [
+          "غلطي، آسف",
+          "من جد؟",
+          "هذا منطقي",
+          "لا، مستحيل",
+          "متّ من الضحك",
+          "نفس شعوري بالضبط",
+          "بدون مبالغة",
+          "أصبت تمامًا"
+        ],
+        "da": [
+          "Min fejl",
+          "Seriøst?",
+          "Det giver mening",
+          "Nej, ellers tak",
+          "Jeg flækker af grin",
+          "Sådan har jeg det også",
+          "Helt uden at overdrive",
+          "Den sad lige i skabet"
+        ],
+        "de": [
+          "Mein Fehler",
+          "Dein Ernst?",
+          "Das passt ins Bild",
+          "Auf gar keinen Fall",
+          "Ich schmeiß mich weg",
+          "Fühl ich total",
+          "Ohne Witz",
+          "Voll ins Schwarze getroffen"
+        ],
+        "en": [
+          "My bad",
+          "For real?",
+          "That tracks",
+          "Hard pass",
+          "I’m dying laughing",
+          "Big mood",
+          "No exaggeration",
+          "You nailed it"
+        ],
+        "es": [
+          "Culpa mía",
+          "¿En serio?",
+          "Eso me cuadra",
+          "Ni de broma",
+          "Me muero de risa",
+          "Soy yo tal cual",
+          "Sin exagerar",
+          "Lo has clavado"
+        ],
+        "fi": [
+          "Mun moka",
+          "Ihanko oikeesti?",
+          "No se käy järkeen",
+          "Ei todellakaan",
+          "Kuolen nauruun",
+          "Niin sama fiilis",
+          "Yhtään liioittelematta",
+          "Meni ihan nappiin"
+        ],
+        "fr": [
+          "C’est ma faute",
+          "Sérieux ?",
+          "Ça se tient",
+          "Même pas en rêve",
+          "Je suis mort de rire",
+          "C’est tellement moi",
+          "Sans exagérer",
+          "T’as visé juste"
+        ],
+        "he": [
+          "טעות שלי",
+          "ברצינות?",
+          "זה מסתדר",
+          "אין מצב בעולם",
+          "אני על הרצפה מרוב צחוק",
+          "זה בול אני",
+          "בלי להגזים",
+          "קלעת בול"
+        ],
+        "hi": [
+          "मेरी गलती थी",
+          "सच में?",
+          "हाँ, बात तो बनती है",
+          "बिल्कुल नहीं, भाई",
+          "हँसते-हँसते पेट दुख गया",
+          "ये तो बिल्कुल मेरे जैसा है",
+          "बिना बढ़ा-चढ़ाकर कहे",
+          "एकदम सही कहा"
+        ],
+        "id": [
+          "Salahku",
+          "Serius nih?",
+          "Masuk akal sih",
+          "Nggak dulu deh, makasih",
+          "Ngakak banget",
+          "Gue banget",
+          "Nggak lebay, deh",
+          "Pas banget"
+        ],
+        "it": [
+          "Colpa mia",
+          "Sul serio?",
+          "Ci sta",
+          "Neanche per sogno",
+          "Muoio dal ridere",
+          "Mi ci ritrovo troppo",
+          "Senza esagerare",
+          "Hai fatto centro"
+        ],
+        "ja": [
+          "ごめん、こっちのミス",
+          "マジで？",
+          "それなら納得",
+          "全力でお断り",
+          "笑いすぎて無理",
+          "それめっちゃわかる",
+          "大げさじゃなくて",
+          "完璧じゃん"
+        ],
+        "ko": [
+          "내 실수야",
+          "진짜로?",
+          "말 되네",
+          "난 무조건 패스",
+          "웃겨 죽겠어",
+          "완전 공감",
+          "과장 하나 안 보태고",
+          "완전 찰떡이야"
+        ],
+        "ms": [
+          "Silap aku",
+          "Betul ke ni?",
+          "Masuk akal juga",
+          "Memang tak nak",
+          "Pecah perut aku gelak",
+          "Aku pun rasa macam tu",
+          "Aku tak melebih-lebihkan cerita",
+          "Tepat sekali"
+        ],
+        "nb": [
+          "Min feil",
+          "Seriøst?",
+          "Det gir mening",
+          "Nei, ellers takk",
+          "Jeg dauer av latter",
+          "Akkurat sånn har jeg det også",
+          "Uten å overdrive",
+          "Der traff du blink"
+        ],
+        "nl": [
+          "Mijn fout",
+          "Serieus?",
+          "Dat klinkt logisch",
+          "Echt niet, bedankt",
+          "Ik ga stuk",
+          "Zo herkenbaar",
+          "Zonder te overdrijven",
+          "Je slaat de spijker op z’n kop"
+        ],
+        "pl": [
+          "Moja wina",
+          "Serio?",
+          "To by się zgadzało",
+          "Nie ma mowy",
+          "Umieram ze śmiechu",
+          "Rel, mam tak samo",
+          "Nie przesadzam",
+          "Strzał w dziesiątkę"
+        ],
+        "pt": [
+          "Foi mal",
+          "Sério mesmo?",
+          "Faz sentido",
+          "Tô fora",
+          "Tô morrendo de rir",
+          "Muito eu",
+          "Sem exagero",
+          "Acertou em cheio"
+        ],
+        "ru": [
+          "Мой косяк",
+          "Реально?",
+          "Всё сходится",
+          "Я точно пас",
+          "Я ору со смеху",
+          "Жиза",
+          "Без преувеличения",
+          "Прямо в точку"
+        ],
+        "sv": [
+          "Mitt fel",
+          "Seriöst?",
+          "Det låter rimligt",
+          "Aldrig i livet",
+          "Jag dör av skratt",
+          "Känner igen mig så mycket",
+          "Utan att överdriva",
+          "Mitt i prick"
+        ],
+        "th": [
+          "พลาดเอง โทษที",
+          "เอาจริงดิ",
+          "ฟังดูสมเหตุสมผล",
+          "ขอบายเลย",
+          "ขำจะตายแล้ว",
+          "ตรงใจสุด ๆ",
+          "ไม่ได้พูดเกินจริงนะ",
+          "เป๊ะเลย"
+        ],
+        "tr": [
+          "Benim hatam",
+          "Harbi mi?",
+          "Mantıklı",
+          "Ben kesinlikle yokum",
+          "Gülmekten öldüm",
+          "Aynı ben",
+          "Abartısız",
+          "Tam isabet"
+        ],
+        "uk": [
+          "Мій косяк",
+          "Серйозно?",
+          "Усе сходиться",
+          "Я точно пас",
+          "Я вмираю зі сміху",
+          "Оце життєво",
+          "Без перебільшення",
+          "У саме яблучко"
+        ],
+        "vi": [
+          "Lỗi mình",
+          "Thật á?",
+          "Nghe hợp lý đấy",
+          "Thôi, xin kiếu",
+          "Cười xỉu",
+          "Đúng tâm trạng luôn",
+          "Không nói quá đâu",
+          "Chuẩn luôn"
+        ],
+        "zh": [
+          "我的锅",
+          "真的假的？",
+          "这就说得通了",
+          "果断拒绝",
+          "笑死我了",
+          "太有同感了",
+          "毫不夸张地说",
+          "说得太对了"
+        ],
+        "zh-Hant": [
+          "我的錯",
+          "真的假的？",
+          "這就說得通了",
+          "完全不考慮",
+          "笑死我了",
+          "超有感",
+          "毫不誇張地說",
+          "說得太準了"
+        ]
+      }
+    },
+    {
+      "key": "nuance",
+      "words": {
+        "ar": [
+          "أفهم وجهة نظرك",
+          "عندي بعض التحفظات",
+          "لن أذهب إلى هذا الحد",
+          "هذه نقطة وجيهة",
+          "ربما فاتني شيء",
+          "الأمر ليس بهذه البساطة",
+          "هلّا فصّلت أكثر؟",
+          "لنتفق على أن نختلف"
+        ],
+        "da": [
+          "Jeg kan godt følge dig",
+          "Jeg har mine forbehold",
+          "Så langt ville jeg ikke gå",
+          "Det er en god pointe",
+          "Måske overser jeg noget",
+          "Så enkelt er det ikke helt",
+          "Kan du uddybe det?",
+          "Lad os være enige om at være uenige"
+        ],
+        "de": [
+          "Ich verstehe, worauf du hinauswillst",
+          "Ich habe da so meine Vorbehalte",
+          "So weit würde ich nicht gehen",
+          "Das ist ein berechtigter Einwand",
+          "Vielleicht übersehe ich etwas",
+          "Ganz so einfach ist es nicht",
+          "Könntest du das näher erläutern?",
+          "Belassen wir es dabei, dass wir uns nicht einig sind"
+        ],
+        "en": [
+          "I see where you’re coming from",
+          "I have my reservations",
+          "I wouldn’t go that far",
+          "That’s a fair point",
+          "Maybe I’m missing something",
+          "It’s not quite that simple",
+          "Could you elaborate on that?",
+          "Let’s agree to disagree"
+        ],
+        "es": [
+          "Entiendo tu punto de vista",
+          "Tengo mis reservas",
+          "Yo no iría tan lejos",
+          "En eso tienes razón",
+          "A lo mejor se me escapa algo",
+          "No es tan sencillo",
+          "¿Podrías explicar eso un poco más?",
+          "Aceptemos que no estamos de acuerdo"
+        ],
+        "fi": [
+          "Ymmärrän näkökulmasi",
+          "Minulla on omat varaukseni",
+          "En menisi ihan niin pitkälle",
+          "Tuo on hyvä huomio",
+          "Ehkä minulta jää jotain huomaamatta",
+          "Ei se ole ihan niin yksinkertaista",
+          "Voisitko avata tuota vähän?",
+          "Sovitaan, että ollaan eri mieltä"
+        ],
+        "fr": [
+          "Je comprends ton point de vue",
+          "J’ai quelques réserves",
+          "Je n’irais pas jusque-là",
+          "C’est une remarque pertinente",
+          "Quelque chose m’échappe peut-être",
+          "Ce n’est pas si simple",
+          "Tu pourrais préciser ta pensée ?",
+          "Admettons qu’on n’est pas d’accord"
+        ],
+        "he": [
+          "ברור לי מאיפה זה בא",
+          "יש לי כמה הסתייגויות",
+          "לא הייתי מרחיק לכת עד כדי כך",
+          "זו נקודה טובה",
+          "אולי משהו חמק ממני",
+          "זה לא כל כך פשוט",
+          "אפשר לפרט קצת יותר?",
+          "בוא נסכים שלא להסכים"
+        ],
+        "hi": [
+          "तुम्हारा नज़रिया समझ में आता है",
+          "मुझे कुछ शंकाएँ हैं",
+          "मैं इतना आगे नहीं जाऊँगा",
+          "इस बात में दम है",
+          "शायद मुझसे कुछ छूट रहा है",
+          "बात इतनी सीधी नहीं है",
+          "क्या इसे थोड़ा और समझा सकते हो?",
+          "चलो मान लेते हैं कि इस पर हमारी राय अलग है"
+        ],
+        "id": [
+          "Aku paham sudut pandangmu",
+          "Aku masih punya beberapa keraguan",
+          "Aku nggak akan sampai sejauh itu",
+          "Ada benarnya juga",
+          "Mungkin ada yang terlewat olehku",
+          "Nggak sesederhana itu",
+          "Bisa dijelaskan lebih lanjut?",
+          "Kita sepakat untuk tidak sepakat, ya"
+        ],
+        "it": [
+          "Capisco il tuo punto di vista",
+          "Ho le mie riserve",
+          "Non mi spingerei così in là",
+          "È un’osservazione sensata",
+          "Forse mi sfugge qualcosa",
+          "Non è proprio così semplice",
+          "Potresti spiegarti meglio?",
+          "Accettiamo di avere opinioni diverse"
+        ],
+        "ja": [
+          "言いたいことはわかるよ",
+          "いくつか気になる点があります",
+          "そこまでは言えないかな",
+          "それは一理あるね",
+          "何か見落としてるのかも",
+          "そう単純な話でもないよ",
+          "もう少し詳しく聞かせてもらえる？",
+          "ここは意見が違うってことでいいんじゃないかな"
+        ],
+        "ko": [
+          "무슨 말인지 이해해",
+          "좀 걸리는 부분이 있어",
+          "그렇게까지 말하긴 어려울 것 같아",
+          "그 말도 일리가 있어",
+          "내가 뭔가 놓치고 있는지도 몰라",
+          "그렇게 단순한 문제는 아니야",
+          "좀 더 자세히 설명해 줄래?",
+          "서로 생각이 다르다는 걸 인정하자"
+        ],
+        "ms": [
+          "Saya faham sudut pandangan awak",
+          "Saya masih ada sedikit keraguan",
+          "Saya tak akan sampai sejauh itu",
+          "Ada benarnya juga",
+          "Mungkin ada yang saya terlepas pandang",
+          "Tak semudah itu sebenarnya",
+          "Boleh jelaskan dengan lebih lanjut?",
+          "Kita terima sajalah yang kita berbeza pendapat"
+        ],
+        "nb": [
+          "Jeg skjønner hva du mener",
+          "Jeg har mine forbehold",
+          "Så langt ville jeg ikke gått",
+          "Det er et godt poeng",
+          "Kanskje det er noe jeg overser",
+          "Det er ikke fullt så enkelt",
+          "Kan du utdype det?",
+          "La oss være enige om å være uenige"
+        ],
+        "nl": [
+          "Ik snap je standpunt",
+          "Ik heb zo mijn bedenkingen",
+          "Zo ver zou ik niet gaan",
+          "Daar heb je een punt",
+          "Misschien zie ik iets over het hoofd",
+          "Zo eenvoudig ligt het niet",
+          "Kun je dat wat verder toelichten?",
+          "Laten we het erover eens zijn dat we het oneens zijn"
+        ],
+        "pl": [
+          "Rozumiem twój punkt widzenia",
+          "Mam pewne zastrzeżenia",
+          "Nie posuwałbym się aż tak daleko",
+          "To słuszna uwaga",
+          "Może coś mi umyka",
+          "To nie takie proste",
+          "Możesz rozwinąć tę myśl?",
+          "Zgódźmy się, że się nie zgadzamy"
+        ],
+        "pt": [
+          "Entendo seu ponto de vista",
+          "Tenho minhas ressalvas",
+          "Eu não iria tão longe",
+          "É uma observação válida",
+          "Talvez esteja me escapando alguma coisa",
+          "Não é tão simples assim",
+          "Você poderia explicar melhor?",
+          "Vamos concordar em discordar"
+        ],
+        "ru": [
+          "Я понимаю твою позицию",
+          "У меня есть сомнения",
+          "Я бы так далеко не заходил",
+          "Справедливое замечание",
+          "Может, я что-то упускаю",
+          "Всё не так просто",
+          "Можешь пояснить подробнее?",
+          "Давай останемся каждый при своём мнении"
+        ],
+        "sv": [
+          "Jag förstår hur du tänker",
+          "Jag har mina invändningar",
+          "Så långt skulle jag inte gå",
+          "Det är en bra poäng",
+          "Jag kanske missar något",
+          "Riktigt så enkelt är det inte",
+          "Kan du utveckla det lite?",
+          "Vi får vara överens om att vi inte är överens"
+        ],
+        "th": [
+          "เข้าใจนะว่าทำไมถึงคิดแบบนั้น",
+          "ยังมีบางจุดที่ติดใจอยู่",
+          "คงไม่ถึงกับพูดแบบนั้น",
+          "ข้อนั้นก็มีเหตุผล",
+          "อาจมีอะไรที่มองข้ามไป",
+          "มันไม่ได้ง่ายขนาดนั้น",
+          "ช่วยขยายความหน่อยได้ไหม",
+          "เอาเป็นว่าเราต่างคนต่างคิดแล้วกัน"
+        ],
+        "tr": [
+          "Bakış açını anlıyorum",
+          "Bazı çekincelerim var",
+          "Ben o kadar ileri gitmezdim",
+          "Bu konuda haklısın",
+          "Belki de bir şeyi gözden kaçırıyorum",
+          "İş o kadar basit değil",
+          "Bunu biraz açabilir misin?",
+          "Anlaşamadığımız konusunda anlaşalım"
+        ],
+        "uk": [
+          "Я розумію твою позицію",
+          "У мене є певні застереження",
+          "Я б так далеко не заходив",
+          "Слушне зауваження",
+          "Може, я щось упускаю",
+          "Не все так просто",
+          "Можеш пояснити докладніше?",
+          "Залишимося кожен при своїй думці"
+        ],
+        "vi": [
+          "Mình hiểu vì sao bạn nghĩ vậy",
+          "Mình vẫn còn vài điều băn khoăn",
+          "Mình sẽ không nói đến mức đó",
+          "Ý đó cũng có lý",
+          "Có lẽ mình đã bỏ sót điều gì đó",
+          "Chuyện không đơn giản đến thế",
+          "Bạn có thể nói rõ hơn được không?",
+          "Thôi thì mình chấp nhận là mỗi người một ý nhé"
+        ],
+        "zh": [
+          "我理解你的立场",
+          "我还是有些顾虑",
+          "我倒不至于这么说",
+          "这话有道理",
+          "也许是我漏掉了什么",
+          "事情没那么简单",
+          "能再展开说说吗？",
+          "咱们就保留各自的看法吧"
+        ],
+        "zh-Hant": [
+          "我懂你為什麼這麼想",
+          "我還是有些顧慮",
+          "我倒不至於這麼說",
+          "這點你說得有道理",
+          "也許是我漏掉了什麼",
+          "事情沒那麼簡單",
+          "可以再多說一點嗎？",
+          "我們就保留各自的看法吧"
+        ]
+      }
+    },
+    {
+      "key": "idioms",
+      "words": {
+        "ar": [
+          "ما زلت مترددًا",
+          "لا تستبق الأحداث",
+          "هذا غيض من فيض",
+          "لنسمِّ الأشياء بأسمائها",
+          "فلنكتفِ بهذا القدر اليوم",
+          "عدنا إلى نقطة الصفر",
+          "التأخير خير من عدم الوصول",
+          "الكرة في ملعبك"
+        ],
+        "da": [
+          "Jeg er stadig i tvivl",
+          "Lad os ikke være for hurtige på aftrækkeren",
+          "Det er kun toppen af isbjerget",
+          "Lad os kalde en spade for en spade",
+          "Lad os stoppe for i dag",
+          "Vi er tilbage ved start",
+          "Bedre sent end aldrig",
+          "Bolden er hos dig"
+        ],
+        "de": [
+          "Ich bin noch hin- und hergerissen",
+          "Nichts überstürzen",
+          "Das ist nur die Spitze des Eisbergs",
+          "Reden wir Klartext",
+          "Machen wir Feierabend",
+          "Wir sind wieder bei null",
+          "Besser spät als nie",
+          "Der Ball liegt bei dir"
+        ],
+        "en": [
+          "I’m still on the fence",
+          "Let’s not jump the gun",
+          "That’s just the tip of the iceberg",
+          "Let’s call it what it is",
+          "Let’s call it a day",
+          "We’re back to square one",
+          "Better late than never",
+          "The ball’s in your court"
+        ],
+        "es": [
+          "Todavía no me decido",
+          "No nos precipitemos",
+          "Eso es solo la punta del iceberg",
+          "Llamemos a las cosas por su nombre",
+          "Dejémoslo por hoy",
+          "Volvemos a la casilla de salida",
+          "Más vale tarde que nunca",
+          "La pelota está en tu tejado"
+        ],
+        "fi": [
+          "Olen vielä kahden vaiheilla",
+          "Ei hätiköidä",
+          "Se on vasta jäävuoren huippu",
+          "Puhutaan asioista niiden oikeilla nimillä",
+          "Pannaan tältä päivältä pillit pussiin",
+          "Ollaan taas lähtöruudussa",
+          "Parempi myöhään kuin ei milloinkaan",
+          "Pallo on sinulla"
+        ],
+        "fr": [
+          "J’hésite encore",
+          "Ne brûlons pas les étapes",
+          "Ce n’est que la partie émergée de l’iceberg",
+          "Appelons un chat un chat",
+          "On s’arrête là pour aujourd’hui",
+          "Nous voilà revenus à la case départ",
+          "Mieux vaut tard que jamais",
+          "La balle est dans ton camp"
+        ],
+        "he": [
+          "אני עדיין על הגדר",
+          "בוא לא נקדים את המאוחר",
+          "זה רק קצה הקרחון",
+          "בוא נקרא לילד בשמו",
+          "בוא נסיים להיום",
+          "חזרנו לנקודת ההתחלה",
+          "מוטב מאוחר מאשר לעולם לא",
+          "הכדור במגרש שלך"
+        ],
+        "hi": [
+          "मैं अभी भी दुविधा में हूँ",
+          "जल्दबाज़ी मत करें",
+          "ये तो बस झलक है",
+          "चलो साफ़-साफ़ बात करें",
+          "आज के लिए इतना ही काफ़ी है",
+          "हम फिर वहीं आ गए जहाँ से शुरू किया था",
+          "देर आए दुरुस्त आए",
+          "अब गेंद तुम्हारे पाले में है"
+        ],
+        "id": [
+          "Aku masih bimbang",
+          "Jangan buru-buru dulu",
+          "Itu baru puncak gunung es",
+          "Sebut saja apa adanya",
+          "Kita cukupkan dulu hari ini",
+          "Kita kembali ke titik nol",
+          "Lebih baik terlambat daripada tidak sama sekali",
+          "Sekarang bola ada di tanganmu"
+        ],
+        "it": [
+          "Sono ancora indeciso",
+          "Non precorriamo i tempi",
+          "È solo la punta dell’iceberg",
+          "Diciamo le cose come stanno",
+          "Per oggi basta così",
+          "Siamo punto e a capo",
+          "Meglio tardi che mai",
+          "Ora la palla passa a te"
+        ],
+        "ja": [
+          "まだ決めかねてる",
+          "先走るのはやめよう",
+          "それは氷山の一角にすぎない",
+          "はっきり言おう",
+          "今日はこの辺にしよう",
+          "また振り出しに戻ったね",
+          "遅くてもやらないよりはまし",
+          "あとは君次第だよ"
+        ],
+        "ko": [
+          "아직도 마음을 못 정했어",
+          "너무 앞서가지 말자",
+          "그건 빙산의 일각일 뿐이야",
+          "있는 그대로 말하자",
+          "오늘은 이만하자",
+          "다시 원점이네",
+          "늦더라도 안 하는 것보단 나아",
+          "이제 공은 네게 넘어갔어"
+        ],
+        "ms": [
+          "Saya masih berbelah bahagi",
+          "Jangan terburu-buru",
+          "Itu baru sebahagian kecil daripada masalahnya",
+          "Kita cakap terus terang saja",
+          "Cukuplah untuk hari ini",
+          "Kita kembali ke titik permulaan",
+          "Lebih baik lewat daripada tak buat langsung",
+          "Sekarang terpulang pada awak"
+        ],
+        "nb": [
+          "Jeg sitter fortsatt på gjerdet",
+          "La oss ikke forhaste oss",
+          "Det er bare toppen av isfjellet",
+          "La oss kalle en spade for en spade",
+          "La oss gi oss for i dag",
+          "Vi er tilbake til start",
+          "Bedre sent enn aldri",
+          "Ballen ligger hos deg"
+        ],
+        "nl": [
+          "Ik twijfel nog",
+          "Laten we niet op de zaken vooruitlopen",
+          "Dat is nog maar het topje van de ijsberg",
+          "Laten we het beestje bij de naam noemen",
+          "Laten we het voor gezien houden vandaag",
+          "We zijn weer terug bij af",
+          "Beter laat dan nooit",
+          "De bal ligt bij jou"
+        ],
+        "pl": [
+          "Wciąż się waham",
+          "Nie wyprzedzajmy faktów",
+          "To tylko wierzchołek góry lodowej",
+          "Nazwijmy rzeczy po imieniu",
+          "Na dziś już wystarczy",
+          "Wracamy do punktu wyjścia",
+          "Lepiej późno niż wcale",
+          "Piłka jest po twojej stronie"
+        ],
+        "pt": [
+          "Ainda estou em cima do muro",
+          "Vamos com calma, sem atropelar as coisas",
+          "Isso é só a ponta do iceberg",
+          "Vamos dar nome aos bois",
+          "Vamos encerrar por hoje",
+          "Voltamos à estaca zero",
+          "Antes tarde do que nunca",
+          "Agora a bola está com você"
+        ],
+        "ru": [
+          "Я всё ещё сомневаюсь",
+          "Давай не будем забегать вперёд",
+          "Это лишь верхушка айсберга",
+          "Давай называть вещи своими именами",
+          "Давай на сегодня закруглимся",
+          "Мы опять на исходной точке",
+          "Лучше поздно, чем никогда",
+          "Теперь мяч на твоей стороне"
+        ],
+        "sv": [
+          "Jag velar fortfarande",
+          "Låt oss inte gå händelserna i förväg",
+          "Det är bara toppen av isberget",
+          "Låt oss kalla saker vid deras rätta namn",
+          "Vi tar och slutar för i dag",
+          "Vi är tillbaka på ruta ett",
+          "Bättre sent än aldrig",
+          "Nu ligger bollen hos dig"
+        ],
+        "th": [
+          "ยังตัดสินใจไม่ได้เลย",
+          "อย่าเพิ่งด่วนทำอะไรไป",
+          "นั่นเป็นแค่ยอดภูเขาน้ำแข็ง",
+          "พูดกันตรง ๆ เถอะ",
+          "วันนี้พอแค่นี้ก่อน",
+          "เรากลับมาที่จุดเริ่มต้นอีกแล้ว",
+          "มาช้าดีกว่าไม่มา",
+          "ต่อไปก็ขึ้นอยู่กับคุณแล้ว"
+        ],
+        "tr": [
+          "Hâlâ iki arada bir deredeyim",
+          "Acele etmeyelim",
+          "Bu sadece buzdağının görünen kısmı",
+          "Adını koyalım",
+          "Bugünlük bu kadar yeter",
+          "Yine başa döndük",
+          "Geç olması hiç olmamasından iyidir",
+          "Top artık sende"
+        ],
+        "uk": [
+          "Я досі вагаюся",
+          "Не забігаймо наперед",
+          "Це лише верхівка айсберга",
+          "Називаймо речі своїми іменами",
+          "На сьогодні досить",
+          "Ми знову там, звідки починали",
+          "Краще пізно, ніж ніколи",
+          "Тепер м’яч на твоєму боці"
+        ],
+        "vi": [
+          "Mình vẫn còn phân vân",
+          "Đừng vội vàng quá",
+          "Đó chỉ là phần nổi của tảng băng chìm",
+          "Cứ gọi đúng tên sự việc đi",
+          "Hôm nay đến đây thôi",
+          "Lại về vạch xuất phát rồi",
+          "Muộn còn hơn không",
+          "Giờ đến lượt bạn quyết định"
+        ],
+        "zh": [
+          "我还在犹豫",
+          "咱们先别操之过急",
+          "那只是冰山一角",
+          "咱们有话直说吧",
+          "今天就到这儿吧",
+          "我们又回到了原点",
+          "迟做总比不做好",
+          "现在该你拿主意了"
+        ],
+        "zh-Hant": [
+          "我還在猶豫",
+          "我們先別操之過急",
+          "那只是冰山一角",
+          "我們有話直說吧",
+          "今天就到這裡吧",
+          "我們又回到了原點",
+          "遲做總比不做好",
+          "現在就看你的決定了"
+        ]
+      }
     }
   ]
 }
