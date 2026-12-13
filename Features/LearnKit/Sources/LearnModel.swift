@@ -22,14 +22,16 @@ final class LearnModel {
         /// Identifies the round, so a new round with the same words still resets the card stack.
         let id = UUID()
         var words: [Word]
+        var examples: [Word.ID: WordExample]
         /// Words shown translation first: about half of those already studied, so recall is practised both ways.
         let reversedIDs: Set<Word.ID>
         var score = 0
         var answered = 0
 
-        init(words: [Word]) {
-            self.words = words
-            self.reversedIDs = Set(words.filter { $0.memory.state != .new && Bool.random() }.map(\.id))
+        init(plan: SessionPlan) {
+            self.words = plan.words
+            self.examples = plan.examples
+            self.reversedIDs = Set(plan.words.filter { $0.memory.state != .new && Bool.random() }.map(\.id))
         }
     }
 
@@ -58,7 +60,7 @@ final class LearnModel {
             if plan.isEmpty {
                 self.phase = .caughtUp(try await self.vocabulary.stats())
             } else {
-                self.phase = .session(Session(words: plan.words))
+                self.phase = .session(Session(plan: plan))
             }
         } catch {
             self.error = error
@@ -84,6 +86,19 @@ final class LearnModel {
                 self.error = error
             }
         })
+    }
+
+    func removeExample(for word: Word) {
+        guard case .session(var session) = self.phase else {
+            return
+        }
+        do {
+            try self.vocabulary.removeExample(for: word.id)
+            session.examples[word.id] = nil
+            self.phase = .session(session)
+        } catch {
+            self.error = error
+        }
     }
 
     /// Takes the card out of the round and the word out of practice: archived, or deleted for good.

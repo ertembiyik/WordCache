@@ -92,6 +92,7 @@ public struct LearnView<SummaryAccessory: View>: View {
                 FlashcardView(
                     front: isReversed ? word.translation : word.term,
                     back: isReversed ? word.term : word.translation,
+                    example: session.examples[word.id],
                     dragProgress: progress,
                     dragDirection: direction,
                     isFlipped: self.flippedIDs.contains(word.id),
@@ -99,6 +100,11 @@ public struct LearnView<SummaryAccessory: View>: View {
                     self.flip(word)
                 }
                 .contextMenu {
+                    if session.examples[word.id] != nil {
+                        Button(LearnKitStrings.Learn.removeExample, systemImage: "text.quote") {
+                            self.model.removeExample(for: word)
+                        }
+                    }
                     Button(LearnKitStrings.Learn.archive, systemImage: "archivebox") {
                         Task {
                             await self.model.remove(word, deleting: false)

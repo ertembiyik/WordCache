@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud सिंक";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "आपके शब्द और दोहराइयाँ आपके अपने निजी iCloud के ज़रिए सिंक होते हैं। इसे बंद करने पर इस डिवाइस पर सिंक रुक जाता है; कुछ भी डिलीट नहीं होता।";
+"settings.iCloudSyncFooter" = "आपके शब्द, उदाहरण और दोहराइयाँ आपके अपने निजी iCloud के ज़रिए सिंक होते हैं। इसे बंद करने पर इस डिवाइस पर सिंक रुक जाता है; कुछ भी डिलीट नहीं होता।";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "परिचय फिर से देखें";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -144,3 +144,5 @@
 "mcp.copy" = "कॉपी करें";
 /* Mac only. Shown when the MCP server is switched on but couldn't start. */
 "mcp.failed" = "सर्वर शुरू नहीं हो सका: दूसरे ऐप इसके पोर्ट इस्तेमाल कर रहे हैं। उन्हें बंद करके इसे फिर से चालू करें।";
+/* Switch that generates example sentences on this device. */
+"settings.exampleSentences" = "उदाहरण वाक्य";

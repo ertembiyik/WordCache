@@ -1,4 +1,5 @@
 public import SwiftUI
+public import WordModelKit
 
 /// A word on the front and its translation on the back, for `CardSwipeView`; a tap flips it.
 public struct FlashcardView: View {
@@ -6,6 +7,8 @@ public struct FlashcardView: View {
     private let front: String
 
     private let back: String
+
+    private let example: WordExample?
 
     /// How far the card is dragged toward an answer, 0...1, and which way.
     private let dragProgress: CGFloat
@@ -19,20 +22,30 @@ public struct FlashcardView: View {
 
     public init(front: String,
                 back: String,
+                example: WordExample? = nil,
                 dragProgress: CGFloat,
                 dragDirection: CardSwipeDirection,
                 isFlipped: Bool,
                 onFlip: @escaping () -> Void) {
         self.front = front
         self.back = back
+        self.example = example
         self.dragProgress = dragProgress
         self.dragDirection = dragDirection
         self.isFlipped = isFlipped
         self.onFlip = onFlip
     }
 
+    private var spokenBack: String {
+        guard let sentence = self.example?.sentence else {
+            return self.back
+        }
+        return [self.back, sentence, self.example?.translation, ComponentKitStrings.Flashcard.generated]
+            .compactMap { $0 }.joined(separator: "\n")
+    }
+
     public var body: some View {
-        FlipView(angle: self.isFlipped ? 180 : 0, front: self.front, back: self.back)
+        FlipView(angle: self.isFlipped ? 180 : 0, front: self.front, back: self.back, example: self.example)
             .animation(.bouncy(duration: 0.6), value: self.isFlipped)
             .overlay {
                 SwipeLabel(progress: self.dragProgress, direction: self.dragDirection)
@@ -40,7 +53,7 @@ public struct FlashcardView: View {
             .padding(20)
             .readableWidth()
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(self.isFlipped ? self.back : self.front)
+            .accessibilityLabel(self.isFlipped ? self.spokenBack : self.front)
             .accessibilityHint(ComponentKitStrings.Flashcard.hint)
             .accessibilityAction(named: ComponentKitStrings.Flashcard.flip, self.onFlip)
     }
@@ -55,6 +68,7 @@ private struct FlipView: View, Animatable {
     let front: String
 
     let back: String
+    let example: WordExample?
 
     var animatableData: Double {
         get { self.angle }
@@ -64,10 +78,10 @@ private struct FlipView: View, Animatable {
     var body: some View {
         let isFrontVisible = self.angle < 90
         ZStack {
-            CardSideView(text: self.front)
+            CardSideView(text: self.front, example: nil)
                 .opacity(isFrontVisible ? 1 : 0)
 
-            CardSideView(text: self.back)
+            CardSideView(text: self.back, example: self.example)
                 .rotation3DEffect(.degrees(180), axis: (0, 1, 0))
                 .opacity(isFrontVisible ? 0 : 1)
         }
@@ -79,6 +93,7 @@ private struct FlipView: View, Animatable {
 private struct CardSideView: View {
 
     let text: String
+    let example: WordExample?
 
     var body: some View {
         RoundedRectangle(cornerRadius: 20)
@@ -88,11 +103,31 @@ private struct CardSideView: View {
                     .strokeBorder(.separator.opacity(0.5), lineWidth: 2)
             )
             .overlay {
-                Text(self.text)
+                let title = Text(self.text)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.01)
                     .font(.system(size: 44, weight: .bold, design: .rounded))
                     .foregroundStyle(.primary)
+                if let example, let sentence = example.sentence {
+                    VStack(spacing: 12) {
+                        title
+                        VStack(spacing: 5) {
+                            Text(verbatim: sentence)
+                            if let translation = example.translation {
+                                Text(verbatim: translation)
+                            }
+                            Text(ComponentKitStrings.Flashcard.generated)
+                                .font(.caption)
+                        }
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.7)
+                    }
+                    .padding(16)
+                } else {
+                    title
+                }
             }
     }
 
