@@ -86,7 +86,11 @@ public struct Vocabulary: Sendable {
             let due = try Word.due(in: language, by: date).order { $0.memory.dueAt }.fetchAll(db)
             let unstudied = try Word.unstudied(in: language).order { $0.createdAt }.fetchAll(db)
             let introducedToday = try Review.introductions(since: calendar.startOfDay(for: date)).fetchCount(db)
-            return SessionPlan(due: due, unstudied: unstudied, introducedToday: introducedToday, settings: settings)
+            var plan = SessionPlan(due: due, unstudied: unstudied, introducedToday: introducedToday, settings: settings)
+            let ids = plan.words.map(\.id)
+            let examples = try WordExample.where { $0.wordID.in(ids) && $0.sentence.isNot(nil) }.fetchAll(db)
+            plan.examples = Dictionary(uniqueKeysWithValues: examples.map { ($0.wordID, $0) })
+            return plan
         }
     }
 

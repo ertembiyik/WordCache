@@ -67,9 +67,9 @@ struct ExampleTests {
         #expect(removed?.sentence == nil && removed?.translation == nil)
         try vocabulary.delete([word.id])
         try await vocabulary.saveExample(for: word, sentence: "Late", translation: nil)
-        try await self.database.read { db in
-            #expect(try WordExample.fetchCount(db) == 0)
-            #expect(try ExampleAttempt.fetchCount(db) == 0)
+        let counts = try await self.database.read { db in
+            try [WordExample.fetchCount(db), ExampleAttempt.fetchCount(db)]
         }
+        expectNoDifference(counts, [0, 0])
     }
 }
