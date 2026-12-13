@@ -14,5 +14,5 @@ Save unmodified captures as `raw/<code>/<platform>/<slug>.png` using the frame s
 
 - On iPhone, the schedule comes from the introduction after the first practice card.
 - On a 13-inch iPad, capture Words, the question and Settings → Statistics in portrait at 2064 × 2752. Turn the same card over and capture the answer in dark mode in landscape at 2752 × 2064.
-- The statistics frames use two crops from one capture. Check that the period, stage totals and All Time rows fit in each language.
+- The statistics frames use two crops. On iPad in Arabic and Hindi, scroll to the bottom and save a second capture as `totals.png`. Check that the period, stage totals and All Time rows fit in each language.
 - The Mac agents frame uses the MCP Server settings window in dark mode.

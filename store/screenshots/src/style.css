@@ -116,3 +116,9 @@ p:empty, .totals { display:none; }
 .mac.statistics .device { aspect-ratio:860/124; }
 .mac.statistics .totals { top:49%; left:30%; width:40%; aspect-ratio:232/146; transform:rotate(2deg); }
 .mac.statistics .totals .screen { width:370.69%; top:-206%; }
+:lang(hi).ipad.statistics .device { aspect-ratio: 289/110; }
+:lang(hi).ipad.statistics .device .screen { top: -164%; }
+:lang(hi).ipad.statistics .totals { aspect-ratio: 289/97; }
+:lang(hi).ipad.statistics .totals .screen { top: -390%; }
+:lang(hi).ipad header { top: 3.9%; line-height: 1.2; letter-spacing: normal; }
+:lang(ar).ipad.statistics .totals .screen { top: -410%; }

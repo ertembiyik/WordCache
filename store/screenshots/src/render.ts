@@ -73,7 +73,9 @@ try {
         document.querySelector("strong")!.textContent = second;
         document.querySelector("p")!.textContent = support ?? "";
         for (const image of document.querySelectorAll<HTMLImageElement>(".screen")) {
-          image.src = `../raw/${name !== "mac" ? language + "/" : ""}${name}/${slug}.png`;
+          const scrolled = name === "ipad" && slug === "statistics" &&
+            (language === "ar" || language === "hi") && image.closest(".totals");
+          image.src = `../raw/${name !== "mac" ? language + "/" : ""}${name}/${scrolled ? "totals" : slug}.png`;
         }
         const rim = document.querySelector<HTMLImageElement>(".rim");
         if (rim && bezel) rim.src = `../../../site/src/assets/apple/${bezel}.webp`;
