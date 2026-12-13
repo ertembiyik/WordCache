@@ -9,6 +9,12 @@
 </p>
 
 <p align="center">
+  <a href="https://apps.apple.com/app/id6845969538">
+    <img src=".github/assets/app-store-badge.svg" height="48" alt="Download on the App Store" />
+  </a>
+</p>
+
+<p align="center">
   <a href="RUNNING.md">
     <img src=".github/assets/chips/platforms.svg" alt="For iPhone, iPad, Mac and Apple Watch" />
   </a>
