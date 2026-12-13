@@ -86,7 +86,11 @@
       "fr/ipad/03-answer.png",
       "fr/ipad/04-statistics.png"
     ],
-    "watch": []
+    "watch": [
+      "fr/watch/01-statistics.png",
+      "fr/watch/02-game.png",
+      "fr/watch/03-words.png"
+    ]
   },
   "de": {
     "iphone": [
