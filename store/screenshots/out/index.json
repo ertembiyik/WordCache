@@ -229,7 +229,12 @@
       "tr/iphone/05-statistics.png",
       "tr/iphone/06-private.png"
     ],
-    "ipad": [],
+    "ipad": [
+      "tr/ipad/01-words.png",
+      "tr/ipad/02-question.png",
+      "tr/ipad/03-answer.png",
+      "tr/ipad/04-statistics.png"
+    ],
     "watch": []
   },
   "uk": {
