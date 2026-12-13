@@ -92,3 +92,6 @@
 "packs.deleteWords" = "Delete Words Too";
 /* Notification permission was declined. */
 "packs.denied" = "Allow notifications in Settings.";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "This uploads a copy to wordcache.app. Anyone with the link can download it.";

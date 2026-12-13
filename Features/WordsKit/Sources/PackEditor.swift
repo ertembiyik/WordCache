@@ -43,21 +43,26 @@ struct PackEditor: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    PackByline(author: nil, learn: self.learn, speak: self.speak)
-                    TextField(WordsKitStrings.Packs.title, text: self.$title).font(.title3.bold()).padding(.vertical, 12)
+            Form {
+                Section {
+                    TextField(WordsKitStrings.Packs.title, text: self.$title)
                     TextField(WordsKitStrings.Packs.author, text: self.$author)
-                    self.suggestions
+                } header: {
+                    PackByline(author: nil, learn: self.learn, speak: self.speak).textCase(nil)
+                }
+                Section { self.suggestions }
+                Section(ComponentKitStrings.Pack.words(self.selected.count + self.typed.count)) {
                     self.words
-                }.padding(20).readableWidth()
+                }
             }
-            .textFieldStyle(.roundedBorder)
+            .formStyle(.grouped)
+            .scrollDismissesKeyboard(.interactively)
+            .softEdges()
             .navigationTitle(self.original == nil ? WordsKitStrings.Packs.create : WordsKitStrings.Packs.edit)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(WordsKitStrings.Packs.cancel) { self.dismiss() } }
             }
-            .safeAreaInset(edge: .bottom) {
+            .safeAreaBar(edge: .bottom) {
                 Button(WordsKitStrings.Packs.save) { self.saving = true }
                     .buttonStyle(.primary).padding().readableWidth()
                     .disabled(self.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
@@ -74,7 +79,7 @@ struct PackEditor: View {
     }
 
     private var suggestions: some View {
-        VStack(alignment: .leading) {
+        Group {
             Toggle(WordsKitStrings.Packs.suggest, isOn: Binding(get: { !self.times.isEmpty }, set: { on in
                 self.times = on ? [ReminderTime.date(minute: ReminderTime.morning)] : []
             }))
@@ -97,14 +102,14 @@ struct PackEditor: View {
                     }.labelStyle(.iconOnly).buttonStyle(.borderless)
                 }
             }
-        }.toggleStyle(.switch).padding(.vertical, 20)
+        }.toggleStyle(.switch)
     }
 
     private var words: some View {
         Group {
-            Text(ComponentKitStrings.Pack.words(self.selected.count + self.typed.count)).font(.headline).padding(.bottom, 10)
             HStack {
                 TextField(WordsKitStrings.Packs.word, text: self.$term)
+                Divider()
                 TextField(WordsKitStrings.Packs.translation, text: self.$translation)
                 Button(WordsKitStrings.Packs.addWord, systemImage: "plus.circle.fill") {
                     self.typed.append(.init(
@@ -116,14 +121,13 @@ struct PackEditor: View {
                 }.buttonStyle(.borderless).labelStyle(.iconOnly)
                     .disabled(self.term.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || self.translation
                         .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            }.padding(.bottom, 10)
+            }
             ForEach(Array(self.typed.enumerated()), id: \.offset) { index, card in
                 HStack {
                     LabeledContent(card.word, value: card.translation)
                     Button(WordsKitStrings.Words.delete, systemImage: "minus.circle") { self.typed.remove(at: index) }
-                        .labelStyle(.iconOnly)
-                }.padding(.vertical, 10)
-                DashedDivider()
+                        .labelStyle(.iconOnly).buttonStyle(.borderless)
+                }
             }
             ForEach((self.original?.words ?? []) + self.available) { word in
                 Button {
@@ -131,12 +135,12 @@ struct PackEditor: View {
                         self.selected.insert(word.id)
                     }
                 } label: {
-                    HStack {
-                        LabeledContent(word.term, value: word.translation)
+                    HStack(spacing: 12) {
                         Image(systemName: self.selected.contains(word.id) ? "checkmark.circle.fill" : "circle")
-                    }.padding(.vertical, 14).contentShape(.rect)
+                            .foregroundStyle(self.selected.contains(word.id) ? Color.accentColor : Color.secondary)
+                        LabeledContent(word.term, value: word.translation)
+                    }.contentShape(.rect)
                 }.buttonStyle(.plain).accessibilityAddTraits(self.selected.contains(word.id) ? .isSelected : [])
-                DashedDivider()
             }
         }
     }

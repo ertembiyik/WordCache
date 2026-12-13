@@ -92,3 +92,6 @@
 "packs.deleteWords" = "शब्द भी हटाएँ";
 /* Notification permission was declined. */
 "packs.denied" = "सेटिंग्स में सूचनाओं की अनुमति दें।";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "एक कॉपी wordcache.app पर अपलोड होगी। लिंक वाला कोई भी व्यक्ति इसे डाउनलोड कर सकता है।";

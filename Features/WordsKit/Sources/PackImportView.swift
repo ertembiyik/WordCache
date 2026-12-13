@@ -7,7 +7,6 @@ public import WordModelKit
 
 public struct PackImportView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var scheme
     @Injected(\Container.vocabulary) private var vocabulary
     @Injected(\Container.reminders) private var reminders
     @State private var enabled = false
@@ -30,7 +29,11 @@ public struct PackImportView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    self.fan
+                    PackCover(
+                        word: self.document.cards.first?.word,
+                        count: self.document.cards.count,
+                        tint: PackTile.tint(for: self.starterKey ?? self.document.title),
+                    ).frame(maxWidth: 212).padding(.bottom, 14)
                     Text(self.document.title).font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .multilineTextAlignment(.center)
                     PackByline(author: self.document.author, learn: self.document.learn, speak: self.document.speak).padding(
@@ -52,7 +55,7 @@ public struct PackImportView: View {
                     }
                 }.padding(.horizontal, 20).readableWidth()
             }
-            .safeAreaInset(edge: .bottom) {
+            .softEdges().safeAreaBar(edge: .bottom) {
                 Button(WordsKitStrings.Packs.add) { self.saving = true }
                     .buttonStyle(.primary).padding().readableWidth()
             }
@@ -87,20 +90,6 @@ public struct PackImportView: View {
         }.packSheet()
     }
 
-    private var fan: some View {
-        ZStack {
-            ForEach(Array(self.document.cards.prefix(3).enumerated()), id: \.offset) { index, card in
-                let side = [0, -1, 1][index]
-                let tint: CardTint = [.sky, .peach, .mint][index]
-                Text(card.word).font(.caption.bold()).lineLimit(2).minimumScaleFactor(0.65)
-                    .padding(6).frame(width: 90, height: 118)
-                    .background(tint.fill(for: self.scheme), in: .rect(cornerRadius: 18))
-                    .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(.white.opacity(0.4), lineWidth: 3) }
-                    .rotationEffect(.degrees(Double(side * 10))).offset(x: CGFloat(side * 68), y: side == 0 ? 0 : 12)
-                    .zIndex(side == 0 ? 1 : 0)
-            }
-        }.padding(.bottom, 36).accessibilityHidden(true)
-    }
 }
 
 extension View {

@@ -92,3 +92,6 @@
 "packs.deleteWords" = "Elimina anche le parole";
 /* Notification permission was declined. */
 "packs.denied" = "Consenti le notifiche in Impostazioni.";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "Una copia verrà caricata su wordcache.app. Chiunque abbia il link potrà scaricarla.";

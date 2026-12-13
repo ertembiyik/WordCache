@@ -31,10 +31,11 @@ struct PackPage: View {
 
     enum Sheet: Identifiable {
         case editor(PackSnapshot)
-        case sharing(PackSnapshot)
-        var id: UUID {
+        case sharing(URL)
+        var id: String {
             switch self {
-            case .editor(let snapshot), .sharing(let snapshot): snapshot.pack.id
+            case .editor(let snapshot): snapshot.pack.id.uuidString
+            case .sharing(let url): url.absoluteString
             }
         }
     }
@@ -45,7 +46,15 @@ struct PackPage: View {
             if let pack = self.response.pack {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
-                        PackByline(author: pack.author, learn: pack.learn, speak: pack.speak).padding(.bottom, 18)
+                        VStack(spacing: 8) {
+                            PackCover(
+                                word: self.response.cover,
+                                count: self.response.counts.values.reduce(0, +),
+                                tint: pack.coverTint,
+                            )
+                            .frame(maxWidth: 176)
+                            PackByline(author: pack.author, learn: pack.learn, speak: pack.speak)
+                        }.frame(maxWidth: .infinity).padding(.bottom, 20)
                         StagePicker(counts: self.response.counts, selection: self.$stage).padding(.bottom, 10)
                         if !pack.times.isEmpty {
                             PackReminderRow(minutes: pack.minutes, enabled: pack.remindersEnabled) { enabled in
@@ -67,10 +76,14 @@ struct PackPage: View {
                             DashedDivider()
                         }
                     }.padding(.horizontal, 20).readableWidth()
-                }.navigationTitle(pack.title)
+                }.disabled(self.action != nil).navigationTitle(pack.title).inlineNavigationTitle()
                     .toolbar {
                         ToolbarItem(placement: .barTrailing) {
-                            Button(WordsKitStrings.Packs.share, systemImage: "square.and.arrow.up") { self.action = .share }
+                            if self.action == .share {
+                                ProgressView()
+                            } else {
+                                PackShareView(pack: pack) { self.action = .share }
+                            }
                         }
                         ToolbarItem(placement: .barTrailing) {
                             Menu {
@@ -85,7 +98,7 @@ struct PackPage: View {
                             } label: { Image(systemName: "ellipsis.circle") }
                         }
                     }
-                    .safeAreaInset(edge: .bottom) {
+                    .softEdges().safeAreaBar(edge: .bottom) {
                         Button(ComponentKitStrings.Pack.study(self.response.due), action: self.study)
                             .buttonStyle(.primary).disabled(self.response.due == 0).padding().readableWidth()
                     }
@@ -109,7 +122,7 @@ struct PackPage: View {
             switch item {
             case .editor(let snapshot):
                 PackEditor(learn: snapshot.pack.learn, speak: snapshot.pack.speak, original: snapshot) { _ in }
-            case .sharing(let snapshot): PackShareView(snapshot: snapshot)
+            case .sharing(let url): PublishedPackLink(url: url)
             }
         }
         .task(id: self.action) {
@@ -123,7 +136,7 @@ struct PackPage: View {
                 switch action {
                 case .edit: self.sheet = .editor(snapshot)
 
-                case .share: self.sheet = .sharing(snapshot)
+                case .share: self.sheet = .sharing(try await self.vocabulary.share(snapshot, using: self.client))
 
                 case .delete(let words):
                     try await self.vocabulary.deletePack(snapshot, deleteWords: words)

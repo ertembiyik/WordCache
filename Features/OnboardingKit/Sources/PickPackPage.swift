@@ -25,14 +25,15 @@ struct PickPackPage: View {
                             Haptics.selection()
                         } label: {
                             PackTile(
-                                key: pack.id,
+                                tint: PackTile.tint(for: pack.id),
                                 title: pack.document.title,
+                                word: pack.document.cards.first?.word,
                                 count: pack.document.cards.count,
                                 selected: (self.selection ?? self.packs.first) == pack,
                             )
                         }.buttonStyle(.plain)
                     }
-                }.padding(24)
+                }.padding(.horizontal, 20).padding(.vertical, 12)
             }.scrollBounceBehavior(.basedOnSize)
         } footer: {
             VStack {

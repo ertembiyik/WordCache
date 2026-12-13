@@ -92,3 +92,6 @@
 "packs.deleteWords" = "単語も削除";
 /* Notification permission was declined. */
 "packs.denied" = "設定で通知を許可してください。";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "コピーをwordcache.appにアップロードします。リンクを知っている人は誰でもダウンロードできます。";

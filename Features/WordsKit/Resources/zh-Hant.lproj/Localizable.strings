@@ -92,3 +92,6 @@
 "packs.deleteWords" = "一併刪除單字";
 /* Notification permission was declined. */
 "packs.denied" = "請在設定中允許通知。";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "副本將上傳至 wordcache.app。任何擁有連結的人都可以下載。";

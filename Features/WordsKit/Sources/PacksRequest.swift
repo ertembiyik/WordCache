@@ -7,6 +7,7 @@ struct PacksRequest: FetchKeyRequest {
     struct Row: Equatable, Sendable {
         let pack: WordPack
         let total: Int
+        let cover: String?
         let fresh: Int
         let mastered: Int
         var learning: Int {
@@ -21,6 +22,10 @@ struct PacksRequest: FetchKeyRequest {
                 Row.Columns(
                     pack: packs,
                     total: words.id.count(),
+                    cover: #sql(
+                        "(SELECT term FROM words WHERE packID = \(packs.id) AND NOT isArchived ORDER BY createdAt, id LIMIT 1)",
+                        as: String?.self,
+                    ),
                     fresh: words.id.count(filter: words.memory.state.eq(MemoryState.new)),
                     mastered: words.id
                         .count(filter: words.memory.state.eq(MemoryState.review) && words.memory.stability

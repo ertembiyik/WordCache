@@ -92,3 +92,6 @@
 "packs.deleteWords" = "حذف الكلمات أيضًا";
 /* Notification permission was declined. */
 "packs.denied" = "اسمح بالإشعارات في الإعدادات.";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "سيتم رفع نسخة إلى wordcache.app. يمكن لأي شخص لديه الرابط تنزيلها.";

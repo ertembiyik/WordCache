@@ -12,7 +12,7 @@ public enum PackDestination: Hashable {
 public struct PacksView<Study: View>: View {
     @Fetch(PacksRequest()) private var packs = [PacksRequest.Row]()
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
-    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding private var path: [PackDestination]
     @State private var sheet: Sheet?
     private let title: String
@@ -51,30 +51,48 @@ public struct PacksView<Study: View>: View {
                 LazyVStack(alignment: .leading, spacing: 12) {
                     if !self.packs.isEmpty {
                         self.heading(WordsKitStrings.Packs.yours)
-                        ForEach(self.packs, id: \.pack.id) { row in
-                            Button { self.path.append(.pack(row.pack.id)) } label: {
-                                self.tile(row)
-                            }.buttonStyle(.plain)
+                        LazyVGrid(columns: self.columns, spacing: 14) {
+                            ForEach(self.packs, id: \.pack.id) { row in
+                                Button { self.path.append(.pack(row.pack.id)) } label: {
+                                    PackTile(
+                                        tint: row.pack.coverTint,
+                                        title: row.pack.title,
+                                        word: row.cover,
+                                        count: row.total,
+                                        mastered: row.mastered,
+                                        byline: row.pack.author.map { WordsKitStrings.Packs.from($0) },
+                                    )
+                                }.buttonStyle(.plain)
+                            }
                         }
                     }
                     if let settings = self.settings {
                         let starters = self.starters(settings)
                         if !starters.isEmpty {
                             self.heading(WordsKitStrings.Packs.starters)
-                            LazyVGrid(columns: [.init(.flexible()), .init(.flexible())], spacing: 10) {
+                            LazyVGrid(columns: self.columns, spacing: 14) {
                                 ForEach(starters) { starter in
                                     Button { self.sheet = .starter(starter) } label: {
-                                        PackTile(key: starter.id, title: starter.document.title)
+                                        PackTile(
+                                            tint: PackTile.tint(for: starter.id),
+                                            title: starter.document.title,
+                                            word: starter.document.cards.first?.word,
+                                            count: starter.document.cards.count,
+                                        )
                                     }.buttonStyle(.plain)
                                 }
                             }
                         }
-                        Button(WordsKitStrings.Packs.create, systemImage: "plus") { self.sheet = .create }
-                            .font(.headline).buttonStyle(.borderless).frame(minHeight: 44)
                     }
                 }.padding(.horizontal, 20).padding(.bottom, 20).readableWidth()
             }
-            .navigationTitle(self.title)
+            .softEdges().navigationTitle(self.title)
+            .toolbar {
+                ToolbarItem(placement: .barTrailing) { Button(
+                    WordsKitStrings.Packs.create,
+                    systemImage: "plus.rectangle.on.rectangle",
+                ) { self.sheet = .create }.disabled(self.settings == nil) }
+            }
             .navigationDestination(for: PackDestination.self) { destination in
                 switch destination {
                 case .pack(let id): PackPage(id: id) { self.path.append(.study(id)) }
@@ -97,22 +115,16 @@ public struct PacksView<Study: View>: View {
     }
 
     private func heading(_ text: String) -> some View {
-        Text(text).font(.subheadline.weight(.medium)).textCase(.uppercase).foregroundStyle(.secondary).padding(.top, 12)
+        Text(text).font(.system(.title2, design: .rounded, weight: .bold)).padding(.top, 12)
     }
 
-    private func tile(_ row: PacksRequest.Row) -> some View {
-        let tint = row.pack.starterKey.map(PackTile.tint) ?? CardTint(id: row.pack.id)
-        return VStack(alignment: .leading, spacing: 8) {
-            Text(row.pack.title).font(.system(.title3, design: .rounded, weight: .bold))
-            HStack {
-                if let author = row.pack.author {
-                    Text(WordsKitStrings.Packs.from(author))
-                }
-                Text(ComponentKitStrings.Pack.words(row.total))
-                Text(ComponentKitStrings.Pack.mastered(row.mastered))
-            }.font(.subheadline).foregroundStyle(.secondary)
-            ProgressView(value: Double(row.mastered), total: Double(max(row.total, 1))).tint(.primary)
-        }.padding(18).background(tint.fill(for: self.scheme), in: .rect(cornerRadius: 22))
-            .overlay { RoundedRectangle(cornerRadius: 22).strokeBorder(.white.opacity(0.35), lineWidth: 3) }
+    private var columns: [GridItem] {
+        [.init(.adaptive(minimum: self.typeSize.isAccessibilitySize ? 260 : 138), spacing: 12, alignment: .top)]
+    }
+}
+
+extension WordPack {
+    var coverTint: CardTint {
+        PackTile.tint(for: self.starterKey ?? self.title)
     }
 }

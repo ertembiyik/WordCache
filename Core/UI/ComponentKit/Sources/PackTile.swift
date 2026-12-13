@@ -1,17 +1,28 @@
 public import SwiftUI
 
 public struct PackTile: View {
-    @Environment(\.colorScheme) private var scheme
-    private let key: String
+    private let tint: CardTint
     private let title: String
-    private let count: Int?
+    private let word: String?
+    private let count: Int
     private let selected: Bool
+    private let mastered: Int?
+    private let byline: String?
 
-    public init(key: String, title: String, count: Int? = nil, selected: Bool = false) {
-        self.key = key
+    public init(tint: CardTint,
+                title: String,
+                word: String?,
+                count: Int,
+                selected: Bool = false,
+                mastered: Int? = nil,
+                byline: String? = nil) {
+        self.tint = tint
         self.title = title
+        self.word = word
         self.count = count
         self.selected = selected
+        self.mastered = mastered
+        self.byline = byline
     }
 
     public static func tint(for key: String) -> CardTint {
@@ -21,27 +32,38 @@ public struct PackTile: View {
         case "home": .mint
         case "work": .lilac
         case "feelings": .rose
-        default: .butter
+        case "everyday": .butter
+        default: CardTint.allCases[key.utf8.reduce(0) { $0 + Int($1) } % CardTint.allCases.count]
         }
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(spacing: 3) {
+            PackCover(word: self.word, count: self.count, tint: self.tint)
+                .frame(maxWidth: 164)
+                .overlay(alignment: .topTrailing) {
+                    if self.selected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.title2).symbolRenderingMode(.palette).foregroundStyle(.background, .primary)
+                    }
+                }
             Text(self.title).font(.system(.headline, design: .rounded))
-            if let count = self.count {
-                Spacer(minLength: 16)
-                Text(ComponentKitStrings.Pack.words(count)).font(.subheadline).foregroundStyle(.secondary)
+            if let byline = self.byline {
+                Text(byline).font(.caption).foregroundStyle(.secondary)
+            }
+            let words = ComponentKitStrings.Pack.words(self.count)
+            if let mastered = self.mastered {
+                Text(verbatim: "\(words) · \(ComponentKitStrings.Pack.mastered(mastered))")
+                    .font(.caption).foregroundStyle(.secondary)
+            } else {
+                Text(words).font(.subheadline).foregroundStyle(.secondary)
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, minHeight: self.count == nil ? 80 : 116, alignment: .topLeading)
-        .background(Self.tint(for: self.key).fill(for: self.scheme), in: .rect(cornerRadius: 22))
-        .overlay { RoundedRectangle(cornerRadius: 22).strokeBorder(.white.opacity(0.35), lineWidth: 3) }
-        .overlay {
-            if self.selected {
-                RoundedRectangle(cornerRadius: 25).inset(by: -3).stroke(.primary, lineWidth: 2)
-            }
-        }
+        .multilineTextAlignment(.center)
+        .padding(8)
+        .frame(maxWidth: .infinity)
+        .background(.primary.opacity(self.selected ? 0.055 : 0), in: .rect(cornerRadius: 20))
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(self.selected ? .isSelected : [])
     }
