@@ -45,6 +45,24 @@ struct PackTests {
         #expect(StarterPack.offered(learn: .init(identifier: "zxx"), speak: self.english).isEmpty)
     }
 
+    @Test
+    func `starter language variants`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        func add(_ learn: String, _ speak: String) async throws -> WordPack {
+            let starter = try #require(StarterPack.offered(
+                learn: .init(identifier: learn),
+                speak: .init(identifier: speak),
+            ).first)
+            return try await vocabulary.importPack(starter.document, origin: .starter, starterKey: starter.id).pack
+        }
+        let first = try await add("es", "en-GB")
+        let replay = try await add("es", "en")
+        expectNoDifference(first.id, replay.id)
+        let simplified = try await add("zh-Hans", "en")
+        let traditional = try await add("zh-Hant", "en")
+        #expect(simplified.id != traditional.id)
+    }
+
     @Test(arguments: [false, true])
     func changes(deleteWords: Bool) async throws {
         let vocabulary = Vocabulary(database: self.database)

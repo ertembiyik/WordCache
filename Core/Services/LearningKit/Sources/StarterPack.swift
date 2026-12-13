@@ -10,6 +10,18 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
         struct Entry: Decodable {
             let key: String
             let words: [String: [String]]
+
+            func languageKey(_ language: Locale.Language) -> String {
+                if self.words[language.id] != nil {
+                    return language.id
+                }
+                if let code = language.languageCode?.identifier,
+                   let script = language.script?.identifier,
+                   self.words["\(code)-\(script)"] != nil {
+                    return "\(code)-\(script)"
+                }
+                return language.languageCode?.identifier ?? language.id
+            }
         }
 
         let packs: [Entry]
@@ -28,6 +40,17 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
         }
     }()
 
+    public static func matches(_ pack: WordPack, key: String, learn: String, speak: String) -> Bool {
+        guard pack.starterKey == key else {
+            return false
+        }
+        guard let entry = Self.library.packs.first(where: { $0.key == key }) else {
+            return pack.learn == learn && pack.speak == speak
+        }
+        return entry.languageKey(.init(identifier: pack.learn)) == entry.languageKey(.init(identifier: learn))
+            && entry.languageKey(.init(identifier: pack.speak)) == entry.languageKey(.init(identifier: speak))
+    }
+
     public static func offered(learn: Locale.Language, speak: Locale.Language) -> [Self] {
         Self.library.packs.compactMap { entry in
             let title: String
@@ -40,8 +63,8 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
             case "feelings": title = LearningKitStrings.Starter.feelings
             default: return nil
             }
-            guard let words = entry.words[learn.id] ?? entry.words[learn.languageCode?.identifier ?? ""],
-                  let translations = entry.words[speak.id] ?? entry.words[speak.languageCode?.identifier ?? ""],
+            guard let words = entry.words[entry.languageKey(learn)],
+                  let translations = entry.words[entry.languageKey(speak)],
                   words.count == translations.count else {
                 return nil
             }

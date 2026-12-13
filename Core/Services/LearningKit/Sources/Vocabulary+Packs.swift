@@ -31,7 +31,8 @@ extension Vocabulary {
             }
             if let starterKey,
                let found = try WordPack
-                   .where({ $0.starterKey.eq(starterKey) && $0.learn.eq(pack.learn) && $0.speak.eq(pack.speak) }).fetchOne(db) {
+                   .where({ $0.starterKey.eq(starterKey) }).fetchAll(db)
+                   .first(where: { StarterPack.matches($0, key: starterKey, learn: pack.learn, speak: pack.speak) }) {
                 return (found.id, [])
             }
             try WordPack.insert { pack }.execute(db)
