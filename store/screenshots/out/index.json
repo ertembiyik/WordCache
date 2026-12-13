@@ -25,7 +25,12 @@
       "ar/iphone/05-statistics.png",
       "ar/iphone/06-private.png"
     ],
-    "ipad": [],
+    "ipad": [
+      "ar/ipad/01-words.png",
+      "ar/ipad/02-question.png",
+      "ar/ipad/03-answer.png",
+      "ar/ipad/04-statistics.png"
+    ],
     "watch": []
   },
   "zh-Hans": {
