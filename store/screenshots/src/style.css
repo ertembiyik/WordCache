@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #f5f5f7;
+  color: var(--stage);
+  font-family: system-ui;
+  -webkit-font-smoothing: antialiased;
+}
+svg { position:absolute; width:100%; height:100%; }
+h1 {
+  position: absolute;
+  top: 6%;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 11.6vw;
+  font-weight: 740;
+  letter-spacing: -.037em;
+  line-height: 1.04;
+  white-space: nowrap;
+  color: #090909;
+}
+strong { display:block; color: var(--ink); font-weight: inherit; }
+.device {
+  position:absolute;
+  width: var(--width);
+  top: var(--top);
+  left:50%;
+  transform:translateX(-50%) rotate(var(--tilt));
+  filter:drop-shadow(0 3vw 4vw #0003) drop-shadow(0 .5vw .7vw #0002);
+}
+img { position:absolute; }
+.rim { width:100%; height:100%; }
+.iphone .device { aspect-ratio:1000/2041; }
+.iphone .screen {
+  left:5.1%; top:2.2%; width:89.8%; height:95.6%;
+  border-radius:14% / 6.45%;
+  box-shadow:0 0 0 6px black;
+}
