@@ -155,7 +155,12 @@
       "ru/iphone/05-statistics.png",
       "ru/iphone/06-private.png"
     ],
-    "ipad": [],
+    "ipad": [
+      "ru/ipad/01-words.png",
+      "ru/ipad/02-question.png",
+      "ru/ipad/03-answer.png",
+      "ru/ipad/04-statistics.png"
+    ],
     "watch": []
   },
   "es": {
