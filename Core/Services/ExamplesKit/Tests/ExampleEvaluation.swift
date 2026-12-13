@@ -85,9 +85,9 @@ private struct ExampleEvaluation: Evaluation {
     }
 }
 
-@available(iOS 27, macOS 27, *)
 @Suite(.serialized, .timeLimit(.minutes(30)))
 struct ExampleEvaluationTests {
+    @available(iOS 27, macOS 27, *)
     @Test(.enabled(if: SystemLanguageModel.default.isAvailable), arguments: ["fresh", "original"])
     func evaluate(_ name: String) async throws {
         let words = try ExampleInput.load(name)

@@ -42,6 +42,25 @@ struct ExampleTests {
     }
 
     @Test
+    func `disabling leaves examples readable and blocks late writes`() async throws {
+        let vocabulary = self.vocabulary
+        let saved = try self.add("Hund")
+        let pending = try self.add("Katze")
+        try vocabulary.updateSettings { $0.selectedLanguage = Locale.Language(identifier: "de") }
+        let initial = try await vocabulary.sessionPlan()
+        #expect(initial.examples.isEmpty)
+        try await vocabulary.saveExample(for: saved, sentence: "Der Hund schläft.", translation: "The dog sleeps.")
+        try vocabulary.updateSettings { $0.exampleSentencesEnabled = false }
+        try await vocabulary.saveExample(for: pending, sentence: "Late", translation: nil)
+        let plan = try await vocabulary.sessionPlan()
+        expectNoDifference(plan.examples[saved.id]?.translation, "The dog sleeps.")
+        #expect(plan.examples[pending.id] == nil)
+        #expect(try await vocabulary.pendingExample(for: pending.id) == nil)
+        try vocabulary.updateSettings { $0.exampleSentencesEnabled = true }
+        #expect(try await vocabulary.pendingExample(for: pending.id) == pending)
+    }
+
+    @Test
     func `retry once after model recovery`() async throws {
         let word = try self.add("Hund")
         let vocabulary = self.vocabulary
