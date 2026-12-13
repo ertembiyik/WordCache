@@ -13,6 +13,8 @@ struct PackEditor: View {
     @FetchAll private var available: [Word]
     @State private var selected: Set<UUID>
     @State private var title: String
+    @State private var color: WordPack.Tint
+    @State private var icon: WordPack.Icon
     @State private var author: String
     @State private var times: [Date]
     @State private var typed = [WordPackDocument.Card]()
@@ -31,6 +33,9 @@ struct PackEditor: View {
         self.speak = speak
         self.original = original
         self.saved = saved
+        let pack = original?.pack
+        self._color = State(initialValue: pack?.color ?? PackCover(starterKey: nil, title: pack?.title ?? "").tint)
+        self._icon = State(initialValue: pack?.icon ?? .stack)
         self._title = State(initialValue: original?.pack.title ?? "")
         self._author = State(initialValue: original?.pack.author ?? "")
         self._times = State(initialValue: original?.pack.minutes.map { ReminderTime.date(minute: $0) } ?? [])
@@ -50,6 +55,7 @@ struct PackEditor: View {
                 } header: {
                     PackByline(author: nil, learn: self.learn, speak: self.speak).textCase(nil)
                 }
+                Section { PackCoverPicker(color: self.$color, icon: self.$icon) }
                 Section { self.suggestions }
                 Section(ComponentKitStrings.Pack.words(self.selected.count + self.typed.count)) {
                     self.words
@@ -160,6 +166,8 @@ struct PackEditor: View {
                     title: self.title,
                     author: author,
                     times: times,
+                    color: self.color,
+                    icon: self.icon,
                     attach: self.selected.subtracting(ids),
                     remove: ids.subtracting(self.selected),
                     add: self.typed,
@@ -170,6 +178,8 @@ struct PackEditor: View {
                 let cards = existing.map { WordPackDocument.Card(word: $0.term, translation: $0.translation) } + self.typed
                 let document = try WordPackDocument(
                     title: self.title,
+                    color: self.color,
+                    icon: self.icon,
                     author: author,
                     learn: self.learn,
                     speak: self.speak,

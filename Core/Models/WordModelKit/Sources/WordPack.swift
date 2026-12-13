@@ -3,6 +3,36 @@ public import SQLiteData
 
 @Table("packs")
 public struct WordPack: Identifiable, Hashable, Sendable {
+    public enum Tint: String, CaseIterable, QueryBindable, Codable, Sendable {
+        case indigo
+        case blue
+        case teal
+        case mint
+        case yellow
+        case orange
+        case pink
+        case purple
+    }
+
+    public enum Icon: String, CaseIterable, QueryBindable, Codable, Sendable {
+        case stack = "rectangle.stack.fill"
+        case sun = "sun.max.fill"
+        case food = "fork.knife"
+        case airplane
+        case house = "house.fill"
+        case work = "briefcase.fill"
+        case heart = "heart.fill"
+        case chat = "bubble.left.and.bubble.right.fill"
+        case bolt = "bolt.fill"
+        case book = "book.fill"
+        case star = "star.fill"
+        case music = "music.note"
+        case globe = "globe.americas.fill"
+        case study = "graduationcap.fill"
+        case leaf = "leaf.fill"
+        case coffee = "cup.and.saucer.fill"
+    }
+
     public enum Origin: String, QueryBindable, Sendable {
         case own
         case shared
@@ -11,6 +41,8 @@ public struct WordPack: Identifiable, Hashable, Sendable {
 
     public let id: UUID
     public var title: String
+    public var color: Tint?
+    public var icon: Icon?
     public var author: String?
     public let learn: String
     public let speak: String
@@ -48,6 +80,8 @@ public struct WordPack: Identifiable, Hashable, Sendable {
         self.id = UUID()
         self.title = document.title
         self.author = document.author
+        self.color = document.color
+        self.icon = document.icon
         self.learn = document.learn
         self.speak = document.speak
         self.firstTime = document.reminders?.first

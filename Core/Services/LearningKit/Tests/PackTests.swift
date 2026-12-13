@@ -17,6 +17,8 @@ struct PackTests {
     private func document() throws -> WordPackDocument {
         try WordPackDocument(
             title: "Food",
+            color: .orange,
+            icon: .food,
             author: "Anna",
             learn: "de",
             speak: "en",
@@ -43,6 +45,21 @@ struct PackTests {
             expectNoDifference(pack.document.cards.map(\.translation), other.document.cards.map(\.word))
         }
         #expect(StarterPack.offered(learn: .init(identifier: "zxx"), speak: self.english).isEmpty)
+    }
+
+    @Test
+    func conversations() {
+        let codes = "ar da de en es fi fr he hi id it ja ko ms nb nl pl pt ru sv th tr uk vi zh zh-Hant"
+        for code in codes.split(separator: " ") {
+            let language = Locale.Language(identifier: String(code))
+            let other = code == "en" ? self.german : self.english
+            let packs = StarterPack.discover(learn: language, speak: other).filter { $0.level != .starter }
+            expectNoDifference(packs.map(\.id), ["plans", "reactions", "nuance", "idioms"])
+            for pack in packs {
+                expectNoDifference(pack.document.cards.count, 8)
+                expectNoDifference(Set(pack.document.cards.map(\.word)).count, 8)
+            }
+        }
     }
 
     @Test
@@ -80,10 +97,14 @@ struct PackTests {
             title: "Breakfast",
             author: nil,
             times: [],
+            icon: .coffee,
             attach: [other.id],
             remove: [first.id],
             add: [document.cards[1]],
         )
+        let exported = try WordPackDocument.decode(changed.document().data())
+        expectNoDifference(exported.color, .orange)
+        expectNoDifference(exported.icon, .coffee)
         expectNoDifference(changed.pack.title, "Breakfast")
         expectNoDifference(changed.words.count, 2)
         let edited = try await vocabulary.editCard(other.id, in: changed, card: .init(word: "das Ei", translation: "egg"))

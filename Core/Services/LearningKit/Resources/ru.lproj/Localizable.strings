@@ -10,3 +10,11 @@
 "starter.work" = "Работа";
 /* Starter pack about emotions. */
 "starter.feelings" = "Чувства";
+/* Conversation pack title. */
+"starter.plans" = "Строим планы";
+/* Conversation pack title. */
+"starter.reactions" = "В общем чате";
+/* Conversation pack title. */
+"starter.nuance" = "Как вежливо возразить";
+/* Conversation pack title. */
+"starter.idioms" = "Идиомы";

@@ -95,3 +95,23 @@
 
 /* Confirmation before uploading a pack for anyone with its link. */
 "packs.upload" = "سيتم رفع نسخة إلى wordcache.app. يمكن لأي شخص لديه الرابط تنزيلها.";
+/* Difficulty heading for packs. */
+"packs.intermediate" = "متوسط";
+/* Difficulty heading for packs. */
+"packs.advanced" = "متقدم";
+/* VoiceOver label for a pack cover color. */
+"cover.indigo" = "نيلي";
+/* VoiceOver label for a pack cover color. */
+"cover.blue" = "أزرق";
+/* VoiceOver label for a pack cover color. */
+"cover.teal" = "بترولي";
+/* VoiceOver label for a pack cover color. */
+"cover.mint" = "نعناعي";
+/* VoiceOver label for a pack cover color. */
+"cover.yellow" = "أصفر";
+/* VoiceOver label for a pack cover color. */
+"cover.orange" = "برتقالي";
+/* VoiceOver label for a pack cover color. */
+"cover.pink" = "وردي";
+/* VoiceOver label for a pack cover color. */
+"cover.purple" = "بنفسجي";

@@ -3,6 +3,13 @@ import OSLog
 public import WordModelKit
 
 public struct StarterPack: Identifiable, Hashable, Sendable {
+    public enum Level: Sendable {
+        case starter
+        case intermediate
+        case advanced
+    }
+
+    public let level: Level
     public let id: String
     public let document: WordPackDocument
 
@@ -52,15 +59,42 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
     }
 
     public static func offered(learn: Locale.Language, speak: Locale.Language) -> [Self] {
+        Self.discover(learn: learn, speak: speak).filter { $0.level == .starter }
+    }
+
+    public static func discover(learn: Locale.Language, speak: Locale.Language) -> [Self] {
         Self.library.packs.compactMap { entry in
             let title: String
+            var level = Level.starter
             switch entry.key {
             case "everyday": title = LearningKitStrings.Starter.everyday
+
             case "food": title = LearningKitStrings.Starter.food
+
             case "travel": title = LearningKitStrings.Starter.travel
+
             case "home": title = LearningKitStrings.Starter.home
+
             case "work": title = LearningKitStrings.Starter.work
+
             case "feelings": title = LearningKitStrings.Starter.feelings
+
+            case "plans":
+                level = .intermediate
+                title = LearningKitStrings.Starter.plans
+
+            case "reactions":
+                level = .intermediate
+                title = LearningKitStrings.Starter.reactions
+
+            case "nuance":
+                level = .advanced
+                title = LearningKitStrings.Starter.nuance
+
+            case "idioms":
+                level = .advanced
+                title = LearningKitStrings.Starter.idioms
+
             default: return nil
             }
             guard let words = entry.words[entry.languageKey(learn)],
@@ -71,6 +105,7 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
             do {
                 let cards = zip(words, translations).map { WordPackDocument.Card(word: $0, translation: $1) }
                 return Self(
+                    level: level,
                     id: entry.key,
                     document: try WordPackDocument(title: title, learn: learn.id, speak: speak.id, cards: cards),
                 )

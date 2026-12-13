@@ -46,6 +46,8 @@ extension Vocabulary {
                            title: String,
                            author: String?,
                            times: [String],
+                           color: WordPack.Tint? = nil,
+                           icon: WordPack.Icon? = nil,
                            attach: Set<UUID> = [],
                            remove: Set<UUID> = [],
                            add: [WordPackDocument.Card] = []) async throws -> PackSnapshot {
@@ -59,6 +61,8 @@ extension Vocabulary {
             }
             pack.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
             pack.author = author
+            pack.color = color ?? pack.color
+            pack.icon = icon ?? pack.icon
             if pack.times != times {
                 pack.remindersEnabled = false
             }

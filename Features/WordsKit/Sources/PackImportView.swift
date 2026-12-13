@@ -29,7 +29,12 @@ public struct PackImportView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    PackCover(starterKey: self.starterKey, title: self.document.title).frame(maxWidth: 154).padding(.bottom, 14)
+                    PackCover(
+                        starterKey: self.starterKey,
+                        title: self.document.title,
+                        color: self.document.color,
+                        icon: self.document.icon,
+                    ).frame(maxWidth: 154).padding(.bottom, 14)
                     Text(self.document.title).font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .multilineTextAlignment(.center)
                     PackByline(author: self.document.author, learn: self.document.learn, speak: self.document.speak).padding(

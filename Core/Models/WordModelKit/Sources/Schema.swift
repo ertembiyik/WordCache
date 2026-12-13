@@ -234,6 +234,13 @@ enum Schema {
                 """)
         }
 
+        migrator.registerMigration("Add pack covers") { db in
+            try db.execute(sql: """
+                ALTER TABLE "packs" ADD COLUMN "color" TEXT;
+                ALTER TABLE "packs" ADD COLUMN "icon" TEXT;
+                """)
+        }
+
         return migrator
     }
 

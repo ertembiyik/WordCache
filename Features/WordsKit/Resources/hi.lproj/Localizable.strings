@@ -95,3 +95,23 @@
 
 /* Confirmation before uploading a pack for anyone with its link. */
 "packs.upload" = "एक कॉपी wordcache.app पर अपलोड होगी। लिंक वाला कोई भी व्यक्ति इसे डाउनलोड कर सकता है।";
+/* Difficulty heading for packs. */
+"packs.intermediate" = "मध्यम स्तर";
+/* Difficulty heading for packs. */
+"packs.advanced" = "उन्नत स्तर";
+/* VoiceOver label for a pack cover color. */
+"cover.indigo" = "जामुनी";
+/* VoiceOver label for a pack cover color. */
+"cover.blue" = "नीला";
+/* VoiceOver label for a pack cover color. */
+"cover.teal" = "हरा-नीला";
+/* VoiceOver label for a pack cover color. */
+"cover.mint" = "पुदीना हरा";
+/* VoiceOver label for a pack cover color. */
+"cover.yellow" = "पीला";
+/* VoiceOver label for a pack cover color. */
+"cover.orange" = "नारंगी";
+/* VoiceOver label for a pack cover color. */
+"cover.pink" = "गुलाबी";
+/* VoiceOver label for a pack cover color. */
+"cover.purple" = "बैंगनी";

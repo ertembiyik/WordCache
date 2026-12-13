@@ -17,7 +17,7 @@ On supported devices, Apple’s on-device model writes examples. Translation run
 
 ## Sharing packs
 
-Sharing a file creates a .wordpack file on your device. WordCache uploads a pack to wordcache.app only when you choose to share it by link, including when you approve a link request on Mac. The public copy contains the title, optional author, language pair, suggested study times, words, translations and any examples and their translations. It excludes your practice history, notification choices and other settings. Anyone with the link can read and copy the pack. Opening a link downloads the pack for preview unless you already have it.
+Sharing a file creates a .wordpack file on your device. WordCache uploads a pack to wordcache.app only when you choose to share it by link, including when you approve a link request on Mac. The public copy contains the title, optional author, cover color and icon, language pair, suggested study times, words, translations and any examples and their translations. It excludes your practice history, notification choices and other settings. Anyone with the link can read and copy the pack. Opening a link downloads the pack for preview unless you already have it.
 
 The link points to a snapshot. To remove it, open the pack, tap the more menu and choose Delete Shared Link before deleting the pack or erasing your data. This uses a deletion token saved with the pack. Cached responses can last five minutes. People keep copies they already downloaded.
 

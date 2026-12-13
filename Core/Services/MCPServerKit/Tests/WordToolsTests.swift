@@ -319,7 +319,7 @@ struct WordToolsTests {
         let catalog = WordToolCatalog(tools: try self.tools(), confirm: { _ in true }, client: client)
         let declined = WordToolCatalog(tools: catalog.tools)
         let card: Value = ["word": "Ei", "translation": "egg"]
-        let document: Value = ["wordcache": 1, "title": "Food", "learn": "de", "speak": "en", "cards": [card]]
+        let document: Value = ["wordcache": 1, "title": "Food", "color": "mint", "learn": "de", "speak": "en", "cards": [card]]
         var id = Value.null
         for name in [
             "create_pack",
@@ -339,7 +339,9 @@ struct WordToolsTests {
 
             case "list_packs": arguments = [:]
 
-            case "update_pack": arguments["title"] = "Breakfast"
+            case "update_pack":
+                arguments["title"] = "Breakfast"
+                arguments["icon"] = "fork.knife"
 
             case "add_cards": arguments["cards"] = [["word": "Tee", "translation": "tea"]]
 
@@ -369,9 +371,12 @@ struct WordToolsTests {
             }
             if name == "read_pack" {
                 expectNoDifference(returned["title"], "Food")
+                expectNoDifference(returned["color"], "mint")
             }
             if name == "share_pack" {
                 let shared = try #require(try await self.vocabulary.sharedPack("01234abcDE"))
+                expectNoDifference(shared.icon, .food)
+                expectNoDifference(shared.color, .mint)
                 try await self.vocabulary.revoke(shared, using: client)
             }
         }

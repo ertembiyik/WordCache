@@ -1,54 +1,51 @@
 public import SwiftUI
+public import WordModelKit
 
 public struct PackTile: View {
-    private let starterKey: String?
+    private let cover: PackCover
     private let title: String
     private let count: Int
     private let selected: Bool
     private let mastered: Int?
-    private let byline: String?
 
     public init(starterKey: String?,
                 title: String,
                 count: Int,
+                color: WordPack.Tint? = nil,
+                icon: WordPack.Icon? = nil,
                 selected: Bool = false,
-                mastered: Int? = nil,
-                byline: String? = nil) {
-        self.starterKey = starterKey
+                mastered: Int? = nil) {
+        self.cover = PackCover(starterKey: starterKey, title: title, color: color, icon: icon)
         self.title = title
         self.count = count
         self.selected = selected
         self.mastered = mastered
-        self.byline = byline
     }
 
     public var body: some View {
         VStack(spacing: 3) {
-            PackCover(starterKey: self.starterKey, title: self.title)
+            self.cover
                 .frame(maxWidth: 124)
                 .padding(.bottom, 9)
-                .overlay(alignment: .topTrailing) {
-                    if self.selected {
-                        Image(systemName: "checkmark.circle.fill")
-                            .font(.title2).symbolRenderingMode(.palette).foregroundStyle(.background, .primary)
-                    }
-                }
-            Text(self.title).font(.system(.headline, design: .rounded))
-            if let byline = self.byline {
-                Text(byline).font(.caption).foregroundStyle(.secondary)
-            }
-            let words = ComponentKitStrings.Pack.words(self.count)
-            if let mastered = self.mastered {
-                Text(verbatim: "\(words) · \(ComponentKitStrings.Pack.mastered(mastered))")
-                    .font(.caption).foregroundStyle(.secondary)
-            } else {
-                Text(words).font(.subheadline).foregroundStyle(.secondary)
+            Text(self.title).font(.system(.headline, design: .rounded)).lineLimit(2)
+            Text(ComponentKitStrings.Pack.words(self.count)).font(.subheadline).foregroundStyle(.secondary)
+            if let mastered = self.mastered, mastered > 0 {
+                ProgressView(value: Double(mastered), total: Double(self.count))
+                    .tint(self.cover.tint.swatch)
+                    .frame(maxWidth: 80)
+                    .accessibilityLabel(ComponentKitStrings.Pack.mastered(mastered))
+                    .padding(.top, 3)
             }
         }
         .multilineTextAlignment(.center)
         .padding(8)
         .frame(maxWidth: .infinity)
-        .background(.primary.opacity(self.selected ? 0.055 : 0), in: .rect(cornerRadius: 20))
+        .background(self.cover.tint.swatch.opacity(self.selected ? 0.10 : 0), in: .rect(cornerRadius: 20))
+        .overlay {
+            if self.selected {
+                RoundedRectangle(cornerRadius: 20).strokeBorder(self.cover.tint.swatch, lineWidth: 2)
+            }
+        }
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(self.selected ? .isSelected : [])

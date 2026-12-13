@@ -10,3 +10,11 @@
 "starter.work" = "工作";
 /* Starter pack about emotions. */
 "starter.feelings" = "情感";
+/* Conversation pack title. */
+"starter.plans" = "安排計畫";
+/* Conversation pack title. */
+"starter.reactions" = "群組聊天";
+/* Conversation pack title. */
+"starter.nuance" = "委婉表達異議";
+/* Conversation pack title. */
+"starter.idioms" = "慣用語";

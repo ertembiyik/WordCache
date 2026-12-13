@@ -95,3 +95,23 @@
 
 /* Confirmation before uploading a pack for anyone with its link. */
 "packs.upload" = "Una copia verrà caricata su wordcache.app. Chiunque abbia il link potrà scaricarla.";
+/* Difficulty heading for packs. */
+"packs.intermediate" = "Intermedio";
+/* Difficulty heading for packs. */
+"packs.advanced" = "Avanzato";
+/* VoiceOver label for a pack cover color. */
+"cover.indigo" = "Indaco";
+/* VoiceOver label for a pack cover color. */
+"cover.blue" = "Blu";
+/* VoiceOver label for a pack cover color. */
+"cover.teal" = "Verde petrolio";
+/* VoiceOver label for a pack cover color. */
+"cover.mint" = "Menta";
+/* VoiceOver label for a pack cover color. */
+"cover.yellow" = "Giallo";
+/* VoiceOver label for a pack cover color. */
+"cover.orange" = "Arancione";
+/* VoiceOver label for a pack cover color. */
+"cover.pink" = "Rosa";
+/* VoiceOver label for a pack cover color. */
+"cover.purple" = "Viola";

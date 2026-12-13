@@ -15,7 +15,6 @@ struct PackPage: View {
     @Environment(\.dismiss) private var dismiss
     @State private var hidden = Set<UUID>()
     @Fetch private var response = PackRequest.Value()
-    @State private var stage: Stage?
     @State private var sheet: Sheet?
     @State private var deleting = false
     @State private var revoking = false
@@ -41,25 +40,24 @@ struct PackPage: View {
     }
 
     var body: some View {
-        let request = PackRequest(id: self.id, stage: self.stage)
+        let request = PackRequest(id: self.id)
         Group {
             if let pack = self.response.pack {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         VStack(spacing: 8) {
-                            PackCover(starterKey: pack.starterKey, title: pack.title).frame(maxWidth: 138)
+                            PackCover(starterKey: pack.starterKey, title: pack.title, color: pack.color, icon: pack.icon)
+                                .frame(maxWidth: 124)
                             PackByline(author: pack.author, learn: pack.learn, speak: pack.speak)
-                        }.frame(maxWidth: .infinity).padding(.bottom, 20)
-                        StagePicker(counts: self.response.counts, selection: self.$stage).padding(.bottom, 10)
+                            let words = ComponentKitStrings.Pack.words(self.response.words.count)
+                            let mastered = ComponentKitStrings.Pack.mastered(self.response.mastered)
+                            Text(verbatim: "\(words) · \(mastered)").font(.subheadline).foregroundStyle(.secondary)
+                        }.frame(maxWidth: .infinity).padding(.bottom, 16)
                         if !pack.times.isEmpty {
                             PackReminderRow(minutes: pack.minutes, enabled: pack.remindersEnabled) { enabled in
                                 try await self.vocabulary.setPackReminders(enabled, pack: pack)
                                 await self.reminders.reschedule()
                             }
-                            DashedDivider()
-                        } else if pack.origin == .own {
-                            Button(WordsKitStrings.Packs.suggest, systemImage: "clock") { self.action = .edit }
-                                .buttonStyle(.borderless).padding(.vertical, 14)
                             DashedDivider()
                         }
                         ForEach(self.response.words) { word in

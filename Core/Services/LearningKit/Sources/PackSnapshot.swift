@@ -21,6 +21,8 @@ public struct PackSnapshot: Sendable, Equatable {
     public func document() throws -> WordPackDocument {
         try WordPackDocument(
             title: self.pack.title,
+            color: self.pack.color,
+            icon: self.pack.icon,
             author: self.pack.author,
             learn: self.pack.learn,
             speak: self.pack.speak,

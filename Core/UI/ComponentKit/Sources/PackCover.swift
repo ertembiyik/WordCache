@@ -1,23 +1,48 @@
 public import SwiftUI
+public import WordModelKit
+
+extension WordPack.Tint {
+    public var swatch: Color {
+        switch self {
+        case .indigo: .indigo
+        case .blue: .blue
+        case .teal: .teal
+        case .mint: .mint
+        case .yellow: .yellow
+        case .orange: .orange
+        case .pink: .pink
+        case .purple: .purple
+        }
+    }
+}
 
 public struct PackCover: View {
     @Environment(\.colorScheme) private var scheme
-    private let color: Color
-    private let symbol: String
+    public let tint: WordPack.Tint
+    private let icon: WordPack.Icon
+    private var color: Color {
+        self.tint.swatch
+    }
 
-    public init(starterKey: String?, title: String) {
+    public init(starterKey: String?, title: String, color: WordPack.Tint? = nil, icon: WordPack.Icon? = nil) {
+        let theme: (WordPack.Tint, WordPack.Icon)
         switch starterKey {
-        case "everyday": (self.color, self.symbol) = (.yellow, "sun.max.fill")
-        case "food": (self.color, self.symbol) = (.orange, "fork.knife")
-        case "travel": (self.color, self.symbol) = (.blue, "airplane")
-        case "home": (self.color, self.symbol) = (.mint, "house.fill")
-        case "work": (self.color, self.symbol) = (.purple, "briefcase.fill")
-        case "feelings": (self.color, self.symbol) = (.pink, "heart.fill")
+        case "everyday": theme = (.yellow, .sun)
+        case "food": theme = (.orange, .food)
+        case "travel": theme = (.blue, .airplane)
+        case "home": theme = (.mint, .house)
+        case "work": theme = (.purple, .work)
+        case "feelings": theme = (.pink, .heart)
+        case "plans": theme = (.teal, .coffee)
+        case "reactions": theme = (.indigo, .chat)
+        case "nuance": theme = (.orange, .leaf)
+        case "idioms": theme = (.purple, .bolt)
         default:
-            let palette: [Color] = [.indigo, .teal, .cyan, .orange, .purple, .pink]
-            self.color = palette[title.utf8.reduce(0) { $0 + Int($1) } % palette.count]
-            self.symbol = "rectangle.stack.fill"
+            let palette: [WordPack.Tint] = [.indigo, .teal, .blue, .orange, .purple, .pink]
+            theme = (palette[title.utf8.reduce(0) { $0 + Int($1) } % palette.count], .stack)
         }
+        self.tint = color ?? theme.0
+        self.icon = icon ?? theme.1
     }
 
     public var body: some View {
@@ -48,7 +73,7 @@ public struct PackCover: View {
                     .overlay { shape.strokeBorder(.white.opacity(0.32), lineWidth: width * 0.012) }
                     .shadow(color: .black.opacity(0.14), radius: width * 0.025, y: -width * 0.01)
                     .overlay {
-                        Image(systemName: self.symbol)
+                        Image(systemName: self.icon.rawValue)
                             .font(.system(size: width * 0.26, weight: .semibold))
                             .foregroundStyle(.white.opacity(0.94))
                             .shadow(color: .black.opacity(0.13), radius: 1, y: 1)

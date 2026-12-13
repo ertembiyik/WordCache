@@ -10,3 +10,11 @@
 "starter.work" = "İş";
 /* Starter pack about emotions. */
 "starter.feelings" = "Duygular";
+/* Conversation pack title. */
+"starter.plans" = "Plan yapmak";
+/* Conversation pack title. */
+"starter.reactions" = "Grup sohbetinde";
+/* Conversation pack title. */
+"starter.nuance" = "Kibarca itiraz etmek";
+/* Conversation pack title. */
+"starter.idioms" = "Deyimler";

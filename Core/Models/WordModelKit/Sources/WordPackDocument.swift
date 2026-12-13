@@ -34,6 +34,8 @@ public struct WordPackDocument: Codable, Hashable, Sendable {
     public static let byteLimit = 256 * 1024
     public let wordcache: Int
     public let title: String
+    public let color: WordPack.Tint?
+    public let icon: WordPack.Icon?
     public let author: String?
     public let learn: String
     public let speak: String
@@ -41,6 +43,8 @@ public struct WordPackDocument: Codable, Hashable, Sendable {
     public let cards: [Card]
 
     public init(title: String,
+                color: WordPack.Tint? = nil,
+                icon: WordPack.Icon? = nil,
                 author: String? = nil,
                 learn: String,
                 speak: String,
@@ -48,6 +52,8 @@ public struct WordPackDocument: Codable, Hashable, Sendable {
                 cards: [Card]) throws {
         self.wordcache = 1
         self.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.color = color
+        self.icon = icon
         self.author = author
         self.learn = learn
         self.speak = speak
@@ -73,6 +79,8 @@ public struct WordPackDocument: Codable, Hashable, Sendable {
         }
         try self.init(
             title: values.decode(String.self, forKey: .title),
+            color: values.decodeIfPresent(WordPack.Tint.self, forKey: .color),
+            icon: values.decodeIfPresent(WordPack.Icon.self, forKey: .icon),
             author: values.decodeIfPresent(String.self, forKey: .author),
             learn: values.decode(String.self, forKey: .learn),
             speak: values.decode(String.self, forKey: .speak),

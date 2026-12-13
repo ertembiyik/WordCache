@@ -7,21 +7,20 @@ struct PackRequest: FetchKeyRequest, Hashable {
     struct Value: Equatable {
         var pack: WordPack?
         var words = [Word]()
-        var counts = [Stage: Int]()
+        var mastered: Int {
+            self.words.count(where: { $0.stage == .mastered })
+        }
+
         var due = 0
     }
 
     let id: UUID
-    let stage: Stage?
 
     func fetch(_ db: Database) throws -> Value {
         let active = Word.where { $0.packID.eq(self.id) && !$0.isArchived }
         return try Value(
             pack: WordPack.find(self.id).fetchOne(db),
-            words: Word.filtered(active, stage: self.stage).order { ($0.createdAt, $0.id) }.fetchAll(db),
-            counts: Dictionary(uniqueKeysWithValues: Stage.allCases.map { stage in
-                (stage, try Word.filtered(active, stage: stage).fetchCount(db))
-            }),
+            words: active.order { ($0.createdAt, $0.id) }.fetchAll(db),
             due: Vocabulary.plan(in: db, packID: self.id).words.count,
         )
     }

@@ -10,3 +10,11 @@
 "starter.work" = "仕事";
 /* Starter pack about emotions. */
 "starter.feelings" = "感情";
+/* Conversation pack title. */
+"starter.plans" = "予定を立てる";
+/* Conversation pack title. */
+"starter.reactions" = "グループチャット";
+/* Conversation pack title. */
+"starter.nuance" = "やんわり反対する";
+/* Conversation pack title. */
+"starter.idioms" = "慣用句";

@@ -18,7 +18,7 @@
 
 ## Rules
 
-- `Vocabulary` imports, edits and deletes packs transactionally. It validates the resulting `PackSnapshot` and queues inserted words after commit. Pass a pack ID to scope a round and its daily allowance. `StarterPack.offered` pairs aligned language arrays. `PackLink` recognizes files and links. `Container.packClient` fetches, publishes and revokes snapshots. Revoke an owned link before deleting its pack.
+- `Vocabulary` imports, edits and deletes packs transactionally. It validates the resulting `PackSnapshot` and queues inserted words after commit. Pass a pack ID to scope a round and its daily allowance. `StarterPack.discover` pairs aligned language arrays by level. `offered` limits onboarding to starter packs. `PackLink` recognizes files and links. `Container.packClient` fetches, publishes and revokes snapshots. Revoke an owned link before deleting its pack.
 
 - Pure planning (`Scheduler`, `SessionPlan`, `Statistics`) stays free of the database so tests cover it directly.
 - Two answers only (swipe right/left); FSRS Hard and Easy are deliberately unused.

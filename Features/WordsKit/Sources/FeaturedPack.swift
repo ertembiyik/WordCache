@@ -1,0 +1,42 @@
+import ComponentKit
+import SwiftUI
+import WordModelKit
+
+struct FeaturedPack: View {
+    let document: WordPackDocument
+    let key: String
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let cover = PackCover(starterKey: self.key, title: self.document.title)
+        VStack(alignment: .leading, spacing: 20) {
+            if let card = self.document.cards.first {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(card.word).font(.system(.title, design: .rounded, weight: .bold))
+                    Text(card.translation).font(.body).foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 0)
+            HStack(spacing: 12) {
+                cover.frame(width: self.typeSize.isAccessibilitySize ? 48 : 68)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(self.document.title).font(.system(.headline, design: .rounded))
+                    Text(ComponentKitStrings.Pack.words(self.document.cards.count))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .multilineTextAlignment(.leading)
+        .padding(20)
+        .frame(maxWidth: .infinity, minHeight: 208, maxHeight: .infinity, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: 24)
+                .fill(.linearGradient(
+                    colors: [cover.tint.swatch.opacity(0.12), cover.tint.swatch.opacity(0.32)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing,
+                ))
+        }
+        .contentShape(.rect(cornerRadius: 24))
+    }
+}

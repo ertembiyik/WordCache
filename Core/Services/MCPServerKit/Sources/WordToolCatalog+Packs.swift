@@ -20,6 +20,8 @@ extension WordToolCatalog {
     static let packDefinitions: [Tool] = {
         let id = Self.string("The pack UUID returned by wordcache_list_packs.")
         let text: Value = ["type": "string"]
+        let color: Value = ["type": "string", "enum": .array(WordPack.Tint.allCases.map { .string($0.rawValue) })]
+        let icon: Value = ["type": "string", "enum": .array(WordPack.Icon.allCases.map { .string($0.rawValue) })]
         let times: Value = ["type": "array", "items": text, "maxItems": 2]
         let card = Self.object(
             ["word": text, "translation": text, "example": text, "exampleTranslation": text],
@@ -30,13 +32,15 @@ extension WordToolCatalog {
             [
                 "wordcache": ["type": "integer", "const": 1],
                 "title": text,
+                "color": color,
+                "icon": icon,
                 "author": text,
                 "learn": text,
                 "speak": text,
                 "cards": cards,
                 "reminders": times,
             ],
-            optional: ["author", "reminders"],
+            optional: ["author", "reminders", "color", "icon"],
         )
         let result = Self.object(["id": id])
         let summary = Self.object(["id": id, "title": text, "origin": text])
@@ -85,7 +89,7 @@ extension WordToolCatalog {
             tool(
                 .update,
                 "Update an owned pack. Omit unchanged fields, use an empty author or times array to clear.",
-                ["title": text, "author": text, "reminders": times],
+                ["title": text, "author": text, "reminders": times, "color": color, "icon": icon],
             ),
             tool(.add, "Add cards to an owned pack, skipping duplicates.", ["cards": cards], required: ["cards"]),
             tool(
@@ -117,6 +121,8 @@ extension WordToolCatalog {
     private struct Input: Decodable {
         let pack_id: UUID?
         let document: WordPackDocument?
+        let color: WordPack.Tint?
+        let icon: WordPack.Icon?
         let title: String?
         let author: String?
         let reminders: [String]?
@@ -191,6 +197,8 @@ extension WordToolCatalog {
                     title: input.title ?? pack.title,
                     author: author == "" ? nil : author,
                     times: input.reminders ?? pack.times,
+                    color: input.color,
+                    icon: input.icon,
                 )
 
             case .add:
