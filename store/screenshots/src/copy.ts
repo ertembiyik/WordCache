@@ -153,3 +153,21 @@ export const listings: Record<string, Copy> = {
     ["Торкнися картки,", "щоб побачити переклад."],
   ],
 };
+
+export const watchHeadlines: Record<string, [string, string, string]> = {
+  en: ["See your progress.", "Practise anywhere.", "Your words."],
+  ar: ["تابع تقدّمك", "تمرّن أينما كنت", "كلماتك"],
+  "zh-Hans": ["查看学习进度。", "随时随地练习。", "你的单词。"],
+  "zh-Hant": ["查看學習進度。", "隨時隨地練習。", "你的單字。"],
+  fr: ["Suivez vos progrès.", "Révisez partout.", "Vos mots."],
+  de: ["Dein Fortschritt.", "Übe überall.", "Deine Wörter."],
+  hi: ["अपनी प्रगति देखें।", "कहीं भी अभ्यास करें।", "आपके शब्द।"],
+  it: ["I tuoi progressi.", "Ripassa ovunque.", "Le tue parole."],
+  ja: ["上達を実感。", "どこでも復習。", "自分だけの単語帳。"],
+  pl: ["Śledź postępy.", "Ćwicz wszędzie.", "Twoje słowa."],
+  pt: ["Veja seu progresso.", "Pratique onde quiser.", "Suas palavras."],
+  ru: ["Твой прогресс.", "Учись где угодно.", "Твои слова."],
+  es: ["Mira tu progreso.", "Practica donde sea.", "Tus palabras."],
+  tr: ["İlerlemeni gör.", "Her yerde çalış.", "Kelimelerin."],
+  uk: ["Твій поступ.", "Вчися будь-де.", "Твої слова."],
+};

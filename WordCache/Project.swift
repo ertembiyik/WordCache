@@ -90,6 +90,7 @@ let project = Project(
                 "CFBundleShortVersionString": "$(MARKETING_VERSION)",
                 "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
                 "ITSAppUsesNonExemptEncryption": false,
+                "CFBundleLocalizations": .array(appLanguages.map { .string($0) }),
                 "WKApplication": true,
                 "WKCompanionAppBundleIdentifier": "$(BUNDLE_ID)",
                 // iCloud wakes the Watch app with a silent push when another device changes a word.

@@ -20,7 +20,7 @@ header {
   white-space: nowrap;
   color: #090909;
 }
-.iphone header[dir="rtl"] { width:90%; right:5%; text-align:start; letter-spacing:normal; }
+:is(.iphone, .ipad) header[dir="rtl"] { width:90%; right:5%; text-align:start; letter-spacing:normal; }
 .iphone header[dir="rtl"] p { letter-spacing:normal; }
 strong { display:block; color: var(--ink); font-weight: inherit; }
 .device {
@@ -55,7 +55,7 @@ img { position:absolute; }
   border-radius: 1.35vw;
   box-shadow: 0 0 0 2px #0002;
 }
-.ipad.answer .device { aspect-ratio: 2048/1535; }
+.ipad.answer .device { aspect-ratio: 2752/2064; }
 h1 { font:inherit; margin:0; }
 p { margin: 2.8vw 0 0; font-size:5.6vw; letter-spacing:-.025em; font-weight:620; }
 p:empty, .totals { display:none; }
@@ -87,7 +87,7 @@ p:empty, .totals { display:none; }
 .ipad.statistics .totals { border-radius:4vw; width:84%; top:60%; left:9%; aspect-ratio:328/106; transform:rotate(2deg); }
 .ipad.statistics .screen { width:178.35%; left:-39.18%; }
 .ipad.statistics .device .screen { top:-172%; }
-.ipad.statistics .totals .screen { top:-447%; }
+.ipad.statistics .totals .screen { top:-445%; }
 .mac:is(.words, .agents) header {
   top:14%;
   left:5%;
@@ -116,3 +116,14 @@ p:empty, .totals { display:none; }
 .mac.statistics .device { aspect-ratio:860/124; }
 .mac.statistics .totals { top:49%; left:30%; width:40%; aspect-ratio:232/146; transform:rotate(2deg); }
 .mac.statistics .totals .screen { width:370.69%; top:-206%; }
+:lang(hi).ipad.statistics .device { aspect-ratio: 289/110; }
+:lang(hi).ipad.statistics .device .screen { top: -164%; }
+:lang(hi).ipad.statistics .totals { aspect-ratio: 289/97; }
+:lang(hi).ipad.statistics .totals .screen { top: -390%; }
+:lang(hi).ipad header { top: 3.9%; line-height: 1.2; letter-spacing: normal; }
+:lang(ar).ipad.statistics .totals .screen { top: -410%; }
+
+.watch header { top: 3.6%; font-size: 9.5vw; }
+.watch header[dir="rtl"], :lang(hi).watch header { letter-spacing: normal; }
+.watch .device { aspect-ratio: 422/514; }
+.watch .screen { width: 100%; border-radius: 23% / 18.88%; box-shadow: 0 0 0 5px #090909; }
