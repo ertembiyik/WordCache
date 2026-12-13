@@ -6,6 +6,8 @@ public struct Word: Identifiable, Hashable, Sendable {
 
     public let id: UUID
 
+    public var packID: UUID?
+
     public var term: String
 
     public var translation: String

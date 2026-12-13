@@ -5,6 +5,7 @@ public import SQLiteData
 public struct WordExample: Sendable, Equatable {
     public enum Source: String, QueryBindable, Sendable {
         case generated
+        case imported
     }
 
     @Column(primaryKey: true) public let wordID: Word.ID
@@ -14,11 +15,11 @@ public struct WordExample: Sendable, Equatable {
     public let source: Source
     @Column(as: Date.SecondsRepresentation.self) public let createdAt: Date
 
-    public init(wordID: Word.ID, sentence: String, translation: String?, createdAt: Date = Date()) {
+    public init(wordID: Word.ID, sentence: String, translation: String?, source: Source = .generated, createdAt: Date = Date()) {
         self.wordID = wordID
         self.sentence = sentence
         self.translation = translation
-        self.source = .generated
+        self.source = source
         self.createdAt = createdAt
     }
 }
