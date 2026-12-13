@@ -12,8 +12,13 @@ public final class ExampleQueue {
         case active
     }
 
-    public static var isAvailable: Bool {
+    public nonisolated static var isAvailable: Bool {
+        // A simulator reports the Mac's model as available, then refuses every request.
+        #if targetEnvironment(simulator)
+        false
+        #else
         SystemLanguageModel.default.isAvailable
+        #endif
     }
 
     private static let logger = Logger(subsystem: "WordCache", category: "Examples")

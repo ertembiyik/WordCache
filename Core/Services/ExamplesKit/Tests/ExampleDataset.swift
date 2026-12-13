@@ -22,7 +22,7 @@ struct ExampleInput: Codable, Sendable {
             return Self(language: fields[0], term: fields[1], gloss: fields[2])
         }
         try #require(words.count == 120)
-        try #require(Set(words.map(\.term)).count == 120)
+        try #require(Set(words.map { $0.language + "\t" + $0.term }).count == 120)
         try #require(Dictionary(grouping: words, by: \.language).values.allSatisfy { $0.count == 8 })
         return words
     }
