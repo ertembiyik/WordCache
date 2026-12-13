@@ -13,11 +13,12 @@ struct WordCountsRequest: FetchKeyRequest, Hashable {
     let language: Locale.Language
 
     func fetch(_ db: Database) throws -> Value {
-        Value(
+        let active = Word.practice(in: self.language)
+        return Value(
             counts: try Dictionary(uniqueKeysWithValues: Stage.allCases.map { stage in
-                (stage, try Word.active(in: self.language, stage: stage).fetchCount(db))
+                (stage, try Word.filtered(active, stage: stage).fetchCount(db))
             }),
-            archivedCount: try Word.archived(in: self.language).fetchCount(db),
+            archivedCount: try Word.library.where { $0.sourceLanguage.eq(self.language) && $0.isArchived }.fetchCount(db),
         )
     }
 

@@ -2,15 +2,26 @@ public import Foundation
 public import SQLiteData
 
 extension Word {
-
-    /// Words being learned in a language (not archived), newest first.
-    public static func active(in language: Locale.Language) -> Where<Word> {
-        Self.where { $0.sourceLanguage.eq(language) && !$0.isArchived }
+    public static var library: Where<Word> {
+        #if os(watchOS)
+        let hidden = PackVisibility.where { !$0.show }.exists()
+        #else
+        let hidden = AppSettings.find().where { !$0.showPackWords }.exists()
+        #endif
+        return Self.where { $0.packID.is(nil) || !hidden }
     }
 
-    /// Active words of one stage, as `Memory.stage` defines it, filtered in SQL.
-    public static func active(in language: Locale.Language, stage: Stage) -> Where<Word> {
-        let active = Self.active(in: language)
+    public static func practice(in language: Locale.Language, packID: UUID? = nil) -> Where<Word> {
+        if let packID {
+            return Self.where { $0.packID.eq(packID) && !$0.isArchived }
+        }
+        return Self.library.where { $0.sourceLanguage.eq(language) && !$0.isArchived }
+    }
+
+    public static func filtered(_ active: Where<Word>, stage: Stage?) -> Where<Word> {
+        guard let stage else {
+            return active
+        }
         switch stage {
         case .new:
             return active.where { $0.memory.state.eq(MemoryState.new) }
@@ -26,6 +37,16 @@ extension Word {
                 $0.memory.state.eq(MemoryState.review) && $0.memory.stability.gte(Memory.masteredStability)
             }
         }
+    }
+
+    /// Words being learned in a language (not archived), newest first.
+    public static func active(in language: Locale.Language) -> Where<Word> {
+        Self.where { $0.sourceLanguage.eq(language) && !$0.isArchived }
+    }
+
+    /// Active words of one stage, as `Memory.stage` defines it, filtered in SQL.
+    public static func active(in language: Locale.Language, stage: Stage) -> Where<Word> {
+        Self.filtered(Self.active(in: language), stage: stage)
     }
 
     public static func archived(in language: Locale.Language) -> Where<Word> {

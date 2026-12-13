@@ -63,11 +63,11 @@ public struct Reminders: Sendable {
             (plan, language) = try await self.database.read { db in
                 let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
                 let language = settings.selectedLanguage
-                let dueDates = try Word.active(in: language)
+                let dueDates = try Word.practice(in: language)
                     .where { $0.memory.state.neq(MemoryState.new) }
                     .select { $0.memory.dueAt }
                     .fetchAll(db)
-                let unstudied = try Word.unstudied(in: language).fetchCount(db)
+                let unstudied = try Word.filtered(Word.practice(in: language), stage: .new).fetchCount(db)
                 let plan = ReminderPlan(
                     settings: settings,
                     dueDates: dueDates,

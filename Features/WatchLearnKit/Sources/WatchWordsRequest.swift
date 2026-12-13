@@ -15,16 +15,12 @@ struct WatchWordsRequest: FetchKeyRequest {
     let stage: Stage?
 
     func fetch(_ db: Database) throws -> Value {
-        let words =
-            if let stage = self.stage {
-                Word.active(in: self.language, stage: stage)
-            } else {
-                Word.active(in: self.language)
-            }
+        let active = Word.practice(in: self.language)
+        let words = Word.filtered(active, stage: self.stage)
         return Value(
             words: try words.order { $0.createdAt.desc() }.fetchAll(db),
             counts: try Dictionary(uniqueKeysWithValues: Stage.allCases.map { stage in
-                (stage, try Word.active(in: self.language, stage: stage).fetchCount(db))
+                (stage, try Word.filtered(active, stage: stage).fetchCount(db))
             }),
         )
     }
