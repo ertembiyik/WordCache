@@ -41,6 +41,7 @@ p { text-wrap: pretty; }
 @media (hover: hover) and (pointer: fine) {
   .nav-links a:hover, .footer-links a:hover { color: var(--ink); }
   .button:hover { background: #2c2c2e; }
+  .button-quiet:hover { background: rgba(0, 0, 0, 0.05); }
 }
 .skip { position: absolute; left: 16px; top: 12px; translate: 0 -200%; transition: translate 0.16s var(--out); z-index: 100; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 600; }
 .skip:focus { translate: 0 0; }
@@ -57,6 +58,11 @@ p { text-wrap: pretty; }
 .lede { max-width: 640px; margin: 24px auto 0; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.45; color: var(--dim); }
 .actions { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 32px; }
 .fine { font-size: 14px; color: var(--dim); }
+.actions-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.badge { display: block; border-radius: 10px; transition: transform 0.16s var(--out); }
+.badge:active { transform: scale(0.97); }
+.badge img { display: block; height: 54px; width: auto; }
+.button-quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 
 .stage { position: relative; height: 700px; margin-top: 24px; border-bottom: 1px solid var(--line); overflow-x: visible; overflow-y: clip; }
 .stage-phone { position: absolute; left: 50%; top: 40px; --h: 760px; translate: -50% 0; }
@@ -195,7 +201,7 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .flash { animation: none; }
-  .button { transition: none; }
+  .button, .badge { transition: none; }
   .faq summary::after, .skip { transition: none; }
   .faq details::details-content { transition: opacity 0.2s ease; }
 }
