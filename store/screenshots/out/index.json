@@ -308,6 +308,10 @@
       "uk/ipad/03-answer.png",
       "uk/ipad/04-statistics.png"
     ],
-    "watch": []
+    "watch": [
+      "uk/watch/01-statistics.png",
+      "uk/watch/02-game.png",
+      "uk/watch/03-words.png"
+    ]
   }
 }
