@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "Слова з архіву зберігаються тут і не потрапляють у тренування.";
 /* Section for packs in the library. */
 "packs.yours" = "Ваші набори";
-/* Section for built-in packs. */
-"packs.starters" = "Початкові набори";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Початковий рівень";
 /* Create a pack. */
 "packs.create" = "Новий набір";
 /* Import this pack. */

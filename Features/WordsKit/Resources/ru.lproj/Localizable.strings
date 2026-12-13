@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "Слова из архива хранятся здесь и не попадают в тренировки.";
 /* Section for packs in the library. */
 "packs.yours" = "Ваши наборы";
-/* Section for built-in packs. */
-"packs.starters" = "Стартовые наборы";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Начальный уровень";
 /* Create a pack. */
 "packs.create" = "Новый набор";
 /* Import this pack. */

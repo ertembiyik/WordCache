@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "归档的单词会保留在这里，不再出现在练习中。";
 /* Section for packs in the library. */
 "packs.yours" = "我的词包";
-/* Section for built-in packs. */
-"packs.starters" = "入门词包";
+/* Difficulty heading for packs. */
+"packs.beginner" = "初级";
 /* Create a pack. */
 "packs.create" = "新建词包";
 /* Import this pack. */

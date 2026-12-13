@@ -1,11 +1,11 @@
 import ComponentKit
+import LearningKit
 import SwiftUI
 import WordModelKit
 
 struct FeaturedPack: View {
     let document: WordPackDocument
     let key: String
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let cover = PackCover(starterKey: self.key, title: self.document.title)
@@ -18,10 +18,10 @@ struct FeaturedPack: View {
             }
             Spacer(minLength: 0)
             HStack(spacing: 12) {
-                cover.frame(width: self.typeSize.isAccessibilitySize ? 48 : 68)
+                cover.thumbnail
                 VStack(alignment: .leading, spacing: 3) {
                     Text(self.document.title).font(.system(.headline, design: .rounded))
-                    Text(ComponentKitStrings.Pack.words(self.document.cards.count))
+                    Text(StarterPack.Level.description(key: self.key, count: self.document.cards.count))
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
             }

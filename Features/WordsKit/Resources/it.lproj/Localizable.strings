@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "Le parole che archivi restano qui, fuori dall'esercizio.";
 /* Section for packs in the library. */
 "packs.yours" = "I tuoi pacchetti";
-/* Section for built-in packs. */
-"packs.starters" = "Pacchetti iniziali";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Principiante";
 /* Create a pack. */
 "packs.create" = "Nuovo pacchetto";
 /* Import this pack. */

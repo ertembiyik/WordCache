@@ -70,6 +70,10 @@ public struct PackCover: View {
         self.icon = icon ?? theme.1
     }
 
+    public var thumbnail: some View {
+        self.frame(width: 70, height: 56)
+    }
+
     public var body: some View {
         GeometryReader { proxy in
             let width = proxy.size.width

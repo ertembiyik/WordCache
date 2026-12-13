@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "Las palabras que archives se quedan aquí, fuera de la práctica.";
 /* Section for packs in the library. */
 "packs.yours" = "Tus paquetes";
-/* Section for built-in packs. */
-"packs.starters" = "Paquetes iniciales";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Principiante";
 /* Create a pack. */
 "packs.create" = "Nuevo paquete";
 /* Import this pack. */

@@ -55,7 +55,7 @@ struct PackPage: View {
                                 .accessibilityAddTraits(.isHeader)
                                 .padding(.top, 4)
                             PackByline(author: pack.author, learn: pack.learn, speak: pack.speak)
-                            let words = ComponentKitStrings.Pack.words(self.response.words.count)
+                            let words = StarterPack.Level.description(key: pack.starterKey, count: self.response.words.count)
                             let mastered = ComponentKitStrings.Pack.mastered(self.response.mastered)
                             Text(verbatim: "\(words) · \(mastered)").font(.subheadline).foregroundStyle(.secondary)
                         }.frame(maxWidth: .infinity).padding(.bottom, 16)

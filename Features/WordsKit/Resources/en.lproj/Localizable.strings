@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "Words you archive stay here, out of practice.";
 /* Section for packs in the library. */
 "packs.yours" = "Yours";
-/* Section for built-in packs. */
-"packs.starters" = "Starter packs";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Beginner";
 /* Create a pack. */
 "packs.create" = "New Pack";
 /* Import this pack. */

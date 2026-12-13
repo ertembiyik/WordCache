@@ -41,10 +41,11 @@ public struct PackImportView: View {
                         .top,
                         6,
                     )
-                    Text(ComponentKitStrings.Pack.words(self.document.cards.count)).foregroundStyle(.secondary).padding(
-                        .bottom,
-                        18,
-                    )
+                    Text(StarterPack.Level.description(key: self.starterKey, count: self.document.cards.count))
+                        .foregroundStyle(.secondary).padding(
+                            .bottom,
+                            18,
+                        )
                     let minutes = WordPack.minutes(for: self.document.reminders ?? [])
                     if !minutes.isEmpty {
                         PackReminderRow(minutes: minutes, enabled: self.enabled) { self.enabled = $0 }

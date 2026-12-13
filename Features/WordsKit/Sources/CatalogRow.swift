@@ -8,7 +8,7 @@ struct CatalogRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            PackCover(starterKey: self.pack.id, title: self.pack.document.title).frame(width: 70)
+            PackCover(starterKey: self.pack.id, title: self.pack.document.title).thumbnail
             VStack(alignment: .leading, spacing: 3) {
                 Text(self.pack.document.title).font(.system(.headline, design: .rounded))
                 if self.pack.level == .starter {
@@ -22,6 +22,6 @@ struct CatalogRow: View {
             Spacer(minLength: 0)
             Image(systemName: "chevron.forward").font(.footnote.bold()).foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
-        }.multilineTextAlignment(.leading).contentShape(.rect)
+        }.fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading).contentShape(.rect)
     }
 }

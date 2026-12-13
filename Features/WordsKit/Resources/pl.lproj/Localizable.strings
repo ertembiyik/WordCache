@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "Zarchiwizowane słowa zostają tutaj, poza ćwiczeniami.";
 /* Section for packs in the library. */
 "packs.yours" = "Twoje zestawy";
-/* Section for built-in packs. */
-"packs.starters" = "Zestawy startowe";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Początkujący";
 /* Create a pack. */
 "packs.create" = "Nowy zestaw";
 /* Import this pack. */

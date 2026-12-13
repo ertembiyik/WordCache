@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "تبقى الكلمات التي تؤرشفها هنا خارج التدريب.";
 /* Section for packs in the library. */
 "packs.yours" = "مجموعاتك";
-/* Section for built-in packs. */
-"packs.starters" = "مجموعات البداية";
+/* Difficulty heading for packs. */
+"packs.beginner" = "مبتدئ";
 /* Create a pack. */
 "packs.create" = "مجموعة جديدة";
 /* Import this pack. */

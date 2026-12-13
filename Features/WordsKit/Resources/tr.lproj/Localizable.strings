@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "Arşivlediğiniz kelimeler burada kalır ve pratikte çıkmaz.";
 /* Section for packs in the library. */
 "packs.yours" = "Paketlerin";
-/* Section for built-in packs. */
-"packs.starters" = "Başlangıç paketleri";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Başlangıç";
 /* Create a pack. */
 "packs.create" = "Yeni paket";
 /* Import this pack. */

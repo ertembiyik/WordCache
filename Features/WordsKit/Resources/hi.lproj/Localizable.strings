@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "आपके आर्काइव किए गए शब्द यहाँ रहते हैं और अभ्यास में नहीं आते।";
 /* Section for packs in the library. */
 "packs.yours" = "आपके पैक";
-/* Section for built-in packs. */
-"packs.starters" = "शुरुआती पैक";
+/* Difficulty heading for packs. */
+"packs.beginner" = "शुरुआती";
 /* Create a pack. */
 "packs.create" = "नया पैक";
 /* Import this pack. */

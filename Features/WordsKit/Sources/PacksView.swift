@@ -54,9 +54,9 @@ public struct PacksView<Study: View>: View {
                         )
                         let available = discovery.remaining
                         self.featured(discovery.featured)
-                        self.collection(WordsKitStrings.Packs.intermediate, packs: available.filter { $0.level == .intermediate })
-                        self.collection(WordsKitStrings.Packs.advanced, packs: available.filter { $0.level == .advanced })
-                        self.collection(WordsKitStrings.Packs.starters, packs: available.filter { $0.level == .starter })
+                        ForEach(StarterPack.Level.allCases, id: \.self) { level in
+                            self.collection(level.title, packs: available.filter { $0.level == level })
+                        }
                     }
                 }.padding(.vertical, 12).readableWidth()
             }
@@ -101,6 +101,7 @@ public struct PacksView<Study: View>: View {
                                 count: row.total,
                                 color: row.pack.color,
                                 icon: row.pack.icon,
+                                usesThumbnail: true,
                                 mastered: row.mastered,
                             )
                             .containerRelativeFrame(.horizontal, count: self.typeSize.isAccessibilitySize ? 2 : 3, spacing: 12)

@@ -6,6 +6,7 @@ public struct PackTile: View {
     private let title: String
     private let count: Int
     private let selected: Bool
+    private let usesThumbnail: Bool
     private let mastered: Int?
 
     public init(starterKey: String?,
@@ -14,19 +15,25 @@ public struct PackTile: View {
                 color: WordPack.Tint? = nil,
                 icon: WordPack.Icon? = nil,
                 selected: Bool = false,
+                usesThumbnail: Bool = false,
                 mastered: Int? = nil) {
         self.cover = PackCover(starterKey: starterKey, title: title, color: color, icon: icon)
         self.title = title
         self.count = count
         self.selected = selected
+        self.usesThumbnail = usesThumbnail
         self.mastered = mastered
     }
 
     public var body: some View {
         VStack(spacing: 3) {
-            self.cover
-                .frame(maxWidth: 124)
-                .padding(.bottom, 9)
+            Group {
+                if self.usesThumbnail {
+                    self.cover.thumbnail
+                } else {
+                    self.cover.frame(maxWidth: 124)
+                }
+            }.padding(.bottom, 9)
             Text(self.title).font(.system(.headline, design: .rounded)).lineLimit(2)
             Text(ComponentKitStrings.Pack.words(self.count)).font(.subheadline).foregroundStyle(.secondary)
             if let mastered = self.mastered, mastered > 0 {

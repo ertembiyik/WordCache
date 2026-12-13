@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "封存的單字會保留在這裡，不再出現在練習中。";
 /* Section for packs in the library. */
 "packs.yours" = "我的單字包";
-/* Section for built-in packs. */
-"packs.starters" = "入門單字包";
+/* Difficulty heading for packs. */
+"packs.beginner" = "初級";
 /* Create a pack. */
 "packs.create" = "新增單字包";
 /* Import this pack. */

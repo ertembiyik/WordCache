@@ -44,8 +44,8 @@
 "words.empty.archived.description" = "Les mots archivés restent ici, hors de l'entraînement.";
 /* Section for packs in the library. */
 "packs.yours" = "Vos lots";
-/* Section for built-in packs. */
-"packs.starters" = "Lots de départ";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Débutant";
 /* Create a pack. */
 "packs.create" = "Nouveau lot";
 /* Import this pack. */
