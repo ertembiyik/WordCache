@@ -22,6 +22,9 @@ public struct LearnView<SummaryAccessory: View>: View {
     /// The Mac's keys and buttons answer through this; nothing sets it on iOS.
     @State private var command: CardSwipeCommand?
 
+    /// Set once a round has been played: the next round's cards deal in, the first round's are simply there.
+    @State private var dealsIn = false
+
     @Injected(\Container.vocabulary) private var vocabulary
 
     private let summaryAccessory: () -> SummaryAccessory
@@ -39,6 +42,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             VStack(spacing: 0) {
                 self.content
             }
+            .animation(.smooth(duration: 0.3), value: self.isSummary)
             .inlineNavigationTitle()
             .toolbar {
                 LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
@@ -64,6 +68,7 @@ public struct LearnView<SummaryAccessory: View>: View {
         VStack(spacing: 0) {
             self.content
         }
+        .animation(.smooth(duration: 0.3), value: self.isSummary)
         .task(id: self.settings?.selectedLanguage) {
             await self.model.load()
         }
@@ -107,6 +112,7 @@ public struct LearnView<SummaryAccessory: View>: View {
                 }
             }
             .commanded(by: self.command)
+            .dealingIn(self.dealsIn)
             .onTap { word in
                 self.flip(word)
             }
@@ -131,6 +137,7 @@ public struct LearnView<SummaryAccessory: View>: View {
                 self.flippedIDs = []
             }
             .id(session.id)
+            .transition(.identity)
 
             #if os(macOS)
             PracticeControls { action in
@@ -141,12 +148,14 @@ public struct LearnView<SummaryAccessory: View>: View {
 
         case .summary(let summary):
             LearnSessionSummaryView(summary: summary) {
+                self.dealsIn = true
                 Task {
                     await self.model.load()
                 }
             } accessory: {
                 self.summaryAccessory()
             }
+            .transition(.blurReplace)
         }
     }
 
@@ -163,6 +172,15 @@ public struct LearnView<SummaryAccessory: View>: View {
         }
     }
     #endif
+
+    /// Drives the fade between a round and its summary.
+    private var isSummary: Bool {
+        if case .summary = self.model.phase {
+            return true
+        }
+
+        return false
+    }
 
     private func flip(_ word: Word) {
         Haptics.selection()

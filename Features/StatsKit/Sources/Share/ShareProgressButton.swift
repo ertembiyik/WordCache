@@ -37,10 +37,8 @@ public struct ShareProgressButton: View {
                         .fixedSize()
                 }
                 .buttonStyle(.glass)
-                .transition(.blurReplace)
             }
         }
-        .animation(.smooth(duration: 0.3), value: self.isOffering && !self.cards.isEmpty)
         .task(id: self.settings?.selectedLanguage) {
             await self.load()
         }

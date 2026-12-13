@@ -36,18 +36,24 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
 
     private var command: CardSwipeCommand?
 
+    private var dealsIn = false
+
+    /// False only while a stack that deals in waits below its place.
+    @State private var isDealt = false
+
     /// Cards on their way off screen, and which way.
     @State private var flying = [Item.ID: Flight]()
 
     /// Cards that have left the screen.
     @State private var gone = Set<Item.ID>()
 
-    /// The top card's drag. A release clears it in the same transaction that starts the flight (`fly`) or the return, so
-    /// the card underneath never sees a frame with one changed and not the other: that frame is a visible jump.
-    @State private var drag = CGSize.zero
+    /// The top card's drag, straight from the gesture; SwiftUI springs it back when the gesture ends or is cancelled.
+    @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.3, bounce: 0))) private var drag = CGSize.zero
 
-    /// SwiftUI resets it when the gesture ends or is cancelled; a cancel has no `onEnded`, so this is what sends the card back.
-    @GestureState private var isDragging = false
+    /// How far the drag has lifted the cards underneath, 0 to 1. Kept apart from `drag`, whose reset is a transaction of
+    /// its own: a release clears this in the transaction that starts the flight (`fly`) or the return (`settle`), so the
+    /// card underneath never sees a frame with one changed and not the other. That frame is a visible jump.
+    @State private var lift: CGFloat = 0
 
     @State private var thresholdPassed = false
 
@@ -80,17 +86,17 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
                     .zIndex(geometry.zIndex)
                     .allowsHitTesting(stackIndex == 0)
                     .transition(.identity)
+                    .animation(self.dealAnimation(stackIndex: stackIndex), value: self.isDealt)
             }
         }
         .contentShape(.rect)
         .gesture(
             // One gesture from the first touch: a child tap gesture would make the drag wait until the tap fails.
             DragGesture(minimumDistance: 0)
-                .updating(self.$isDragging) { _, isDragging, _ in
-                    isDragging = true
+                .updating(self.$drag) { value, drag, _ in
+                    drag = value.translation
                 }
                 .onChanged { value in
-                    self.drag = value.translation
                     self.dragChanged(value.translation)
                 }
                 .onEnded { value in
@@ -101,13 +107,17 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
                     )
                 }
         )
+        .onAppear {
+            self.isDealt = true
+        }
         .onGeometryChange(for: CGFloat.self) { proxy in
             proxy.size.width
         } action: { width in
             self.width = width
         }
-        .onChange(of: self.isDragging) { _, isDragging in
-            if !isDragging {
+        .onChange(of: self.drag == .zero) { _, isIdle in
+            // A cancelled gesture has no `onEnded`.
+            if isIdle {
                 self.settle()
             }
         }
@@ -143,17 +153,26 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
             return Geometry(opacity: 0)
         }
 
-        let progress = min(abs(self.drag.width) / self.triggerThreshold, 1)
+        if self.dealsIn, !self.isDealt {
+            let depth = CGFloat(stackIndex)
+            return Geometry(
+                offset: CGSize(width: 0, height: depth * Self.peek + Self.dealDrop),
+                scale: 1 - depth * 0.1,
+                opacity: stackIndex == self.visibleCount - 1 ? 0 : 1,
+                zIndex: Double(4 - stackIndex),
+            )
+        }
+
         switch stackIndex {
         case 0:
             return Geometry(offset: self.drag, rotation: .degrees(self.drag.width / 20), zIndex: 4)
         default:
             // Scaled from the bottom edge, so every card behind peeks out by the same `peek`, whatever the card's height.
-            let depth = CGFloat(stackIndex) - progress
+            let depth = CGFloat(stackIndex) - self.lift
             return Geometry(
                 offset: CGSize(width: 0, height: depth * Self.peek),
                 scale: 1 - depth * 0.1,
-                opacity: stackIndex == self.visibleCount - 1 ? progress : 1,
+                opacity: stackIndex == self.visibleCount - 1 ? self.lift : 1,
                 zIndex: Double(4 - stackIndex),
             )
         }
@@ -162,6 +181,16 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     /// Points each card behind shows below the one in front.
     private static var peek: CGFloat {
         16
+    }
+
+    /// Points below its place a card starts from when the stack deals in: off any screen, so it needs no fade.
+    private static var dealDrop: CGFloat {
+        1400
+    }
+
+    /// The top card lands first and the rest slide in under it, so no card shows its word on the way.
+    private func dealAnimation(stackIndex: Int?) -> Animation {
+        .spring(duration: 0.5, bounce: 0).delay(Double(stackIndex ?? 0) * 0.07)
     }
 
     private func labelProgress(stackIndex: Int?, flight: Flight?) -> CGFloat {
@@ -175,6 +204,7 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
     // MARK: Dragging
 
     private func dragChanged(_ translation: CGSize) {
+        self.lift = min(abs(translation.width) / self.triggerThreshold, 1)
         let passed = abs(translation.width) >= self.triggerThreshold
         if passed != self.thresholdPassed {
             self.thresholdPassed = passed
@@ -207,14 +237,14 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         self.fly(item, direction: CardSwipeDirection(offset: decisive), from: translation, velocity: velocity)
     }
 
-    /// Sends a card that wasn't swiped back to the stack.
+    /// Lowers the cards underneath again when the top card wasn't swiped; the same spring brings the top card back.
     private func settle() {
-        guard self.drag != .zero else {
+        guard self.lift != 0 else {
             return
         }
 
         withAnimation(.spring(duration: 0.3, bounce: 0)) {
-            self.drag = .zero
+            self.lift = 0
         }
     }
 
@@ -227,7 +257,7 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         let (flight, animation) = self.flight(from: translation, velocity: velocity, direction: direction)
         withAnimation(animation) {
             self.flying[item.id] = flight
-            self.drag = .zero
+            self.lift = 0
         } completion: {
             self.flying[item.id] = nil
             self.gone.insert(item.id)
@@ -290,6 +320,13 @@ extension CardSwipeView {
     public func commanded(by command: CardSwipeCommand?) -> CardSwipeView {
         var copy = self
         copy.command = command
+        return copy
+    }
+
+    /// The cards rise into the stack one after another when it appears, the top one first.
+    public func dealingIn(_ dealsIn: Bool) -> CardSwipeView {
+        var copy = self
+        copy.dealsIn = dealsIn
         return copy
     }
 
