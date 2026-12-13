@@ -8,22 +8,22 @@ const colors = {
   green: ["#30c759", "#07843c"],
 };
 
-type Frame = [slug: string, first: string, second: string, stage: keyof typeof colors, width: number, top: number, tilt: number];
+type Frame = [slug: string, first: string, second: string, stage: keyof typeof colors, width: number, top: number, tilt: number, support?: string];
 
 const iphone: Frame[] = [
-  ["words", "Look it up once.", "Keep it for good.", "blue", 91, 23, -3],
+  ["words", "Look it up once.", "Keep it for good.", "blue", 91, 27, -3, "Free. No ads. No subscription."],
   ["capture", "Type it or say it.", "Get a card.", "blue", 91, 23, 3],
   ["swipe", "Swipe to", "practise.", "orange", 80, 22, -4],
   ["schedule", "Review just", "in time.", "orange", 95, 23, 2],
-  ["statistics", "See what", "sticks.", "green", 90, 23, -3],
-  ["private", "Your words.", "Your iCloud.", "green", 80, 22, 4],
+  ["statistics", "See what", "sticks.", "green", 92, 30, -3],
+  ["private", "Your words.", "Your iCloud.", "green", 77, 26, 4, "Free. The only purchase is an optional tip."],
 ];
 
 const ipad: Frame[] = [
   ["words", "Look it up once.", "Keep it for good.", "blue", 87, 26, -2],
   ["question", "Do you know", "this word?", "orange", 80, 26, 2],
   ["answer", "Tap to see", "the translation.", "orange", 84, 34, -2],
-  ["statistics", "See what", "sticks.", "green", 80, 26, 2],
+  ["statistics", "See what", "sticks.", "green", 88, 30, -2],
 ];
 
 const mac: Frame[] = [
@@ -47,12 +47,12 @@ try {
     await page.goto(pathToFileURL(import.meta.dir + "/frame.html").href);
     const paths: string[] = [];
     for (const [index, frame] of frames.entries()) {
-      const [slug, first, second, stage, size, top, tilt] = frame;
+      const [slug, first, second, stage, size, top, tilt, support] = frame;
       const [color, ink] = colors[stage];
       const path = `out/${name}/${String(index + 1).padStart(2, "0")}-${slug}.png`;
       paths.push(path);
       await page.evaluate(async (data) => {
-        const { name, slug, first, second, size, top, tilt, color, ink, bezel, index } = data;
+        const { name, slug, first, second, size, top, tilt, support, color, ink, bezel, index } = data;
         const body = document.body;
         body.className = name + " " + slug;
         body.style.cssText = `--width:${size}%;--top:${top}%;--tilt:${tilt}deg;--stage:${color};--ink:${ink}`;
@@ -60,17 +60,20 @@ try {
         document.querySelector("#wave")!.setAttribute("d", wave + "V2868H0Z");
         document.querySelector("span")!.textContent = first;
         document.querySelector("strong")!.textContent = second;
-        document.querySelector<HTMLImageElement>(".screen")!.src = `../raw/${name}/${slug}.png`;
+        document.querySelector("p")!.textContent = support ?? "";
+        for (const image of document.querySelectorAll<HTMLImageElement>(".screen")) {
+          image.src = `../raw/${name}/${slug}.png`;
+        }
         const rim = document.querySelector<HTMLImageElement>(".rim");
         if (rim && bezel) rim.src = `../../../site/src/assets/apple/${bezel}.webp`;
         else rim?.remove();
         await Promise.all([...document.images].map(image => image.decode()));
-        const heading = document.querySelector("h1")!;
+        const heading = document.querySelector("header")!;
         const device = document.querySelector(".device")!.getBoundingClientRect();
         if (heading.scrollWidth > innerWidth || heading.getBoundingClientRect().bottom >= device.top) {
           throw new Error(`Headline clipped or overlapping the device in ${name}/${slug}`);
         }
-      }, { name, slug, first, second, size, top, tilt, color, ink, bezel, index });
+      }, { name, slug, first, second, size, top, tilt, support, color, ink, bezel, index });
       const png = await page.screenshot({ path });
       if (png.readUInt32BE(16) !== width || png.readUInt32BE(20) !== height || png[25] !== 2) {
         throw new Error(`Expected ${width}×${height} RGB PNG at ${path}`);
