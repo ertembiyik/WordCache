@@ -17,17 +17,20 @@ function text(value: unknown, field: string, maximum: number) {
   return trimmed;
 }
 
+// RFC 5646 §2.1 allows private, extended and grandfathered tags outside Intl's locale grammar.
+const irregular = /^(?:en-GB-oed|sgn-(?:BE-FR|BE-NL|CH-DE)|i-(?:ami|bnn|default|enochian|hak|klingon|lux|mingo|navajo|pwn|tao|tay|tsu))$/i;
+
 function language(value: unknown, field: string) {
   const tag = text(value, field, 35);
-  if (/^[A-Za-z0-9-]{2,35}$/.test(tag)) {
-    try {
-      Intl.getCanonicalLocales(tag);
-      return tag;
-    } catch (error) {
-      if (!(error instanceof RangeError)) throw error;
-    }
+  if (irregular.test(tag) || /^x(?:-[a-z0-9]{1,8})+$/i.test(tag)) return tag;
+  const locale = tag.replace(/^(?:[a-z]{2,3}(?:-[a-z]{3}){1,3}|[a-z]{4})(?=-|$)/i, "und");
+  try {
+    Intl.getCanonicalLocales(locale);
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    throw new InvalidPack(`The ${field} field must be a BCP 47 language tag.`);
   }
-  throw new InvalidPack(`The ${field} field must be a BCP 47 language tag.`);
+  return tag;
 }
 
 function reminder(value: unknown) {

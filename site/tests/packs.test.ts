@@ -22,6 +22,12 @@ test("trims strings, counts code points and accepts the inclusive bounds", () =>
   expect(validatePack(pack)).toEqual(pack);
 });
 
+test("keeps valid BCP 47 tags in their original form", () => {
+  for (const tag of ["de-CH", "pt-BR", "zh-cmn-Hans", "x-local", "i-klingon", "sgn-BE-FR"]) {
+    expect(validatePack({ ...pack, learn: tag }).learn).toBe(tag);
+  }
+});
+
 const invalid: Record<string, unknown> = {
   null: null, array: [], string: "pack", empty: {}, version: { ...pack, wordcache: 2 },
   "string version": { ...pack, wordcache: "1" },
