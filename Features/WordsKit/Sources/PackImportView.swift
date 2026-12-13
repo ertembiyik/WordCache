@@ -41,7 +41,7 @@ public struct PackImportView: View {
                         .bottom,
                         18,
                     )
-                    let minutes = WordPack(document: self.document, origin: .shared).minutes
+                    let minutes = WordPack.minutes(for: self.document.reminders ?? [])
                     if !minutes.isEmpty {
                         PackReminderRow(minutes: minutes, enabled: self.enabled) { self.enabled = $0 }
                         DashedDivider()

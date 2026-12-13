@@ -37,12 +37,11 @@ public struct PacksView<Study: View>: View {
 
     private func starters(_ settings: AppSettings) -> [StarterPack] {
         StarterPack.offered(learn: settings.selectedLanguage, speak: settings.translationLanguage).filter { starter in
-            !self.packs
-                .contains {
-                    $0.pack.starterKey == starter.id && $0.pack.learn == starter.document.learn && $0.pack.speak == starter
-                        .document
-                        .speak
-                }
+            let document = starter.document
+            return !self.packs.contains { row in
+                let pack = row.pack
+                return pack.starterKey == starter.id && pack.learn == document.learn && pack.speak == document.speak
+            }
         }
     }
 

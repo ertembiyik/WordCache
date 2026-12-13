@@ -28,7 +28,11 @@ public struct WordPack: Identifiable, Hashable, Sendable {
     }
 
     public var minutes: [Int] {
-        self.times.compactMap { time in
+        Self.minutes(for: self.times)
+    }
+
+    public static func minutes(for times: [String]) -> [Int] {
+        times.compactMap { time in
             guard let hour = Int(time.prefix(2)), let minute = Int(time.suffix(2)) else {
                 return nil
             }

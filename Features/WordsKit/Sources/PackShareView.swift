@@ -35,7 +35,11 @@ struct PackShareView: View {
                 }
             }.padding(24).frame(minWidth: 300, minHeight: 180)
                 .navigationTitle(WordsKitStrings.Packs.share)
-                .toolbar { ToolbarItem(placement: .sheetClose) { Button(WordsKitStrings.Packs.cancel) { self.dismiss() } } }
+                .toolbar {
+                    ToolbarItem(placement: .sheetClose) {
+                        Button(WordsKitStrings.Packs.cancel) { self.dismiss() }.disabled(self.phase == .uploading)
+                    }
+                }
                 .task(id: self.phase) {
                     guard self.phase == .uploading else {
                         return

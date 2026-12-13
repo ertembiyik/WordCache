@@ -47,7 +47,10 @@ public struct LearnView<SummaryAccessory: View>: View {
 
     public var body: some View {
         if self.model.packID != nil {
-            self.content.task { await self.model.load() }.errorAlert(self.$model.error)
+            VStack(spacing: 0) { self.content }
+                .animation(.smooth(duration: 0.3), value: self.isSummary)
+                .task { await self.model.load() }
+                .errorAlert(self.$model.error)
         } else {
             NavigationStack {
                 VStack(spacing: 0) {

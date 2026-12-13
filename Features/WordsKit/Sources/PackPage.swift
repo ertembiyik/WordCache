@@ -13,7 +13,7 @@ struct PackPage: View {
     @Injected(\Container.reminders) private var reminders
     @Injected(\Container.packClient) private var client
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var phase
+    @State private var hidden = Set<UUID>()
     @Fetch private var response = PackRequest.Value()
     @State private var stage: Stage?
     @State private var sheet: Sheet?
@@ -59,8 +59,11 @@ struct PackPage: View {
                             DashedDivider()
                         }
                         ForEach(self.response.words) { word in
-                            WordRow(word: word, isTranslationHidden: false, onToggleReveal: { })
-                                .disabled(true).opacity(1)
+                            WordRow(word: word, isTranslationHidden: self.hidden.contains(word.id)) {
+                                if self.hidden.remove(word.id) == nil {
+                                    self.hidden.insert(word.id)
+                                }
+                            }
                             DashedDivider()
                         }
                     }.padding(.horizontal, 20).readableWidth()

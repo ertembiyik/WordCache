@@ -132,8 +132,8 @@
 "settings.general" = "General";
 /* Mac only. Title of the Settings tab and of its switch that lets AI apps on this Mac use WordCache through the Model Context Protocol. MCP is a name; keep it in Latin letters. */
 "mcp.title" = "MCP Server";
-/* Mac only. Explains the MCP Server switch. Claude is the name of an AI app. */
-"mcp.footer" = "AI apps on this Mac, such as Claude, can add words, look them up and record reviews while WordCache is open. Nothing leaves your Mac.";
+/* Mac only. Explains local access and actions that require confirmation. */
+"mcp.footer" = "Apps on this Mac can read and add words, record reviews and edit your packs. Removing cards, deleting packs and sharing links require your approval.";
 /* Mac only. Label over the web address AI apps connect to. */
 "mcp.address" = "Address";
 /* Mac only. Label over the Terminal command that adds WordCache to Claude Code, an AI app. Claude Code is a name. */

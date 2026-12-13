@@ -1,21 +1,25 @@
 # Privacy Policy
 
-WordCache collects no data of its own; the one exception is an optional tip, described under Tips. There is no WordCache account, no server of ours, no analytics, no advertising and no
-tracking. This policy applies to the WordCache app for iPhone, iPad and Mac.
+WordCache works offline and has no accounts, analytics, advertising or tracking. Two optional features send data outside your private storage. You can publish a pack by link or leave a tip. This policy covers iPhone, iPad, Apple Watch and Mac.
 
 ## Where your data lives
 
-- **On your device.** Your words, translations, example sentences, the cards you practise, your practice history and your settings
-  are stored in a database inside the app. They're never sent to us or to anyone else. We have no copy and can't see
-  them.
-- **In your own iCloud.** If you're signed in to iCloud, your words, example sentences and practice history sync through your private
+- **On your device.** Your packs, words, translations, example sentences, the cards you practise, your practice history and your settings
+  are stored in a database inside the app.
+- **In your own iCloud.** If you're signed in to iCloud, your packs (including link deletion tokens and reminder choices), words, example sentences and practice history sync through your private
   iCloud database, so they appear on your other devices. That data is stored by Apple under your Apple Account; we
-  can't read it. Settings stay on each device. To stop syncing, turn WordCache off under Settings → your name →
+  can't read it. The Watch receives your choice about showing pack words. Other app settings stay on each device. To stop syncing, turn WordCache off under Settings → your name →
   iCloud, or sign out of iCloud; the app keeps working from the device.
-- **Deleting the app** deletes the copy on that device. Synced words stay in your iCloud until you delete them in the
+- **Deleting the app** deletes the copy on that device. Synced packs and words stay in your iCloud until you delete them in the
   app or remove WordCache's data under Settings → your name → iCloud → Manage Storage.
 
 On supported devices, Apple’s on-device model writes examples. Translation runs on the device too. You can turn off Example Sentences in Settings without losing saved examples.
+
+## Sharing packs
+
+Sharing a file creates a .wordpack file on your device. WordCache uploads a pack to wordcache.app only when you choose to share it by link, including when you approve a link request on Mac. The public copy contains the title, optional author, language pair, suggested study times, words, translations and any examples and their translations. It excludes your practice history, notification choices and other settings. Anyone with the link can read and copy the pack. Opening a link downloads the pack for preview unless you already have it.
+
+The link points to a snapshot. To remove it, open the pack, tap the more menu and choose Delete Shared Link before deleting the pack or erasing your data. This uses a deletion token saved with the pack. Cached responses can last five minutes. People keep copies they already downloaded.
 
 ## Permissions
 
@@ -32,7 +36,7 @@ Saying a word, hearing it read aloud, the reminders and saving a statistics card
 
 **Tips.** Support WordCache sells optional one-time tips through Apple's In-App Purchase and RevenueCat, the service that records the purchase. RevenueCat receives the purchase and an anonymous identifier it makes up for the app on your device; no name, email or account is attached, and none of your words or practice history goes with it. If you never open Support, nothing is sent.
 
-**AI apps on your Mac.** The Mac app has an MCP server, off until you turn it on in Settings → MCP Server. While it is on and WordCache is open, AI apps running on the same Mac (Claude Code, for example) can add words, look your words up, see what is due, record a review and read your statistics; they can't delete or edit anything. The server listens only on your Mac's own loopback address (127.0.0.1), so nothing outside the Mac can reach it, and WordCache sends nothing anywhere because of it. It has no password: any app you run on your Mac can use it while it is on, and what an AI app then does with your words is up to that app and its privacy policy. Turn the switch off, or quit WordCache, and it stops.
+**AI apps on your Mac.** The optional MCP server starts only when enabled in Settings and runs while WordCache is open. It listens on 127.0.0.1 without a password. Any app on the same Mac can add and look up words, see due words and statistics, record reviews, list and read packs, create packs, change details, add cards and edit cards in your own packs. WordCache asks you to confirm removing cards, deleting a pack (with or without its words) or sharing by link. The alert names the action and pack. If you decline, WordCache cannot show the alert in an active window, or you leave it unanswered for 60 seconds, the action fails. Other apps handle the content they read according to their own privacy policies. Turn off the server or quit WordCache to stop access.
 
 **Feedback.** Send Feedback opens an email to the developer in your own mail app. It contains the app version, your device model and system version, language, region and time zone, and what the app logged since it was last opened. You see all of it before you press Send, and nothing is sent if you don't.
 
@@ -50,7 +54,7 @@ ratings; we don't receive personal data from them.
 
 ## Children
 
-WordCache collects no data from anyone, children included.
+The same privacy choices apply to children. Keep personal information out of packs you share by link.
 
 ## Changes and questions
 
@@ -58,4 +62,4 @@ If this policy changes, the new version is published in this file, with its hist
 open an issue at [github.com/ertembiyik/WordCache](https://github.com/ertembiyik/WordCache/issues), or, for
 anything private, use the repository's private reporting form ([SECURITY.md](https://github.com/ertembiyik/WordCache/blob/main/SECURITY.md)).
 
-Last updated: 10 December 2026.
+Last updated: 13 December 2026.

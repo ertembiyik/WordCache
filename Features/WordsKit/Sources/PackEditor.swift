@@ -80,9 +80,13 @@ struct PackEditor: View {
             }))
             if !self.times.isEmpty {
                 HStack {
-                    ForEach(self.$times, id: \.self) { $date in
-                        DatePicker(WordsKitStrings.Packs.reminders, selection: $date, displayedComponents: .hourAndMinute)
-                            .labelsHidden()
+                    ForEach(self.times.indices, id: \.self) { index in
+                        DatePicker(
+                            WordsKitStrings.Packs.reminders,
+                            selection: self.$times[index],
+                            displayedComponents: .hourAndMinute,
+                        )
+                        .labelsHidden()
                     }
                     Button(WordsKitStrings.Packs.second, systemImage: self.times.count == 1 ? "plus.circle" : "minus.circle") {
                         if self.times.count == 1 {

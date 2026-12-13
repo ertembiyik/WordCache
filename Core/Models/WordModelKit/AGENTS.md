@@ -5,7 +5,7 @@
 **Project deps:** SQLiteData, FactoryKit
 **Public Factory keys:** `Container.database` (reads `@Dependency(\.defaultDatabase)`: the one owner is SQLiteData), `Container.syncEngine` (the engine `bootstrapDatabase()` made, nil without the iCloud entitlement)
 **Entry points:**
-- `DependencyValues.bootstrapDatabase()` — opens SQLiteData's `defaultDatabase` (in memory under tests and previews), migrates (`Schema`), inserts the settings row, traces queries in DEBUG, and sets `defaultSyncEngine` (`Schema.syncEngine`: `Word`, `WordExample` and `Review`; without the iCloud entitlement it logs and runs unsynced; with iCloud Sync off in Settings the engine is made but not started). The app calls it in `prepareDependencies`; tests use the `.dependencies { try $0.bootstrapDatabase() }` trait.
+- `DependencyValues.bootstrapDatabase()` — opens SQLiteData's `defaultDatabase` (in memory under tests and previews), migrates (`Schema`), inserts the settings row, traces queries in DEBUG, and sets `defaultSyncEngine` (`Schema.syncEngine`: `WordPack`, `PackVisibility`, `Word`, `WordExample` and `Review`; without the iCloud entitlement it logs and runs unsynced; with iCloud Sync off in Settings the engine is made but not started). The app calls it in `prepareDependencies`; tests use the `.dependencies { try $0.bootstrapDatabase() }` trait.
 - `Word` — a saved word; `memory: Memory` is its FSRS state stored inline (`@Selection` column group); `stage` derives New / Learning / Mastered; `masteredAt` is when it last became mastered (`nil` otherwise), for statistics.
 - `WordExample` — the word ID is the primary key and cascades on deletion. Clearing its text syncs removal. `ExampleAttempt` and the generation setting stay local.
 - `Review` — one answer; streaks and today's new-word count read these.
@@ -14,6 +14,8 @@
 - `Locale.Language` — `displayName`, `titleWithFlag`, `flag` (from the likely region), `QueryBindable` as its minimal identifier.
 
 ## Rules
+
+- `WordPackDocument.decode` bounds UTF-8 input at 256 KiB before parsing. A word belongs to at most one pack through nullable `packID`. Use `Word.library` for All and `Word.practice` for active words in a language or an explicit pack. The Watch reads the synced visibility choice, written only on an explicit change.
 
 - Dates are stored as REAL seconds (`Date.SecondsRepresentation`), as WordCache always has; SQLiteData's `UnixTimeRepresentation` reads only integers.
 - "Mastered" is FSRS stability ≥ 21 days (`Memory.masteredStability`), Anki's "mature".

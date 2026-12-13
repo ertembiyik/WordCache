@@ -7,7 +7,7 @@ import SQLiteData
 extension DependencyValues {
 
     /// Opens the app's database (in memory under tests and previews), migrates it, makes sure the settings row exists
-    /// and, unless iCloud Sync is off in Settings, starts syncing words, examples and reviews with the person's private iCloud database.
+    /// and, unless iCloud Sync is off in Settings, starts syncing packs, visibility, words, examples and reviews with the person's private iCloud database.
     public mutating func bootstrapDatabase() throws {
         var configuration = Configuration()
         #if DEBUG
@@ -47,7 +47,7 @@ extension DependencyValues {
 
 enum Schema {
 
-    /// Words, examples and reviews sync; `AppSettings` stays on the device: a new install's default row would count as
+    /// Packs, visibility, words, examples and reviews sync; `AppSettings` stays on the device: a new install's default row would count as
     /// the newest edit and overwrite the person's settings everywhere.
     static func syncEngine(for database: any DatabaseWriter, startImmediately: Bool? = nil) throws -> SyncEngine {
         try SyncEngine(

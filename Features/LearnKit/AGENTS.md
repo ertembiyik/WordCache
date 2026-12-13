@@ -6,6 +6,8 @@
 
 ## Rules
 
+- The app embeds `LearnView(packID:summaryAccessory:)` in the pack stack. Keep that ID through every round, including the summary and caught-up state. General practice reloads on visibility changes.
+
 - The design is the maintainer's original: one full-size card that flips on tap, swipe right = know, left = don't, then a score with a message and Play next game. Keep it that simple.
 - The card is ComponentKit's `FlashcardView`, shared with the introduction.
 - New words show the word first; about half of the words already studied show the translation first (`Session.reversedIDs`, drawn once per round).
