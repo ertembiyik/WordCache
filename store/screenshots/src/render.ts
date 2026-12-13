@@ -27,9 +27,10 @@ const ipad: Frame[] = [
 ];
 
 const mac: Frame[] = [
-  ["words", "Look it up once.", "Keep it for good.", "blue", 76, 19, 0],
-  ["learn", "Practise", "one card at a time.", "orange", 76, 19, 0],
-  ["statistics", "See what", "sticks.", "green", 76, 19, 0],
+  ["words", "Look it up once.", "Keep it for good.", "blue", 88, 6, -1.5, "Free. No ads. No subscription."],
+  ["learn", "Practise", "one card at a time.", "orange", 80, 17, 1],
+  ["statistics", "See what", "sticks.", "green", 90, 21, -2],
+  ["agents", "AI agents can", "add words.", "blue", 44, 15, 2, "Connect via MCP on your Mac.\nLocal and off by default."],
 ];
 
 const platforms = {
@@ -70,7 +71,8 @@ try {
         await Promise.all([...document.images].map(image => image.decode()));
         const heading = document.querySelector("header")!;
         const device = document.querySelector(".device")!.getBoundingClientRect();
-        if (heading.scrollWidth > innerWidth || heading.getBoundingClientRect().bottom >= device.top) {
+        const bounds = heading.getBoundingClientRect();
+        if (bounds.left + heading.scrollWidth > innerWidth || (bounds.bottom >= device.top && bounds.right >= device.left)) {
           throw new Error(`Headline clipped or overlapping the device in ${name}/${slug}`);
         }
       }, { name, slug, first, second, size, top, tilt, support, color, ink, bezel, index });
