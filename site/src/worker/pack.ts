@@ -33,6 +33,19 @@ function language(value: unknown, field: string) {
   return tag;
 }
 
+const colors = ["indigo", "blue", "teal", "mint", "yellow", "orange", "pink", "purple"] as const;
+const icons = [
+  "rectangle.stack.fill", "sun.max.fill", "fork.knife", "airplane", "house.fill", "briefcase.fill",
+  "heart.fill", "bubble.left.and.bubble.right.fill", "bolt.fill", "book.fill", "star.fill", "music.note",
+  "globe.americas.fill", "graduationcap.fill", "leaf.fill", "cup.and.saucer.fill",
+] as const;
+
+function choice<T extends string>(value: unknown, field: string, options: readonly T[]) {
+  const match = options.find((option) => option === value);
+  if (match === undefined) throw new InvalidPack(`Choose a supported pack ${field}.`);
+  return match;
+}
+
 function reminder(value: unknown) {
   const time = text(value, "reminder", 5);
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
@@ -55,7 +68,7 @@ function card(value: unknown) {
 }
 
 export function validatePack(value: unknown) {
-  object(value, ["wordcache", "title", "author", "learn", "speak", "reminders", "cards"]);
+  object(value, ["wordcache", "title", "author", "color", "icon", "learn", "speak", "reminders", "cards"]);
   if (value.wordcache !== 1) throw new InvalidPack("Expected WordCache format version 1.");
   if ("reminders" in value && (!Array.isArray(value.reminders) || value.reminders.length > 2)) {
     throw new InvalidPack("Provide at most two reminders.");
@@ -67,6 +80,8 @@ export function validatePack(value: unknown) {
     wordcache: 1 as const,
     title: text(value.title, "title", 80),
     ...("author" in value && { author: text(value.author, "author", 60) }),
+    ...("color" in value && { color: choice(value.color, "color", colors) }),
+    ...("icon" in value && { icon: choice(value.icon, "icon", icons) }),
     learn: language(value.learn, "learn"),
     speak: language(value.speak, "speak"),
     ...(Array.isArray(value.reminders) && { reminders: value.reminders.map(reminder) }),

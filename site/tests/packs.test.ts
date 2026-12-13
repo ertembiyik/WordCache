@@ -22,6 +22,13 @@ test("trims strings, counts code points and accepts the inclusive bounds", () =>
   expect(validatePack(pack)).toEqual(pack);
 });
 
+test("keeps each cover field optional without adding defaults to older packs", () => {
+  expect(validatePack(pack)).toStrictEqual(pack);
+  expect(validatePack({ ...pack, color: "indigo" })).toStrictEqual({ ...pack, color: "indigo" });
+  expect(validatePack({ ...pack, icon: "bubble.left.and.bubble.right.fill" }))
+    .toStrictEqual({ ...pack, icon: "bubble.left.and.bubble.right.fill" });
+});
+
 test("keeps valid BCP 47 tags in their original form", () => {
   for (const tag of ["de-CH", "pt-BR", "zh-cmn-Hans", "x-local", "i-klingon", "sgn-BE-FR"]) {
     expect(validatePack({ ...pack, learn: tag }).learn).toBe(tag);
@@ -37,6 +44,10 @@ const invalid: Record<string, unknown> = {
   "unpaired surrogate": { ...pack, title: "\ud800" },
   "blank author": { ...pack, author: "  " }, "null author": { ...pack, author: null },
   "long author": { ...pack, author: "a".repeat(61) },
+  "unknown color": { ...pack, color: "red" }, "null color": { ...pack, color: null },
+  "padded color": { ...pack, color: " mint " }, "uppercase color": { ...pack, color: "BLUE" },
+  "unknown icon": { ...pack, icon: "fork.knife.circle" }, "null icon": { ...pack, icon: null },
+  "padded icon": { ...pack, icon: "airplane " }, "array icon": { ...pack, icon: ["star.fill"] },
   "short learn": { ...pack, learn: "a" }, "invalid learn": { ...pack, learn: "en_US" },
   "invalid speak": { ...pack, speak: "en--US" }, "missing speak": { ...pack, speak: undefined },
   "long speak": { ...pack, speak: "en-x-12345678-12345678-12345678-1234" },
@@ -90,6 +101,7 @@ test("shares only validated fields, escapes metadata and text, and requires the 
   const { values, post, get, remove } = fixture();
   const input = {
     ...pack, title: '</title><script>"&', author: '"><img src=x>', reminders: ["08:30"],
+    color: "mint", icon: "fork.knife",
     cards: [{ word: "<svg>", translation: "a & b", example: "x", exampleTranslation: "y" }],
   };
   const created = await post(JSON.stringify({ ...input, author: ` ${input.author} ` }), { "Content-Type": "application/json; charset=utf-8" });
