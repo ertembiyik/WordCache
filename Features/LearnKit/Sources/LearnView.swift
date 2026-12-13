@@ -92,6 +92,7 @@ public struct LearnView<SummaryAccessory: View>: View {
                 FlashcardView(
                     front: isReversed ? word.translation : word.term,
                     back: isReversed ? word.term : word.translation,
+                    tint: CardTint(id: word.id),
                     dragProgress: progress,
                     dragDirection: direction,
                     isFlipped: self.flippedIDs.contains(word.id),

@@ -24,6 +24,7 @@ struct PracticePage: View {
                 FlashcardView(
                     front: word.term,
                     back: word.translation,
+                    tint: CardTint(id: word.id),
                     dragProgress: progress,
                     dragDirection: direction,
                     isFlipped: self.isFlipped,
