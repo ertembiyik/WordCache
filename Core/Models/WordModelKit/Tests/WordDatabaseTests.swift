@@ -44,6 +44,7 @@ struct WordDatabaseTests {
         expectNoDifference(settings.selectedLanguage.id, "de")
         expectNoDifference(settings.translationLanguage.id, "en")
         expectNoDifference(settings.cardsPerSession, 5)
+        #expect(settings.showPackWords)
         expectNoDifference(settings.reminderWeekdays, .all)
     }
 

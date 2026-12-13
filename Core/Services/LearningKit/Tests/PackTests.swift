@@ -1,0 +1,152 @@
+import CustomDump
+import Dependencies
+import DependenciesTestSupport
+import DueForecastKit
+import Foundation
+import SQLiteData
+import Testing
+import WordModelKit
+@testable import LearningKit
+
+@Suite(.timeLimit(.minutes(1)), .dependencies { try $0.bootstrapDatabase() })
+struct PackTests {
+    @Dependency(\.defaultDatabase) private var database
+    private let german = Locale.Language(identifier: "de")
+    private let english = Locale.Language(identifier: "en")
+
+    private func document() throws -> WordPackDocument {
+        try WordPackDocument(
+            title: "Food",
+            author: "Anna",
+            learn: "de",
+            speak: "en",
+            reminders: ["00:00", "23:59"],
+            cards: [
+                .init(
+                    word: "Brot",
+                    translation: "bread",
+                    example: "Das ist Brot.",
+                    exampleTranslation: "This is bread.",
+                ),
+                .init(word: "Tee", translation: "tea"),
+            ],
+        )
+    }
+
+    @Test
+    func starters() {
+        let packs = StarterPack.offered(learn: self.german, speak: self.english)
+        expectNoDifference(packs.map(\.id), ["everyday", "food", "travel", "home", "work", "feelings"])
+        let reversed = StarterPack.offered(learn: self.english, speak: self.german)
+        for (pack, other) in zip(packs, reversed) {
+            expectNoDifference(pack.document.cards.count, 20)
+            expectNoDifference(pack.document.cards.map(\.translation), other.document.cards.map(\.word))
+        }
+        #expect(StarterPack.offered(learn: .init(identifier: "zxx"), speak: self.english).isEmpty)
+    }
+
+    @Test(arguments: [false, true])
+    func changes(deleteWords: Bool) async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        let document = try self.document()
+        let pack = try await vocabulary.importPack(document)
+        expectNoDifference(try pack.document(), document)
+        #expect(!pack.pack.remindersEnabled)
+        var additions = vocabulary.addedWordIDs.makeAsyncIterator()
+        let addition = await additions.next()
+        expectNoDifference(addition, pack.words.first?.id)
+        let first = try #require(pack.words.first)
+        let other = try vocabulary.add(term: "Ei", translation: "egg", sourceLanguage: self.german, targetLanguage: self.english)
+        let changed = try await vocabulary.updatePack(
+            pack,
+            title: "Breakfast",
+            author: nil,
+            times: [],
+            attach: [other.id],
+            remove: [first.id],
+            add: [document.cards[1]],
+        )
+        expectNoDifference(changed.pack.title, "Breakfast")
+        expectNoDifference(changed.words.count, 2)
+        let edited = try await vocabulary.editCard(other.id, in: changed, card: .init(word: "das Ei", translation: "egg"))
+        #expect(edited.words.contains { $0.term == "das Ei" })
+        await #expect(throws: WordPackDocument.Failure.changed) { try await vocabulary.deletePack(changed, deleteWords: true) }
+        try await vocabulary.deletePack(edited, deleteWords: deleteWords)
+        let remaining = try await self.database.read { try Word.all.fetchAll($0) }
+        expectNoDifference(remaining.count, deleteWords ? 1 : 3)
+        #expect(remaining.allSatisfy { $0.packID == nil })
+    }
+
+    @Test
+    func scope() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        try vocabulary.updateSettings { $0.selectedLanguage = Locale.Language(identifier: "de") }
+        let ordinary = try vocabulary.add(
+            term: "Ei",
+            translation: "egg",
+            sourceLanguage: self.german,
+            targetLanguage: self.english,
+        )
+        let pack = try await vocabulary.importPack(self.document())
+        let initialCount = try await vocabulary.sessionPlan().words.count
+        expectNoDifference(initialCount, 3)
+        try vocabulary.updateSettings { $0.showPackWords = false }
+        let ordinaryIDs = try await vocabulary.sessionPlan().words.map(\.id)
+        expectNoDifference(ordinaryIDs, [ordinary.id])
+        let plan = try await vocabulary.sessionPlan(packID: pack.pack.id)
+        expectNoDifference(plan.words.map(\.id), pack.words.map(\.id))
+        expectNoDifference(plan.examples.count, 1)
+        try await vocabulary.grade(try #require(plan.words.first), .remembered)
+        let forecast = try await self.database.read { try DueForecastRequest().fetch($0) }
+        expectNoDifference(forecast.count(at: Date()), 1)
+        let watchVisibility = try await self.database.read { try PackVisibility.all.fetchOne($0)?.show }
+        expectNoDifference(watchVisibility, false)
+    }
+
+    @Test
+    func links() async throws {
+        let id = "01234abcDE"
+        let url = try PackClient.url(id)
+        expectNoDifference(PackLink(url), .shared(id))
+        expectNoDifference(PackLink(try #require(URL(string: "wordcache://p/01234abcDE"))), .shared(id))
+        let file = URL(filePath: "/tmp/Pack.wordpack")
+        expectNoDifference(PackLink(file), .file(file))
+        for value in [
+            "https://other.example/p/01234abcDE",
+            "https://wordcache.app/p/01234abcDE.json",
+            "wordcache://p/short",
+            "wordcache://p/01234abcD!",
+            "http://wordcache.app/p/01234abcDE",
+        ] {
+            #expect(PackLink(try #require(URL(string: value))) == nil)
+        }
+        let doc = try self.document()
+        let client = PackClient { request in
+            switch request.httpMethod {
+            case "GET":
+                expectNoDifference(request.url?.path, "/p/01234abcDE.json")
+                return try (doc.data(), 200)
+
+            case "POST":
+                expectNoDifference(request.url?.path, "/api/packs")
+                expectNoDifference(try WordPackDocument.decode(request.httpBody ?? Data()), doc)
+                return (Data(#"{"id":"01234abcDE","url":"https://wordcache.app/p/01234abcDE","deleteToken":"secret"}"#.utf8), 201)
+
+            default:
+                expectNoDifference(request.httpMethod, "DELETE")
+                expectNoDifference(request.url?.path, "/api/packs/01234abcDE")
+                expectNoDifference(request.value(forHTTPHeaderField: "Authorization"), "Bearer secret")
+                return (Data(), 204)
+            }
+        }
+        let vocabulary = Vocabulary(database: self.database)
+        let pack = try await vocabulary.importPack(doc)
+        let link = try await vocabulary.share(pack, using: client)
+        expectNoDifference(link, url)
+        let fetched = try await client.fetch(id)
+        expectNoDifference(fetched, doc)
+        let published = try #require(try await vocabulary.sharedPack(id))
+        try await vocabulary.revoke(published, using: client)
+        #expect(try await vocabulary.sharedPack(id) == nil)
+    }
+}

@@ -308,4 +308,76 @@ struct WordToolsTests {
         #expect(tools.allSatisfy { $0.description?.isEmpty == false })
     }
 
+    @Test
+    func `pack tools`() async throws {
+        let client = PackClient { request in
+            if request.httpMethod == "DELETE" {
+                return (Data(), 204)
+            }
+            return (Data(#"{"id":"01234abcDE","url":"https://wordcache.app/p/01234abcDE","deleteToken":"secret"}"#.utf8), 201)
+        }
+        let catalog = WordToolCatalog(tools: try self.tools(), confirm: { _ in true }, client: client)
+        let declined = WordToolCatalog(tools: catalog.tools)
+        let card: Value = ["word": "Ei", "translation": "egg"]
+        let document: Value = ["wordcache": 1, "title": "Food", "learn": "de", "speak": "en", "cards": [card]]
+        var id = Value.null
+        for name in [
+            "create_pack",
+            "list_packs",
+            "read_pack",
+            "update_pack",
+            "add_cards",
+            "edit_card",
+            "remove_cards",
+            "share_pack",
+            "delete_pack",
+        ] {
+            let tool = try #require(WordToolCatalog.packDefinitions.first { $0.name == "wordcache_" + name })
+            var arguments = ["pack_id": id]
+            switch name {
+            case "create_pack": arguments = ["document": document]
+
+            case "list_packs": arguments = [:]
+
+            case "update_pack": arguments["title"] = "Breakfast"
+
+            case "add_cards": arguments["cards"] = [["word": "Tee", "translation": "tea"]]
+
+            case "edit_card":
+                arguments["index"] = 0
+                arguments["card"] = ["word": "das Ei", "translation": "egg"]
+
+            case "remove_cards": arguments["indices"] = [1]
+
+            case "delete_pack": arguments["delete_words"] = true
+
+            default: break
+            }
+            let input = CallTool.Parameters(name: tool.name, arguments: arguments)
+            if ["remove_cards", "share_pack", "delete_pack"].contains(name) {
+                let refusal = try await declined.call(input)
+                #expect(refusal.isError == true)
+                #expect(String(describing: refusal.content).contains("declined"))
+            }
+            let result = try await catalog.call(input)
+            expectNoDifference(result.isError ?? false, false, name)
+            let required = try #require(tool.outputSchema?.objectValue?["required"]?.arrayValue).compactMap(\.stringValue)
+            let returned = try #require(result.structuredContent?.objectValue)
+            expectNoDifference(Set(required).subtracting(returned.keys), [], name)
+            if name == "create_pack" {
+                id = try #require(returned["id"])
+            }
+            if name == "read_pack" {
+                expectNoDifference(returned["title"], "Food")
+            }
+            if name == "share_pack" {
+                let shared = try #require(try await self.vocabulary.sharedPack("01234abcDE"))
+                try await self.vocabulary.revoke(shared, using: client)
+            }
+        }
+        let packCount = try await self.database.read { try WordPack.fetchCount($0) }
+        expectNoDifference(packCount, 0)
+        let wordCount = try await self.database.read { try Word.fetchCount($0) }
+        expectNoDifference(wordCount, 1)
+    }
 }

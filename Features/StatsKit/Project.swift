@@ -13,4 +13,12 @@ let project = moduleProject(
     ],
     mainActorByDefault: true,
     buildableFolders: ["Sources", "Resources"],
+    hasTests: true,
+    testDependencies: [
+        .project(target: "WordModelKit", path: "../../Core/Models/WordModelKit"),
+        .project(target: "LearningKit", path: "../../Core/Services/LearningKit"),
+        .external(name: "SQLiteData"),
+        .external(name: "DependenciesTestSupport"),
+        .external(name: "CustomDump"),
+    ],
 )
