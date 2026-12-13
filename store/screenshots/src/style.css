@@ -37,3 +37,20 @@ img { position:absolute; }
   border-radius:14% / 6.45%;
   box-shadow:0 0 0 6px black;
 }
+.ipad h1 { top: 4.6%; font-size: 10vw; }
+.ipad .device {
+  aspect-ratio: 2064/2752;
+  border: 3vw solid #101012;
+  border-radius: 5vw;
+  box-shadow: 0 0 0 4px #525255, 0 0 0 7px #aaa, 0 0 0 10px #38383a;
+}
+.ipad .screen { width:100%; border-radius: 2vw; }
+.mac h1 { top: 4.3%; font-size: 5.25vw; }
+.mac strong { display: inline; margin-left: .2em; }
+.mac .device { aspect-ratio: 16/10; }
+.mac .screen {
+  width: 100%;
+  border-radius: 1.35vw;
+  box-shadow: 0 0 0 2px #0002;
+}
+.ipad.answer .device { aspect-ratio: 2048/1535; }

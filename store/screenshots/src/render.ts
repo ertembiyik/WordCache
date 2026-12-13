@@ -8,7 +8,7 @@ const colors = {
   green: ["#30c759", "#07843c"],
 };
 
-type Frame = [string, string, string, keyof typeof colors, number, number, number];
+type Frame = [slug: string, first: string, second: string, stage: keyof typeof colors, width: number, top: number, tilt: number];
 
 const iphone: Frame[] = [
   ["words", "Look it up once.", "Keep it for good.", "blue", 91, 23, -3],
@@ -19,12 +19,27 @@ const iphone: Frame[] = [
   ["private", "Your words.", "Your iCloud.", "green", 80, 22, 4],
 ];
 
+const ipad: Frame[] = [
+  ["words", "Look it up once.", "Keep it for good.", "blue", 87, 26, -2],
+  ["question", "Do you know", "this word?", "orange", 80, 26, 2],
+  ["answer", "Tap to see", "the translation.", "orange", 84, 34, -2],
+  ["statistics", "See what", "sticks.", "green", 80, 26, 2],
+];
+
+const mac: Frame[] = [
+  ["words", "Look it up once.", "Keep it for good.", "blue", 76, 19, 0],
+  ["learn", "Practise", "one card at a time.", "orange", 76, 19, 0],
+  ["statistics", "See what", "sticks.", "green", 76, 19, 0],
+];
+
 const platforms = {
   iphone: { width: 1320, height: 2868, frames: iphone, bezel: "iphone-black" },
+  ipad: { width: 2064, height: 2752, frames: ipad, bezel: null },
+  mac: { width: 2880, height: 1800, frames: mac, bezel: null },
 };
 
 process.chdir(import.meta.dir + "/..");
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch({ channel: "chrome", args: ["--disable-gpu"] });
 try {
   for (const [name, { width, height, frames, bezel }] of Object.entries(platforms)) {
     if (process.argv[2] && process.argv[2] !== name) continue;
@@ -46,9 +61,15 @@ try {
         document.querySelector("span")!.textContent = first;
         document.querySelector("strong")!.textContent = second;
         document.querySelector<HTMLImageElement>(".screen")!.src = `../raw/${name}/${slug}.png`;
-        document.querySelector<HTMLImageElement>(".rim")!.src = `../../../site/src/assets/apple/${bezel}.webp`;
+        const rim = document.querySelector<HTMLImageElement>(".rim");
+        if (rim && bezel) rim.src = `../../../site/src/assets/apple/${bezel}.webp`;
+        else rim?.remove();
         await Promise.all([...document.images].map(image => image.decode()));
-        if (document.querySelector("h1")!.scrollWidth > innerWidth) throw Error(slug);
+        const heading = document.querySelector("h1")!;
+        const device = document.querySelector(".device")!.getBoundingClientRect();
+        if (heading.scrollWidth > innerWidth || heading.getBoundingClientRect().bottom >= device.top) {
+          throw new Error(`Headline clipped or overlapping the device in ${name}/${slug}`);
+        }
       }, { name, slug, first, second, size, top, tilt, color, ink, bezel, index });
       const png = await page.screenshot({ path });
       if (png.readUInt32BE(16) !== width || png.readUInt32BE(20) !== height || png[25] !== 2) {
@@ -56,7 +77,7 @@ try {
       }
     }
     await page.close();
-    await $ `magick montage ${paths} -tile ${frames.length}x1 -background white -geometry x840+8+0 -alpha off PNG24:out/${name}.png`;
+    await $ `magick montage ${paths} -tile ${frames.length}x1 -background white -geometry x840+8+0 -alpha off -strip PNG24:out/${name}.png`;
   }
 } finally {
   await browser.close();
