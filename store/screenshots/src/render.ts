@@ -73,7 +73,7 @@ try {
         document.querySelector("strong")!.textContent = second;
         document.querySelector("p")!.textContent = support ?? "";
         for (const image of document.querySelectorAll<HTMLImageElement>(".screen")) {
-          image.src = `../raw/${language === "en" ? "" : language + "/" }${name}/${slug}.png`;
+          image.src = `../raw/${name === "iphone" || language !== "en" ? language + "/" : ""}${name}/${slug}.png`;
         }
         const rim = document.querySelector<HTMLImageElement>(".rim");
         if (rim && bezel) rim.src = `../../../site/src/assets/apple/${bezel}.webp`;

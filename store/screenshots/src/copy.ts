@@ -18,7 +18,7 @@ export const listings: Record<string, Copy> = {
     ["تمرّن", "بتمريرة"],
     ["راجع في", "الوقت المناسب"],
     ["اكتشف ما", "تتذكّره"],
-    ["كلماتك في", "حسابك على iCloud"],
+    ["كلماتك محفوظة", "في iCloud"],
     ["هل تعرف", "هذه الكلمة؟"],
     ["اضغط لترى", "الترجمة"],
   ],
@@ -54,7 +54,7 @@ export const listings: Record<string, Copy> = {
   ],
   "de": [
     ["Einmal suchen.", "Für immer merken.", "Gratis. Ohne Werbung und Abo."],
-    ["Tippen, sagen,", "Karte fertig."],
+    ["Tipp oder sprich.", "Karte fertig."],
     ["Wischen", "und üben."],
     ["Zur rechten Zeit", "wiederholen."],
     ["Was bleibt", "hängen?"],
@@ -73,7 +73,7 @@ export const listings: Record<string, Copy> = {
     ["अनुवाद देखने के लिए", "टैप करें।"],
   ],
   "it": [
-    ["Cerca una volta.", "Ricorda sempre.", "Gratis. Senza pubblicità né abbonamenti."],
+    ["Cerca una volta.", "Ricorda sempre.", "Gratis. Né pubblicità né abbonamenti."],
     ["Scrivi o detta.", "Ecco la scheda."],
     ["Scorri per", "esercitarti."],
     ["Ripassa al", "momento giusto."],
@@ -94,7 +94,7 @@ export const listings: Record<string, Copy> = {
   ],
   "pl": [
     ["Sprawdź raz.", "Zapamiętaj na lata.", "Za darmo. Bez reklam i subskrypcji."],
-    ["Wpisz lub powiedz.", "Fiszka gotowa."],
+    ["Pisz lub mów.", "Fiszka gotowa."],
     ["Przesuwaj", "i ćwicz."],
     ["Powtarzaj", "w samą porę."],
     ["Sprawdź, co", "pamiętasz."],
@@ -113,8 +113,8 @@ export const listings: Record<string, Copy> = {
     ["Toque para ver", "a tradução."],
   ],
   "ru": [
-    ["Найди слово.", "Запомни навсегда.", "Бесплатно. Без рекламы и подписки."],
-    ["Напиши или скажи.", "Карточка готова."],
+    ["Найди слово.", "И не забывай.", "Бесплатно. Без рекламы и подписки."],
+    ["Пиши или говори.", "Карточка готова."],
     ["Смахивай", "и учись."],
     ["Повторяй", "вовремя."],
     ["Что осталось", "в памяти?"],
@@ -123,7 +123,7 @@ export const listings: Record<string, Copy> = {
     ["Коснись карточки,", "чтобы увидеть перевод."],
   ],
   "es": [
-    ["Búscala una vez.", "Recuérdala siempre.", "Gratis. Sin anuncios ni suscripción."],
+    ["Búscala una vez.", "No la olvides.", "Gratis. Sin anuncios ni suscripción."],
     ["Escribe o dicta.", "Tarjeta lista."],
     ["Desliza", "para practicar."],
     ["Repasa justo", "a tiempo."],
@@ -143,8 +143,8 @@ export const listings: Record<string, Copy> = {
     ["Çeviriyi görmek için", "dokun."],
   ],
   "uk": [
-    ["Знайди слово.", "Запам’ятай назавжди.", "Безкоштовно. Без реклами й підписок."],
-    ["Напиши чи скажи.", "Картка готова."],
+    ["Знайди слово.", "І не забувай.", "Безплатно. Без реклами й підписок."],
+    ["Пиши чи кажи.", "Картка готова."],
     ["Гортай картки", "й учись."],
     ["Повторюй", "вчасно."],
     ["Що лишилося", "в пам’яті?"],

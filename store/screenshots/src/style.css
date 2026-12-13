@@ -20,6 +20,8 @@ header {
   white-space: nowrap;
   color: #090909;
 }
+.iphone header[dir="rtl"] { width:90%; right:5%; text-align:start; letter-spacing:normal; }
+.iphone header[dir="rtl"] p { letter-spacing:normal; }
 strong { display:block; color: var(--ink); font-weight: inherit; }
 .device {
   position:absolute;
