@@ -18,5 +18,3 @@
 "stage.learning" = "सीख रहे हैं";
 /* Stage of a word remembered for three weeks or more. */
 "stage.mastered" = "सीखे हुए";
-/* Caption for an example generated locally, possibly on another synced device. */
-"flashcard.generated" = "डिवाइस पर बनाया गया";

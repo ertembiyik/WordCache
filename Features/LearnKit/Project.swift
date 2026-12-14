@@ -6,6 +6,7 @@ let project = moduleProject(
     destinations: appDestinations,
     dependencies: [
         .project(target: "WordModelKit", path: "../../Core/Models/WordModelKit"),
+        .project(target: "ExamplesKit", path: "../../Core/Services/ExamplesKit"),
         .project(target: "LearningKit", path: "../../Core/Services/LearningKit"),
         .project(target: "RemindersKit", path: "../../Core/Services/RemindersKit"),
         .project(target: "ComponentKit", path: "../../Core/UI/ComponentKit"),

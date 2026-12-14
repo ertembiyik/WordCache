@@ -151,3 +151,6 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "學習語言";
+
+/* Subtitle explaining where example sentences are generated. */
+"settings.generated" = "在裝置上生成";

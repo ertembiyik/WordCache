@@ -12,8 +12,12 @@ public struct LearnView<SummaryAccessory: View>: View {
 
     @FetchAll(WordPack.order { $0.title }) private var packs: [WordPack]
 
-    /// Cards turned to their translation.
-    @State private var flippedIDs = Set<Word.ID>()
+    private enum Reveal {
+        case answer
+        case translation
+    }
+
+    @State private var reveals = [Word.ID: Reveal]()
 
     /// The Mac's keys and buttons answer through this; nothing sets it on iOS.
     @State private var command: CardSwipeCommand?
@@ -111,12 +115,12 @@ public struct LearnView<SummaryAccessory: View>: View {
                     example: self.example(for: word, in: session),
                     dragProgress: progress,
                     dragDirection: direction,
-                    isFlipped: self.flippedIDs.contains(word.id),
+                    isFlipped: self.reveals[word.id] != nil,
                 ) {
-                    self.flip(word)
+                    self.advance(word, in: session)
                 }
                 .contextMenu {
-                    if self.example(for: word, in: session) != nil {
+                    if session.examples[word.id] != nil {
                         Button(LearnKitStrings.Learn.removeExample, systemImage: "text.quote") {
                             self.model.removeExample(for: word)
                         }
@@ -136,7 +140,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             .commanded(by: self.command)
             .dealingIn(self.dealsIn)
             .onTap { word in
-                self.flip(word)
+                self.advance(word, in: session)
             }
             .onSwipeEnd { word, direction in
                 self.model.grade(word, direction == .right ? .remembered : .forgot)
@@ -156,7 +160,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             #endif
             .padding(.bottom, 20)
             .onChange(of: session.id, initial: true) {
-                self.flippedIDs = []
+                self.reveals = [:]
             }
             .id(session.id)
             .transition(.identity)
@@ -191,16 +195,20 @@ public struct LearnView<SummaryAccessory: View>: View {
     }
 
     private func example(for word: Word, in session: LearnModel.Session) -> FlashcardExample? {
-        guard let example = session.examples[word.id], let sentence = example.sentence else {
-            return nil
-        }
-        return FlashcardExample(text: sentence, translation: example.translation, generated: example.source == .generated)
+        var example = session.examples[word.id]
+        example?.revealed = self.reveals[word.id] == .translation
+        return example
     }
 
-    private func flip(_ word: Word) {
+    private func advance(_ word: Word, in session: LearnModel.Session) {
         Haptics.selection()
-        if self.flippedIDs.remove(word.id) == nil {
-            self.flippedIDs.insert(word.id)
+        switch self.reveals[word.id] {
+        case nil:
+            self.reveals[word.id] = .answer
+        case .answer where session.examples[word.id]?.translation != nil:
+            self.reveals[word.id] = .translation
+        default:
+            self.reveals[word.id] = nil
         }
     }
 

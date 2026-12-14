@@ -151,3 +151,6 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "Öğrenilen dil";
+
+/* Subtitle explaining where example sentences are generated. */
+"settings.generated" = "Aygıtta oluşturuldu";

@@ -18,5 +18,3 @@
 "stage.learning" = "学习中";
 /* Stage of a word remembered for three weeks or more. */
 "stage.mastered" = "已掌握";
-/* Caption for an example generated locally, possibly on another synced device. */
-"flashcard.generated" = "在设备上生成";

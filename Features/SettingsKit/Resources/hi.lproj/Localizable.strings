@@ -151,3 +151,6 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "सीखने की भाषा";
+
+/* Subtitle explaining where example sentences are generated. */
+"settings.generated" = "डिवाइस पर बनाया गया";

@@ -151,3 +151,6 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "Idioma de estudo";
+
+/* Subtitle explaining where example sentences are generated. */
+"settings.generated" = "Gerado no dispositivo";

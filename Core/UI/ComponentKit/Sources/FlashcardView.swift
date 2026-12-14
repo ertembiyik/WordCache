@@ -3,16 +3,16 @@ public import SwiftUI
 /// A sentence that uses the card's word, with its translation when there is one.
 public struct FlashcardExample: Hashable, Sendable {
 
-    public let text: String
+    public let text: AttributedString
 
     public let translation: String?
 
-    public let generated: Bool
+    public var revealed: Bool
 
-    public init(text: String, translation: String?, generated: Bool = true) {
-        self.generated = generated
+    public init(text: AttributedString, translation: String?, revealed: Bool) {
+        self.revealed = revealed
         self.text = text
-        self.translation = translation
+        self.translation = translation?.isEmpty == true ? nil : translation
     }
 
 }
@@ -61,7 +61,7 @@ public struct FlashcardView: View {
         guard let example = self.example else {
             return self.back
         }
-        return [self.back, example.text, example.translation, example.generated ? ComponentKitStrings.Flashcard.generated : nil]
+        return [self.back, String(example.text.characters), example.revealed ? example.translation : nil]
             .compactMap { $0 }.joined(separator: "\n")
     }
 
@@ -182,21 +182,23 @@ private struct CardBackPage: View {
                 .minimumScaleFactor(0.5)
                 .layoutPriority(1)
 
-            VStack(spacing: 6) {
+            VStack(spacing: 10) {
                 if let example {
+                    Spacer(minLength: 0)
+                        .frame(maxHeight: 56)
                     Text(example.text)
-                        .font(.system(.title3, design: .rounded, weight: .medium))
-                        .padding(.top, 16)
+                        .font(.system(.body, design: .rounded))
+                        .layoutPriority(1)
                     if let translation = example.translation {
-                        Text(translation)
-                            .font(.system(.body, design: .rounded))
-                            .foregroundStyle(.secondary)
-                    }
-                    if example.generated {
-                        Spacer(minLength: 4)
-                        Text(ComponentKitStrings.Flashcard.generated)
-                            .font(.system(.caption, design: .rounded))
-                            .foregroundStyle(.secondary)
+                        if example.revealed {
+                            Text(translation)
+                                .font(.system(.callout, design: .rounded))
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Label(ComponentKitStrings.Flashcard.flip, systemImage: "translate")
+                                .font(.system(.footnote, design: .rounded, weight: .medium))
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 } else {
                     Spacer(minLength: 0)

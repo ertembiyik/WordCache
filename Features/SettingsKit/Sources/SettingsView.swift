@@ -216,7 +216,12 @@ public struct SettingsView<StatisticsPage: View>: View {
 
             if ExampleQueue.isAvailable {
                 Toggle(isOn: self.binding(settings, \.exampleSentencesEnabled)) {
-                    Label(SettingsKitStrings.Settings.exampleSentences, tile: "text.quote", color: .systemTeal)
+                    Label {
+                        Text(SettingsKitStrings.Settings.exampleSentences)
+                        Text(SettingsKitStrings.Settings.generated)
+                    } icon: {
+                        SettingsIcon("text.quote", color: .systemTeal)
+                    }
                 }
             }
 

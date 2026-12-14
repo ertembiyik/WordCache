@@ -1,4 +1,5 @@
 import ComponentKit
+import ExamplesKit
 import FactoryKit
 import Foundation
 import LearningKit
@@ -23,7 +24,8 @@ final class LearnModel {
         /// Identifies the round, so a new round with the same words still resets the card stack.
         let id = UUID()
         var words: [Word]
-        var examples: [Word.ID: WordExample]
+        var examples: [Word.ID: FlashcardExample]
+
         /// Words shown translation first: about half of those already studied, so recall is practised both ways.
         let reversedIDs: Set<Word.ID>
         /// Each card's colour for the round, set once so a card keeps it while the stack shrinks.
@@ -33,10 +35,30 @@ final class LearnModel {
 
         init(plan: SessionPlan) {
             self.words = plan.words
-            self.examples = plan.examples
+            self.examples = [:]
+            for word in plan.words {
+                self.examples[word.id] = Self.example(for: word, in: plan)
+            }
             self.reversedIDs = Set(plan.words.filter { $0.memory.state != .new && Bool.random() }.map(\.id))
             self.tints = CardTint.spread(over: plan.words.map(\.id))
         }
+
+        private static func example(for word: Word, in plan: SessionPlan) -> FlashcardExample? {
+            guard let example = plan.examples[word.id], let sentence = example.sentence else {
+                return nil
+            }
+            let matcher = WordMatcher(language: word.sourceLanguage.languageCode?.identifier ?? "", term: word.term)
+            var text = AttributedString(sentence)
+            if let match = matcher.range(in: sentence), let range = Range(match, in: text) {
+                text[range].inlinePresentationIntent = .stronglyEmphasized
+            }
+            return FlashcardExample(
+                text: text,
+                translation: example.translation,
+                revealed: false,
+            )
+        }
+
     }
 
     struct Summary {

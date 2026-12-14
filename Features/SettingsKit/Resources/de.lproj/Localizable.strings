@@ -151,3 +151,6 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "Lernsprache";
+
+/* Subtitle explaining where example sentences are generated. */
+"settings.generated" = "Auf dem Gerät generiert";

@@ -151,3 +151,6 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "لغة التعلّم";
+
+/* Subtitle explaining where example sentences are generated. */
+"settings.generated" = "تم إنشاء المثال على الجهاز";
