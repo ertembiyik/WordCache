@@ -52,46 +52,18 @@
 "appearance.appIcon.translation" = "Translation";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.translation.detail" = "A word and its other side";
-/* App icon name: a blank card peeling. */
-"appearance.appIcon.blank" = "Blank";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blank.detail" = "Nothing written yet";
-/* App icon name: a card with a line on each side. */
-"appearance.appIcon.lines" = "Lines";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.lines.detail" = "A word and its answer";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Blue";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.blue.detail" = "With orange underneath";
-/* App icon name: a blue card peeling to a dot. */
-"appearance.appIcon.dot" = "Dot";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.dot.detail" = "Turn it over";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Midnight";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.midnight.detail" = "For late games";
-/* App icon name: cream, green and blue layers. */
-"appearance.appIcon.green" = "Green";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.green.detail" = "Three layers deep";
-/* App icon name: a ribbon letter W. */
-"appearance.appIcon.letter" = "W";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.letter.detail" = "For WordCache";
-/* App icon name: a letter a with an accent. */
-"appearance.appIcon.accent" = "Accent";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.accent.detail" = "Mind the mark";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Flip";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.flip.detail" = "Like a departure board";
-/* App icon name: two translucent cards. */
-"appearance.appIcon.glass" = "Glass";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.glass.detail" = "Two cards, see-through";
 /* Settings row: writes an email to the developer with the app's log attached. */
 "settings.feedback" = "Send Feedback";
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */

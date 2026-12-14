@@ -52,46 +52,18 @@
 "appearance.appIcon.translation" = "翻訳";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.translation.detail" = "単語とその裏側";
-/* App icon name: a blank card peeling. */
-"appearance.appIcon.blank" = "白紙";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blank.detail" = "まだ何も書かれていません";
-/* App icon name: a card with a line on each side. */
-"appearance.appIcon.lines" = "ライン";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.lines.detail" = "単語とその答え";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "ブルー";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.blue.detail" = "下はオレンジ";
-/* App icon name: a blue card peeling to a dot. */
-"appearance.appIcon.dot" = "ドット";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.dot.detail" = "めくってみよう";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "ミッドナイト";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.midnight.detail" = "夜ふかしのゲームに";
-/* App icon name: cream, green and blue layers. */
-"appearance.appIcon.green" = "グリーン";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.green.detail" = "3層重ね";
-/* App icon name: a ribbon letter W. */
-"appearance.appIcon.letter" = "W";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.letter.detail" = "WordCacheのW";
-/* App icon name: a letter a with an accent. */
-"appearance.appIcon.accent" = "アクセント";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.accent.detail" = "記号を忘れずに";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "フラップ";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.flip.detail" = "出発案内板のように";
-/* App icon name: two translucent cards. */
-"appearance.appIcon.glass" = "ガラス";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.glass.detail" = "透ける2枚のカード";
 /* Settings row: writes an email to the developer with the app's log attached. */
 "settings.feedback" = "フィードバックを送信";
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
