@@ -42,7 +42,8 @@ moment you're about to forget it.
 - **Practice:** short swipe sessions, scheduled by [FSRS](https://github.com/open-spaced-repetition/swift-fsrs) so
   each word comes back just before you'd forget it. Hear any word read aloud.
 - **Reminders:** an optional daily reminder, only on days with words to review.
-- **Offline and private:** no account of ours, no server of ours, no analytics. Everything works offline.
+- **Offline and private:** look up and practise words offline without an account or analytics.
+- **Pack links:** [wordcache.app](.docs/commands.md#website) hosts packs shared by link. Anyone with the link can read the pack.
 - **Synced:** your words and progress sync between your devices through your own private iCloud.
 - **Everywhere:** iPhone, iPad, Mac and Apple Watch, 15 languages, light and dark.
 - **Open to your AI apps:** on a Mac, an optional local MCP server lets apps such as Claude Code add words, look them

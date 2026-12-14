@@ -1,6 +1,6 @@
 # WordCache iOS
 
-WordCache turns "I looked up a word and forgot it" into practice. You type or say a word, it translates on-device and saves a card locally, and FSRS spaced repetition brings it back in a swipe-based session right before you'd forget it, with a daily reminder when words are due. A pack groups cards for one language pair with optional study times. Import a starter, open a file or link, or make a pack from existing and typed words. The app works offline without accounts or analytics. Packs, words, examples and reviews sync through private iCloud. Only sharing a link publishes a snapshot to wordcache.app. SwiftUI, Swift 6; one app target for iPhone, iPad (iOS 26) and Mac (macOS 26, native, not Catalyst).
+WordCache turns "I looked up a word and forgot it" into practice. You type or say a word, it translates on-device and saves a card locally, and FSRS spaced repetition brings it back in a swipe-based session right before you'd forget it, with a daily reminder when words are due. A pack groups cards for one language pair with optional study times. Import a starter, open a file or link, or make a pack from existing and typed words. The app is open source and works offline without accounts or analytics. Packs, words, examples and reviews sync through private iCloud. Only sharing a link publishes a snapshot to wordcache.app. SwiftUI, Swift 6; one app target for iPhone, iPad (iOS 26) and Mac (macOS 26, native, not Catalyst).
 
 ## Agent Docs Index
 

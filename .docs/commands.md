@@ -133,15 +133,54 @@ import` reads), and replace both secrets before it expires.
 
 ## Website
 
-`site/` is [wordcache.app](https://wordcache.app): one static Astro page served as Cloudflare Workers assets
-(`site/cloudflare.config.ts`, custom domain `wordcache.app` in the WordCache Cloudflare account). The screenshots in
-`site/src/assets/screens` are simulator captures with `-seedSampleWords`; the phone bezel is Apple's
-(`site/src/assets/apple/NOTE.md`).
+[WordCache](https://wordcache.app) runs on the `wordcache-site` Cloudflare Worker. Astro builds the home,
+privacy and 404 pages in `site/dist`. The Cloudflare Vite plugin packages them with Hono and the bindings
+in `site/cloudflare.config.ts`. Use Bun for the scripts and keep Node.js on PATH for `cf`.
 
 ```sh
 cd site
-bun install
-bun run dev      # local server
-bun run check    # astro check
-bun run deploy   # build, then cf deploy to wordcache.app
+bun install --frozen-lockfile
+bun run dev      # build Astro once and run the Worker with local bindings
+bun run check    # generate Worker types, check Astro and type-check the Worker and tests
+bun test
+bun run build    # build the pages and Worker into .cloudflare/output/v1
+bun run preview  # serve that build locally, including the _headers rules
 ```
+
+Use the local URL printed by the server. Worker edits reload during development. Restart for changes to
+Astro pages. Local KV lives under `.cloudflare/state`. No Cloudflare account or production namespace is
+needed for development. For local links, use the returned ID with the local server instead of the production
+URL in the response.
+
+`POST /api/packs` accepts a version 1 JSON pack up to 256 KiB and returns its ID, URL and delete token.
+Anyone with the link can read the page at `/p/<id>` or download `/p/<id>.json`. Keep the token for
+`DELETE /api/packs/<id>` with `Authorization: Bearer <token>`. KV stores the validated pack, creation
+time and token digest under the ID. Changes may take time to propagate across locations, and clients
+can cache JSON for five minutes. `/.well-known/apple-app-site-association` links both app builds to `/p/*`.
+
+### Deploy the website
+
+From `site/`, sign in to the WordCache Cloudflare account and create the namespace **once per account**.
+
+```sh
+bun run cf login
+bun run cf kv namespaces create --title wordcache-packs
+```
+
+Save the returned `id` in the deploying checkout's ignored `.env.local`. Reuse that ID for future deploys
+and set the same environment variable in CI. The `PACK_CREATES` binding in `cloudflare.config.ts` sets
+10 attempts per IP per minute per Cloudflare location. It reserves rate-limit namespace `73101` by
+configuration alone. No separate rule or command is needed. Avoid reusing that number for other limits.
+
+```sh
+printf 'PACKS_KV_ID=%s\n' '<returned-id>' >> .env.local
+set -a; source .env.local; set +a
+bun run deploy
+```
+
+The deploy script rebuilds, then runs `cf deploy --prebuilt` for `wordcache.app`. Passing `dist` to
+`cf deploy` would omit the Worker. To check the package locally, run `bun run build` and
+`bun run cf deploy --prebuilt --dry-run`.
+
+The screenshots in `site/src/assets/screens` are simulator captures with `-seedSampleWords`. The phone
+bezel is Apple's (`site/src/assets/apple/NOTE.md`).
