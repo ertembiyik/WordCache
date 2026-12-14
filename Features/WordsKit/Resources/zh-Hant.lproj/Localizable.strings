@@ -159,3 +159,9 @@
 "collection.relationships" = "說說心裡話";
 /* Heading for a themed collection of packs. */
 "collection.shopping" = "尋找優惠";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "探索詞包";
+/* Pack discovery section or its expansion control. */
+"packs.seeAll" = "顯示全部";
+/* Pack discovery section or its expansion control. */
+"packs.showLess" = "收合";

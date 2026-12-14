@@ -159,3 +159,9 @@
 "collection.relationships" = "من القلب إلى القلب";
 /* Heading for a themed collection of packs. */
 "collection.shopping" = "بحثًا عن صفقة";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "استكشف الحزم";
+/* Pack discovery section or its expansion control. */
+"packs.seeAll" = "عرض الكل";
+/* Pack discovery section or its expansion control. */
+"packs.showLess" = "عرض أقل";

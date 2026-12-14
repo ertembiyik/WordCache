@@ -159,3 +159,9 @@
 "collection.relationships" = "本音で話そう";
 /* Heading for a themed collection of packs. */
 "collection.shopping" = "掘り出し物を探そう";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "パックを探す";
+/* Pack discovery section or its expansion control. */
+"packs.seeAll" = "すべて表示";
+/* Pack discovery section or its expansion control. */
+"packs.showLess" = "折りたたむ";

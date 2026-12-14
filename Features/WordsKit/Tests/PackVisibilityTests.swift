@@ -14,6 +14,18 @@ struct PackVisibilityTests {
 
     @Test
     @MainActor
+    func `pack search`() throws {
+        let catalog = StarterPack.discover(learn: .init(identifier: "en"), speak: .init(identifier: "ru"))
+        let karaoke = try #require(catalog.first { $0.id == "karaoke" })
+        #expect(karaoke.matches("KARAOKE"))
+        #expect(karaoke.matches("chorus"))
+        #expect(karaoke.matches("припев"))
+        #expect(karaoke.matches(karaoke.topic.title))
+        #expect(!karaoke.matches("espresso"))
+    }
+
+    @Test
+    @MainActor
     func topics() {
         let catalog = StarterPack.discover(learn: .init(identifier: "en"), speak: .init(identifier: "ru"))
         let keys = PackTopic.allCases.flatMap { $0.packs(in: catalog).map(\.id) }

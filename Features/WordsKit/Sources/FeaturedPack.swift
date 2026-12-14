@@ -16,7 +16,6 @@ struct FeaturedPack: View {
                     Text(card.translation).font(.body).foregroundStyle(.secondary)
                 }
             }
-            Spacer(minLength: 0)
             HStack(spacing: 12) {
                 cover.thumbnail
                 VStack(alignment: .leading, spacing: 3) {
@@ -24,11 +23,13 @@ struct FeaturedPack: View {
                     Text(StarterPack.Level.description(key: self.key, count: self.document.cards.count))
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.forward").foregroundStyle(.secondary).accessibilityHidden(true)
             }
         }
         .multilineTextAlignment(.leading)
         .padding(20)
-        .frame(maxWidth: .infinity, minHeight: 208, maxHeight: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             RoundedRectangle(cornerRadius: 24)
                 .fill(.linearGradient(

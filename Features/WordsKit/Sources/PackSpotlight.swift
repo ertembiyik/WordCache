@@ -23,7 +23,6 @@ struct PackSpotlight: View {
                     .shadow(color: .black.opacity(0.2), radius: 7, y: 6)
             }.frame(height: 142).clipped().accessibilityHidden(true)
             HStack(spacing: 12) {
-                cover.thumbnail
                 VStack(alignment: .leading, spacing: 2) {
                     Text(self.pack.document.title).font(.headline)
                     Text(StarterPack.Level.description(key: self.pack.id, count: self.pack.document.cards.count))

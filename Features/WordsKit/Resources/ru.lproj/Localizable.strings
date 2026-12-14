@@ -159,3 +159,9 @@
 "collection.relationships" = "По душам";
 /* Heading for a themed collection of packs. */
 "collection.shopping" = "В поисках скидок";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "Подборки";
+/* Pack discovery section or its expansion control. */
+"packs.seeAll" = "Показать все";
+/* Pack discovery section or its expansion control. */
+"packs.showLess" = "Свернуть";

@@ -16,6 +16,8 @@ public struct PacksView<Study: View>: View {
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Binding private var path: [PackDestination]
+    @State private var query = ""
+    @State private var expanded = false
     @State private var topic: PackTopic?
     @State private var sheet: Sheet?
     @Injected(\Container.vocabulary) private var vocabulary
@@ -66,29 +68,17 @@ public struct PacksView<Study: View>: View {
                             speak: settings.translationLanguage,
                             rows: self.packs,
                         )
-                        if !discovery.featured.isEmpty || self.packs.contains(where: { $0.pack.starterKey != nil }) {
-                            PackTopics(selection: self.$topic)
-                        }
-                        if let topic = self.topic {
-                            let matches = topic.packs(in: discovery.featured + discovery.remaining)
-                            let saved = self.packs.filter { StarterPack.topic(for: $0.pack.starterKey ?? "") == topic }
-                            self.featured(Array(matches.prefix(1)), heading: topic.heading).id(topic)
-                            self.library(saved)
-                            self.topicRows(Array(matches.dropFirst()))
-                            if matches.isEmpty, saved.isEmpty {
-                                ContentUnavailableView(topic.title, systemImage: topic.symbol)
-                            }
-                        } else {
-                            self.featured(discovery.featured, heading: WordsKitStrings.Packs.forYou)
-                            self.library(self.packs)
-                            ForEach(PackTopic.allCases, id: \.self) { topic in
-                                let packs = topic.packs(in: discovery.remaining)
-                                if topic == .entertainment || topic == .food {
-                                    self.spotlight(topic, packs: packs)
-                                } else {
-                                    self.collection(topic.heading, packs: packs)
+                        let search = self.query.trimmingCharacters(in: .whitespacesAndNewlines)
+                        if !search.isEmpty {
+                            PackSearch(query: search, discovery: discovery, saved: self.packs) { rows, matches in
+                                self.library(rows)
+                                if !matches.isEmpty {
+                                    self.heading(WordsKitStrings.Packs.explore)
+                                    self.topicRows(matches, query: search)
                                 }
                             }
+                        } else {
+                            self.browse(discovery)
                         }
                     } else {
                         self.library(self.packs)
@@ -96,6 +86,8 @@ public struct PacksView<Study: View>: View {
                 }.padding(.vertical, 12).readableWidth()
             }
             .softEdges()
+            .searchable(text: self.$query)
+            .scrollDismissesKeyboard(.immediately)
             #if os(iOS)
             .inlineNavigationTitle()
             .toolbar {
@@ -216,25 +208,52 @@ public struct PacksView<Study: View>: View {
     }
 
     @ViewBuilder
-    private func featured(_ packs: [StarterPack], heading: String) -> some View {
-        if !packs.isEmpty {
-            VStack(alignment: .leading, spacing: 14) {
+    private func browse(_ discovery: PackDiscovery) -> some View {
+        let catalog = discovery.featured + discovery.remaining
+        if !catalog.isEmpty || self.packs.contains(where: { $0.pack.starterKey != nil }) {
+            PackTopics(selection: self.$topic)
+        }
+        if let topic = self.topic {
+            let matches = topic.packs(in: catalog)
+            let saved = self.packs.filter { StarterPack.topic(for: $0.pack.starterKey ?? "") == topic }
+            self.featured(matches.first, heading: topic.heading)
+            self.library(saved)
+            self.topicRows(Array(matches.dropFirst()))
+            if matches.isEmpty, saved.isEmpty {
+                ContentUnavailableView(topic.title, systemImage: topic.symbol)
+            }
+        } else {
+            self.featured(catalog.first, heading: WordsKitStrings.Packs.forYou)
+            self.library(self.packs)
+            let remaining = Array(catalog.dropFirst())
+            if !remaining.isEmpty {
+                HStack {
+                    self.heading(WordsKitStrings.Packs.explore)
+                    Spacer()
+                    if remaining.count > 3 {
+                        Button(self.expanded ? WordsKitStrings.Packs.showLess : WordsKitStrings.Packs.seeAll) {
+                            self.expanded.toggle()
+                        }.buttonStyle(.borderless).padding(.trailing, 20)
+                    }
+                }
+                self.topicRows(self.expanded ? remaining : Array(remaining.prefix(3)))
+                if !self.expanded {
+                    let extras = Array(remaining.dropFirst(3))
+                    let topic: PackTopic = catalog.first?.topic == .entertainment ? .food : .entertainment
+                    self.spotlight(topic, packs: Array(topic.packs(in: extras).prefix(3)))
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func featured(_ pack: StarterPack?, heading: String) -> some View {
+        if let pack {
+            VStack(alignment: .leading, spacing: 12) {
                 self.heading(heading)
-                ScrollView(.horizontal) {
-                    HStack(spacing: 12) {
-                        ForEach(packs) { pack in
-                            self.catalogButton(pack) {
-                                FeaturedPack(document: pack.document, key: pack.id)
-                                    .containerRelativeFrame(.horizontal) { width, _ in
-                                        if packs.count == 1 {
-                                            return width
-                                        }
-                                        return width >= 580 ? (width - 12) / 2 : width - 24
-                                    }
-                            }
-                        }
-                    }.scrollTargetLayout()
-                }.contentMargins(.horizontal, 20).scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
+                self.catalogButton(pack) {
+                    FeaturedPack(document: pack.document, key: pack.id)
+                }.padding(.horizontal, 20)
             }
         }
     }
@@ -264,23 +283,23 @@ public struct PacksView<Study: View>: View {
     }
 
     @ViewBuilder
-    private func topicRows(_ packs: [StarterPack]) -> some View {
+    private func topicRows(_ packs: [StarterPack], query: String = "") -> some View {
         if !packs.isEmpty {
-            VStack(spacing: 0) {
+            LazyVStack(spacing: 0) {
                 ForEach(packs) { pack in
                     if pack.id != packs.first?.id {
-                        Divider().padding(.leading, 84)
+                        Divider()
                     }
-                    self.row(pack)
+                    self.row(pack, query: query)
                 }
             }.padding(.horizontal, 20)
         }
     }
 
-    private func row(_ pack: StarterPack) -> some View {
+    private func row(_ pack: StarterPack, query: String) -> some View {
         HStack(spacing: 6) {
             self.catalogButton(pack) {
-                CatalogRow(pack: pack, showsLevel: true).padding(.vertical, 12)
+                CatalogRow(pack: pack, showsLevel: true, query: query).padding(.vertical, 12)
             }
             Button {
                 self.action = .add(pack)
@@ -289,35 +308,6 @@ public struct PacksView<Study: View>: View {
                     .background(Color.secondary.opacity(0.14), in: .capsule).frame(minHeight: 44)
             }.buttonStyle(.borderless).accessibilityLabel(WordsKitStrings.Packs.add)
                 .accessibilityValue(pack.document.title)
-        }
-    }
-
-    @ViewBuilder
-    private func collection(_ heading: String, packs: [StarterPack]) -> some View {
-        if !packs.isEmpty {
-            VStack(alignment: .leading, spacing: 0) {
-                self.heading(heading).padding(.bottom, 4)
-                ScrollView(.horizontal) {
-                    HStack(alignment: .top, spacing: 16) {
-                        ForEach(Array(stride(from: 0, to: packs.count, by: 3)), id: \.self) { start in
-                            VStack(spacing: 0) {
-                                ForEach(packs.dropFirst(start).prefix(3)) { pack in
-                                    if pack.id != packs[start].id {
-                                        Divider().padding(.leading, 84)
-                                    }
-                                    self.row(pack)
-                                }
-                            }
-                            .containerRelativeFrame(.horizontal) { width, _ in
-                                if packs.count <= 3 {
-                                    return width
-                                }
-                                return width >= 580 ? (width - 16) / 2 : width - 32
-                            }
-                        }
-                    }.scrollTargetLayout()
-                }.contentMargins(.horizontal, 20).scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
-            }
         }
     }
 

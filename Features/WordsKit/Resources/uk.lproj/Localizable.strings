@@ -159,3 +159,9 @@
 "collection.relationships" = "Відверта розмова";
 /* Heading for a themed collection of packs. */
 "collection.shopping" = "У пошуках знижок";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "Добірки";
+/* Pack discovery section or its expansion control. */
+"packs.seeAll" = "Показати всі";
+/* Pack discovery section or its expansion control. */
+"packs.showLess" = "Згорнути";

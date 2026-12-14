@@ -159,3 +159,9 @@
 "collection.relationships" = "A cuore aperto";
 /* Heading for a themed collection of packs. */
 "collection.shopping" = "A caccia di offerte";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "Esplora i pacchetti";
+/* Pack discovery section or its expansion control. */
+"packs.seeAll" = "Mostra tutto";
+/* Pack discovery section or its expansion control. */
+"packs.showLess" = "Mostra meno";

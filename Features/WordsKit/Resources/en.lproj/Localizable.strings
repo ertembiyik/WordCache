@@ -159,3 +159,9 @@
 "collection.relationships" = "Heart to heart";
 /* Heading for a themed collection of packs. */
 "collection.shopping" = "Hunting for a deal";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "Explore packs";
+/* Pack discovery section or its expansion control. */
+"packs.seeAll" = "See All";
+/* Pack discovery section or its expansion control. */
+"packs.showLess" = "Show Less";

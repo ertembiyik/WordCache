@@ -159,3 +159,9 @@
 "collection.relationships" = "De corazón a corazón";
 /* Heading for a themed collection of packs. */
 "collection.shopping" = "A la caza de ofertas";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "Explorar paquetes";
+/* Pack discovery section or its expansion control. */
+"packs.seeAll" = "Ver todo";
+/* Pack discovery section or its expansion control. */
+"packs.showLess" = "Ver menos";
