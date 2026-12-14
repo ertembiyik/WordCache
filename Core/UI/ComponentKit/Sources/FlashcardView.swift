@@ -163,66 +163,51 @@ private struct CardWord: View {
 
 }
 
-/// The back: the front's word, small, over the answer; with an example the page reads from the top, like a dictionary
-/// entry, and without one the answer keeps the card's centre.
 private struct CardBackPage: View {
-
     let word: String
-
     let answer: String
-
     let example: FlashcardExample?
 
     var body: some View {
-        if let example {
-            VStack(alignment: .leading, spacing: 28) {
-                self.entry(alignment: .leading)
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(example.text)
-                        .font(.system(.title3, design: .rounded, weight: .medium))
-                        .foregroundStyle(.primary)
-
-                    if let translation = example.translation {
-                        Text(translation)
-                            .font(.system(.body, design: .rounded))
-                            .foregroundStyle(.primary.opacity(0.55))
-                    }
-                }
-
-                Spacer(minLength: 0)
-
-                if example.generated {
-                    Text(ComponentKitStrings.Flashcard.generated)
-                        .font(.system(.caption, design: .rounded))
-                        .foregroundStyle(.primary.opacity(0.4))
-                }
-            }
-            .multilineTextAlignment(.leading)
-            .padding(28)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        } else {
-            self.entry(alignment: .center)
-                .multilineTextAlignment(.center)
-                .padding(24)
-        }
-    }
-
-    private func entry(alignment: HorizontalAlignment) -> some View {
-        VStack(alignment: alignment, spacing: 8) {
+        VStack(spacing: 10) {
             Text(self.word)
                 .font(.system(.title3, design: .rounded, weight: .semibold))
-                .foregroundStyle(.primary.opacity(0.55))
-                .lineLimit(2)
-                .minimumScaleFactor(0.5)
+                .foregroundStyle(.secondary)
+                .minimumScaleFactor(0.6)
+                .frame(maxHeight: .infinity, alignment: .bottom)
 
             Text(self.answer)
                 .font(.system(size: 40, weight: .bold, design: .rounded))
                 .foregroundStyle(.primary)
-                .minimumScaleFactor(0.01)
-        }
-    }
+                .minimumScaleFactor(0.5)
+                .layoutPriority(1)
 
+            VStack(spacing: 6) {
+                if let example {
+                    Text(example.text)
+                        .font(.system(.title3, design: .rounded, weight: .medium))
+                        .padding(.top, 16)
+                    if let translation = example.translation {
+                        Text(translation)
+                            .font(.system(.body, design: .rounded))
+                            .foregroundStyle(.secondary)
+                    }
+                    if example.generated {
+                        Spacer(minLength: 4)
+                        Text(ComponentKitStrings.Flashcard.generated)
+                            .font(.system(.caption, design: .rounded))
+                            .foregroundStyle(.secondary)
+                    }
+                } else {
+                    Spacer(minLength: 0)
+                }
+            }
+            .minimumScaleFactor(0.65)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        .multilineTextAlignment(.center)
+        .padding(24)
+    }
 }
 
 /// "Know" or "Still Learning" in the card's top corner, fading in with the drag.
