@@ -2,6 +2,7 @@ import FactoryKit
 import RemindersKit
 import TipJarKit
 import UserNotifications
+import WordsKit
 #if os(macOS)
 import AppKit
 import MCPServerKit
@@ -30,7 +31,7 @@ final class AppDelegate: NSObject, UNUserNotificationCenterDelegate {
         }
 
         if let id = Reminders.packID(for: response.notification.request.identifier) {
-            self.navigation?.openPack(id, study: true)
+            self.navigation?.show(.study(id))
         } else {
             self.navigation?.openLearn()
         }

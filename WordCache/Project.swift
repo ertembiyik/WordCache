@@ -86,6 +86,7 @@ let project = Project(
                 .project(target: "MCPServerKit", path: "../Core/Services/MCPServerKit", condition: .when([.macos])),
                 .external(name: "SQLiteData"),
                 .external(name: "FactoryKit"),
+                .external(name: "NavigatorUI"),
                 .target(name: "WordCacheWatch", condition: .when([.ios])),
             ],
             settings: .settings(

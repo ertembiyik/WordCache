@@ -1,15 +1,14 @@
 import FactoryKit
 import Foundation
 import LearningKit
+import NavigatorUI
 import Observation
 import WordModelKit
 import WordsKit
 
-/// Where the app is: the tab, on a Mac also the filter for the Words tab, and the sheet on top. Notification
-/// taps, the Add Word shortcut and the Mac's menus steer it.
 @MainActor
 @Observable
-final class AppNavigation {
+final class AppNavigation: NavigationRouteHandling {
 
     #if os(macOS)
     enum Tab: Hashable {
@@ -43,6 +42,7 @@ final class AppNavigation {
     }
 
     var sheet: Sheet?
+    // The Mac sidebar removes the stack when another tab is selected.
     var packPath = [PackDestination]()
     var incoming: Incoming?
     var error: any Error?
@@ -56,21 +56,29 @@ final class AppNavigation {
         let shareID: String?
     }
 
-    func openPack(_ id: UUID, study: Bool = false) {
-        self.opening?.cancel()
-        self.incoming = nil
-        self.sheet = nil
-        self.tab = .packs
-        self.packPath = study ? [.pack(id), .study(id)] : [.pack(id)]
+    func route(to route: PackRoute, with _: Navigator) {
+        switch route {
+        case .link(let link): self.open(link)
+        case .show(let destination): self.show(destination)
+        }
     }
 
-    func open(_ url: URL) {
-        guard let link = PackLink(url) else {
-            return
-        }
+    func show(_ destination: PackDestination) {
+        self.cancelOpening()
+        self.tab = .packs
+        self.packPath = destination.path
+    }
+
+    private func cancelOpening() {
         self.opening?.cancel()
+        self.opening = nil
         self.sheet = nil
         self.incoming = nil
+        self.error = nil
+    }
+
+    private func open(_ link: PackLink) {
+        self.cancelOpening()
         self.opening = Task {
             do {
                 let next: Incoming
@@ -78,9 +86,10 @@ final class AppNavigation {
                 case .shared(let shareID):
                     if let pack = try await self.vocabulary.sharedPack(shareID) {
                         try Task.checkCancellation()
-                        self.openPack(pack.id)
+                        self.show(.pack(pack.id))
                         return
                     }
+                    try Task.checkCancellation()
                     next = try await Incoming(document: self.client.fetch(shareID), shareID: shareID)
 
                 case .file(let file):
@@ -97,11 +106,12 @@ final class AppNavigation {
     }
 
     func openCapture(startsListening: Bool) {
+        self.cancelOpening()
         self.sheet = .capture(startsListening: startsListening)
     }
 
     func openLearn() {
-        self.sheet = nil
+        self.cancelOpening()
         self.tab = .learn
     }
 

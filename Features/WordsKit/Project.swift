@@ -12,6 +12,7 @@ let project = moduleProject(
         .project(target: "ComponentKit", path: "../../Core/UI/ComponentKit"),
         .external(name: "SQLiteData"),
         .external(name: "FactoryKit"),
+        .external(name: "NavigatorUI"),
     ],
     mainActorByDefault: true,
     buildableFolders: ["Sources", "Resources"],
