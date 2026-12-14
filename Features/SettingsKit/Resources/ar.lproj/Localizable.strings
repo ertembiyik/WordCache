@@ -52,46 +52,18 @@
 "appearance.appIcon.translation" = "الترجمة";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.translation.detail" = "كلمة ووجهها الآخر";
-/* App icon name: a blank card peeling. */
-"appearance.appIcon.blank" = "فارغة";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blank.detail" = "لم يُكتب شيء بعد";
-/* App icon name: a card with a line on each side. */
-"appearance.appIcon.lines" = "سطور";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.lines.detail" = "كلمة وجوابها";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "الأزرق";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.blue.detail" = "وتحته برتقالي";
-/* App icon name: a blue card peeling to a dot. */
-"appearance.appIcon.dot" = "نقطة";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.dot.detail" = "اقلبها";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "منتصف الليل";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.midnight.detail" = "للجولات المتأخرة";
-/* App icon name: cream, green and blue layers. */
-"appearance.appIcon.green" = "الأخضر";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.green.detail" = "ثلاث طبقات";
-/* App icon name: a ribbon letter W. */
-"appearance.appIcon.letter" = "حرف W";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.letter.detail" = "من WordCache";
-/* App icon name: a letter a with an accent. */
-"appearance.appIcon.accent" = "الحركة";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.accent.detail" = "انتبه للعلامة";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "اللوحة";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.flip.detail" = "مثل لوحة المغادرة";
-/* App icon name: two translucent cards. */
-"appearance.appIcon.glass" = "زجاج";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.glass.detail" = "بطاقتان شفافتان";
 /* Settings row: writes an email to the developer with the app's log attached. */
 "settings.feedback" = "إرسال ملاحظات";
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */

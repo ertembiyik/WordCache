@@ -52,46 +52,18 @@
 "appearance.appIcon.translation" = "Çeviri";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.translation.detail" = "Bir kelime ve öbür yüzü";
-/* App icon name: a blank card peeling. */
-"appearance.appIcon.blank" = "Boş";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blank.detail" = "Henüz bir şey yazılmadı";
-/* App icon name: a card with a line on each side. */
-"appearance.appIcon.lines" = "Satırlar";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.lines.detail" = "Bir kelime ve cevabı";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Mavi";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.blue.detail" = "Altında turuncu var";
-/* App icon name: a blue card peeling to a dot. */
-"appearance.appIcon.dot" = "Nokta";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.dot.detail" = "Çevir";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Gece Yarısı";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.midnight.detail" = "Geç saat oyunları için";
-/* App icon name: cream, green and blue layers. */
-"appearance.appIcon.green" = "Yeşil";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.green.detail" = "Üç katman";
-/* App icon name: a ribbon letter W. */
-"appearance.appIcon.letter" = "W";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.letter.detail" = "WordCache için";
-/* App icon name: a letter a with an accent. */
-"appearance.appIcon.accent" = "Aksan";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.accent.detail" = "İşarete dikkat";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Tabela";
 /* Under that app icon's name, a short playful line. */
 "appearance.appIcon.flip.detail" = "Kalkış panosu gibi";
-/* App icon name: two translucent cards. */
-"appearance.appIcon.glass" = "Cam";
-/* Under that app icon's name, a short playful line. */
-"appearance.appIcon.glass.detail" = "İki saydam kart";
 /* Settings row: writes an email to the developer with the app's log attached. */
 "settings.feedback" = "Geri bildirim gönder";
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
