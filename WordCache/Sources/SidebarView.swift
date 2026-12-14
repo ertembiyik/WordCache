@@ -4,6 +4,7 @@ import ComponentKit
 import FactoryKit
 import LearningKit
 import LearnKit
+import NavigatorUI
 import RemindersKit
 import SettingsKit
 import SQLiteData
@@ -46,7 +47,7 @@ struct SidebarView: View {
                     LearnView(packID: id) { suggestion }
                 }
             } else {
-                NavigationStack { self.detail }
+                ManagedNavigationStack { self.detail }
             }
         }
         .toolbar {

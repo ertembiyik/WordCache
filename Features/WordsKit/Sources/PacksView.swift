@@ -1,20 +1,17 @@
 import ComponentKit
 import FactoryKit
 import LearningKit
+import NavigatorUI
 import RemindersKit
 import SQLiteData
 public import SwiftUI
 import WordModelKit
 
-public enum PackDestination: Hashable {
-    case pack(UUID)
-    case study(UUID)
-}
-
 public struct PacksView<Study: View>: View {
     @Fetch(PacksRequest()) private var packs = [PacksRequest.Row]()
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.navigator) private var navigator
     @Binding private var path: [PackDestination]
     @State private var query = ""
     @State private var topic: PackTopic?
@@ -105,7 +102,11 @@ public struct PacksView<Study: View>: View {
             }
             .navigationDestination(for: PackDestination.self) { destination in
                 switch destination {
-                case .pack(let id): PackPage(id: id, suggestion: self.suggestion(id)) { self.path.append(.study(id)) }
+                case .pack(let id):
+                    PackPage(id: id, suggestion: self.suggestion(id)) {
+                        self.navigator.route(PackRoute.show(.study(id)))
+                    }
+
                 case .study(let id):
                     self.study(id, self.suggestion(id))
                         .navigationTitle(self.packs.first { $0.pack.id == id }?.pack.title ?? "")
@@ -115,13 +116,17 @@ public struct PacksView<Study: View>: View {
             .sheet(item: self.$sheet) { sheet in
                 switch sheet {
                 case .starter(let starter):
-                    PackImportView(document: starter.document, starterKey: starter.id) { self.path = [.pack($0)] }
+                    PackImportView(document: starter.document, starterKey: starter.id) {
+                        self.navigator.route(PackRoute.show(.pack($0)))
+                    }
+
                 case .editor(let snapshot):
                     PackEditor(learn: snapshot.pack.learn, speak: snapshot.pack.speak, original: snapshot) { _ in }
+
                 case .create:
                     if let settings = self.settings {
                         PackEditor(learn: settings.selectedLanguage.id, speak: settings.translationLanguage.id) {
-                            self.path.append(.pack($0))
+                            self.navigator.route(PackRoute.show(.pack($0)))
                         }
                     }
                 }
@@ -158,7 +163,7 @@ public struct PacksView<Study: View>: View {
                 ScrollView(.horizontal) {
                     HStack(alignment: .top, spacing: 12) {
                         ForEach(rows, id: \.pack.id) { row in
-                            Button { self.path.append(.pack(row.pack.id)) } label: {
+                            Button { self.navigator.route(PackRoute.show(.pack(row.pack.id))) } label: {
                                 PackTile(
                                     starterKey: row.pack.starterKey,
                                     title: row.pack.title,
@@ -176,7 +181,7 @@ public struct PacksView<Study: View>: View {
                             }.buttonStyle(.plain)
                                 .contextMenu {
                                     Button(WordsKitStrings.Packs.study, systemImage: "play.fill") {
-                                        self.path = [.pack(row.pack.id), .study(row.pack.id)]
+                                        self.navigator.route(PackRoute.show(.study(row.pack.id)))
                                     }.disabled(row.total == 0)
                                     if row.pack.origin == .own {
                                         Button(WordsKitStrings.Packs.edit, systemImage: "pencil") {

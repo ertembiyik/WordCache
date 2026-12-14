@@ -2,6 +2,7 @@
 import ComponentKit
 import FactoryKit
 import LearningKit
+import NavigatorUI
 import SQLiteData
 public import SwiftUI
 import WordModelKit
@@ -49,7 +50,7 @@ public struct WordsView: View {
     }
 
     public var body: some View {
-        NavigationStack {
+        ManagedNavigationStack {
             List {
                 if self.hasFilters {
                     StagePicker(counts: self.response.counts, selection: self.$stage)

@@ -28,6 +28,7 @@ let package = Package(
     name: "WordCache",
     dependencies: [
         .package(url: "https://github.com/hmlongco/Factory", from: "3.5.0"),
+        .package(url: "https://github.com/hmlongco/Navigator", from: "2.1.5"),
 
         .package(url: "https://github.com/pointfreeco/sqlite-data", from: "1.12.0"),
         .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.17.1"),

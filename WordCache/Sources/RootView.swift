@@ -1,6 +1,7 @@
 import ComponentKit
 import ExamplesKit
 import FactoryKit
+import NavigatorUI
 import OnboardingKit
 import SQLiteData
 import SwiftUI
@@ -13,6 +14,8 @@ struct RootView: View {
     @Bindable var navigation: AppNavigation
 
     let phase: ScenePhase
+
+    @State private var navigator = Navigator(configuration: .init(logger: nil))
 
     @Injected(\Container.exampleQueue) private var examples
 
@@ -28,15 +31,14 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
-        .onOpenURL(perform: self.navigation.open)
-        .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
-            if let url = activity.webpageURL {
-                self.navigation.open(url)
+        .onNavigationRoute(self.navigation)
+        .onNavigationOpenURL(PackURLHandler())
+        .sheet(item: self.$navigation.incoming) { incoming in
+            PackImportView(document: incoming.document, shareID: incoming.shareID) {
+                self.navigator.route(PackRoute.show(.pack($0)))
             }
         }
-        .sheet(item: self.$navigation.incoming) { incoming in
-            PackImportView(document: incoming.document, shareID: incoming.shareID) { self.navigation.openPack($0) }
-        }
+        .navigationRoot(self.navigator)
         .errorAlert(self.$navigation.error)
         .onChange(of: self.exampleState, initial: true) { _, state in
             if let state {

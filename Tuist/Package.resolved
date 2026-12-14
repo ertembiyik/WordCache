@@ -1,5 +1,5 @@
 {
-  "originHash" : "f4af9e55eacec04d91dc526e5697f81e00a477a6b0d216f473951548bf6b4bb1",
+  "originHash" : "34270cb03c81b3e0554d31c4f38412aef9dca6eebe516f7a6ee9119af07c24fa",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -35,6 +35,15 @@
       "state" : {
         "revision" : "b83108d10f42680d78f23fe4d4d80fc88dab3212",
         "version" : "7.11.1"
+      }
+    },
+    {
+      "identity" : "navigator",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hmlongco/Navigator",
+      "state" : {
+        "revision" : "57e46bc04fff7223353071861526c625be268c5d",
+        "version" : "2.1.5"
       }
     },
     {
