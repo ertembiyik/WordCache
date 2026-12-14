@@ -32,3 +32,5 @@
 "learn.delete" = "Elimina";
 /* Description shown on a Mac when there are no words to practise. + is the toolbar button that adds a word. */
 "learn.empty.macDescription" = "Fai clic su + nella barra degli strumenti per aggiungere una parola.";
+/* Card menu action that removes the example and keeps the word. */
+"learn.removeExample" = "Rimuovi esempio";

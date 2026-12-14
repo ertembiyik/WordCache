@@ -18,3 +18,5 @@
 "stage.learning" = "Learning";
 /* Stage of a word remembered for three weeks or more. */
 "stage.mastered" = "Mastered";
+/* Caption for an example generated locally, possibly on another synced device. */
+"flashcard.generated" = "Generated on device";

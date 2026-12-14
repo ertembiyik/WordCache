@@ -19,6 +19,8 @@ struct WordCacheApp: App {
     /// Add Word intent was never the one on screen.
     private static let navigation = AppNavigation()
 
+    @Environment(\.scenePhase) private var phase
+
     init() {
         prepareDependencies {
             // swiftlint:disable:next force_try
@@ -58,7 +60,7 @@ struct WordCacheApp: App {
     }
 
     private var root: some View {
-        RootView(navigation: Self.navigation)
+        RootView(navigation: Self.navigation, phase: self.phase)
             .onAppear {
                 self.appDelegate.navigation = Self.navigation
             }

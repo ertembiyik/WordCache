@@ -5,6 +5,8 @@ public struct SessionPlan: Equatable, Sendable {
 
     public let words: [Word]
 
+    public internal(set) var examples = [Word.ID: WordExample]()
+
     /// Due words left out because the session is full.
     public let dueRemaining: Int
 

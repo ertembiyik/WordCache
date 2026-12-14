@@ -1,6 +1,6 @@
 # WordCache iOS
 
-WordCache turns "I looked up a word and forgot it" into practice. You type or say a word, it translates on-device and saves a card locally, and FSRS spaced repetition brings it back in a swipe-based session right before you'd forget it, with a daily reminder when words are due. Offline-first and open-source: no account, no server of ours, no analytics; words and reviews sync through the person's own private iCloud. SwiftUI, Swift 6; one app target for iPhone, iPad (iOS 26) and Mac (macOS 26, native, not Catalyst).
+WordCache turns "I looked up a word and forgot it" into practice. You type or say a word, it translates on-device and saves a card locally, and FSRS spaced repetition brings it back in a swipe-based session right before you'd forget it, with a daily reminder when words are due. Offline-first and open-source: no account, no server of ours, no analytics; words, examples and reviews sync through the person's own private iCloud. SwiftUI, Swift 6; one app target for iPhone, iPad (iOS 26) and Mac (macOS 26, native, not Catalyst).
 
 ## Agent Docs Index
 
@@ -9,7 +9,7 @@ IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning. Read 
 `[WordCache iOS Docs Index]|root: .docs`
 `|delivery:{commands.md}`
 `|localization:{localization.md}`
-`|modules:{WordCache,Core/Models/WordModelKit,Core/Models/DueForecastKit,Core/Services/LearningKit,Core/Services/SpeechKit,Core/Services/RemindersKit,Core/Services/TipJarKit,Core/Services/MCPServerKit,Core/UI/ComponentKit,Features/WordsKit,Features/LearnKit,Features/CaptureKit,Features/SettingsKit,Features/StatsKit,Features/OnboardingKit,Features/WatchLearnKit}`
+`|modules:{WordCache,Core/Models/WordModelKit,Core/Models/DueForecastKit,Core/Services/LearningKit,Core/Services/ExamplesKit,Core/Services/SpeechKit,Core/Services/RemindersKit,Core/Services/TipJarKit,Core/Services/MCPServerKit,Core/UI/ComponentKit,Features/WordsKit,Features/LearnKit,Features/CaptureKit,Features/SettingsKit,Features/StatsKit,Features/OnboardingKit,Features/WatchLearnKit}`
 
 - `.docs/commands.md` — setup, generate, build, run on a simulator or as the Mac app, test, lint, format, licenses, release.
 - `.docs/localization.md` — the 15 languages, how strings and App Intents text are translated, and the right-to-left rules.
@@ -18,6 +18,7 @@ IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning. Read 
 - `Core/Models/WordModelKit/AGENTS.md` — the tables (`Word` with its inline FSRS `Memory`, `Review`, `AppSettings`), migrations, shared queries, `Locale.Language` names and flags.
 - `Core/Models/DueForecastKit/AGENTS.md` — how many words wait for review now and over the coming week, and the app group file that hands it to the Watch complication.
 - `Core/Services/LearningKit/AGENTS.md` — `Vocabulary` (the one writer), FSRS `Scheduler`, `SessionPlan`, `Streak`, supported languages.
+- `Core/Services/ExamplesKit/AGENTS.md` — on-device example generation after Add and a bounded backfill on activation.
 - `Core/Services/SpeechKit/AGENTS.md` — `Pronouncer` (system voices) and `Dictation` (on-device `SpeechAnalyzer` with `SpeechTranscriber`, falling back to `DictationTranscriber`).
 - `Core/Services/RemindersKit/AGENTS.md` — `Reminders`: local review reminders planned a week ahead, only on days with words due.
 - `Core/Services/TipJarKit/AGENTS.md` — `TipJarManager`: tips for the app, sold through RevenueCat.
@@ -47,5 +48,5 @@ Modules are Tuist projects built by `moduleProject(...)` (`Tuist/ProjectDescript
 - **Logging:** `os.Logger` with explicit privacy; no `print`. Recoverable failures log at `.notice` or above.
 - **Comments:** only what the code can't say: a platform quirk, a measured constant's source, an invariant, an ordering rule. One line where possible.
 - **Tests:** Swift Testing with `.timeLimit`, `expectNoDifference` from CustomDump, the database from the `.dependencies { try $0.bootstrapDatabase() }` trait (in memory under tests). No sleeps.
-- **Migrations:** never edit an applied migration in `Schema`; add a new one. `words` and `reviews` sync to iCloud, so every device and app version shares their schema: never drop or rename their columns or tables, add no unique indexes, and give a new column `NULL` or `NOT NULL ON CONFLICT REPLACE DEFAULT …`.
-- **Privacy:** nothing leaves the device except words and reviews syncing to the person's own private iCloud database (CloudKit), which nobody else can read, and a tip, which goes through Apple and RevenueCat (TipJarKit) with no account attached. The Mac app's MCP server (MCPServerKit) is off until the person turns it on, listens on the loopback interface only, refuses requests whose origin isn't the Mac itself, and has no tool that deletes; it hands words to AI apps on the same Mac and sends nothing itself. A feature that would send data anywhere else needs an issue and a privacy manifest change first.
+- **Migrations:** never edit an applied migration in `Schema`; add a new one. `words`, `examples` and `reviews` sync to iCloud, so every device and app version shares their schema: never drop or rename their columns or tables, add no unique indexes, and give a new column `NULL` or `NOT NULL ON CONFLICT REPLACE DEFAULT …`.
+- **Privacy:** Examples are written and translated on the device. Nothing leaves the device except words, examples and reviews syncing to the person's own private iCloud database (CloudKit), which nobody else can read, and a tip, which goes through Apple and RevenueCat (TipJarKit) with no account attached. The Mac app's MCP server (MCPServerKit) is off until the person turns it on, listens on the loopback interface only, refuses requests whose origin isn't the Mac itself, and has no tool that deletes; it hands words to AI apps on the same Mac and sends nothing itself. A feature that would send data anywhere else needs an issue and a privacy manifest change first.

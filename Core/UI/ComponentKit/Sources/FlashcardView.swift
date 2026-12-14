@@ -54,6 +54,14 @@ public struct FlashcardView: View {
         self.onFlip = onFlip
     }
 
+    private var spokenBack: String {
+        guard let example = self.example else {
+            return self.back
+        }
+        return [self.back, example.text, example.translation, ComponentKitStrings.Flashcard.generated]
+            .compactMap { $0 }.joined(separator: "\n")
+    }
+
     public var body: some View {
         FlipView(
             angle: self.isFlipped ? 180 : 0,
@@ -69,7 +77,7 @@ public struct FlashcardView: View {
         .padding(20)
         .readableWidth()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(self.isFlipped ? self.back : self.front)
+        .accessibilityLabel(self.isFlipped ? self.spokenBack : self.front)
         .accessibilityHint(ComponentKitStrings.Flashcard.hint)
         .accessibilityAction(named: ComponentKitStrings.Flashcard.flip, self.onFlip)
     }
@@ -178,6 +186,12 @@ private struct CardBackPage: View {
                             .foregroundStyle(.primary.opacity(0.55))
                     }
                 }
+
+                Spacer(minLength: 0)
+
+                Text(ComponentKitStrings.Flashcard.generated)
+                    .font(.system(.caption, design: .rounded))
+                    .foregroundStyle(.primary.opacity(0.4))
             }
             .multilineTextAlignment(.leading)
             .padding(28)

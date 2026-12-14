@@ -10,6 +10,7 @@
 
 ## Rules
 
+- An optional saved example, translation and on-device attribution appear only on the back and in its VoiceOver label. Without an example the same card is used in the introduction.
 - The flashcard's swipe labels keep their physical corners in right-to-left languages, because the swipe itself is physical.
 - A flashcard is a soft colour with a translucent white rim (`bezel`), not a drawn border. `CardTint(id:)` gives a word one of six tints from its id; a stack asks `CardTint.spread(over:)` once for its round, which keeps each word's own tint unless one of the two cards before it has it, so no colour comes twice within three cards in a row and the cards behind the top one show theirs at the stack's foot. Each tint is pale in light appearance and deep in dark, so the label colours read on both. The front is the word alone. The back repeats the front's word, small, over the answer: centred when there is nothing else, and read from the top like a dictionary entry when the card carries a `FlashcardExample` (a sentence and its translation).
 

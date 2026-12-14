@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud 同步";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "你的单词和复习记录通过你自己的私人 iCloud 同步。关闭后会停止此设备上的同步，不会删除任何内容。";
+"settings.iCloudSyncFooter" = "你的单词、例句和复习记录通过你自己的私人 iCloud 同步。关闭后会停止此设备上的同步，不会删除任何内容。";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "重新观看介绍";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -144,3 +144,5 @@
 "mcp.copy" = "拷贝";
 /* Mac only. Shown when the MCP server is switched on but couldn't start. */
 "mcp.failed" = "服务器无法启动：其他 App 正在使用它的端口。请退出这些 App，然后重新打开。";
+/* Switch that generates example sentences on this device. */
+"settings.exampleSentences" = "例句";

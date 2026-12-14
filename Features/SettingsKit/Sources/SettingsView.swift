@@ -1,4 +1,5 @@
 import ComponentKit
+import ExamplesKit
 import FactoryKit
 import LearningKit
 import OSLog
@@ -197,6 +198,12 @@ public struct SettingsView<StatisticsPage: View>: View {
                 value: self.binding(settings, \.cardsPerSession),
                 range: AppSettings.cardsPerSessionRange,
             )
+
+            if ExampleQueue.isAvailable {
+                Toggle(isOn: self.binding(settings, \.exampleSentencesEnabled)) {
+                    Label(SettingsKitStrings.Settings.exampleSentences, tile: "text.quote", color: .systemTeal)
+                }
+            }
 
             #if os(iOS)
             NavigationLink(value: SettingsDestination.reminders) {
