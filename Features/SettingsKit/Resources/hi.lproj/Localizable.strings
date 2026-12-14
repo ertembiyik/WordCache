@@ -151,3 +151,18 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "सीखने की भाषा";
+
+/* Section heading in Settings. */
+"settings.languages" = "भाषाएँ";
+
+/* Section heading in Settings. */
+"settings.practice" = "अभ्यास";
+
+/* Section heading in Settings. */
+"settings.library" = "लाइब्रेरी";
+
+/* Section heading in Settings. */
+"settings.app" = "ऐप";
+
+/* Section heading in Settings. */
+"settings.helpAndFeedback" = "सहायता और फ़ीडबैक";

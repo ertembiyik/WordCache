@@ -151,3 +151,18 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "Öğrenilen dil";
+
+/* Section heading in Settings. */
+"settings.languages" = "Diller";
+
+/* Section heading in Settings. */
+"settings.practice" = "Alıştırma";
+
+/* Section heading in Settings. */
+"settings.library" = "Kitaplık";
+
+/* Section heading in Settings. */
+"settings.app" = "Uygulama";
+
+/* Section heading in Settings. */
+"settings.helpAndFeedback" = "Yardım ve geri bildirim";
