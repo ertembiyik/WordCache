@@ -1,20 +1,16 @@
 import ComponentKit
-import FactoryKit
 import LearningKit
 import SQLiteData
 public import SwiftUI
 import WordModelKit
 
-/// Today's practice for the selected language: due words, then new ones. Swipe right if you know it, left if you don't.
-/// What sits under the summary's button comes from the app, since features don't import each other. On a Mac it is the
-/// window's content with no stack or language menu of its own: the app's window has both.
 public struct LearnView<SummaryAccessory: View>: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
     @State private var model = LearnModel()
 
-    @State private var languages = [Locale.Language]()
+    @FetchAll(WordPack.order { $0.title }) private var packs: [WordPack]
 
     /// Cards turned to their translation.
     @State private var flippedIDs = Set<Word.ID>()
@@ -24,8 +20,6 @@ public struct LearnView<SummaryAccessory: View>: View {
 
     /// Set once a round has been played: the next round's cards deal in, the first round's are simply there.
     @State private var dealsIn = false
-
-    @Injected(\Container.vocabulary) private var vocabulary
 
     private let summaryAccessory: () -> SummaryAccessory
 
@@ -53,24 +47,13 @@ public struct LearnView<SummaryAccessory: View>: View {
                 .errorAlert(self.$model.error)
         } else {
             NavigationStack {
-                VStack(spacing: 0) {
-                    self.content
-                }
-                .animation(.smooth(duration: 0.3), value: self.isSummary)
-                .inlineNavigationTitle()
-                .toolbar {
-                    LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button(LearnKitStrings.Learn.settings, systemImage: "gear", action: self.onOpenSettings)
+                self.practice
+                    .inlineNavigationTitle()
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button(LearnKitStrings.Learn.settings, systemImage: "gear", action: self.onOpenSettings)
+                        }
                     }
-                }
-                .task(id: [self.settings?.selectedLanguage.id, self.settings?.showPackWords.description]) {
-                    await self.model.load()
-                }
-                .task {
-                    self.languages = await SupportedLanguages.load()
-                }
-                .errorAlert(self.$model.error)
             }
         }
     }
@@ -80,16 +63,33 @@ public struct LearnView<SummaryAccessory: View>: View {
     }
 
     public var body: some View {
-        VStack(spacing: 0) {
-            self.content
-        }
-        .animation(.smooth(duration: 0.3), value: self.isSummary)
-        .task(id: [self.settings?.selectedLanguage.id, self.settings?.showPackWords.description]) {
-            await self.model.load()
-        }
-        .errorAlert(self.$model.error)
+        self.practice
     }
     #endif
+
+    private struct Scope: Equatable {
+        let language: String?
+        let showPackWords: Bool?
+        let selection: Set<UUID>
+    }
+
+    private var practice: some View {
+        let language = self.settings?.selectedLanguage.id
+        let packs = self.packs.filter { $0.learn == language }
+        let scope = Scope(language: language, showPackWords: self.settings?.showPackWords, selection: self.model.selection)
+        return VStack(spacing: 0) { self.content }
+            .animation(.smooth(duration: 0.3), value: self.isSummary)
+            .toolbar {
+                if self.model.packID == nil {
+                    PracticeMenu(packs: packs, selection: self.$model.selection)
+                }
+            }
+            .onChange(of: packs.map(\.id), initial: true) {
+                self.model.selection.formIntersection(packs.map(\.id))
+            }
+            .task(id: scope) { await self.model.load() }
+            .errorAlert(self.$model.error)
+    }
 
     @ViewBuilder
     private var content: some View {
@@ -180,20 +180,6 @@ public struct LearnView<SummaryAccessory: View>: View {
             .transition(.blurReplace)
         }
     }
-
-    #if os(iOS)
-    private var languageBinding: Binding<Locale.Language> {
-        Binding {
-            self.settings?.selectedLanguage ?? Locale.Language(identifier: "en")
-        } set: { language in
-            do {
-                try self.vocabulary.updateSettings { $0.selectedLanguage = language }
-            } catch {
-                self.model.error = error
-            }
-        }
-    }
-    #endif
 
     /// Drives the fade between a round and its summary.
     private var isSummary: Bool {

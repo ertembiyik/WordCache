@@ -148,3 +148,6 @@
 "settings.exampleSentences" = "उदाहरण वाक्य";
 /* Include words from packs in the general library. */
 "settings.showPackWords" = "सभी में पैक के शब्द दिखाएँ";
+
+/* Language the person is learning. */
+"settings.learningLanguage" = "सीखने की भाषा";

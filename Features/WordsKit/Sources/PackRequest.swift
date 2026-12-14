@@ -21,7 +21,7 @@ struct PackRequest: FetchKeyRequest, Hashable {
         return try Value(
             pack: WordPack.find(self.id).fetchOne(db),
             words: active.order { ($0.createdAt, $0.id) }.fetchAll(db),
-            due: Vocabulary.plan(in: db, packID: self.id).words.count,
+            due: Vocabulary.plan(in: db, packIDs: [self.id]).words.count,
         )
     }
 }

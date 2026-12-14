@@ -148,3 +148,6 @@
 "settings.exampleSentences" = "Beispielsätze";
 /* Include words from packs in the general library. */
 "settings.showPackWords" = "Paketwörter in „Alle“ anzeigen";
+
+/* Language the person is learning. */
+"settings.learningLanguage" = "Lernsprache";

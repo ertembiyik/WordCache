@@ -11,11 +11,20 @@ extension Word {
         return Self.where { $0.packID.is(nil) || !hidden }
     }
 
-    public static func practice(in language: Locale.Language, packID: UUID? = nil) -> Where<Word> {
-        if let packID {
-            return Self.where { $0.packID.eq(packID) && !$0.isArchived }
+    public static func practiceScope(packIDs: Set<UUID>) -> Where<Word> {
+        guard !packIDs.isEmpty else {
+            return Self.library
         }
-        return Self.library.where { $0.sourceLanguage.eq(language) && !$0.isArchived }
+        let ids = packIDs.map(Optional.some)
+        return Self.where { $0.packID.in(ids) }
+    }
+
+    public static func practice(in language: Locale.Language, packIDs: Set<UUID> = []) -> Where<Word> {
+        let scope = Self.practiceScope(packIDs: packIDs).where { !$0.isArchived }
+        guard packIDs.isEmpty else {
+            return scope
+        }
+        return scope.where { $0.sourceLanguage.eq(language) }
     }
 
     public static func filtered(_ active: Where<Word>, stage: Stage?) -> Where<Word> {

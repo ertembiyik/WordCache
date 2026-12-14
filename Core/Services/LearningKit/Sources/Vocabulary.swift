@@ -83,28 +83,31 @@ public struct Vocabulary: Sendable {
     // MARK: Sessions
 
     /// Today's session for the selected language, read in one transaction.
-    public func sessionPlan(packID: UUID? = nil,
+    public func sessionPlan(packIDs: Set<UUID> = [],
                             at date: Date = Date(),
                             calendar: Calendar = .current) async throws -> SessionPlan {
         try await self.database.read { db in
-            try Self.plan(in: db, packID: packID, at: date, calendar: calendar)
+            try Self.plan(in: db, packIDs: packIDs, at: date, calendar: calendar)
         }
     }
 
     public static func plan(in db: Database,
-                            packID: UUID?,
+                            packIDs: Set<UUID>,
                             at date: Date = Date(),
                             calendar: Calendar = .current) throws -> SessionPlan {
         let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
         let language = settings.selectedLanguage
-        let active = Word.practice(in: language, packID: packID)
+        let active = Word.practice(in: language, packIDs: packIDs)
         let due = try active
             .where {
                 $0.memory.state.neq(MemoryState.new) && $0.memory.dueAt.lte(Date.SecondsRepresentation(queryOutput: date))
             }
             .order { $0.memory.dueAt }.fetchAll(db)
-        let unstudied = try Word.filtered(active, stage: .new).order { $0.createdAt }.fetchAll(db)
-        let scope = packID.map { id in Word.where { $0.packID.eq(id) } } ?? Word.library
+        var unstudied = try Word.filtered(active, stage: .new).order { $0.createdAt }.fetchAll(db)
+        if packIDs.count > 1 {
+            unstudied = SessionPlan.interleaved(unstudied)
+        }
+        let scope = Word.practiceScope(packIDs: packIDs)
         let introducedToday = try Review.introductions(since: calendar.startOfDay(for: date))
             .where { $0.wordID.in(scope.select(\.id)) }.fetchCount(db)
         var plan = SessionPlan(due: due, unstudied: unstudied, introducedToday: introducedToday, settings: settings)
@@ -114,12 +117,12 @@ public struct Vocabulary: Sendable {
         return plan
     }
 
-    public func stats(packID: UUID? = nil) async throws -> LearningStats {
+    public func stats(packIDs: Set<UUID> = []) async throws -> LearningStats {
         try await self.database.read { db in
             let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
             let language = settings.selectedLanguage
-            let wordCount = try Word.practice(in: language, packID: packID).fetchCount(db)
-            let nextReviewAt = try Word.practice(in: language, packID: packID)
+            let wordCount = try Word.practice(in: language, packIDs: packIDs).fetchCount(db)
+            let nextReviewAt = try Word.practice(in: language, packIDs: packIDs)
                 .where { $0.memory.state.neq(MemoryState.new) }
                 .select { $0.memory.dueAt.min() }
                 .fetchOne(db) ?? nil

@@ -148,3 +148,6 @@
 "settings.exampleSentences" = "أمثلة في جمل";
 /* Include words from packs in the general library. */
 "settings.showPackWords" = "إظهار كلمات المجموعات في الكل";
+
+/* Language the person is learning. */
+"settings.learningLanguage" = "لغة التعلّم";

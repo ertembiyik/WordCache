@@ -34,3 +34,9 @@
 "learn.empty.macDescription" = "Натисніть + на панелі інструментів, щоб додати слово.";
 /* Card menu action that removes the example and keeps the word. */
 "learn.removeExample" = "Видалити приклад";
+
+/* Practice all visible words in the current language. */
+"learn.allWords" = "Усі слова";
+
+/* Practice title with the number of selected packs. */
+"learn.packs" = "Набори (%1$@)";

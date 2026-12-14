@@ -148,3 +148,6 @@
 "settings.exampleSentences" = "Frases de ejemplo";
 /* Include words from packs in the general library. */
 "settings.showPackWords" = "Mostrar palabras de paquetes en Todo";
+
+/* Language the person is learning. */
+"settings.learningLanguage" = "Idioma de aprendizaje";

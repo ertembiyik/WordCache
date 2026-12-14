@@ -34,3 +34,9 @@
 "learn.empty.macDescription" = "Clique em + na barra de ferramentas para adicionar uma palavra.";
 /* Card menu action that removes the example and keeps the word. */
 "learn.removeExample" = "Remover exemplo";
+
+/* Practice all visible words in the current language. */
+"learn.allWords" = "Todas as palavras";
+
+/* Practice title with the number of selected packs. */
+"learn.packs" = "Pacotes (%1$@)";

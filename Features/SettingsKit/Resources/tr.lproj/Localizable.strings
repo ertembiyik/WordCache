@@ -148,3 +148,6 @@
 "settings.exampleSentences" = "Örnek Cümleler";
 /* Include words from packs in the general library. */
 "settings.showPackWords" = "Paket kelimelerini Tümü’nde göster";
+
+/* Language the person is learning. */
+"settings.learningLanguage" = "Öğrenilen dil";

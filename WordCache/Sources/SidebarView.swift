@@ -52,7 +52,9 @@ struct SidebarView: View {
             }
         }
         .toolbar {
-            LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
+            if self.navigation.tab != .learn {
+                LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
+            }
             ToolbarItem(placement: .principal) {
                 Picker(selection: self.$navigation.tab) {
                     Text(WordCacheStrings.Tab.words).tag(AppNavigation.Tab.words)

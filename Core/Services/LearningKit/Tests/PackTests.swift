@@ -151,7 +151,7 @@ struct PackTests {
         try vocabulary.updateSettings { $0.showPackWords = false }
         let ordinaryIDs = try await vocabulary.sessionPlan().words.map(\.id)
         expectNoDifference(ordinaryIDs, [ordinary.id])
-        let plan = try await vocabulary.sessionPlan(packID: pack.pack.id)
+        let plan = try await vocabulary.sessionPlan(packIDs: [pack.pack.id])
         expectNoDifference(plan.words.map(\.id), pack.words.map(\.id))
         expectNoDifference(plan.examples.count, 1)
         try await vocabulary.grade(try #require(plan.words.first), .remembered)
@@ -159,6 +159,36 @@ struct PackTests {
         expectNoDifference(forecast.count(at: Date()), 1)
         let watchVisibility = try await self.database.read { try PackVisibility.all.fetchOne($0)?.show }
         expectNoDifference(watchVisibility, false)
+    }
+
+    @Test
+    func `multiple packs`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        try vocabulary.updateSettings {
+            $0.selectedLanguage = self.german
+            $0.showPackWords = false
+            $0.newWordsPerDay = 2
+        }
+        let first = try await vocabulary.importPack(self.document())
+        let second = try await vocabulary.importPack(WordPackDocument(
+            title: "Travel",
+            learn: "de",
+            speak: "en",
+            cards: [.init(word: "Zug", translation: "train")],
+        ))
+        let ids: Set<UUID> = [first.pack.id, second.pack.id]
+        _ = try vocabulary.add(term: "Haus", translation: "house", sourceLanguage: self.german, targetLanguage: self.english)
+        let stats = try await vocabulary.stats(packIDs: ids)
+        expectNoDifference(stats.wordCount, 3)
+        let plan = try await vocabulary.sessionPlan(packIDs: ids)
+        expectNoDifference(plan.words.count, 2)
+        expectNoDifference(Set(plan.words.compactMap(\.packID)), ids)
+        try await vocabulary.grade(try #require(plan.words.first), .remembered)
+        let next = try await vocabulary.sessionPlan(packIDs: ids)
+        expectNoDifference(next.words.count, 1)
+        #expect(next.words.allSatisfy { $0.packID.map(ids.contains) == true })
+        let single = try await vocabulary.sessionPlan(packIDs: [second.pack.id])
+        expectNoDifference(single.words.map(\.term), ["Zug"])
     }
 
     @Test

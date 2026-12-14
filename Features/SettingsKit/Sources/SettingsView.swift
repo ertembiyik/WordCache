@@ -178,6 +178,11 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     private func learningSection(_ settings: AppSettings) -> some View {
         Section {
+            LanguagePicker(languages: self.languages, selection: self.binding(settings, \.selectedLanguage)) {
+                Label(SettingsKitStrings.Settings.learningLanguage, tile: "globe", color: .systemIndigo)
+            }
+            .pickerStyle(.menu)
+
             LanguagePicker(languages: self.languages, selection: self.binding(settings, \.translationLanguage)) {
                 Label(SettingsKitStrings.Settings.translateInto, tile: "character.bubble.fill", color: .systemBlue)
             }

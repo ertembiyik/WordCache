@@ -34,3 +34,9 @@
 "learn.empty.macDescription" = "शब्द जोड़ने के लिए टूलबार में + पर क्लिक करें।";
 /* Card menu action that removes the example and keeps the word. */
 "learn.removeExample" = "उदाहरण हटाएँ";
+
+/* Practice all visible words in the current language. */
+"learn.allWords" = "सभी शब्द";
+
+/* Practice title with the number of selected packs. */
+"learn.packs" = "पैक (%1$@)";

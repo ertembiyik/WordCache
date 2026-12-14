@@ -34,3 +34,9 @@
 "learn.empty.macDescription" = "انقر على + في شريط الأدوات لإضافة كلمة.";
 /* Card menu action that removes the example and keeps the word. */
 "learn.removeExample" = "إزالة المثال";
+
+/* Practice all visible words in the current language. */
+"learn.allWords" = "كل الكلمات";
+
+/* Practice title with the number of selected packs. */
+"learn.packs" = "المجموعات (%1$@)";

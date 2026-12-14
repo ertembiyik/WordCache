@@ -148,3 +148,6 @@
 "settings.exampleSentences" = "例句";
 /* Include words from packs in the general library. */
 "settings.showPackWords" = "在“全部”中显示词包单词";
+
+/* Language the person is learning. */
+"settings.learningLanguage" = "学习语言";

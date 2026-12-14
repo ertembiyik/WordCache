@@ -148,3 +148,6 @@
 "settings.exampleSentences" = "例文";
 /* Include words from packs in the general library. */
 "settings.showPackWords" = "「すべて」にパックの単語を表示";
+
+/* Language the person is learning. */
+"settings.learningLanguage" = "学習言語";

@@ -148,3 +148,6 @@
 "settings.exampleSentences" = "Приклади речень";
 /* Include words from packs in the general library. */
 "settings.showPackWords" = "Слова з наборів у розділі «Усі»";
+
+/* Language the person is learning. */
+"settings.learningLanguage" = "Мова вивчення";

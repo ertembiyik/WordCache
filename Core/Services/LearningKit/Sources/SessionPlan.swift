@@ -19,6 +19,23 @@ public struct SessionPlan: Equatable, Sendable {
         self.dueRemaining = due.count - dueWords.count
     }
 
+    static func interleaved(_ words: [Word]) -> [Word] {
+        var offsets = [WordPack.ID: Int]()
+        var rounds = [[Word]]()
+        for word in words {
+            guard let id = word.packID else {
+                continue
+            }
+            let offset = offsets[id, default: 0]
+            if offset == rounds.count {
+                rounds.append([])
+            }
+            rounds[offset].append(word)
+            offsets[id] = offset + 1
+        }
+        return rounds.flatMap { $0 }
+    }
+
     public var isEmpty: Bool {
         self.words.isEmpty
     }

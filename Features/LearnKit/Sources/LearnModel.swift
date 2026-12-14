@@ -47,6 +47,15 @@ final class LearnModel {
     }
 
     let packID: UUID?
+    var selection = Set<UUID>()
+    private var packIDs: Set<UUID> {
+        if let packID = self.packID {
+            return [packID]
+        }
+        return self.selection
+    }
+
+    @ObservationIgnored private var request = UUID()
 
     init(packID: UUID? = nil) {
         self.packID = packID
@@ -66,14 +75,33 @@ final class LearnModel {
     @Injected(\Container.reminders) private var reminders
 
     func load() async {
+        let request = UUID()
+        self.request = request
+        let ids = self.packIDs
+        self.phase = .loading
+        for task in self.savingGrades {
+            await task.value
+        }
+        guard self.request == request, !Task.isCancelled else {
+            return
+        }
+        self.savingGrades = []
         do {
-            let plan = try await self.vocabulary.sessionPlan(packID: self.packID)
-            if plan.isEmpty {
-                self.phase = .caughtUp(try await self.vocabulary.stats(packID: self.packID))
-            } else {
-                self.phase = .session(Session(plan: plan))
+            let plan = try await self.vocabulary.sessionPlan(packIDs: ids)
+            let phase: Phase =
+                if plan.isEmpty {
+                    .caughtUp(try await self.vocabulary.stats(packIDs: ids))
+                } else {
+                    .session(Session(plan: plan))
+                }
+            guard self.request == request, !Task.isCancelled else {
+                return
             }
+            self.phase = phase
         } catch {
+            guard self.request == request, !Task.isCancelled else {
+                return
+            }
             self.error = error
         }
     }
@@ -143,16 +171,23 @@ final class LearnModel {
             return
         }
 
+        let request = self.request
         for task in self.savingGrades {
             await task.value
+        }
+        guard self.request == request else {
+            return
         }
         self.savingGrades = []
 
         var canReplay = true
-        if let id = self.packID {
+        if !self.packIDs.isEmpty {
             do {
-                canReplay = try await !self.vocabulary.sessionPlan(packID: id).isEmpty
+                canReplay = try await !self.vocabulary.sessionPlan(packIDs: self.packIDs).isEmpty
             } catch { self.error = error }
+        }
+        guard self.request == request else {
+            return
         }
         self.phase = .summary(Summary(
             score: session.score,
