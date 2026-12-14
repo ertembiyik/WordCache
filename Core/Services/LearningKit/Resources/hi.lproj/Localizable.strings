@@ -1,0 +1,50 @@
+/* Starter pack of everyday expressions. */
+"starter.everyday" = "रोज़मर्रा";
+/* Starter pack about food. */
+"starter.food" = "खाना";
+/* Starter pack about travel. */
+"starter.travel" = "यात्रा";
+/* Starter pack about the home. */
+"starter.home" = "घर";
+/* Starter pack about work. */
+"starter.work" = "काम";
+/* Starter pack about emotions. */
+"starter.feelings" = "भावनाएँ";
+/* Conversation pack title. */
+"starter.plans" = "योजना बनाना";
+/* Conversation pack title. */
+"starter.reactions" = "ग्रुप चैट में";
+/* Conversation pack title. */
+"starter.nuance" = "विनम्रता से असहमति जताना";
+/* Conversation pack title. */
+"starter.idioms" = "मुहावरे";
+/* Title of a themed conversation pack. */
+"starter.cafe" = "कॉफ़ी ब्रेक";
+/* Title of a themed conversation pack. */
+"starter.concert" = "पहली कतार";
+/* Title of a themed conversation pack. */
+"starter.lost" = "शहर में रास्ता भटकना";
+/* Title of a themed conversation pack. */
+"starter.friends" = "नए लोगों से मिलना";
+/* Title of a themed conversation pack. */
+"starter.cooking" = "साथ खाना बनाना";
+/* Title of a themed conversation pack. */
+"starter.film" = "कहानी मत बताना";
+/* Title of a themed conversation pack. */
+"starter.messages" = "गलत चैट";
+/* Title of a themed conversation pack. */
+"starter.market" = "बाज़ार में";
+/* Title of a themed conversation pack. */
+"starter.outdoors" = "पहाड़ी रास्ते पर";
+/* Title of a themed conversation pack. */
+"starter.stories" = "कहानी सुनाना";
+/* Title of a themed conversation pack. */
+"starter.boundaries" = "सीमाएँ तय करना";
+/* Title of a themed conversation pack. */
+"starter.pitch" = "अपना विचार रखना";
+/* Title of a themed conversation pack. */
+"starter.support" = "साथ देना";
+/* Title of a themed conversation pack. */
+"starter.humor" = "बस मज़ाक था";
+/* Title of a themed conversation pack. */
+"starter.secondhand" = "सेकंड हैंड खरीदारी";

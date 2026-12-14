@@ -34,3 +34,9 @@
 "learn.empty.macDescription" = "Kelime eklemek için araç çubuğundaki + simgesine tıklayın.";
 /* Card menu action that removes the example and keeps the word. */
 "learn.removeExample" = "Örneği Kaldır";
+
+/* Practice all visible words in the current language. */
+"learn.allWords" = "Tüm kelimeler";
+
+/* Practice title with the number of selected packs. */
+"learn.packs" = "Paketler (%1$@)";

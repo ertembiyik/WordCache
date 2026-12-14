@@ -15,13 +15,14 @@ public struct DueForecastRequest: FetchKeyRequest {
         let settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
         let language = settings.selectedLanguage
         return DueForecast(
-            dueDates: try Word.active(in: language)
+            dueDates: try Word.practice(in: language)
                 .where { $0.memory.state.neq(MemoryState.new) }
                 .select { $0.memory.dueAt }
                 .fetchAll(db),
-            unstudiedCount: try Word.unstudied(in: language).fetchCount(db),
+            unstudiedCount: try Word.filtered(Word.practice(in: language), stage: .new).fetchCount(db),
             newWordsPerDay: settings.newWordsPerDay,
-            introducedToday: try Review.introductions(since: calendar.startOfDay(for: now)).fetchCount(db),
+            introducedToday: try Review.introductions(since: calendar.startOfDay(for: now))
+                .where { $0.wordID.in(Word.practiceScope(in: language).select(\.id)) }.fetchCount(db),
             now: now,
             calendar: calendar,
         )

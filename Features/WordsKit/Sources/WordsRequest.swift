@@ -6,6 +6,7 @@ import WordModelKit
 struct WordsRequest: FetchKeyRequest, Hashable {
 
     struct Value: Equatable {
+        var packs = [WordPack]()
         var words = [Word]()
         /// The filter `words` was read with, so an empty list is explained for the right stage while the next one loads.
         var stage: Stage?
@@ -15,22 +16,19 @@ struct WordsRequest: FetchKeyRequest, Hashable {
 
     let language: Locale.Language
 
+    let source: WordSource
     let stage: Stage?
 
     func fetch(_ db: Database) throws -> Value {
-        let words =
-            if let stage = self.stage {
-                Word.active(in: self.language, stage: stage)
-            } else {
-                Word.active(in: self.language)
-            }
+        let counts = try WordCountsRequest(language: self.language, source: self.source).fetch(db)
+        let active = self.source.words(in: self.language).where { !$0.isArchived }
+        let words = Word.filtered(active, stage: self.stage)
         return Value(
+            packs: try WordPack.order { $0.createdAt.desc() }.fetchAll(db),
             words: try words.order { $0.createdAt.desc() }.fetchAll(db),
             stage: self.stage,
-            counts: try Dictionary(uniqueKeysWithValues: Stage.allCases.map { stage in
-                (stage, try Word.active(in: self.language, stage: stage).fetchCount(db))
-            }),
-            archivedCount: try Word.archived(in: self.language).fetchCount(db),
+            counts: counts.counts,
+            archivedCount: counts.archivedCount,
         )
     }
 

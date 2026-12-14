@@ -18,6 +18,7 @@ final class AppDelegate: NSObject, UNUserNotificationCenterDelegate {
         // Lets RevenueCat finish a tip an earlier launch left unfinished.
         Container.shared.tipJarManager().configure()
         #if os(macOS)
+        Container.shared.mcpServer().confirmPackAction = PackConfirmation.request
         Container.shared.mcpServer().startIfEnabled()
         #endif
     }
@@ -28,7 +29,11 @@ final class AppDelegate: NSObject, UNUserNotificationCenterDelegate {
             return
         }
 
-        self.navigation?.openLearn()
+        if let id = Reminders.packID(for: response.notification.request.identifier) {
+            self.navigation?.openPack(id, study: true)
+        } else {
+            self.navigation?.openLearn()
+        }
     }
 
     /// While WordCache is open there's nothing to remind about.

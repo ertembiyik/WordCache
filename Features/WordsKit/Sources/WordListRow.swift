@@ -1,6 +1,7 @@
 import ComponentKit
 import FactoryKit
 import LearningKit
+import RemindersKit
 import SpeechKit
 import SwiftUI
 import WordModelKit
@@ -10,7 +11,8 @@ import WordModelKit
 struct WordListRow: View {
 
     let word: Word
-
+    let packs: [WordPack]
+    @Binding var newPackWord: Word?
     let isTranslationHidden: Bool
 
     let onToggleReveal: () -> Void
@@ -30,11 +32,10 @@ struct WordListRow: View {
             Button(WordsKitStrings.Words.pronounce, systemImage: "speaker.wave.2") {
                 self.pronouncer.speak(self.word.term, language: self.word.sourceLanguage)
             }
-            #if os(macOS)
+            self.packMenu
             Divider()
             self.archiveButton
             self.deleteButton
-            #endif
         }
         .swipeActions(edge: .trailing) {
             self.deleteButton
@@ -42,6 +43,47 @@ struct WordListRow: View {
                 .tint(.indigo)
         }
         .plainRow()
+    }
+
+    private var packMenu: some View {
+        let title = self.word.packID == nil ? WordsKitStrings.Words.addToPack : WordsKitStrings.Words.moveToPack
+        let matches = self.packs.filter {
+            Locale.Language(identifier: $0.learn).id == self.word.sourceLanguage.id &&
+                Locale.Language(identifier: $0.speak).id == self.word.targetLanguage.id
+        }
+        return Menu(title, systemImage: "folder.badge.plus") {
+            Button(WordsKitStrings.Packs.create, systemImage: "folder.badge.plus") {
+                self.newPackWord = self.word
+            }
+            if !matches.isEmpty {
+                Section(WordsKitStrings.Words.yourPacks) {
+                    ForEach(matches) { pack in
+                        Button { self.assign(pack.id) } label: {
+                            PackMenuLabel(pack: pack)
+                        }.disabled(pack.id == self.word.packID)
+                    }
+                }
+            }
+            if self.word.packID != nil {
+                Divider()
+                Button(WordsKitStrings.Words.removeFromPack, systemImage: "folder.badge.minus") {
+                    self.assign(nil)
+                }
+            }
+        }
+    }
+
+    private func assign(_ packID: UUID?) {
+        Task {
+            do {
+                try await self.vocabulary.assign(self.word, to: packID)
+                Haptics.selection()
+                await Container.shared.reminders().reschedule()
+            } catch {
+                self.error = error
+                Haptics.error()
+            }
+        }
     }
 
     private var deleteButton: some View {

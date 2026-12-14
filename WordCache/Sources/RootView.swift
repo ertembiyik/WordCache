@@ -1,9 +1,11 @@
+import ComponentKit
 import ExamplesKit
 import FactoryKit
 import OnboardingKit
 import SQLiteData
 import SwiftUI
 import WordModelKit
+import WordsKit
 
 /// The introduction until it has been seen, then the app: tabs on iPhone and iPad, a sidebar in the Mac's window.
 struct RootView: View {
@@ -26,6 +28,16 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
+        .onOpenURL(perform: self.navigation.open)
+        .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+            if let url = activity.webpageURL {
+                self.navigation.open(url)
+            }
+        }
+        .sheet(item: self.$navigation.incoming) { incoming in
+            PackImportView(document: incoming.document, shareID: incoming.shareID) { self.navigation.openPack($0) }
+        }
+        .errorAlert(self.$navigation.error)
         .onChange(of: self.exampleState, initial: true) { _, state in
             if let state {
                 self.examples.setState(state)

@@ -6,6 +6,8 @@
 
 ## Rules
 
+- Include all words in the selected language in totals, charts, streaks and share cards, independent of practice filters.
+
 - Week and Month count per day, Year per month; every period ends today.
 - The three tiles (Added · Reviews · Mastered) are the period's totals and pick what the chart shows. They are the Words tab's `CountTile`s, with the stage colours.
 - "Mastered" counts `Word.masteredAt`, which the scheduler sets when a word becomes mastered and clears when it's forgotten.

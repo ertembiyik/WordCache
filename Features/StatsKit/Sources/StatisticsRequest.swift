@@ -34,7 +34,7 @@ struct StatisticsRequest: FetchKeyRequest, Hashable {
         let words = Word.where { $0.sourceLanguage.eq(self.language) }
         let reviews = Review
             .join(Word.all) { $0.wordID.eq($1.id) }
-            .where { $1.sourceLanguage.eq(self.language) }
+            .where { review, _ in review.wordID.in(words.select(\.id)) }
         return Value(
             statistics: Statistics(
                 period: self.period,

@@ -10,9 +10,6 @@ public import SwiftUI
 import TipJarKit
 import WordModelKit
 
-/// Settings: short groups of rows with app-icon tiles and no headers (yours, learning, the app), then the links and version.
-/// The statistics page comes from the app, since features don't import each other. On a Mac this is the Settings
-/// window: the same groups under General, and Reminders, Appearance and the MCP server as its other tabs.
 public struct SettingsView<StatisticsPage: View>: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
@@ -64,13 +61,7 @@ public struct SettingsView<StatisticsPage: View>: View {
     public var body: some View {
         NavigationStack {
             SettingsForm {
-                self.yoursSection
-                if let settings {
-                    self.learningSection(settings)
-                }
-                self.appSection
-                self.supportSection
-                self.linksSection
+                self.sections
             }
             .softEdges()
             .navigationTitle(SettingsKitStrings.Settings.title)
@@ -111,13 +102,7 @@ public struct SettingsView<StatisticsPage: View>: View {
         TabView {
             Tab(SettingsKitStrings.Settings.general, systemImage: "gearshape") {
                 SettingsForm {
-                    self.yoursSection
-                    if let settings {
-                        self.learningSection(settings)
-                    }
-                    self.appSection
-                    self.supportSection
-                    self.linksSection
+                    self.sections
                 }
                 .buttonStyle(.plain)
             }
@@ -156,33 +141,40 @@ public struct SettingsView<StatisticsPage: View>: View {
         )
     }
 
-    private var yoursSection: some View {
+    @ViewBuilder
+    private var sections: some View {
+        #if os(iOS)
         Section {
-            #if os(iOS)
             NavigationLink(value: SettingsDestination.statistics) {
                 Label(SettingsKitStrings.Settings.statistics, tile: "chart.bar.fill", color: .systemGreen)
             }
-            #endif
-
-            if self.cloudSync.isAvailable, let settings {
-                Toggle(isOn: self.cloudSyncBinding(settings)) {
-                    Label(SettingsKitStrings.Settings.iCloudSync, tileArtwork: SettingsKitAsset.iCloud.swiftUIImage)
-                }
-            }
-        } footer: {
-            if self.cloudSync.isAvailable {
-                Text(SettingsKitStrings.Settings.iCloudSyncFooter)
-            }
         }
+        #endif
+        if let settings {
+            self.languageSection(settings)
+            self.practiceSection(settings)
+            self.librarySection(settings)
+        }
+        self.appSection
+        self.linksSection
     }
 
-    private func learningSection(_ settings: AppSettings) -> some View {
+    private func languageSection(_ settings: AppSettings) -> some View {
         Section {
+            LanguagePicker(languages: self.languages, selection: self.binding(settings, \.selectedLanguage)) {
+                Label(SettingsKitStrings.Settings.learningLanguage, tile: "globe", color: .systemIndigo)
+            }
+            .pickerStyle(.menu)
+
             LanguagePicker(languages: self.languages, selection: self.binding(settings, \.translationLanguage)) {
                 Label(SettingsKitStrings.Settings.translateInto, tile: "character.bubble.fill", color: .systemBlue)
             }
             .pickerStyle(.menu)
+        }
+    }
 
+    private func practiceSection(_ settings: AppSettings) -> some View {
+        Section {
             StepperRow(
                 title: SettingsKitStrings.Settings.newWordsPerDay,
                 tile: "sparkles",
@@ -199,12 +191,6 @@ public struct SettingsView<StatisticsPage: View>: View {
                 range: AppSettings.cardsPerSessionRange,
             )
 
-            if ExampleQueue.isAvailable {
-                Toggle(isOn: self.binding(settings, \.exampleSentencesEnabled)) {
-                    Label(SettingsKitStrings.Settings.exampleSentences, tile: "text.quote", color: .systemTeal)
-                }
-            }
-
             #if os(iOS)
             NavigationLink(value: SettingsDestination.reminders) {
                 LabeledContent {
@@ -216,6 +202,31 @@ public struct SettingsView<StatisticsPage: View>: View {
                 }
             }
             #endif
+        }
+    }
+
+    private func librarySection(_ settings: AppSettings) -> some View {
+        Section {
+            if ExampleQueue.isAvailable {
+                Toggle(isOn: self.binding(settings, \.exampleSentencesEnabled)) {
+                    Label {
+                        Text(SettingsKitStrings.Settings.exampleSentences)
+                        Text(SettingsKitStrings.Settings.generated)
+                    } icon: {
+                        SettingsIcon("text.quote", color: .systemTeal)
+                    }
+                }
+            }
+
+            if self.cloudSync.isAvailable {
+                Toggle(isOn: self.cloudSyncBinding(settings)) {
+                    Label(SettingsKitStrings.Settings.iCloudSync, tileArtwork: SettingsKitAsset.iCloud.swiftUIImage)
+                }
+            }
+        } footer: {
+            if self.cloudSync.isAvailable {
+                Text(SettingsKitStrings.Settings.iCloudSyncFooter)
+            }
         }
     }
 
@@ -236,10 +247,9 @@ public struct SettingsView<StatisticsPage: View>: View {
         .tint(.primary)
     }
 
-    @ViewBuilder
-    private var supportSection: some View {
-        if self.tipJar.isAvailable() {
-            Section {
+    private var linksSection: some View {
+        Section {
+            if self.tipJar.isAvailable() {
                 Button {
                     self.openSupport()
                 } label: {
@@ -249,17 +259,8 @@ public struct SettingsView<StatisticsPage: View>: View {
                     )
                 }
                 .disabled(self.isLoadingTips)
-            } footer: {
-                if self.hasTipped {
-                    Text(SettingsKitStrings.Support.thanks)
-                }
             }
-            .tint(.primary)
-        }
-    }
 
-    private var linksSection: some View {
-        Section {
             Button {
                 self.sendFeedback()
             } label: {
@@ -286,6 +287,9 @@ public struct SettingsView<StatisticsPage: View>: View {
                 ))
             }
         } footer: {
+            if self.hasTipped {
+                Text(SettingsKitStrings.Support.thanks)
+            }
             VStack(spacing: 4) {
                 Text(Self.links)
                 Text(SettingsKitStrings.Settings.version(Bundle.main.marketingVersion, Bundle.main.buildNumber))

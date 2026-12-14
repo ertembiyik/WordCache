@@ -7,7 +7,7 @@ import SQLiteData
 extension DependencyValues {
 
     /// Opens the app's database (in memory under tests and previews), migrates it, makes sure the settings row exists
-    /// and, unless iCloud Sync is off in Settings, starts syncing words, examples and reviews with the person's private iCloud database.
+    /// and, unless iCloud Sync is off in Settings, starts syncing packs, visibility, words, examples and reviews with the person's private iCloud database.
     public mutating func bootstrapDatabase() throws {
         var configuration = Configuration()
         #if DEBUG
@@ -47,10 +47,18 @@ extension DependencyValues {
 
 enum Schema {
 
-    /// Words, examples and reviews sync; `AppSettings` stays on the device: a new install's default row would count as
+    /// Packs, visibility, words, examples and reviews sync; `AppSettings` stays on the device: a new install's default row would count as
     /// the newest edit and overwrite the person's settings everywhere.
     static func syncEngine(for database: any DatabaseWriter, startImmediately: Bool? = nil) throws -> SyncEngine {
-        try SyncEngine(for: database, tables: Word.self, Review.self, WordExample.self, startImmediately: startImmediately)
+        try SyncEngine(
+            for: database,
+            tables: Word.self,
+            Review.self,
+            WordExample.self,
+            WordPack.self,
+            PackVisibility.self,
+            startImmediately: startImmediately,
+        )
     }
 
     static func migrator() -> DatabaseMigrator {
@@ -196,6 +204,40 @@ enum Schema {
                   "state" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT 'failed'
                 ) STRICT;
                 ALTER TABLE "appSettings" ADD COLUMN "exampleSentencesEnabled" INTEGER NOT NULL ON CONFLICT REPLACE DEFAULT 1;
+                """)
+        }
+
+        migrator.registerMigration("Add word packs") { db in
+            try db.execute(sql: """
+                CREATE TABLE "packs" (
+                  "id" TEXT PRIMARY KEY NOT NULL,
+                  "title" TEXT NOT NULL,
+                  "author" TEXT,
+                  "learn" TEXT NOT NULL,
+                  "speak" TEXT NOT NULL,
+                  "firstTime" TEXT,
+                  "secondTime" TEXT,
+                  "remindersEnabled" INTEGER NOT NULL ON CONFLICT REPLACE DEFAULT 0,
+                  "origin" TEXT NOT NULL ON CONFLICT REPLACE DEFAULT 'own',
+                  "starterKey" TEXT,
+                  "shareID" TEXT,
+                  "deleteToken" TEXT,
+                  "createdAt" REAL NOT NULL ON CONFLICT REPLACE DEFAULT 0
+                ) STRICT;
+                ALTER TABLE "words" ADD COLUMN "packID" TEXT;
+                CREATE INDEX "words_packID" ON "words" ("packID");
+                ALTER TABLE "appSettings" ADD COLUMN "showPackWords" INTEGER NOT NULL ON CONFLICT REPLACE DEFAULT 1;
+                CREATE TABLE "packVisibility" (
+                  "id" TEXT PRIMARY KEY NOT NULL,
+                  "show" INTEGER NOT NULL ON CONFLICT REPLACE DEFAULT 1
+                ) STRICT;
+                """)
+        }
+
+        migrator.registerMigration("Add pack covers") { db in
+            try db.execute(sql: """
+                ALTER TABLE "packs" ADD COLUMN "color" TEXT;
+                ALTER TABLE "packs" ADD COLUMN "icon" TEXT;
                 """)
         }
 

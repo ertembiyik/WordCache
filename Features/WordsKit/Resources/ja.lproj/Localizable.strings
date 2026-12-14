@@ -42,3 +42,149 @@
 "words.empty.archived.title" = "アーカイブした単語はありません";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "アーカイブした単語はここに残り、練習には出てきません。";
+/* Section for packs in the library. */
+"packs.yours" = "マイパック";
+/* Difficulty heading for packs. */
+"packs.beginner" = "初級";
+/* Create a pack. */
+"packs.create" = "新規パック";
+/* Import this pack. */
+"packs.add" = "パックを追加";
+/* Edit the title and cards. */
+"packs.edit" = "パックを編集";
+/* Save the changes locally. */
+"packs.save" = "保存";
+/* Dismiss without saving. */
+"packs.cancel" = "キャンセル";
+/* Field for the pack name. */
+"packs.title" = "タイトル";
+/* Optional name of the pack creator. */
+"packs.author" = "作成者";
+/* Credit the author of the pack. */
+"packs.from" = "作成者：%@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "学習時間を提案";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "学習リマインダー";
+/* Offer an additional daily time. */
+"packs.second" = "2つ目の時間";
+/* New card word field. */
+"packs.word" = "単語";
+/* Translation for the new card. */
+"packs.translation" = "翻訳";
+/* Add a typed word to this pack. */
+"packs.addWord" = "単語を追加";
+/* Share menu for this pack. */
+"packs.share" = "パックを共有";
+/* Upload and share a public link. */
+"packs.link" = "リンクを共有";
+/* Export as a file without uploading. */
+"packs.file" = "ファイルを共有";
+/* Remove the published copy from the server. */
+"packs.revoke" = "共有リンクを削除";
+/* Delete a pack from the library. */
+"packs.delete" = "パックを削除";
+/* Delete the pack but keep its words. */
+"packs.keep" = "単語を残す";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "単語も削除";
+/* Notification permission was declined. */
+"packs.denied" = "設定で通知を許可してください。";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "コピーをwordcache.appにアップロードします。リンクを知っている人は誰でもダウンロードできます。";
+/* Difficulty heading for packs. */
+"packs.intermediate" = "中級";
+/* Difficulty heading for packs. */
+"packs.advanced" = "上級";
+/* VoiceOver label for a pack cover color. */
+"cover.indigo" = "藍色";
+/* VoiceOver label for a pack cover color. */
+"cover.blue" = "青";
+/* VoiceOver label for a pack cover color. */
+"cover.teal" = "青緑";
+/* VoiceOver label for a pack cover color. */
+"cover.mint" = "ミント";
+/* VoiceOver label for a pack cover color. */
+"cover.yellow" = "黄色";
+/* VoiceOver label for a pack cover color. */
+"cover.orange" = "オレンジ";
+/* VoiceOver label for a pack cover color. */
+"cover.pink" = "ピンク";
+/* VoiceOver label for a pack cover color. */
+"cover.purple" = "紫";
+/* Heading above suggested packs. */
+"packs.forYou" = "あなたへのおすすめ";
+/* Heading above suggested packs. */
+"packs.tryNext" = "次のおすすめ";
+/* Language of the words to learn. */
+"packs.source" = "学習言語";
+/* Language of the translations. */
+"packs.target" = "翻訳言語";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "自分の単語";
+/* Pick a custom folder color. */
+"cover.custom" = "カスタムカラー";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "パックをプレビュー";
+/* Context menu action to study a saved pack. */
+"packs.study" = "学習する";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "チャット";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "エンタメ";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "旅行";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "食事";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "仕事";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "人間関係";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "買い物";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "友だちとのメッセージ";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "仕事の後で";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "旅先で";
+/* Heading for a themed collection of packs. */
+"collection.food" = "カフェからキッチンまで";
+/* Heading for a themed collection of packs. */
+"collection.work" = "職場で";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "本音で話そう";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "掘り出し物を探そう";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "パックを探す";
+
+/* Pack link upload failure. */
+"packs.linkFailed" = "リンクを作成できませんでした";
+/* Pack link upload failure. */
+"packs.retry" = "再試行";
+/* Pack link upload failure. */
+"packs.fileFallback" = "パックをファイルとして共有できます。";
+/* Pack link upload failure. */
+"packs.rateLimit" = "1分後にもう一度お試しください。";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "すべての単語";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "パック内の単語";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "パックに追加";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "パックに移動";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "パックから外す";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "あなたのパック";

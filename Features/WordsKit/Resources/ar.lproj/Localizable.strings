@@ -42,3 +42,149 @@
 "words.empty.archived.title" = "لا توجد كلمات مؤرشفة";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "تبقى الكلمات التي تؤرشفها هنا خارج التدريب.";
+/* Section for packs in the library. */
+"packs.yours" = "حزمي";
+/* Difficulty heading for packs. */
+"packs.beginner" = "مبتدئ";
+/* Create a pack. */
+"packs.create" = "مجموعة جديدة";
+/* Import this pack. */
+"packs.add" = "إضافة المجموعة";
+/* Edit the title and cards. */
+"packs.edit" = "تعديل المجموعة";
+/* Save the changes locally. */
+"packs.save" = "حفظ";
+/* Dismiss without saving. */
+"packs.cancel" = "إلغاء";
+/* Field for the pack name. */
+"packs.title" = "العنوان";
+/* Optional name of the pack creator. */
+"packs.author" = "المؤلف";
+/* Credit the author of the pack. */
+"packs.from" = "من %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "‏%1$@ ← %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "اقتراح أوقات للدراسة";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "تذكيرات الدراسة";
+/* Offer an additional daily time. */
+"packs.second" = "وقت ثانٍ";
+/* New card word field. */
+"packs.word" = "الكلمة";
+/* Translation for the new card. */
+"packs.translation" = "الترجمة";
+/* Add a typed word to this pack. */
+"packs.addWord" = "إضافة كلمة";
+/* Share menu for this pack. */
+"packs.share" = "مشاركة المجموعة";
+/* Upload and share a public link. */
+"packs.link" = "مشاركة رابط";
+/* Export as a file without uploading. */
+"packs.file" = "مشاركة ملف";
+/* Remove the published copy from the server. */
+"packs.revoke" = "حذف الرابط المشترك";
+/* Delete a pack from the library. */
+"packs.delete" = "حذف المجموعة";
+/* Delete the pack but keep its words. */
+"packs.keep" = "الاحتفاظ بالكلمات";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "حذف الكلمات أيضًا";
+/* Notification permission was declined. */
+"packs.denied" = "اسمح بالإشعارات في الإعدادات.";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "سيتم رفع نسخة إلى wordcache.app. يمكن لأي شخص لديه الرابط تنزيلها.";
+/* Difficulty heading for packs. */
+"packs.intermediate" = "متوسط";
+/* Difficulty heading for packs. */
+"packs.advanced" = "متقدم";
+/* VoiceOver label for a pack cover color. */
+"cover.indigo" = "نيلي";
+/* VoiceOver label for a pack cover color. */
+"cover.blue" = "أزرق";
+/* VoiceOver label for a pack cover color. */
+"cover.teal" = "بترولي";
+/* VoiceOver label for a pack cover color. */
+"cover.mint" = "نعناعي";
+/* VoiceOver label for a pack cover color. */
+"cover.yellow" = "أصفر";
+/* VoiceOver label for a pack cover color. */
+"cover.orange" = "برتقالي";
+/* VoiceOver label for a pack cover color. */
+"cover.pink" = "وردي";
+/* VoiceOver label for a pack cover color. */
+"cover.purple" = "بنفسجي";
+/* Heading above suggested packs. */
+"packs.forYou" = "لك";
+/* Heading above suggested packs. */
+"packs.tryNext" = "جرّب الآن";
+/* Language of the words to learn. */
+"packs.source" = "من";
+/* Language of the translations. */
+"packs.target" = "إلى";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "كلماتي";
+/* Pick a custom folder color. */
+"cover.custom" = "لون مخصص";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "معاينة المجموعة";
+/* Context menu action to study a saved pack. */
+"packs.study" = "دراسة";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "دردشة";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "ترفيه";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "سفر";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "طعام";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "عمل";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "علاقات";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "تسوّق";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "دردشة مع الأصدقاء";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "بعد الدوام";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "على الطريق";
+/* Heading for a themed collection of packs. */
+"collection.food" = "من المقهى إلى المطبخ";
+/* Heading for a themed collection of packs. */
+"collection.work" = "في العمل";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "من القلب إلى القلب";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "بحثًا عن صفقة";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "استكشف الحزم";
+
+/* Pack link upload failure. */
+"packs.linkFailed" = "تعذّر إنشاء الرابط";
+/* Pack link upload failure. */
+"packs.retry" = "إعادة المحاولة";
+/* Pack link upload failure. */
+"packs.fileFallback" = "يمكنك مشاركة الحزمة كملف.";
+/* Pack link upload failure. */
+"packs.rateLimit" = "حاول مجددًا بعد دقيقة.";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "كل الكلمات";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "من الحزم";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "إضافة إلى حزمة";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "نقل إلى حزمة";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "إزالة من الحزمة";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "حزمك";

@@ -82,4 +82,32 @@ struct ReminderPlanTests {
         #expect(plan.reminders.isEmpty)
     }
 
+    @Test
+    func `pack times`() throws {
+        let document = try WordPackDocument(
+            title: "Food",
+            learn: "de",
+            speak: "en",
+            reminders: ["09:00", "19:00"],
+            cards: [.init(word: "Ei", translation: "egg")],
+        )
+        var pack = WordPack(document: document, origin: .shared)
+        func plan() -> PackReminderPlan {
+            PackReminderPlan(
+                pack: pack,
+                settings: self.settings(),
+                dueDates: [self.now.addingTimeInterval(28 * 3600)],
+                unstudiedCount: 0,
+                introducedToday: 0,
+                now: self.now,
+                calendar: self.calendar,
+            )
+        }
+        #expect(plan().reminders.isEmpty)
+        pack.remindersEnabled = true
+        expectNoDifference(plan().reminders.count, 11)
+        expectNoDifference(plan().reminders.first?.date, self.now.addingTimeInterval(35 * 3600))
+        expectNoDifference(Reminders.packID(for: "review.\(pack.id).123"), pack.id)
+        #expect(Reminders.packID(for: "review.123") == nil)
+    }
 }

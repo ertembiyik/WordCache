@@ -22,6 +22,8 @@ public final class MCPServer {
     /// The first port tried; the next nine follow when another app has it.
     public static let defaultPort = 28_645
 
+    @ObservationIgnored public var confirmPackAction: PackAction.Confirmation = { _ in false }
+
     private static let portAttempts = 10
 
     private static let enabledKey = "mcp.serverEnabled"
@@ -99,7 +101,11 @@ public final class MCPServer {
                 ) { request in
                     await router.handle(request)
                 }
-                let sessions = SessionRouter(catalog: WordToolCatalog(tools: tools), version: version, port: listener.port)
+                let sessions = SessionRouter(
+                    catalog: WordToolCatalog(tools: tools, confirm: self.confirmPackAction),
+                    version: version,
+                    port: listener.port,
+                )
                 await router.set(sessions)
                 guard !Task.isCancelled else {
                     listener.stop()

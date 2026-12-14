@@ -28,7 +28,7 @@ const faq = [
   { question: "Is WordCache free?", answer: "Yes. The app is free and has no ads or subscription. If you like it, you can leave an optional tip inside the app." },
   { question: "What is spaced repetition?", answer: "A way to memorise with fewer reviews: each word comes back just before you would forget it, and every time you remember it the gap to the next review grows. WordCache schedules reviews with FSRS, a modern open-source algorithm." },
   { question: "Does it work offline?", answer: "Yes. Translation, speech and practice all run on your device. The first time you use a language, your device may download that language from Apple; after that no connection is needed." },
-  { question: "Where are my words stored?", answer: "In a database on your device. If you are signed in to iCloud, they also sync through your own private iCloud so they appear on your other devices. There is no WordCache account and no WordCache server." },
+  { question: "Where are my words stored?", answer: "In a database on your device. If you are signed in to iCloud, they also sync through your own private iCloud so they appear on your other devices. If you share a pack by link, WordCache uploads that pack to wordcache.app. Anyone with the link can read it." },
   { question: "Which devices does it run on?", answer: "iPhone, iPad, Mac and Apple Watch. The Mac app is a native Mac app, and the Watch app lets you practise from your wrist." },
   { question: "Which languages does it support?", answer: "You can save words in the languages Apple's on-device translation supports. The app itself is available in 15 languages, including English, Spanish, German, French, Japanese, Chinese and Arabic." },
   { question: "Is it really open source?", answer: "Yes. The whole app is on GitHub under the Apache License 2.0, so you can read the code, build it yourself or contribute." },
@@ -113,7 +113,7 @@ const curve = reviews
 
 const promises = [
   { key: "No account.", note: "Open it and start. There is nothing to sign up for." },
-  { key: "No server of ours.", note: "Your words live on your devices and sync through your own private iCloud." },
+  { key: "Private sync.", note: "Your words sync through your own iCloud. Only packs you share by link go to wordcache.app." },
   { key: "No analytics.", note: "Nothing is tracked, measured or sold. The privacy manifest says so too." },
   { key: "No signal needed.", note: "Translation, speech and practice all run on the device." },
 ];

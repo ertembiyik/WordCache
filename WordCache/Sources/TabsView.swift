@@ -11,7 +11,7 @@ import SwiftUI
 import WordModelKit
 import WordsKit
 
-/// iPhone and iPad: Words · Learn · +, with Capture and Settings as sheets.
+/// iPhone and iPad: Words · Packs · Learn · +, with Capture and Settings as sheets.
 struct TabsView: View {
 
     @Bindable var navigation: AppNavigation
@@ -26,6 +26,15 @@ struct TabsView: View {
         TabView(selection: self.tabBinding) {
             Tab(WordCacheStrings.Tab.words, systemImage: "list.clipboard", value: AppNavigation.Tab.words) {
                 WordsView(onOpenSettings: self.openSettings)
+            }
+
+            Tab(WordCacheStrings.Tab.packs, systemImage: "rectangle.stack", value: AppNavigation.Tab.packs) {
+                PacksView(title: WordCacheStrings.Tab.packs, path: self.$navigation.packPath) { id, suggestion in
+                    LearnView(packID: id) { suggestion }
+                }
+                .background {
+                    PackTabBar(hidden: self.navigation.tab == .packs && !self.navigation.packPath.isEmpty)
+                }
             }
 
             Tab(WordCacheStrings.Tab.learn, systemImage: "globe.desk", value: AppNavigation.Tab.learn) {

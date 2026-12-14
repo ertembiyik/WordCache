@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+#MISE description="Check the release evidence for X.Y.Z before tagging or uploading"
+import re
+import sys
+from pathlib import Path
+
+if len(sys.argv) != 2 or not re.fullmatch(r"\d+\.\d+(?:\.\d+)?", sys.argv[1]):
+    sys.exit("Usage: mise run repo:check-release X.Y.Z")
+
+version = sys.argv[1]
+directory = Path(__file__).resolve().parents[3]
+template = (directory / ".docs/releases/checklist.md").read_text()
+record = directory / "releases" / f"{version}.md"
+if not record.is_file():
+    sys.exit(f"Missing {record.name}. Complete .docs/releases/checklist.md for {version}.")
+
+lines = record.read_text().splitlines()
+if not lines or lines[0] != f"# WordCache {version}":
+    sys.exit(f"Expected # WordCache {version} in {record.name}")
+
+missing = []
+keys = re.findall(r"^- \[ \] (.+?) —", template, re.M)
+if not keys:
+    sys.exit("No checklist rows found")
+for key in keys:
+    rows = [line for line in lines if re.match(rf"^- \[.\] {re.escape(key)} —", line)]
+    if len(rows) != 1 or not rows[0].startswith("- [x] ") or rows[0].split("—", 1)[1].strip().lower() in {
+        "", "todo", "pending", "n/a", "untested", "failed", "blocked", "pass", "done", "tbd",
+    }:
+        missing.append(key)
+if missing:
+    sys.exit("Missing release evidence: " + ", ".join(missing))
+print(f"WordCache {version} checklist complete. Review the cited evidence before submitting.")

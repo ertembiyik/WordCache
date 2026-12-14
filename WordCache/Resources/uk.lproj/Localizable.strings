@@ -8,3 +8,13 @@
 "intent.addWord.title" = "Додати слово";
 /* Shortcuts: what the Add a Word action does. */
 "intent.addWord.description" = "Відкриває WordCache у режимі прослуховування, щоб ви могли вимовити слово, яке хочете запам’ятати.";
+/* Word packs tab. */
+"tab.packs" = "Набори";
+/* Confirm removing words from the named pack. */
+"packAction.remove" = "Вилучити слова з набору «%@»?";
+/* Confirm deleting only the pack. */
+"packAction.delete" = "Видалити «%@» і залишити слова?";
+/* Confirm deleting the pack and all words. */
+"packAction.all" = "Видалити «%@» і всі слова?";
+/* Confirm making this pack available by public link. */
+"packAction.share" = "Поширити «%@» на wordcache.app?";

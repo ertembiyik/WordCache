@@ -1,0 +1,50 @@
+/* Starter pack of everyday expressions. */
+"starter.everyday" = "Quotidien";
+/* Starter pack about food. */
+"starter.food" = "Alimentation";
+/* Starter pack about travel. */
+"starter.travel" = "Voyages";
+/* Starter pack about the home. */
+"starter.home" = "Maison";
+/* Starter pack about work. */
+"starter.work" = "Travail";
+/* Starter pack about emotions. */
+"starter.feelings" = "Émotions";
+/* Conversation pack title. */
+"starter.plans" = "Faire des projets";
+/* Conversation pack title. */
+"starter.reactions" = "Dans le groupe de discussion";
+/* Conversation pack title. */
+"starter.nuance" = "Exprimer son désaccord avec tact";
+/* Conversation pack title. */
+"starter.idioms" = "Expressions idiomatiques";
+/* Title of a themed conversation pack. */
+"starter.cafe" = "Pause café";
+/* Title of a themed conversation pack. */
+"starter.concert" = "Au premier rang";
+/* Title of a themed conversation pack. */
+"starter.lost" = "Perdu en ville";
+/* Title of a themed conversation pack. */
+"starter.friends" = "Faire connaissance";
+/* Title of a themed conversation pack. */
+"starter.cooking" = "Cuisiner ensemble";
+/* Title of a themed conversation pack. */
+"starter.film" = "Sans spoiler";
+/* Title of a themed conversation pack. */
+"starter.messages" = "Mauvaise discussion";
+/* Title of a themed conversation pack. */
+"starter.market" = "Au marché";
+/* Title of a themed conversation pack. */
+"starter.outdoors" = "En randonnée";
+/* Title of a themed conversation pack. */
+"starter.stories" = "Raconter une histoire";
+/* Title of a themed conversation pack. */
+"starter.boundaries" = "Poser ses limites";
+/* Title of a themed conversation pack. */
+"starter.pitch" = "Présenter une idée";
+/* Title of a themed conversation pack. */
+"starter.support" = "Être là pour quelqu’un";
+/* Title of a themed conversation pack. */
+"starter.humor" = "Je plaisante";
+/* Title of a themed conversation pack. */
+"starter.secondhand" = "Bonnes affaires d’occasion";

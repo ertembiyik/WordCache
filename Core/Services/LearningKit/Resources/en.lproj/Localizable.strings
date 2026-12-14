@@ -1,0 +1,50 @@
+/* Starter pack of everyday expressions. */
+"starter.everyday" = "Everyday";
+/* Starter pack about food. */
+"starter.food" = "Food";
+/* Starter pack about travel. */
+"starter.travel" = "Travel";
+/* Starter pack about the home. */
+"starter.home" = "Home";
+/* Starter pack about work. */
+"starter.work" = "Work";
+/* Starter pack about emotions. */
+"starter.feelings" = "Feelings";
+/* Conversation pack title. */
+"starter.plans" = "Making plans";
+/* Conversation pack title. */
+"starter.reactions" = "In the group chat";
+/* Conversation pack title. */
+"starter.nuance" = "Tactful disagreement";
+/* Conversation pack title. */
+"starter.idioms" = "Idioms";
+/* Title of a themed conversation pack. */
+"starter.cafe" = "Coffee break";
+/* Title of a themed conversation pack. */
+"starter.concert" = "Front row";
+/* Title of a themed conversation pack. */
+"starter.lost" = "Lost in town";
+/* Title of a themed conversation pack. */
+"starter.friends" = "Meeting people";
+/* Title of a themed conversation pack. */
+"starter.cooking" = "Cooking together";
+/* Title of a themed conversation pack. */
+"starter.film" = "No spoilers";
+/* Title of a themed conversation pack. */
+"starter.messages" = "Wrong chat";
+/* Title of a themed conversation pack. */
+"starter.market" = "At the market";
+/* Title of a themed conversation pack. */
+"starter.outdoors" = "On the trail";
+/* Title of a themed conversation pack. */
+"starter.stories" = "Tell a story";
+/* Title of a themed conversation pack. */
+"starter.boundaries" = "Setting boundaries";
+/* Title of a themed conversation pack. */
+"starter.pitch" = "Pitch an idea";
+/* Title of a themed conversation pack. */
+"starter.support" = "Being there";
+/* Title of a themed conversation pack. */
+"starter.humor" = "Just kidding";
+/* Title of a themed conversation pack. */
+"starter.secondhand" = "Secondhand finds";

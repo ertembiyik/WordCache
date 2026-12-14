@@ -42,3 +42,149 @@
 "words.empty.archived.title" = "Keine archivierten Wörter";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Archivierte Wörter bleiben hier und werden nicht mehr geübt.";
+/* Section for packs in the library. */
+"packs.yours" = "Meine Pakete";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Anfänger";
+/* Create a pack. */
+"packs.create" = "Neues Paket";
+/* Import this pack. */
+"packs.add" = "Paket hinzufügen";
+/* Edit the title and cards. */
+"packs.edit" = "Paket bearbeiten";
+/* Save the changes locally. */
+"packs.save" = "Sichern";
+/* Dismiss without saving. */
+"packs.cancel" = "Abbrechen";
+/* Field for the pack name. */
+"packs.title" = "Titel";
+/* Optional name of the pack creator. */
+"packs.author" = "Autor";
+/* Credit the author of the pack. */
+"packs.from" = "von %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "Lernzeiten vorschlagen";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "Lernerinnerungen";
+/* Offer an additional daily time. */
+"packs.second" = "Zweite Uhrzeit";
+/* New card word field. */
+"packs.word" = "Wort";
+/* Translation for the new card. */
+"packs.translation" = "Übersetzung";
+/* Add a typed word to this pack. */
+"packs.addWord" = "Wort hinzufügen";
+/* Share menu for this pack. */
+"packs.share" = "Paket teilen";
+/* Upload and share a public link. */
+"packs.link" = "Link teilen";
+/* Export as a file without uploading. */
+"packs.file" = "Datei teilen";
+/* Remove the published copy from the server. */
+"packs.revoke" = "Geteilten Link löschen";
+/* Delete a pack from the library. */
+"packs.delete" = "Paket löschen";
+/* Delete the pack but keep its words. */
+"packs.keep" = "Wörter behalten";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "Auch Wörter löschen";
+/* Notification permission was declined. */
+"packs.denied" = "Erlaube Mitteilungen in den Einstellungen.";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "Eine Kopie wird auf wordcache.app hochgeladen. Alle mit dem Link können sie herunterladen.";
+/* Difficulty heading for packs. */
+"packs.intermediate" = "Mittelstufe";
+/* Difficulty heading for packs. */
+"packs.advanced" = "Fortgeschritten";
+/* VoiceOver label for a pack cover color. */
+"cover.indigo" = "Indigo";
+/* VoiceOver label for a pack cover color. */
+"cover.blue" = "Blau";
+/* VoiceOver label for a pack cover color. */
+"cover.teal" = "Petrol";
+/* VoiceOver label for a pack cover color. */
+"cover.mint" = "Mintgrün";
+/* VoiceOver label for a pack cover color. */
+"cover.yellow" = "Gelb";
+/* VoiceOver label for a pack cover color. */
+"cover.orange" = "Orange";
+/* VoiceOver label for a pack cover color. */
+"cover.pink" = "Rosa";
+/* VoiceOver label for a pack cover color. */
+"cover.purple" = "Violett";
+/* Heading above suggested packs. */
+"packs.forYou" = "Für dich";
+/* Heading above suggested packs. */
+"packs.tryNext" = "Als Nächstes";
+/* Language of the words to learn. */
+"packs.source" = "Von";
+/* Language of the translations. */
+"packs.target" = "Nach";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "Meine Wörter";
+/* Pick a custom folder color. */
+"cover.custom" = "Eigene Farbe";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "Paket ansehen";
+/* Context menu action to study a saved pack. */
+"packs.study" = "Lernen";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "Chat";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "Freizeit";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "Reisen";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "Essen";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "Arbeit";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "Beziehungen";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "Einkaufen";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "Chatten wie die Profis";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "Nach Feierabend";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "Unterwegs";
+/* Heading for a themed collection of packs. */
+"collection.food" = "Vom Café in die Küche";
+/* Heading for a themed collection of packs. */
+"collection.work" = "Bei der Arbeit";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "Von Herz zu Herz";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "Auf Schnäppchenjagd";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "Pakete entdecken";
+
+/* Pack link upload failure. */
+"packs.linkFailed" = "Link konnte nicht erstellt werden";
+/* Pack link upload failure. */
+"packs.retry" = "Erneut versuchen";
+/* Pack link upload failure. */
+"packs.fileFallback" = "Du kannst das Paket als Datei teilen.";
+/* Pack link upload failure. */
+"packs.rateLimit" = "Versuche es in einer Minute erneut.";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "Alle Wörter";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "Aus Paketen";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "Zu Paket hinzufügen";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "In Paket verschieben";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "Aus Paket entfernen";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "Deine Pakete";

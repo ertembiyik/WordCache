@@ -23,10 +23,10 @@ mise run ios:test                          # the WordCache scheme's tests on a s
 mise run ios:test -- -only-testing:LearningKitTests
 ```
 
-`mise run ios:install-device` builds Debug and installs it on the one connected iPhone (`DEVICE=<udid>` picks one), signed with an installed development profile of the configured team for the dev bundle id that carries its iCloud container and push (`PROFILE=<path>` picks one). It installs the iPhone app without its Watch app, whose two targets need profiles of their own. `-seedSampleWords` (Debug only) fills an empty database with German words at every stage, on iPhone and on Apple Watch.
+`mise run ios:install-device` builds Debug and installs it on the one connected iPhone (`DEVICE=<udid>` picks one), signed with an installed development profile of the configured team for the dev bundle id that carries its iCloud container and push (`PROFILE=<path>` picks one). It adds associated domains only if the profile includes that entitlement. It installs the iPhone app without its Watch app, whose two targets need profiles of their own. `-seedSampleWords` (Debug only) fills an empty database with German words at every stage, on iPhone and on Apple Watch.
 
 `mac:run` builds the same app target for macOS without signing, then signs the app alone, ad hoc, with
-`WordCache/Mac.entitlements` less iCloud and push (those need a provisioning profile), so it runs sandboxed and
+`WordCache/Mac.entitlements` less iCloud, associated domains and push (those need a provisioning profile), so it runs sandboxed and
 unsynced on any Mac with no Apple Developer account. A build-wide signing override would sandbox the Swift macro
 plugins too and break them. For a Mac build that syncs, run the `WordCache` scheme on My Mac from Xcode with a team
 that has a Mac development profile for the bundle id with iCloud and push. The Mac app keeps its database in its
@@ -35,7 +35,7 @@ sandbox container (`~/Library/Containers/<bundle id>`).
 `ios:run` uses the booted simulator (`SIMULATOR=<udid>` when several are booted) and boots one when none is.
 `ios:test` and CI pick their simulator with `mise run -q ios:simulator-id`: an iPhone on the selected Xcode's iOS
 runtime. The `WordCache` scheme tests `WordModelKitTests`, `DueForecastKitTests`, `LearningKitTests`, `ExamplesKitTests`, `SpeechKitTests`,
-`RemindersKitTests` and `MCPServerKitTests` (Swift Testing), in English (UK) whatever the simulator's language (`testActionOptions` in
+`RemindersKitTests`, `StatsKitTests`, `WordsKitTests` and `MCPServerKitTests` (Swift Testing), in English (UK) whatever the simulator's language (`testActionOptions` in
 `Tuist/ProjectDescriptionHelpers/Settings.swift`).
 
 The same with plain `xcodebuild`:
@@ -91,13 +91,19 @@ custom packages format); the task picks it up when it exists.
 
 ## Releases: a tag is a version
 
+Before tagging, complete the [release checklist](releases/checklist.md) for the candidate,
+commit the versioned record, and run `mise run repo:check-release X.Y.Z`. The release task
+checks the record before signing. Run the same check before direct uploads and submissions,
+including Mac releases. It checks completion only. Inspect the evidence and compare each
+platform with its previous live version before marking rows complete.
+
 ```sh
 git tag v1.0.0 && git push origin v1.0.0   # Actions → release archives that commit and uploads it
 mise run ios:release                       # the same from the Mac, with the tag checked out
 ```
 
 A tag `vX.Y.Z` is the version people see (`MARKETING_VERSION`); the build number is the upload's UTC time
-(`YYYYMMDD.HHMM`), so every upload is newer than the last, and a version always names one commit. `ios:release`
+(`YYYYMMDD.HHMM`), so every upload is newer than the last, and each tag identifies one commit. If a platform needs a later patch for the same store version, record its exact revision and build separately in the release record. `ios:release`
 archives Release (`com.ertembiyik.WordCache`), exports for the App Store and uploads straight to App Store Connect
 (`destination: upload`), where the build shows in TestFlight once Apple has processed it; submitting for review is a
 step in App Store Connect. Other builds keep `1.0 (1)` from `xcconfigs/Common.xcconfig`.

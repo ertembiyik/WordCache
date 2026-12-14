@@ -3,13 +3,16 @@ public import SwiftUI
 /// A sentence that uses the card's word, with its translation when there is one.
 public struct FlashcardExample: Hashable, Sendable {
 
-    public let text: String
+    public let text: AttributedString
 
     public let translation: String?
 
-    public init(text: String, translation: String?) {
+    public var revealed: Bool
+
+    public init(text: AttributedString, translation: String?, revealed: Bool) {
+        self.revealed = revealed
         self.text = text
-        self.translation = translation
+        self.translation = translation?.isEmpty == true ? nil : translation
     }
 
 }
@@ -58,7 +61,7 @@ public struct FlashcardView: View {
         guard let example = self.example else {
             return self.back
         }
-        return [self.back, example.text, example.translation, ComponentKitStrings.Flashcard.generated]
+        return [self.back, String(example.text.characters), example.revealed ? example.translation : nil]
             .compactMap { $0 }.joined(separator: "\n")
     }
 
@@ -160,64 +163,53 @@ private struct CardWord: View {
 
 }
 
-/// The back: the front's word, small, over the answer; with an example the page reads from the top, like a dictionary
-/// entry, and without one the answer keeps the card's centre.
 private struct CardBackPage: View {
-
     let word: String
-
     let answer: String
-
     let example: FlashcardExample?
 
     var body: some View {
-        if let example {
-            VStack(alignment: .leading, spacing: 28) {
-                self.entry(alignment: .leading)
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(example.text)
-                        .font(.system(.title3, design: .rounded, weight: .medium))
-                        .foregroundStyle(.primary)
-
-                    if let translation = example.translation {
-                        Text(translation)
-                            .font(.system(.body, design: .rounded))
-                            .foregroundStyle(.primary.opacity(0.55))
-                    }
-                }
-
-                Spacer(minLength: 0)
-
-                Text(ComponentKitStrings.Flashcard.generated)
-                    .font(.system(.caption, design: .rounded))
-                    .foregroundStyle(.primary.opacity(0.4))
-            }
-            .multilineTextAlignment(.leading)
-            .padding(28)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        } else {
-            self.entry(alignment: .center)
-                .multilineTextAlignment(.center)
-                .padding(24)
-        }
-    }
-
-    private func entry(alignment: HorizontalAlignment) -> some View {
-        VStack(alignment: alignment, spacing: 8) {
+        VStack(spacing: 10) {
             Text(self.word)
                 .font(.system(.title3, design: .rounded, weight: .semibold))
-                .foregroundStyle(.primary.opacity(0.55))
-                .lineLimit(2)
-                .minimumScaleFactor(0.5)
+                .foregroundStyle(.secondary)
+                .minimumScaleFactor(0.6)
+                .frame(maxHeight: .infinity, alignment: .bottom)
 
             Text(self.answer)
                 .font(.system(size: 40, weight: .bold, design: .rounded))
                 .foregroundStyle(.primary)
-                .minimumScaleFactor(0.01)
-        }
-    }
+                .minimumScaleFactor(0.5)
+                .layoutPriority(1)
 
+            VStack(spacing: 10) {
+                if let example {
+                    Spacer(minLength: 0)
+                        .frame(maxHeight: 56)
+                    Text(example.text)
+                        .font(.system(.body, design: .rounded))
+                        .layoutPriority(1)
+                    if let translation = example.translation {
+                        if example.revealed {
+                            Text(translation)
+                                .font(.system(.callout, design: .rounded))
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Label(ComponentKitStrings.Flashcard.flip, systemImage: "translate")
+                                .font(.system(.footnote, design: .rounded, weight: .medium))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                } else {
+                    Spacer(minLength: 0)
+                }
+            }
+            .minimumScaleFactor(0.65)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        .multilineTextAlignment(.center)
+        .padding(24)
+    }
 }
 
 /// "Know" or "Still Learning" in the card's top corner, fading in with the drag.

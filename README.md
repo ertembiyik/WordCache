@@ -113,6 +113,8 @@ languages of the app's own interface.
 
 ## Contributing
 
+You can [review or add a word pack](PACKS.md) directly on GitHub. The [JSON catalog](Core/Services/LearningKit/Resources/StarterPacks.json) ships with the app and works offline.
+
 Bug reports, fixes, tests, docs and translations are welcome. For anything that changes how the app looks or
 behaves, open an issue first. [RUNNING.md](RUNNING.md) gets the app running on a simulator or your own iPhone, and
 [CONTRIBUTING.md](CONTRIBUTING.md) covers how it's built and how changes land. To report a security issue, see

@@ -40,7 +40,7 @@ public enum CardTint: CaseIterable, Sendable {
     }
 
     /// Pale in light appearance, deep in dark, so the label colour reads on both (at least 9:1).
-    func fill(for scheme: ColorScheme) -> Color {
+    public func fill(for scheme: ColorScheme) -> Color {
         let hex: UInt32 =
             switch (self, scheme) {
             case (.butter, .dark): 0x4A3D12

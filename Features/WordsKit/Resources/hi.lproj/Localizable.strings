@@ -42,3 +42,149 @@
 "words.empty.archived.title" = "कोई आर्काइव किया गया शब्द नहीं";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "आपके आर्काइव किए गए शब्द यहाँ रहते हैं और अभ्यास में नहीं आते।";
+/* Section for packs in the library. */
+"packs.yours" = "मेरे पैक";
+/* Difficulty heading for packs. */
+"packs.beginner" = "शुरुआती";
+/* Create a pack. */
+"packs.create" = "नया पैक";
+/* Import this pack. */
+"packs.add" = "पैक जोड़ें";
+/* Edit the title and cards. */
+"packs.edit" = "पैक संपादित करें";
+/* Save the changes locally. */
+"packs.save" = "सहेजें";
+/* Dismiss without saving. */
+"packs.cancel" = "रद्द करें";
+/* Field for the pack name. */
+"packs.title" = "शीर्षक";
+/* Optional name of the pack creator. */
+"packs.author" = "लेखक";
+/* Credit the author of the pack. */
+"packs.from" = "%@ द्वारा";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "अध्ययन का समय सुझाएँ";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "अध्ययन के रिमाइंडर";
+/* Offer an additional daily time. */
+"packs.second" = "दूसरा समय";
+/* New card word field. */
+"packs.word" = "शब्द";
+/* Translation for the new card. */
+"packs.translation" = "अनुवाद";
+/* Add a typed word to this pack. */
+"packs.addWord" = "शब्द जोड़ें";
+/* Share menu for this pack. */
+"packs.share" = "पैक शेयर करें";
+/* Upload and share a public link. */
+"packs.link" = "लिंक शेयर करें";
+/* Export as a file without uploading. */
+"packs.file" = "फ़ाइल शेयर करें";
+/* Remove the published copy from the server. */
+"packs.revoke" = "शेयर किया लिंक हटाएँ";
+/* Delete a pack from the library. */
+"packs.delete" = "पैक हटाएँ";
+/* Delete the pack but keep its words. */
+"packs.keep" = "शब्द रखें";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "शब्द भी हटाएँ";
+/* Notification permission was declined. */
+"packs.denied" = "सेटिंग्स में सूचनाओं की अनुमति दें।";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "एक कॉपी wordcache.app पर अपलोड होगी। लिंक वाला कोई भी व्यक्ति इसे डाउनलोड कर सकता है।";
+/* Difficulty heading for packs. */
+"packs.intermediate" = "मध्यम स्तर";
+/* Difficulty heading for packs. */
+"packs.advanced" = "उन्नत स्तर";
+/* VoiceOver label for a pack cover color. */
+"cover.indigo" = "जामुनी";
+/* VoiceOver label for a pack cover color. */
+"cover.blue" = "नीला";
+/* VoiceOver label for a pack cover color. */
+"cover.teal" = "हरा-नीला";
+/* VoiceOver label for a pack cover color. */
+"cover.mint" = "पुदीना हरा";
+/* VoiceOver label for a pack cover color. */
+"cover.yellow" = "पीला";
+/* VoiceOver label for a pack cover color. */
+"cover.orange" = "नारंगी";
+/* VoiceOver label for a pack cover color. */
+"cover.pink" = "गुलाबी";
+/* VoiceOver label for a pack cover color. */
+"cover.purple" = "बैंगनी";
+/* Heading above suggested packs. */
+"packs.forYou" = "आपके लिए";
+/* Heading above suggested packs. */
+"packs.tryNext" = "अब यह आज़माएँ";
+/* Language of the words to learn. */
+"packs.source" = "से";
+/* Language of the translations. */
+"packs.target" = "में";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "मेरे शब्द";
+/* Pick a custom folder color. */
+"cover.custom" = "कस्टम रंग";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "पैक का पूर्वावलोकन";
+/* Context menu action to study a saved pack. */
+"packs.study" = "अभ्यास करें";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "चैट";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "मनोरंजन";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "यात्रा";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "खाना";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "काम";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "रिश्ते";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "खरीदारी";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "दोस्तों के साथ चैट";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "काम के बाद";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "सफ़र में";
+/* Heading for a themed collection of packs. */
+"collection.food" = "कैफ़े से रसोई तक";
+/* Heading for a themed collection of packs. */
+"collection.work" = "काम पर";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "दिल की बात";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "अच्छे सौदे की तलाश";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "पैक खोजें";
+
+/* Pack link upload failure. */
+"packs.linkFailed" = "लिंक नहीं बन सका";
+/* Pack link upload failure. */
+"packs.retry" = "फिर कोशिश करें";
+/* Pack link upload failure. */
+"packs.fileFallback" = "आप पैक को फ़ाइल के रूप में साझा कर सकते हैं।";
+/* Pack link upload failure. */
+"packs.rateLimit" = "एक मिनट बाद फिर कोशिश करें।";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "सभी शब्द";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "पैक से";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "पैक में जोड़ें";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "पैक में ले जाएँ";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "पैक से हटाएँ";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "आपके पैक";

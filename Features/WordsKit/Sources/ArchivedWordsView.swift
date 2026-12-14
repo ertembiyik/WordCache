@@ -14,8 +14,10 @@ struct ArchivedWordsView: View {
 
     @Injected(\Container.vocabulary) private var vocabulary
 
-    init(language: Locale.Language) {
-        self._words = FetchAll(Word.archived(in: language).order { $0.updatedAt.desc() })
+    init(language: Locale.Language, source: WordSource) {
+        self
+            ._words = FetchAll(source.words(in: language).where { $0.isArchived }
+                .order { $0.updatedAt.desc() })
     }
 
     var body: some View {

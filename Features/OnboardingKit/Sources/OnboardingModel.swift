@@ -15,6 +15,7 @@ final class OnboardingModel {
         case speak([Locale.Language], preselected: Locale.Language)
         /// Choosing the language to learn, among those the person doesn't speak.
         case learn([Locale.Language], preselected: Locale.Language)
+        case packs([StarterPack], fallback: [StarterWord])
         case pick([StarterWord])
         case practice(Word)
         /// When the word comes back if it's remembered every time; the last date is the review that makes it mastered.
@@ -30,7 +31,7 @@ final class OnboardingModel {
                 1
             case .learn:
                 2
-            case .pick:
+            case .packs, .pick:
                 3
             case .practice:
                 4
@@ -110,10 +111,32 @@ final class OnboardingModel {
         self.learned = language
         let starters = StarterWords.words(learned: language, translation: self.spoken)
             .filter { !savedTerms.contains($0.term) }
-        if starters.isEmpty {
+        let packs = StarterPack.offered(learn: language, speak: self.spoken)
+        if !packs.isEmpty {
+            self.phase = .packs(packs, fallback: starters)
+        } else if starters.isEmpty {
             self.showSchedule(after: nil)
         } else {
             self.phase = .pick(starters)
+        }
+    }
+
+    func pickWordInstead() {
+        guard case .packs(_, let fallback) = self.phase else {
+            return
+        }
+        self.phase = .pick(fallback)
+    }
+
+    func pickPack(_ starter: StarterPack) async {
+        do {
+            let snapshot = try await self.vocabulary.importPack(starter.document, origin: .starter, starterKey: starter.id)
+            guard let word = snapshot.words.first else {
+                throw WordPackDocument.Failure.unavailable
+            }
+            self.phase = .practice(word)
+        } catch {
+            self.error = error
         }
     }
 

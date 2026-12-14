@@ -137,7 +137,11 @@ public final class ExampleQueue {
         var translation: String?
         if let sentence {
             do {
-                translation = try await OnDeviceTranslator.translate(sentence, from: word.sourceLanguage, to: word.targetLanguage)
+                translation = try await ExampleGenerator.checkedTranslation(
+                    sentence,
+                    from: word.sourceLanguage,
+                    to: word.targetLanguage,
+                )
             } catch {
                 try Task.checkCancellation()
                 Self.logger.notice("Example translation unavailable: \(error, privacy: .private)")

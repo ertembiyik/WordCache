@@ -8,3 +8,13 @@
 "intent.addWord.title" = "加入單字";
 /* Shortcuts: what the Add a Word action does. */
 "intent.addWord.description" = "打開 WordCache 並開始聆聽，讓你說出想記住的單字。";
+/* Word packs tab. */
+"tab.packs" = "單字包";
+/* Confirm removing words from the named pack. */
+"packAction.remove" = "從「%@」移除單字？";
+/* Confirm deleting only the pack. */
+"packAction.delete" = "刪除「%@」並保留單字？";
+/* Confirm deleting the pack and all words. */
+"packAction.all" = "刪除「%@」及其全部單字？";
+/* Confirm making this pack available by public link. */
+"packAction.share" = "在 wordcache.app 上分享「%@」？";

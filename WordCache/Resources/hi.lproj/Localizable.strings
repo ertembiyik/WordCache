@@ -8,3 +8,13 @@
 "intent.addWord.title" = "शब्द जोड़ें";
 /* Shortcuts: what the Add a Word action does. */
 "intent.addWord.description" = "WordCache को सुनने की स्थिति में खोलता है, ताकि आप वह शब्द बोल सकें जिसे याद रखना चाहते हैं।";
+/* Word packs tab. */
+"tab.packs" = "पैक";
+/* Confirm removing words from the named pack. */
+"packAction.remove" = "“%@” से शब्द निकालें?";
+/* Confirm deleting only the pack. */
+"packAction.delete" = "“%@” हटाकर उसके शब्द रखें?";
+/* Confirm deleting the pack and all words. */
+"packAction.all" = "“%@” और उसके सभी शब्द हटाएँ?";
+/* Confirm making this pack available by public link. */
+"packAction.share" = "“%@” को wordcache.app पर शेयर करें?";

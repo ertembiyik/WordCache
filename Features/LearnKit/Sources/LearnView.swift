@@ -1,23 +1,23 @@
 import ComponentKit
-import FactoryKit
 import LearningKit
 import SQLiteData
 public import SwiftUI
 import WordModelKit
 
-/// Today's practice for the selected language: due words, then new ones. Swipe right if you know it, left if you don't.
-/// What sits under the summary's button comes from the app, since features don't import each other. On a Mac it is the
-/// window's content with no stack or language menu of its own: the app's window has both.
 public struct LearnView<SummaryAccessory: View>: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
     @State private var model = LearnModel()
 
-    @State private var languages = [Locale.Language]()
+    @FetchAll(WordPack.order { $0.title }) private var packs: [WordPack]
 
-    /// Cards turned to their translation.
-    @State private var flippedIDs = Set<Word.ID>()
+    private enum Reveal {
+        case answer
+        case translation
+    }
+
+    @State private var reveals = [Word.ID: Reveal]()
 
     /// The Mac's keys and buttons answer through this; nothing sets it on iOS.
     @State private var command: CardSwipeCommand?
@@ -25,9 +25,15 @@ public struct LearnView<SummaryAccessory: View>: View {
     /// Set once a round has been played: the next round's cards deal in, the first round's are simply there.
     @State private var dealsIn = false
 
-    @Injected(\Container.vocabulary) private var vocabulary
-
     private let summaryAccessory: () -> SummaryAccessory
+
+    public init(packID: UUID, @ViewBuilder summaryAccessory: @escaping () -> SummaryAccessory) {
+        self._model = State(initialValue: LearnModel(packID: packID))
+        self.summaryAccessory = summaryAccessory
+        #if os(iOS)
+        self.onOpenSettings = { }
+        #endif
+    }
 
     #if os(iOS)
     private let onOpenSettings: () -> Void
@@ -38,25 +44,21 @@ public struct LearnView<SummaryAccessory: View>: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                self.content
+        if self.model.packID != nil {
+            VStack(spacing: 0) { self.content }
+                .animation(.smooth(duration: 0.3), value: self.isSummary)
+                .task { await self.model.load() }
+                .errorAlert(self.$model.error)
+        } else {
+            NavigationStack {
+                self.practice
+                    .inlineNavigationTitle()
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button(LearnKitStrings.Learn.settings, systemImage: "gear", action: self.onOpenSettings)
+                        }
+                    }
             }
-            .animation(.smooth(duration: 0.3), value: self.isSummary)
-            .inlineNavigationTitle()
-            .toolbar {
-                LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(LearnKitStrings.Learn.settings, systemImage: "gear", action: self.onOpenSettings)
-                }
-            }
-            .task(id: self.settings?.selectedLanguage) {
-                await self.model.load()
-            }
-            .task {
-                self.languages = await SupportedLanguages.load()
-            }
-            .errorAlert(self.$model.error)
         }
     }
     #else
@@ -65,16 +67,32 @@ public struct LearnView<SummaryAccessory: View>: View {
     }
 
     public var body: some View {
-        VStack(spacing: 0) {
-            self.content
-        }
-        .animation(.smooth(duration: 0.3), value: self.isSummary)
-        .task(id: self.settings?.selectedLanguage) {
-            await self.model.load()
-        }
-        .errorAlert(self.$model.error)
+        self.practice
     }
     #endif
+
+    private struct Scope: Equatable {
+        let language: String?
+        let selection: Set<UUID>
+    }
+
+    private var practice: some View {
+        let language = self.settings?.selectedLanguage.id
+        let packs = self.packs.filter { Locale.Language(identifier: $0.learn).id == language }
+        let scope = Scope(language: language, selection: self.model.selection)
+        return VStack(spacing: 0) { self.content }
+            .animation(.smooth(duration: 0.3), value: self.isSummary)
+            .toolbar {
+                if self.model.packID == nil {
+                    PracticeMenu(packs: packs, selection: self.$model.selection)
+                }
+            }
+            .onChange(of: packs.map(\.id), initial: true) {
+                self.model.selection.formIntersection(packs.map(\.id))
+            }
+            .task(id: scope) { await self.model.load() }
+            .errorAlert(self.$model.error)
+    }
 
     @ViewBuilder
     private var content: some View {
@@ -96,12 +114,12 @@ public struct LearnView<SummaryAccessory: View>: View {
                     example: self.example(for: word, in: session),
                     dragProgress: progress,
                     dragDirection: direction,
-                    isFlipped: self.flippedIDs.contains(word.id),
+                    isFlipped: self.reveals[word.id] != nil,
                 ) {
-                    self.flip(word)
+                    self.advance(word, in: session)
                 }
                 .contextMenu {
-                    if self.example(for: word, in: session) != nil {
+                    if session.examples[word.id] != nil {
                         Button(LearnKitStrings.Learn.removeExample, systemImage: "text.quote") {
                             self.model.removeExample(for: word)
                         }
@@ -121,7 +139,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             .commanded(by: self.command)
             .dealingIn(self.dealsIn)
             .onTap { word in
-                self.flip(word)
+                self.advance(word, in: session)
             }
             .onSwipeEnd { word, direction in
                 self.model.grade(word, direction == .right ? .remembered : .forgot)
@@ -141,7 +159,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             #endif
             .padding(.bottom, 20)
             .onChange(of: session.id, initial: true) {
-                self.flippedIDs = []
+                self.reveals = [:]
             }
             .id(session.id)
             .transition(.identity)
@@ -154,7 +172,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             #endif
 
         case .summary(let summary):
-            LearnSessionSummaryView(summary: summary) {
+            LearnSessionSummaryView(summary: summary, isPack: self.model.packID != nil) {
                 self.dealsIn = true
                 Task {
                     await self.model.load()
@@ -166,20 +184,6 @@ public struct LearnView<SummaryAccessory: View>: View {
         }
     }
 
-    #if os(iOS)
-    private var languageBinding: Binding<Locale.Language> {
-        Binding {
-            self.settings?.selectedLanguage ?? Locale.Language(identifier: "en")
-        } set: { language in
-            do {
-                try self.vocabulary.updateSettings { $0.selectedLanguage = language }
-            } catch {
-                self.model.error = error
-            }
-        }
-    }
-    #endif
-
     /// Drives the fade between a round and its summary.
     private var isSummary: Bool {
         if case .summary = self.model.phase {
@@ -190,16 +194,20 @@ public struct LearnView<SummaryAccessory: View>: View {
     }
 
     private func example(for word: Word, in session: LearnModel.Session) -> FlashcardExample? {
-        guard let example = session.examples[word.id], let sentence = example.sentence else {
-            return nil
-        }
-        return FlashcardExample(text: sentence, translation: example.translation)
+        var example = session.examples[word.id]
+        example?.revealed = self.reveals[word.id] == .translation
+        return example
     }
 
-    private func flip(_ word: Word) {
+    private func advance(_ word: Word, in session: LearnModel.Session) {
         Haptics.selection()
-        if self.flippedIDs.remove(word.id) == nil {
-            self.flippedIDs.insert(word.id)
+        switch self.reveals[word.id] {
+        case nil:
+            self.reveals[word.id] = .answer
+        case .answer where session.examples[word.id]?.translation != nil:
+            self.reveals[word.id] = .translation
+        default:
+            self.reveals[word.id] = nil
         }
     }
 

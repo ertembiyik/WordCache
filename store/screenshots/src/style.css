@@ -39,6 +39,21 @@ img { position:absolute; }
   border-radius:14% / 6.45%;
   box-shadow:0 0 0 6px black;
 }
+.duo header {
+  top: 8%;
+  transform: translateY(-50%);
+  font-size: 6.2vw;
+}
+.duo header[dir="rtl"], :lang(hi).duo header { letter-spacing: normal; }
+.duo strong { display: inline; margin-inline-start: .22em; }
+:is(:lang(ja), :lang(zh)).duo strong { margin-inline-start: 0; }
+.duo .device {
+  aspect-ratio: 2853/2007;
+  border: 1.25vw solid #101012;
+  border-radius: 4vw;
+  box-shadow: 0 0 0 4px #525255, 0 0 0 7px #aaa, 0 0 0 10px #38383a;
+}
+.duo .screen { width: 100%; border-radius: 2.75vw; }
 .ipad header { top: 4.6%; font-size: 10vw; }
 .ipad .device {
   aspect-ratio: 2064/2752;
@@ -88,34 +103,17 @@ p:empty, .totals { display:none; }
 .ipad.statistics .screen { width:178.35%; left:-39.18%; }
 .ipad.statistics .device .screen { top:-172%; }
 .ipad.statistics .totals .screen { top:-445%; }
-.mac:is(.words, .agents) header {
+.mac.words header {
   top:14%;
   left:5%;
   text-align:left;
   width:44%;
-  font-size:5.1vw;
+  font-size:4.85vw;
 }
-.mac:is(.words, .agents) strong { display:block; margin:0; }
-.mac:is(.words, .agents) .device { left:52%; transform:rotate(var(--tilt)); }
+.mac.words strong { display:block; margin:0; }
 .mac p { white-space:pre-line; font-size:2.45vw; line-height:1.28; margin-top:2vw; }
-.mac.agents .device { aspect-ratio:auto; }
-.mac.agents .screen { position:relative; }
 .mac svg { top:11%; }
-.mac.words .device { left:56%; }
-.mac.words header { font-size:4.85vw; }
-.mac.agents header { top:18%; font-size:6.1vw; }
-.mac.statistics :is(.device, .totals) {
-  display:block;
-  position:absolute;
-  overflow:hidden;
-  border-radius:1.8vw;
-  box-shadow:0 1.5vw 3vw #0003;
-  filter:none;
-}
-.mac.statistics .screen { border-radius:0; box-shadow:none; }
-.mac.statistics .device { aspect-ratio:860/124; }
-.mac.statistics .totals { top:49%; left:30%; width:40%; aspect-ratio:232/146; transform:rotate(2deg); }
-.mac.statistics .totals .screen { width:370.69%; top:-206%; }
+.mac.words .device { left:59%; transform:rotate(var(--tilt)); }
 :lang(hi).ipad.statistics .device { aspect-ratio: 289/110; }
 :lang(hi).ipad.statistics .device .screen { top: -164%; }
 :lang(hi).ipad.statistics .totals { aspect-ratio: 289/97; }

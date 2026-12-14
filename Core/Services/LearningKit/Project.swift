@@ -11,6 +11,7 @@ let project = moduleProject(
         .external(name: "FactoryKit"),
         .external(name: "FSRS"),
     ],
+    buildableFolders: ["Sources", "Resources"],
     hasTests: true,
     testDependencies: [
         .project(target: "WordModelKit", path: "../../Models/WordModelKit"),

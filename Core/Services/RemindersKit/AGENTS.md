@@ -11,5 +11,7 @@
 
 ## Rules
 
+- `PackReminderPlan` schedules up to two opted-in times each day with work due in that pack. Reserve daily reminders first, then fill remaining notification slots chronologically. Pack identifiers include the UUID for routing.
+
 - No repeating triggers: counts change with every review, so the week is rescheduled when the app goes to the background and when reminder settings change.
-- Reminder identifiers start with `Reminders.identifierPrefix`; the app delegate routes their taps to Learn.
+- Reminder identifiers start with `Reminders.identifierPrefix`; the app delegate routes daily taps to Learn and pack taps to pack practice.

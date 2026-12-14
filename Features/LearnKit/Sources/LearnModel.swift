@@ -1,4 +1,5 @@
 import ComponentKit
+import ExamplesKit
 import FactoryKit
 import Foundation
 import LearningKit
@@ -22,27 +23,69 @@ final class LearnModel {
     struct Session {
         /// Identifies the round, so a new round with the same words still resets the card stack.
         let id = UUID()
-        var words: [Word]
-        var examples: [Word.ID: WordExample]
+        var words: [Word] {
+            didSet {
+                // Archiving or deleting a card can bring two matching tints together.
+                self.tints = CardTint.spread(over: self.words.map(\.id))
+            }
+        }
+
+        var examples: [Word.ID: FlashcardExample]
+
         /// Words shown translation first: about half of those already studied, so recall is practised both ways.
         let reversedIDs: Set<Word.ID>
-        /// Each card's colour for the round, set once so a card keeps it while the stack shrinks.
-        let tints: [Word.ID: CardTint]
+        private(set) var tints: [Word.ID: CardTint]
         var score = 0
         var answered = 0
 
         init(plan: SessionPlan) {
             self.words = plan.words
-            self.examples = plan.examples
+            self.examples = [:]
+            for word in plan.words {
+                self.examples[word.id] = Self.example(for: word, in: plan)
+            }
             self.reversedIDs = Set(plan.words.filter { $0.memory.state != .new && Bool.random() }.map(\.id))
             self.tints = CardTint.spread(over: plan.words.map(\.id))
         }
+
+        private static func example(for word: Word, in plan: SessionPlan) -> FlashcardExample? {
+            guard let example = plan.examples[word.id], let sentence = example.sentence else {
+                return nil
+            }
+            let matcher = WordMatcher(language: word.sourceLanguage.languageCode?.identifier ?? "", term: word.term)
+            var text = AttributedString(sentence)
+            if let match = matcher.range(in: sentence), let range = Range(match, in: text) {
+                text[range].inlinePresentationIntent = .stronglyEmphasized
+            }
+            return FlashcardExample(
+                text: text,
+                translation: example.translation,
+                revealed: false,
+            )
+        }
+
     }
 
     struct Summary {
         let score: Int
         let total: Int
         let message: String
+        let canReplay: Bool
+    }
+
+    let packID: UUID?
+    var selection = Set<UUID>()
+    private var packIDs: Set<UUID> {
+        if let packID = self.packID {
+            return [packID]
+        }
+        return self.selection
+    }
+
+    @ObservationIgnored private var request = UUID()
+
+    init(packID: UUID? = nil) {
+        self.packID = packID
     }
 
     private(set) var phase = Phase.loading
@@ -59,14 +102,33 @@ final class LearnModel {
     @Injected(\Container.reminders) private var reminders
 
     func load() async {
+        let request = UUID()
+        self.request = request
+        let ids = self.packIDs
+        self.phase = .loading
+        for task in self.savingGrades {
+            await task.value
+        }
+        guard self.request == request, !Task.isCancelled else {
+            return
+        }
+        self.savingGrades = []
         do {
-            let plan = try await self.vocabulary.sessionPlan()
-            if plan.isEmpty {
-                self.phase = .caughtUp(try await self.vocabulary.stats())
-            } else {
-                self.phase = .session(Session(plan: plan))
+            let plan = try await self.vocabulary.sessionPlan(packIDs: ids)
+            let phase: Phase =
+                if plan.isEmpty {
+                    .caughtUp(try await self.vocabulary.stats(packIDs: ids))
+                } else {
+                    .session(Session(plan: plan))
+                }
+            guard self.request == request, !Task.isCancelled else {
+                return
             }
+            self.phase = phase
         } catch {
+            guard self.request == request, !Task.isCancelled else {
+                return
+            }
             self.error = error
         }
     }
@@ -136,15 +198,29 @@ final class LearnModel {
             return
         }
 
+        let request = self.request
         for task in self.savingGrades {
             await task.value
         }
+        guard self.request == request else {
+            return
+        }
         self.savingGrades = []
 
+        var canReplay = true
+        if !self.packIDs.isEmpty {
+            do {
+                canReplay = try await !self.vocabulary.sessionPlan(packIDs: self.packIDs).isEmpty
+            } catch { self.error = error }
+        }
+        guard self.request == request else {
+            return
+        }
         self.phase = .summary(Summary(
             score: session.score,
             total: session.words.count,
             message: Self.message(score: session.score, total: session.words.count),
+            canReplay: canReplay,
         ))
         await self.reminders.reschedule()
     }

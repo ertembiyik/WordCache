@@ -34,3 +34,9 @@
 "learn.empty.macDescription" = "按一下工具列中的 + 加入單字。";
 /* Card menu action that removes the example and keeps the word. */
 "learn.removeExample" = "移除例句";
+
+/* Practice all visible words in the current language. */
+"learn.allWords" = "全部單字";
+
+/* Practice title with the number of selected packs. */
+"learn.packs" = "單字包 (%1$@)";

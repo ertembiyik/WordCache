@@ -42,3 +42,149 @@
 "words.empty.archived.title" = "Arşivlenmiş kelime yok";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Arşivlediğiniz kelimeler burada kalır ve pratikte çıkmaz.";
+/* Section for packs in the library. */
+"packs.yours" = "Paketlerim";
+/* Difficulty heading for packs. */
+"packs.beginner" = "Başlangıç";
+/* Create a pack. */
+"packs.create" = "Yeni paket";
+/* Import this pack. */
+"packs.add" = "Paketi ekle";
+/* Edit the title and cards. */
+"packs.edit" = "Paketi düzenle";
+/* Save the changes locally. */
+"packs.save" = "Kaydet";
+/* Dismiss without saving. */
+"packs.cancel" = "Vazgeç";
+/* Field for the pack name. */
+"packs.title" = "Başlık";
+/* Optional name of the pack creator. */
+"packs.author" = "Yazar";
+/* Credit the author of the pack. */
+"packs.from" = "Hazırlayan %@";
+/* Learned language followed by translation language. */
+"packs.pair" = "%1$@ → %2$@";
+/* Include suggested reminder times when sharing. */
+"packs.suggest" = "Çalışma saatleri öner";
+/* Enable reminders for this pack only. */
+"packs.reminders" = "Çalışma anımsatıcıları";
+/* Offer an additional daily time. */
+"packs.second" = "İkinci saat";
+/* New card word field. */
+"packs.word" = "Kelime";
+/* Translation for the new card. */
+"packs.translation" = "Çeviri";
+/* Add a typed word to this pack. */
+"packs.addWord" = "Kelime ekle";
+/* Share menu for this pack. */
+"packs.share" = "Paketi paylaş";
+/* Upload and share a public link. */
+"packs.link" = "Bağlantı paylaş";
+/* Export as a file without uploading. */
+"packs.file" = "Dosya paylaş";
+/* Remove the published copy from the server. */
+"packs.revoke" = "Paylaşılan bağlantıyı sil";
+/* Delete a pack from the library. */
+"packs.delete" = "Paketi sil";
+/* Delete the pack but keep its words. */
+"packs.keep" = "Kelimeleri tut";
+/* Also delete the words in the pack. */
+"packs.deleteWords" = "Kelimeleri de sil";
+/* Notification permission was declined. */
+"packs.denied" = "Ayarlarda bildirimlere izin ver.";
+
+/* Confirmation before uploading a pack for anyone with its link. */
+"packs.upload" = "Bir kopya wordcache.app’e yüklenecek. Bağlantıya sahip herkes bu kopyayı indirebilir.";
+/* Difficulty heading for packs. */
+"packs.intermediate" = "Orta seviye";
+/* Difficulty heading for packs. */
+"packs.advanced" = "İleri seviye";
+/* VoiceOver label for a pack cover color. */
+"cover.indigo" = "Çivit mavisi";
+/* VoiceOver label for a pack cover color. */
+"cover.blue" = "Mavi";
+/* VoiceOver label for a pack cover color. */
+"cover.teal" = "Petrol yeşili";
+/* VoiceOver label for a pack cover color. */
+"cover.mint" = "Nane yeşili";
+/* VoiceOver label for a pack cover color. */
+"cover.yellow" = "Sarı";
+/* VoiceOver label for a pack cover color. */
+"cover.orange" = "Turuncu";
+/* VoiceOver label for a pack cover color. */
+"cover.pink" = "Pembe";
+/* VoiceOver label for a pack cover color. */
+"cover.purple" = "Mor";
+/* Heading above suggested packs. */
+"packs.forYou" = "Sana özel";
+/* Heading above suggested packs. */
+"packs.tryNext" = "Sırada ne var?";
+/* Language of the words to learn. */
+"packs.source" = "Kaynak dil";
+/* Language of the translations. */
+"packs.target" = "Hedef dil";
+/* Saved words available to add to this pack. */
+"packs.myWords" = "Kelimelerim";
+/* Pick a custom folder color. */
+"cover.custom" = "Özel renk";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "Paketi önizle";
+/* Context menu action to study a saved pack. */
+"packs.study" = "Çalış";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "Sohbet";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "Eğlence";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "Seyahat";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "Yemek";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "İş";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "İlişkiler";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "Alışveriş";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "Arkadaşlarla yazışma";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "İş çıkışı";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "Yolda";
+/* Heading for a themed collection of packs. */
+"collection.food" = "Kafeden mutfağa";
+/* Heading for a themed collection of packs. */
+"collection.work" = "İş yerinde";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "Dertleşme";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "Fırsat peşinde";
+/* Pack discovery section or its expansion control. */
+"packs.explore" = "Paketleri keşfet";
+
+/* Pack link upload failure. */
+"packs.linkFailed" = "Bağlantı oluşturulamadı";
+/* Pack link upload failure. */
+"packs.retry" = "Tekrar Dene";
+/* Pack link upload failure. */
+"packs.fileFallback" = "Paketi dosya olarak paylaşabilirsin.";
+/* Pack link upload failure. */
+"packs.rateLimit" = "Bir dakika sonra tekrar dene.";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "Tüm kelimeler";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "Paketlerden";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "Pakete ekle";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "Pakete taşı";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "Paketten çıkar";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "Paketlerin";

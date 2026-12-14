@@ -1,0 +1,50 @@
+/* Starter pack of everyday expressions. */
+"starter.everyday" = "日常";
+/* Starter pack about food. */
+"starter.food" = "食べ物";
+/* Starter pack about travel. */
+"starter.travel" = "旅行";
+/* Starter pack about the home. */
+"starter.home" = "家";
+/* Starter pack about work. */
+"starter.work" = "仕事";
+/* Starter pack about emotions. */
+"starter.feelings" = "感情";
+/* Conversation pack title. */
+"starter.plans" = "予定を立てる";
+/* Conversation pack title. */
+"starter.reactions" = "グループチャット";
+/* Conversation pack title. */
+"starter.nuance" = "やんわり反対する";
+/* Conversation pack title. */
+"starter.idioms" = "慣用句";
+/* Title of a themed conversation pack. */
+"starter.cafe" = "カフェでひと息";
+/* Title of a themed conversation pack. */
+"starter.concert" = "最前列で";
+/* Title of a themed conversation pack. */
+"starter.lost" = "街で道に迷ったら";
+/* Title of a themed conversation pack. */
+"starter.friends" = "初対面の会話";
+/* Title of a themed conversation pack. */
+"starter.cooking" = "一緒に料理";
+/* Title of a themed conversation pack. */
+"starter.film" = "ネタバレ厳禁";
+/* Title of a themed conversation pack. */
+"starter.messages" = "誤送信";
+/* Title of a themed conversation pack. */
+"starter.market" = "市場で買い物";
+/* Title of a themed conversation pack. */
+"starter.outdoors" = "ハイキング";
+/* Title of a themed conversation pack. */
+"starter.stories" = "話を聞かせる";
+/* Title of a themed conversation pack. */
+"starter.boundaries" = "一線を引く";
+/* Title of a themed conversation pack. */
+"starter.pitch" = "アイデアを提案する";
+/* Title of a themed conversation pack. */
+"starter.support" = "寄り添う言葉";
+/* Title of a themed conversation pack. */
+"starter.humor" = "冗談だよ";
+/* Title of a themed conversation pack. */
+"starter.secondhand" = "中古品の売買";

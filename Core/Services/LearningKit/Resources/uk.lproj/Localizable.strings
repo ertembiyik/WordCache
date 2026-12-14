@@ -1,0 +1,50 @@
+/* Starter pack of everyday expressions. */
+"starter.everyday" = "На щодень";
+/* Starter pack about food. */
+"starter.food" = "Їжа";
+/* Starter pack about travel. */
+"starter.travel" = "Подорожі";
+/* Starter pack about the home. */
+"starter.home" = "Дім";
+/* Starter pack about work. */
+"starter.work" = "Робота";
+/* Starter pack about emotions. */
+"starter.feelings" = "Почуття";
+/* Conversation pack title. */
+"starter.plans" = "Будуємо плани";
+/* Conversation pack title. */
+"starter.reactions" = "У груповому чаті";
+/* Conversation pack title. */
+"starter.nuance" = "Як ввічливо заперечити";
+/* Conversation pack title. */
+"starter.idioms" = "Ідіоми";
+/* Title of a themed conversation pack. */
+"starter.cafe" = "Перерва на каву";
+/* Title of a themed conversation pack. */
+"starter.concert" = "У першому ряду";
+/* Title of a themed conversation pack. */
+"starter.lost" = "Заблукали в місті";
+/* Title of a themed conversation pack. */
+"starter.friends" = "Нові знайомства";
+/* Title of a themed conversation pack. */
+"starter.cooking" = "Готуємо разом";
+/* Title of a themed conversation pack. */
+"starter.film" = "Без спойлерів";
+/* Title of a themed conversation pack. */
+"starter.messages" = "Не той чат";
+/* Title of a themed conversation pack. */
+"starter.market" = "На ринку";
+/* Title of a themed conversation pack. */
+"starter.outdoors" = "У поході";
+/* Title of a themed conversation pack. */
+"starter.stories" = "Як розповісти історію";
+/* Title of a themed conversation pack. */
+"starter.boundaries" = "Особисті межі";
+/* Title of a themed conversation pack. */
+"starter.pitch" = "Як запропонувати ідею";
+/* Title of a themed conversation pack. */
+"starter.support" = "Як підтримати друга";
+/* Title of a themed conversation pack. */
+"starter.humor" = "Я жартую";
+/* Title of a themed conversation pack. */
+"starter.secondhand" = "Купівля з рук";

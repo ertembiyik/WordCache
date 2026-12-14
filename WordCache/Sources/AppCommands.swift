@@ -23,15 +23,20 @@ struct AppCommands: Commands {
             }
             .keyboardShortcut("1")
 
+            Button(WordCacheStrings.Tab.packs) {
+                self.navigation.tab = .packs
+            }
+            .keyboardShortcut("2")
+
             Button(WordCacheStrings.Tab.learn) {
                 self.navigation.openLearn()
             }
-            .keyboardShortcut("2")
+            .keyboardShortcut("3")
 
             Button(SettingsKitStrings.Settings.statistics) {
                 self.navigation.tab = .statistics
             }
-            .keyboardShortcut("3")
+            .keyboardShortcut("4")
 
             Divider()
         }

@@ -1,0 +1,50 @@
+/* Starter pack of everyday expressions. */
+"starter.everyday" = "Günlük yaşam";
+/* Starter pack about food. */
+"starter.food" = "Yiyecekler";
+/* Starter pack about travel. */
+"starter.travel" = "Seyahat";
+/* Starter pack about the home. */
+"starter.home" = "Ev";
+/* Starter pack about work. */
+"starter.work" = "İş";
+/* Starter pack about emotions. */
+"starter.feelings" = "Duygular";
+/* Conversation pack title. */
+"starter.plans" = "Plan yapmak";
+/* Conversation pack title. */
+"starter.reactions" = "Grup sohbetinde";
+/* Conversation pack title. */
+"starter.nuance" = "Kibarca itiraz etmek";
+/* Conversation pack title. */
+"starter.idioms" = "Deyimler";
+/* Title of a themed conversation pack. */
+"starter.cafe" = "Kahve molası";
+/* Title of a themed conversation pack. */
+"starter.concert" = "Ön sırada";
+/* Title of a themed conversation pack. */
+"starter.lost" = "Şehirde kaybolmak";
+/* Title of a themed conversation pack. */
+"starter.friends" = "Yeni insanlarla tanışmak";
+/* Title of a themed conversation pack. */
+"starter.cooking" = "Birlikte yemek yapmak";
+/* Title of a themed conversation pack. */
+"starter.film" = "Sürprizi bozma";
+/* Title of a themed conversation pack. */
+"starter.messages" = "Yanlış sohbet";
+/* Title of a themed conversation pack. */
+"starter.market" = "Pazarda";
+/* Title of a themed conversation pack. */
+"starter.outdoors" = "Doğa yürüyüşünde";
+/* Title of a themed conversation pack. */
+"starter.stories" = "Hikâye anlatmak";
+/* Title of a themed conversation pack. */
+"starter.boundaries" = "Sınır koymak";
+/* Title of a themed conversation pack. */
+"starter.pitch" = "Fikir sunmak";
+/* Title of a themed conversation pack. */
+"starter.support" = "Destek olmak";
+/* Title of a themed conversation pack. */
+"starter.humor" = "Şaka yapıyorum";
+/* Title of a themed conversation pack. */
+"starter.secondhand" = "İkinci el alışveriş";

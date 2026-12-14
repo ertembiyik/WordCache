@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Word pack count, progress or study button. -->
+	<key>pack.words</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>‏%1$d كلمة</string>
+			<key>one</key>
+			<string>كلمة واحدة</string>
+			<key>two</key>
+			<string>كلمتان</string>
+			<key>few</key>
+			<string>‏%1$d كلمات</string>
+			<key>many</key>
+			<string>‏%1$d كلمة</string>
+			<key>other</key>
+			<string>‏%1$d كلمة</string>
+		</dict>
+	</dict>
+	<!-- Word pack count, progress or study button. -->
+	<key>pack.mastered</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>تم إتقان %1$d</string>
+			<key>one</key>
+			<string>تم إتقان %1$d</string>
+			<key>two</key>
+			<string>تم إتقان %1$d</string>
+			<key>few</key>
+			<string>تم إتقان %1$d</string>
+			<key>many</key>
+			<string>تم إتقان %1$d</string>
+			<key>other</key>
+			<string>تم إتقان %1$d</string>
+		</dict>
+	</dict>
+	<!-- Word pack count, progress or study button. -->
+	<key>pack.study</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>راجع %1$d</string>
+			<key>one</key>
+			<string>راجع %1$d</string>
+			<key>two</key>
+			<string>راجع %1$d</string>
+			<key>few</key>
+			<string>راجع %1$d</string>
+			<key>many</key>
+			<string>راجع %1$d</string>
+			<key>other</key>
+			<string>راجع %1$d</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

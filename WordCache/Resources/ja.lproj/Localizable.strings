@@ -8,3 +8,13 @@
 "intent.addWord.title" = "単語を追加";
 /* Shortcuts: what the Add a Word action does. */
 "intent.addWord.description" = "WordCacheを聞き取り状態で開き、覚えたい単語を話せるようにします。";
+/* Word packs tab. */
+"tab.packs" = "パック";
+/* Confirm removing words from the named pack. */
+"packAction.remove" = "「%@」から単語を外しますか？";
+/* Confirm deleting only the pack. */
+"packAction.delete" = "「%@」を削除して単語を残しますか？";
+/* Confirm deleting the pack and all words. */
+"packAction.all" = "「%@」とすべての単語を削除しますか？";
+/* Confirm making this pack available by public link. */
+"packAction.share" = "「%@」をwordcache.appで共有しますか？";

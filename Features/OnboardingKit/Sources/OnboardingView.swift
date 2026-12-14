@@ -81,6 +81,14 @@ public struct OnboardingView: View {
                 self.model.learn(language, savedTerms: Set(self.words.map(\.term)))
             }
 
+        case .packs(let packs, let fallback):
+            PickPackPage(
+                packs: packs,
+                canPickWord: !fallback.isEmpty,
+                onWord: self.model.pickWordInstead,
+                onPick: self.model.pickPack,
+            )
+
         case .pick(let starters):
             PickPage(starters: starters) { starter in
                 Haptics.selection()

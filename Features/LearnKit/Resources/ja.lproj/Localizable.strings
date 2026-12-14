@@ -34,3 +34,9 @@
 "learn.empty.macDescription" = "ツールバーの+をクリックして単語を追加しましょう。";
 /* Card menu action that removes the example and keeps the word. */
 "learn.removeExample" = "例文を削除";
+
+/* Practice all visible words in the current language. */
+"learn.allWords" = "すべての単語";
+
+/* Practice title with the number of selected packs. */
+"learn.packs" = "パック (%1$@)";
