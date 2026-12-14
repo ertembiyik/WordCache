@@ -151,18 +151,3 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "Langue étudiée";
-
-/* Section heading in Settings. */
-"settings.languages" = "Langues";
-
-/* Section heading in Settings. */
-"settings.practice" = "Entraînement";
-
-/* Section heading in Settings. */
-"settings.library" = "Bibliothèque";
-
-/* Section heading in Settings. */
-"settings.app" = "Application";
-
-/* Section heading in Settings. */
-"settings.helpAndFeedback" = "Aide et commentaires";

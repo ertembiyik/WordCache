@@ -151,18 +151,3 @@
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "学习语言";
-
-/* Section heading in Settings. */
-"settings.languages" = "语言";
-
-/* Section heading in Settings. */
-"settings.practice" = "练习";
-
-/* Section heading in Settings. */
-"settings.library" = "词库";
-
-/* Section heading in Settings. */
-"settings.app" = "应用";
-
-/* Section heading in Settings. */
-"settings.helpAndFeedback" = "帮助与反馈";

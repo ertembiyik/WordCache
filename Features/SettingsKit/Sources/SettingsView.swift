@@ -160,7 +160,7 @@ public struct SettingsView<StatisticsPage: View>: View {
     }
 
     private func languageSection(_ settings: AppSettings) -> some View {
-        Section(SettingsKitStrings.Settings.languages) {
+        Section {
             LanguagePicker(languages: self.languages, selection: self.binding(settings, \.selectedLanguage)) {
                 Label(SettingsKitStrings.Settings.learningLanguage, tile: "globe", color: .systemIndigo)
             }
@@ -174,7 +174,7 @@ public struct SettingsView<StatisticsPage: View>: View {
     }
 
     private func practiceSection(_ settings: AppSettings) -> some View {
-        Section(SettingsKitStrings.Settings.practice) {
+        Section {
             StepperRow(
                 title: SettingsKitStrings.Settings.newWordsPerDay,
                 tile: "sparkles",
@@ -225,8 +225,6 @@ public struct SettingsView<StatisticsPage: View>: View {
                     Label(SettingsKitStrings.Settings.iCloudSync, tileArtwork: SettingsKitAsset.iCloud.swiftUIImage)
                 }
             }
-        } header: {
-            Text(SettingsKitStrings.Settings.library)
         } footer: {
             if self.cloudSync.isAvailable {
                 Text(SettingsKitStrings.Settings.iCloudSyncFooter)
@@ -235,7 +233,7 @@ public struct SettingsView<StatisticsPage: View>: View {
     }
 
     private var appSection: some View {
-        Section(SettingsKitStrings.Settings.app) {
+        Section {
             #if os(iOS)
             NavigationLink(value: SettingsDestination.appearance) {
                 Label(SettingsKitStrings.Appearance.title, tile: "circle.lefthalf.filled", color: .systemGray)
@@ -290,8 +288,6 @@ public struct SettingsView<StatisticsPage: View>: View {
                     color: .black,
                 ))
             }
-        } header: {
-            Text(SettingsKitStrings.Settings.helpAndFeedback)
         } footer: {
             if self.hasTipped {
                 Text(SettingsKitStrings.Support.thanks)
