@@ -24,12 +24,7 @@ public struct LanguageTitleMenu: ToolbarContent {
                 }
             } label: {
                 #if os(iOS)
-                Text(self.selection.titleWithFlag)
-                    .font(.title.bold())
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .fixedSize()
+                Text(self.selection.titleWithFlag).largeToolbarTitle()
                 #else
                 // A Mac toolbar keeps its controls at the toolbar's own size.
                 Text(self.selection.titleWithFlag)

@@ -127,3 +127,7 @@
 "packs.myWords" = "كلماتي";
 /* Pick a custom folder color. */
 "cover.custom" = "لون مخصص";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "معاينة المجموعة";
+/* Context menu action to study a saved pack. */
+"packs.study" = "دراسة";

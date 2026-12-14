@@ -127,3 +127,7 @@
 "packs.myWords" = "Le mie parole";
 /* Pick a custom folder color. */
 "cover.custom" = "Colore personalizzato";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "Anteprima pacchetto";
+/* Context menu action to study a saved pack. */
+"packs.study" = "Studia";

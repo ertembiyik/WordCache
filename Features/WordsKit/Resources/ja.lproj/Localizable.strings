@@ -127,3 +127,7 @@
 "packs.myWords" = "自分の単語";
 /* Pick a custom folder color. */
 "cover.custom" = "カスタムカラー";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "パックをプレビュー";
+/* Context menu action to study a saved pack. */
+"packs.study" = "学習する";

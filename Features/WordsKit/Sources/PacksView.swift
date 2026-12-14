@@ -1,5 +1,7 @@
 import ComponentKit
+import FactoryKit
 import LearningKit
+import RemindersKit
 import SQLiteData
 public import SwiftUI
 import WordModelKit
@@ -15,16 +17,30 @@ public struct PacksView<Study: View>: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Binding private var path: [PackDestination]
     @State private var sheet: Sheet?
+    @Injected(\Container.vocabulary) private var vocabulary
+    @Injected(\Container.reminders) private var reminders
+    @State private var removal: PackSnapshot?
+    @State private var action: Action?
+    @State private var error: any Error?
     private let title: String
     private let study: (UUID, PackSuggestion) -> Study
+
+    private enum Action: Equatable {
+        case add(StarterPack)
+        case edit(UUID)
+        case delete(PackSnapshot, Bool)
+        case confirm(UUID)
+    }
 
     private enum Sheet: Identifiable {
         case starter(StarterPack)
         case create
+        case editor(PackSnapshot)
         var id: String {
             switch self {
             case .starter(let pack): pack.id
             case .create: "create"
+            case .editor(let snapshot): snapshot.pack.id.uuidString
             }
         }
     }
@@ -36,7 +52,7 @@ public struct PacksView<Study: View>: View {
     }
 
     private func suggestion(_ id: UUID) -> PackSuggestion {
-        PackSuggestion(id: id) { self.sheet = .starter($0) }
+        PackSuggestion(id: id, preview: { self.sheet = .starter($0) }, add: { self.action = .add($0) })
     }
 
     public var body: some View {
@@ -60,7 +76,17 @@ public struct PacksView<Study: View>: View {
                     }
                 }.padding(.vertical, 12).readableWidth()
             }
-            .softEdges().navigationTitle(self.title)
+            .softEdges()
+            #if os(iOS)
+            .inlineNavigationTitle()
+            .toolbar {
+                ToolbarItem(placement: .barLeading) {
+                    Text(self.title).largeToolbarTitle().accessibilityAddTraits(.isHeader)
+                }.sharedBackgroundVisibility(.hidden)
+            }
+            #else
+            .navigationTitle(self.title)
+            #endif
             .toolbar {
                 ToolbarItem(placement: .barTrailing) { Button(
                     WordsKitStrings.Packs.create,
@@ -70,13 +96,18 @@ public struct PacksView<Study: View>: View {
             .navigationDestination(for: PackDestination.self) { destination in
                 switch destination {
                 case .pack(let id): PackPage(id: id, suggestion: self.suggestion(id)) { self.path.append(.study(id)) }
-                case .study(let id): self.study(id, self.suggestion(id))
+                case .study(let id):
+                    self.study(id, self.suggestion(id))
+                        .navigationTitle(self.packs.first { $0.pack.id == id }?.pack.title ?? "")
+                        .inlineNavigationTitle()
                 }
             }
             .sheet(item: self.$sheet) { sheet in
                 switch sheet {
                 case .starter(let starter):
                     PackImportView(document: starter.document, starterKey: starter.id) { self.path = [.pack($0)] }
+                case .editor(let snapshot):
+                    PackEditor(learn: snapshot.pack.learn, speak: snapshot.pack.speak, original: snapshot) { _ in }
                 case .create:
                     if let settings = self.settings {
                         PackEditor(learn: settings.selectedLanguage.id, speak: settings.translationLanguage.id) {
@@ -86,6 +117,27 @@ public struct PacksView<Study: View>: View {
                 }
             }
         }
+        .disabled(self.action != nil)
+        .task(id: self.action) {
+            guard let action = self.action else {
+                return
+            }
+            defer { self.action = nil }
+            do {
+                switch action {
+                case .add(let pack):
+                    try await self.vocabulary.importPack(pack.document, origin: .starter, starterKey: pack.id)
+                case .edit(let id):
+                    self.sheet = .editor(try await self.vocabulary.snapshot(id))
+                case .confirm(let id):
+                    self.removal = try await self.vocabulary.snapshot(id)
+                case .delete(let snapshot, let words):
+                    try await self.vocabulary.deletePack(snapshot, deleteWords: words)
+                    await self.reminders.reschedule()
+                }
+            } catch { self.error = error }
+        }
+        .errorAlert(self.$error)
     }
 
     private var library: some View {
@@ -106,6 +158,29 @@ public struct PacksView<Study: View>: View {
                             )
                             .containerRelativeFrame(.horizontal, count: self.typeSize.isAccessibilitySize ? 2 : 3, spacing: 12)
                         }.buttonStyle(.plain)
+                            .contextMenu {
+                                Button(WordsKitStrings.Packs.study, systemImage: "play.fill") {
+                                    self.path = [.pack(row.pack.id), .study(row.pack.id)]
+                                }.disabled(row.total == 0)
+                                if row.pack.origin == .own {
+                                    Button(WordsKitStrings.Packs.edit, systemImage: "pencil") { self.action = .edit(row.pack.id) }
+                                }
+                                if row.pack.deleteToken == nil {
+                                    Button(WordsKitStrings.Packs.delete, systemImage: "trash", role: .destructive) {
+                                        self.action = .confirm(row.pack.id)
+                                    }
+                                }
+                            }
+                            .confirmationDialog(row.pack.title, isPresented: Binding(
+                                get: { self.removal?.pack.id == row.pack.id },
+                                set: {
+                                    if !$0, self.removal?.pack.id == row.pack.id {
+                                        self.removal = nil
+                                    }
+                                },
+                            ), titleVisibility: .visible, presenting: self.removal) { snapshot in
+                                PackRemovalActions { self.action = .delete(snapshot, $0) }
+                            }
                     }
                 }.scrollTargetLayout()
             }.contentMargins(.horizontal, 12).scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
@@ -120,7 +195,7 @@ public struct PacksView<Study: View>: View {
                 ScrollView(.horizontal) {
                     HStack(spacing: 12) {
                         ForEach(packs) { pack in
-                            Button { self.sheet = .starter(pack) } label: {
+                            self.catalogButton(pack) {
                                 FeaturedPack(document: pack.document, key: pack.id)
                                     .containerRelativeFrame(.horizontal) { width, _ in
                                         if packs.count == 1 {
@@ -128,7 +203,7 @@ public struct PacksView<Study: View>: View {
                                         }
                                         return width >= 580 ? (width - 12) / 2 : width - 24
                                     }
-                            }.buttonStyle(.plain)
+                            }
                         }
                     }.scrollTargetLayout()
                 }.contentMargins(.horizontal, 20).scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
@@ -149,9 +224,9 @@ public struct PacksView<Study: View>: View {
                                     if pack.id != packs[start].id {
                                         Divider().padding(.leading, 84)
                                     }
-                                    Button { self.sheet = .starter(pack) } label: {
+                                    self.catalogButton(pack) {
                                         CatalogRow(pack: pack).padding(.vertical, 12)
-                                    }.buttonStyle(.plain)
+                                    }
                                 }
                             }
                             .containerRelativeFrame(.horizontal) { width, _ in
@@ -165,6 +240,10 @@ public struct PacksView<Study: View>: View {
                 }.contentMargins(.horizontal, 20).scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
             }
         }
+    }
+
+    private func catalogButton(_ pack: StarterPack, @ViewBuilder label: () -> some View) -> some View {
+        CatalogButton(preview: { self.sheet = .starter(pack) }, add: { self.action = .add(pack) }, label: label)
     }
 
     private func heading(_ text: String) -> some View {

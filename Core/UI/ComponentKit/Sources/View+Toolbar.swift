@@ -2,6 +2,14 @@ public import SwiftUI
 
 extension View {
 
+    public func largeToolbarTitle() -> some View {
+        self.font(.title.bold())
+            .foregroundStyle(.primary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .fixedSize()
+    }
+
     /// A small centred title in the navigation bar on iOS; a Mac window's title is always in its toolbar.
     public func inlineNavigationTitle() -> some View {
         #if os(iOS)

@@ -127,3 +127,7 @@
 "packs.myWords" = "Kelimelerim";
 /* Pick a custom folder color. */
 "cover.custom" = "Özel renk";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "Paketi önizle";
+/* Context menu action to study a saved pack. */
+"packs.study" = "Çalış";

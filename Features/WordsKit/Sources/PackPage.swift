@@ -116,8 +116,7 @@ struct PackPage: View {
                         .readableWidth()
                     }
                     .confirmationDialog(WordsKitStrings.Packs.delete, isPresented: self.$deleting, titleVisibility: .visible) {
-                        Button(WordsKitStrings.Packs.keep) { self.action = .delete(false) }
-                        Button(WordsKitStrings.Packs.deleteWords, role: .destructive) { self.action = .delete(true) }
+                        PackRemovalActions { self.action = .delete($0) }
                     }
                     .confirmationDialog(WordsKitStrings.Packs.revoke, isPresented: self.$revoking, titleVisibility: .visible) {
                         Button(WordsKitStrings.Packs.revoke, role: .destructive) { self.action = .revoke }

@@ -127,3 +127,7 @@
 "packs.myWords" = "मेरे शब्द";
 /* Pick a custom folder color. */
 "cover.custom" = "कस्टम रंग";
+/* Context menu action to inspect a pack before adding it. */
+"packs.preview" = "पैक का पूर्वावलोकन";
+/* Context menu action to study a saved pack. */
+"packs.study" = "अभ्यास करें";
