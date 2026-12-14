@@ -213,10 +213,7 @@ public struct SettingsView<StatisticsPage: View>: View {
                         Text(SettingsKitStrings.Settings.exampleSentences)
                         Text(SettingsKitStrings.Settings.generated)
                     } icon: {
-                        SettingsIcon("apple.intelligence", onWhite: AngularGradient(
-                            colors: [.pink, .purple, .blue, .cyan, .orange, .pink],
-                            center: .center,
-                        ))
+                        SettingsIcon.appleIntelligence
                     }
                 }
             }
@@ -447,6 +444,30 @@ extension SettingsView where StatisticsPage == EmptyView {
 
 }
 #endif
+
+extension SettingsIcon {
+
+    fileprivate static var appleIntelligence: Self {
+        let midnight = Color(red: 0.12, green: 0.16, blue: 0.24)
+        return Self("apple.intelligence", onWhite: AngularGradient(
+            colors: [
+                midnight,
+                Color(red: 0.26, green: 0.31, blue: 0.41),
+                Color(red: 0.45, green: 0.57, blue: 0.68),
+                Color(red: 0.71, green: 0.71, blue: 0.56),
+                Color(red: 0.65, green: 0.55, blue: 0.50),
+                Color(red: 0.33, green: 0.31, blue: 0.36),
+                midnight,
+                midnight,
+                midnight,
+            ],
+            center: .center,
+            startAngle: .degrees(-45),
+            endAngle: .degrees(315),
+        ))
+    }
+
+}
 
 enum SettingsDestination: Hashable {
     case statistics
