@@ -14,7 +14,7 @@ struct FeaturedPack: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(card.word).font(.system(.title, design: .rounded, weight: .bold))
                     Text(card.translation).font(.body).foregroundStyle(.secondary)
-                }
+                }.frame(maxHeight: .infinity, alignment: .leading)
             }
             HStack(spacing: 12) {
                 cover.thumbnail
@@ -29,7 +29,7 @@ struct FeaturedPack: View {
         }
         .multilineTextAlignment(.leading)
         .padding(20)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background {
             RoundedRectangle(cornerRadius: 24)
                 .fill(.linearGradient(
