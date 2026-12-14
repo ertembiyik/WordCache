@@ -39,6 +39,21 @@ img { position:absolute; }
   border-radius:14% / 6.45%;
   box-shadow:0 0 0 6px black;
 }
+.duo header {
+  top: 8%;
+  transform: translateY(-50%);
+  font-size: 6.2vw;
+}
+.duo header[dir="rtl"], :lang(hi).duo header { letter-spacing: normal; }
+.duo strong { display: inline; margin-inline-start: .22em; }
+:is(:lang(ja), :lang(zh)).duo strong { margin-inline-start: 0; }
+.duo .device {
+  aspect-ratio: 2853/2007;
+  border: 1.25vw solid #101012;
+  border-radius: 4vw;
+  box-shadow: 0 0 0 4px #525255, 0 0 0 7px #aaa, 0 0 0 10px #38383a;
+}
+.duo .screen { width: 100%; border-radius: 2.75vw; }
 .ipad header { top: 4.6%; font-size: 10vw; }
 .ipad .device {
   aspect-ratio: 2064/2752;

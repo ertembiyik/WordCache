@@ -29,6 +29,12 @@ const iphone: Frame[] = [
   ["private", privacy[0], privacy[1], "green", 77, 23, 4],
 ];
 
+const duo: Frame[] = [
+  ["words", title, subtitle, "blue", 74, 17.5, -1.4],
+  ["packs", topic, packs, "blue", 74, 17.5, 1.4],
+  ["learn", question[0], question[1], "orange", 74, 17.5, -1.4],
+];
+
 const ipad: Frame[] = [
   ["words", title, subtitle, "blue", 87, 26, -2],
   ["packs", topic, packs, "blue", 87, 26, 2],
@@ -53,6 +59,7 @@ const mac: Frame[] = [
 
 const platforms = {
   iphone: { width: 1320, height: 2868, frames: iphone, bezel: "iphone-black" },
+  duo: { width: 2853, height: 2007, frames: duo, bezel: null },
   ipad: { width: 2064, height: 2752, frames: ipad, bezel: null },
   watch: { width: 422, height: 514, frames: watch, bezel: null },
   mac: { width: 2880, height: 1800, frames: mac, bezel: null },
@@ -101,9 +108,9 @@ try {
         else rim?.remove();
         await Promise.all([...document.images].map(image => image.decode()));
         const heading = document.querySelector("header")!;
-        if (name === "ipad" || name === "watch" || slug === "packs") {
+        if (name === "duo" || name === "ipad" || name === "watch" || slug === "packs") {
           heading.style.removeProperty("font-size");
-          const lines = heading.querySelectorAll("span, strong");
+          const lines = heading.querySelectorAll(name === "duo" ? "h1" : "span, strong");
           const widest = Math.max(...Array.from(lines, line => {
             const range = document.createRange();
             range.selectNodeContents(line);
@@ -114,6 +121,9 @@ try {
           if (widest > limit) heading.style.fontSize = `${fontSize * limit / widest}px`;
         }
         const device = document.querySelector(".device")!.getBoundingClientRect();
+        if (name === "duo" && (device.bottom > innerHeight || device.left < 0 || device.right > innerWidth)) {
+          throw new Error(`Duo controls outside the canvas in ${language}/${slug}`);
+        }
         const bounds = heading.getBoundingClientRect();
         if (bounds.left + heading.scrollWidth > innerWidth || (bounds.bottom >= device.top && bounds.right >= device.left)) {
           throw new Error(`Headline clipped or overlapping the device in ${name}/${slug}`);
@@ -125,7 +135,7 @@ try {
       }
     }
     await page.close();
-    await $ `magick montage ${paths} -tile ${frames.length}x1 -background white -geometry x${name === "watch" ? height : 840}+8+0 -alpha off -strip PNG24:out/${language}/${name}.png`;
+    await $ `magick montage ${paths} -tile ${frames.length}x1 -background white -geometry x${name === "watch" ? height : name === "duo" ? 480 : 840}+8+0 -alpha off -strip PNG24:out/${language}/${name}.png`;
   }
 } finally {
   await browser.close();
