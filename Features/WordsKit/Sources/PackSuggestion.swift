@@ -18,7 +18,7 @@ public struct PackSuggestion: View {
 
     public var body: some View {
         if let pack = PackDiscovery.next(after: self.id, rows: self.rows) {
-            let cover = PackCover(starterKey: pack.id, title: pack.document.title)
+            let cover = pack.cover
             CatalogButton(preview: { self.preview(pack) }, add: { self.add(pack) }) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(verbatim: "\(WordsKitStrings.Packs.tryNext) · \(pack.level.title)").font(.subheadline.bold())

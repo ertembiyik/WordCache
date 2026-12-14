@@ -3,12 +3,24 @@ import OSLog
 public import WordModelKit
 
 public struct StarterPack: Identifiable, Hashable, Sendable {
-    public enum Level: CaseIterable, Sendable {
+    public enum Topic: String, CaseIterable, Decodable, Sendable {
+        case chat
+        case entertainment
+        case travel
+        case food
+        case work
+        case relationships
+        case shopping
+    }
+
+    public enum Level: String, CaseIterable, Decodable, Sendable {
         case starter
         case intermediate
         case advanced
     }
 
+    public let artwork: String?
+    public let topic: Topic
     public let level: Level
     public let id: String
     public let document: WordPackDocument
@@ -16,6 +28,11 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
     private struct Library: Decodable {
         struct Entry: Decodable {
             let key: String
+            let topic: Topic
+            let artwork: String?
+            let icon: WordPack.Icon?
+            let title: String?
+            let level: Level?
             let words: [String: [String]]
 
             func languageKey(_ language: Locale.Language) -> String {
@@ -47,11 +64,17 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
         }
     }()
 
+    private static let byKey = Dictionary(Self.library.packs.map { ($0.key, $0) }, uniquingKeysWith: { first, _ in first })
+
+    public static func topic(for key: String) -> Topic? {
+        Self.byKey[key]?.topic
+    }
+
     public static func matches(_ pack: WordPack, key: String, learn: String, speak: String) -> Bool {
         guard pack.starterKey == key else {
             return false
         }
-        guard let entry = Self.library.packs.first(where: { $0.key == key }) else {
+        guard let entry = Self.byKey[key] else {
             return pack.learn == learn && pack.speak == speak
         }
         return entry.languageKey(.init(identifier: pack.learn)) == entry.languageKey(.init(identifier: learn))
@@ -93,7 +116,12 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
         case "support": (LearningKitStrings.Starter.support, .advanced)
         case "humor": (LearningKitStrings.Starter.humor, .advanced)
         case "secondhand": (LearningKitStrings.Starter.secondhand, .intermediate)
-        default: nil
+        default:
+            if let entry = Self.byKey[key], let title = entry.title, let level = entry.level {
+                (title, level)
+            } else {
+                nil
+            }
         }
     }
 
@@ -111,9 +139,17 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
             do {
                 let cards = zip(words, translations).map { WordPackDocument.Card(word: $0, translation: $1) }
                 return Self(
+                    artwork: entry.artwork,
+                    topic: entry.topic,
                     level: level,
                     id: entry.key,
-                    document: try WordPackDocument(title: title, learn: learn.id, speak: speak.id, cards: cards),
+                    document: try WordPackDocument(
+                        title: title,
+                        icon: entry.icon,
+                        learn: learn.id,
+                        speak: speak.id,
+                        cards: cards,
+                    ),
                 )
             } catch {
                 Logger(subsystem: "com.ertembiyik.WordCache", category: "Packs")

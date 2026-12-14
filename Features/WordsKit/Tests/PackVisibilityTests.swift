@@ -14,6 +14,17 @@ struct PackVisibilityTests {
 
     @Test
     @MainActor
+    func topics() {
+        let catalog = StarterPack.discover(learn: .init(identifier: "en"), speak: .init(identifier: "ru"))
+        let keys = PackTopic.allCases.flatMap { $0.packs(in: catalog).map(\.id) }
+        #expect(Set(keys).count >= 150)
+        expectNoDifference(keys.sorted(), catalog.map(\.id).sorted())
+        expectNoDifference(PackTopic.food.packs(in: catalog).prefix(3).map(\.id), ["food", "cafe", "cooking"])
+        #expect(PackTopic.travel.packs(in: PackTopic.food.packs(in: catalog)).isEmpty)
+    }
+
+    @Test
+    @MainActor
     func recommendations() throws {
         let learn = Locale.Language(identifier: "en")
         let speak = Locale.Language(identifier: "ru")
@@ -26,6 +37,11 @@ struct PackVisibilityTests {
                 mastered: 0,
             )
         }
+        let game = try #require(catalog.first { $0.id == "game-night" })
+        let saved = row(game)
+        let suggestion = PackDiscovery.next(after: saved.pack.id, rows: [saved])
+        #expect(suggestion?.topic == .entertainment)
+        #expect(suggestion?.id != game.id)
         let food = try #require(catalog.first { $0.id == "food" })
         let partial = row(food, fresh: 1)
         #expect(PackDiscovery.next(after: partial.pack.id, rows: [partial]) == nil)
@@ -36,7 +52,7 @@ struct PackVisibilityTests {
         let all = catalog.map { row($0) }
         #expect(PackDiscovery(learn: learn, speak: speak, rows: all).featured.isEmpty)
         let reverse = PackDiscovery(learn: speak, speak: learn, rows: all)
-        expectNoDifference(reverse.featured.count + reverse.remaining.count, 25)
+        expectNoDifference(reverse.featured.count + reverse.remaining.count, catalog.count)
     }
 
     @Test

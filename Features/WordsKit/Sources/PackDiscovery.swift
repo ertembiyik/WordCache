@@ -20,6 +20,11 @@ struct PackDiscovery {
                 continue
             }
             let practice = 1 + (row.total - row.fresh + row.mastered) * 5 / row.total
+            if let topic = StarterPack.topic(for: key) {
+                for pack in catalog where pack.topic == topic {
+                    interest[pack.id, default: 0] += row.pack.id == following ? 50 : 1
+                }
+            }
             for (index, related) in (Self.followUps[key] ?? []).enumerated() {
                 interest[related, default: 0] += practice * (3 - index)
                 if row.pack.id == following {

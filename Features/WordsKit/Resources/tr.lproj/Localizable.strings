@@ -131,3 +131,31 @@
 "packs.preview" = "Paketi önizle";
 /* Context menu action to study a saved pack. */
 "packs.study" = "Çalış";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "Sohbet";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "Eğlence";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "Seyahat";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "Yemek";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "İş";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "İlişkiler";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "Alışveriş";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "Arkadaşlarla yazışma";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "İş çıkışı";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "Yolda";
+/* Heading for a themed collection of packs. */
+"collection.food" = "Kafeden mutfağa";
+/* Heading for a themed collection of packs. */
+"collection.work" = "İş yerinde";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "Dertleşme";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "Fırsat peşinde";

@@ -131,3 +131,31 @@
 "packs.preview" = "パックをプレビュー";
 /* Context menu action to study a saved pack. */
 "packs.study" = "学習する";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "チャット";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "エンタメ";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "旅行";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "食事";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "仕事";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "人間関係";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "買い物";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "友だちとのメッセージ";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "仕事の後で";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "旅先で";
+/* Heading for a themed collection of packs. */
+"collection.food" = "カフェからキッチンまで";
+/* Heading for a themed collection of packs. */
+"collection.work" = "職場で";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "本音で話そう";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "掘り出し物を探そう";

@@ -131,3 +131,31 @@
 "packs.preview" = "Anteprima pacchetto";
 /* Context menu action to study a saved pack. */
 "packs.study" = "Studia";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "Chat";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "Svago";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "Viaggi";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "Cibo";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "Lavoro";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "Relazioni";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "Acquisti";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "In chat tra amici";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "Dopo il lavoro";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "In viaggio";
+/* Heading for a themed collection of packs. */
+"collection.food" = "Dal bar alla cucina";
+/* Heading for a themed collection of packs. */
+"collection.work" = "Al lavoro";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "A cuore aperto";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "A caccia di offerte";

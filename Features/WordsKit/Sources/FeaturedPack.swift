@@ -8,7 +8,7 @@ struct FeaturedPack: View {
     let key: String
 
     var body: some View {
-        let cover = PackCover(starterKey: self.key, title: self.document.title)
+        let cover = PackCover(starterKey: self.key, title: self.document.title, icon: self.document.icon)
         VStack(alignment: .leading, spacing: 20) {
             if let card = self.document.cards.first {
                 VStack(alignment: .leading, spacing: 4) {

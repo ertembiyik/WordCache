@@ -575,7 +575,8 @@
           "來",
           "幫助"
         ]
-      }
+      },
+      "topic": "chat"
     },
     {
       "key": "food",
@@ -1152,7 +1153,8 @@
           "喝",
           "做飯"
         ]
-      }
+      },
+      "topic": "food"
     },
     {
       "key": "travel",
@@ -1729,7 +1731,8 @@
           "遠",
           "近"
         ]
-      }
+      },
+      "topic": "travel"
     },
     {
       "key": "home",
@@ -2306,7 +2309,8 @@
           "牆",
           "洗"
         ]
-      }
+      },
+      "topic": "shopping"
     },
     {
       "key": "work",
@@ -2883,7 +2887,8 @@
           "忙",
           "重要"
         ]
-      }
+      },
+      "topic": "work"
     },
     {
       "key": "feelings",
@@ -3460,7 +3465,8 @@
           "哭",
           "微笑"
         ]
-      }
+      },
+      "topic": "relationships"
     },
     {
       "key": "plans",
@@ -3725,7 +3731,8 @@
           "我會晚到十分鐘",
           "再過兩個街口就到了"
         ]
-      }
+      },
+      "topic": "chat"
     },
     {
       "key": "reactions",
@@ -3990,7 +3997,8 @@
           "毫不誇張地說",
           "說得太準了"
         ]
-      }
+      },
+      "topic": "chat"
     },
     {
       "key": "nuance",
@@ -4255,7 +4263,8 @@
           "可以再多說一點嗎？",
           "我們就保留各自的看法吧"
         ]
-      }
+      },
+      "topic": "work"
     },
     {
       "key": "idioms",
@@ -4520,7 +4529,8 @@
           "遲做總比不做好",
           "現在就看你的決定了"
         ]
-      }
+      },
+      "topic": "work"
     },
     {
       "key": "cafe",
@@ -4837,7 +4847,9 @@
           "不用找了",
           "下一杯我請"
         ]
-      }
+      },
+      "topic": "food",
+      "artwork": "cup.and.saucer.fill"
     },
     {
       "key": "concert",
@@ -5154,7 +5166,9 @@
           "再來一首！",
           "我耳朵還在嗡嗡叫"
         ]
-      }
+      },
+      "topic": "entertainment",
+      "artwork": "music.mic"
     },
     {
       "key": "lost",
@@ -5471,7 +5485,8 @@
           "轉個彎就到了",
           "在那裡！"
         ]
-      }
+      },
+      "topic": "travel"
     },
     {
       "key": "friends",
@@ -5788,7 +5803,8 @@
           "我們交換一下電話吧",
           "到家傳個訊息給我"
         ]
-      }
+      },
+      "topic": "chat"
     },
     {
       "key": "cooking",
@@ -6105,7 +6121,9 @@
           "可以給我食譜嗎？",
           "碗我來洗"
         ]
-      }
+      },
+      "topic": "food",
+      "artwork": "frying.pan.fill"
     },
     {
       "key": "film",
@@ -6422,7 +6440,9 @@
           "這是真人真事改編的",
           "再看一集就好"
         ]
-      }
+      },
+      "topic": "entertainment",
+      "artwork": "popcorn.fill"
     },
     {
       "key": "messages",
@@ -6739,7 +6759,8 @@
           "把連結傳給我",
           "細節我就不多說了"
         ]
-      }
+      },
+      "topic": "chat"
     },
     {
       "key": "market",
@@ -7056,7 +7077,8 @@
           "我要藍色那件",
           "可以給我收據嗎？"
         ]
-      }
+      },
+      "topic": "shopping"
     },
     {
       "key": "outdoors",
@@ -7373,7 +7395,8 @@
           "我們該往回走了",
           "我腿都軟了"
         ]
-      }
+      },
+      "topic": "travel"
     },
     {
       "key": "stories",
@@ -7690,7 +7713,9 @@
           "我剛剛說到哪裡了？",
           "你要在現場才懂"
         ]
-      }
+      },
+      "topic": "entertainment",
+      "artwork": "books.vertical.fill"
     },
     {
       "key": "boundaries",
@@ -8007,7 +8032,8 @@
           "我已經決定了",
           "謝謝你體諒我"
         ]
-      }
+      },
+      "topic": "relationships"
     },
     {
       "key": "pitch",
@@ -8324,7 +8350,8 @@
           "你說服我了",
           "我們試試看吧"
         ]
-      }
+      },
+      "topic": "work"
     },
     {
       "key": "support",
@@ -8641,7 +8668,8 @@
           "有我挺你",
           "我以你為榮"
         ]
-      }
+      },
+      "topic": "relationships"
     },
     {
       "key": "humor",
@@ -8958,7 +8986,9 @@
           "話別說得太早啊",
           "這下要被笑一輩子了"
         ]
-      }
+      },
+      "topic": "entertainment",
+      "artwork": "theatermasks.fill"
     },
     {
       "key": "secondhand",
@@ -9275,7 +9305,3794 @@
           "可以幫我留到明天嗎？",
           "成交！"
         ]
-      }
+      },
+      "topic": "shopping"
+    },
+    {
+      "key": "unread-chaos",
+      "topic": "chat",
+      "title": "Unread chaos",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Where did everyone go?",
+          "I just caught up",
+          "What did I miss?",
+          "Give me the short version",
+          "Scroll up"
+        ],
+        "ru": [
+          "Куда все пропали?",
+          "Теперь я в курсе",
+          "Что я пропустил?",
+          "Расскажи вкратце",
+          "Прокрути вверх"
+        ],
+        "de": [
+          "Wo sind denn alle hin?",
+          "Jetzt bin ich auf dem Laufenden",
+          "Was hab ich verpasst?",
+          "Fass dich kurz",
+          "Scroll hoch"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "going-viral",
+      "topic": "chat",
+      "title": "Going viral",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "It blew up overnight",
+          "Everyone’s sharing it",
+          "That aged badly",
+          "They dug up an old post",
+          "The replies are wild"
+        ],
+        "ru": [
+          "За ночь это разлетелось по сети",
+          "Все этим делятся",
+          "Теперь это выглядит нелепо",
+          "Они откопали старый пост",
+          "В ответах творится дичь"
+        ],
+        "de": [
+          "Das ging über Nacht viral",
+          "Alle teilen das",
+          "Das ist schlecht gealtert",
+          "Sie haben einen alten Beitrag ausgegraben",
+          "Die Antworten sind der Hammer"
+        ]
+      },
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "voice-notes",
+      "topic": "chat",
+      "title": "Voice notes",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Can you type it out?",
+          "I’m on the train",
+          "You cut out",
+          "I’ll listen later",
+          "Skip the first minute"
+        ],
+        "ru": [
+          "Можешь написать это текстом?",
+          "Я в поезде",
+          "Звук пропал",
+          "Послушаю позже",
+          "Пропусти первую минуту"
+        ],
+        "de": [
+          "Kannst du das abtippen?",
+          "Ich sitze im Zug",
+          "Du warst kurz weg",
+          "Ich hör’s mir später an",
+          "Überspring die erste Minute"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "meme-lore",
+      "topic": "chat",
+      "title": "Meme lore",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "It’s a running joke",
+          "It’s an inside joke",
+          "I don’t get the reference",
+          "It’s funny out of context",
+          "That’s oddly specific"
+        ],
+        "ru": [
+          "Это постоянная шутка",
+          "Это шутка для своих",
+          "Я не понимаю отсылку",
+          "Без контекста это смешно",
+          "Подозрительно конкретно"
+        ],
+        "de": [
+          "Das ist ein Running Gag",
+          "Das ist ein Insiderwitz",
+          "Ich verstehe die Anspielung nicht",
+          "Ohne Kontext ist das lustig",
+          "Das ist seltsam spezifisch"
+        ]
+      },
+      "icon": "star.fill"
+    },
+    {
+      "key": "leaving-on-read",
+      "topic": "chat",
+      "title": "Leaving on read",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Did you see my text?",
+          "No rush",
+          "My phone died",
+          "I meant to reply",
+          "We’re good"
+        ],
+        "ru": [
+          "Ты видел моё сообщение?",
+          "Не спеши",
+          "Телефон разрядился",
+          "Я собирался ответить",
+          "Всё нормально"
+        ],
+        "de": [
+          "Hast du meine Nachricht gesehen?",
+          "Keine Eile",
+          "Mein Akku war leer",
+          "Ich wollte noch antworten",
+          "Alles gut zwischen uns"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "hot-takes",
+      "topic": "chat",
+      "title": "Hot takes",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Hear me out",
+          "That’s a stretch",
+          "I stand by it",
+          "You lost me there",
+          "Fair point"
+        ],
+        "ru": [
+          "Дай мне договорить",
+          "Это притянуто за уши",
+          "Я от своих слов не отказываюсь",
+          "Вот тут я перестал тебя понимать",
+          "Разумное замечание"
+        ],
+        "de": [
+          "Hör mich erst mal an",
+          "Das ist weit hergeholt",
+          "Ich stehe dazu",
+          "Da komme ich nicht mehr mit",
+          "Guter Einwand"
+        ]
+      },
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "phone-tricks",
+      "topic": "chat",
+      "title": "Phone tricks",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Turn up the brightness",
+          "My screen froze",
+          "Try restarting it",
+          "I’m out of storage",
+          "Back it up first"
+        ],
+        "ru": [
+          "Прибавь яркость",
+          "Экран завис",
+          "Попробуй перезагрузить",
+          "Память закончилась",
+          "Сначала сделай резервную копию"
+        ],
+        "de": [
+          "Stell das Display heller",
+          "Mein Bildschirm hängt",
+          "Versuch mal einen Neustart",
+          "Mein Speicher ist voll",
+          "Mach zuerst ein Backup"
+        ]
+      },
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "sharing-photos",
+      "topic": "chat",
+      "title": "Sharing photos",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Send me the original",
+          "Crop me out",
+          "Don’t tag me",
+          "The light is perfect",
+          "Which one should I post?"
+        ],
+        "ru": [
+          "Пришли оригинал",
+          "Обрежь фото так, чтобы меня не было",
+          "Не отмечай меня",
+          "Свет идеальный",
+          "Какую выложить?"
+        ],
+        "de": [
+          "Schick mir das Original",
+          "Schneid mich raus",
+          "Markier mich nicht",
+          "Das Licht ist perfekt",
+          "Welches soll ich posten?"
+        ]
+      },
+      "icon": "sun.max.fill"
+    },
+    {
+      "key": "comment-wars",
+      "topic": "chat",
+      "title": "Comment wars",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Don’t take the bait",
+          "They’re trolling",
+          "That got personal",
+          "I muted the thread",
+          "Let it go"
+        ],
+        "ru": [
+          "Не ведись",
+          "Они троллят",
+          "Уже перешли на личности",
+          "Я отключил уведомления об этой ветке",
+          "Забей"
+        ],
+        "de": [
+          "Geh nicht darauf ein",
+          "Die trollen nur",
+          "Das wurde persönlich",
+          "Ich habe den Thread stummgeschaltet",
+          "Lass es gut sein"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "late-again",
+      "topic": "chat",
+      "title": "Late again",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "I overslept",
+          "I’m getting dressed",
+          "Go ahead without me",
+          "I’m two stops away",
+          "Save me a seat"
+        ],
+        "ru": [
+          "Я проспал",
+          "Я одеваюсь",
+          "Идите без меня",
+          "Мне ещё две остановки",
+          "Займи мне место"
+        ],
+        "de": [
+          "Ich habe verschlafen",
+          "Ich ziehe mich an",
+          "Geht schon mal vor",
+          "Ich bin noch zwei Stationen entfernt",
+          "Halt mir einen Platz frei"
+        ]
+      },
+      "icon": "sun.max.fill"
+    },
+    {
+      "key": "rumor-mill",
+      "topic": "chat",
+      "title": "Rumor mill",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Word gets around",
+          "Who told you that?",
+          "Keep it to yourself",
+          "Take it with a grain of salt",
+          "It turned out to be true"
+        ],
+        "ru": [
+          "Слухи быстро расходятся",
+          "Кто тебе это сказал?",
+          "Никому не говори",
+          "Не принимай это за чистую монету",
+          "Это оказалось правдой"
+        ],
+        "de": [
+          "Das spricht sich rum",
+          "Wer hat dir das erzählt?",
+          "Behalt es für dich",
+          "Nimm das nicht für bare Münze",
+          "Es hat sich als wahr erwiesen"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "birthday-thread",
+      "topic": "chat",
+      "title": "Birthday thread",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Make a wish",
+          "How old are you turning?",
+          "We all chipped in",
+          "Don’t spoil the surprise",
+          "Happy belated birthday!"
+        ],
+        "ru": [
+          "Загадай желание",
+          "Сколько тебе исполняется?",
+          "Мы все скинулись",
+          "Не испорти сюрприз",
+          "С прошедшим днём рождения!"
+        ],
+        "de": [
+          "Wünsch dir was",
+          "Wie alt wirst du?",
+          "Wir haben alle zusammengelegt",
+          "Verrat die Überraschung nicht",
+          "Alles Gute nachträglich!"
+        ]
+      },
+      "icon": "heart.fill"
+    },
+    {
+      "key": "deadpan",
+      "topic": "chat",
+      "title": "Deadpan",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I was being sarcastic",
+          "You fell for it",
+          "Not even close",
+          "I’m dead serious",
+          "I kept a straight face"
+        ],
+        "ru": [
+          "Это был сарказм",
+          "Ты повёлся",
+          "Даже близко нет",
+          "Я совершенно серьёзно",
+          "Я и бровью не повёл"
+        ],
+        "de": [
+          "Das war sarkastisch gemeint",
+          "Du bist drauf reingefallen",
+          "Nicht mal annähernd",
+          "Das ist mein voller Ernst",
+          "Ich habe keine Miene verzogen"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "video-calls",
+      "topic": "chat",
+      "title": "Video calls",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Can you hear me now?",
+          "You’re on mute",
+          "Turn your camera around",
+          "The picture is blurry",
+          "I’ll call you back"
+        ],
+        "ru": [
+          "Сейчас меня слышно?",
+          "У тебя выключен микрофон",
+          "Переключи камеру",
+          "Картинка размытая",
+          "Я перезвоню"
+        ],
+        "de": [
+          "Hörst du mich jetzt?",
+          "Dein Mikro ist aus",
+          "Wechsle die Kamera",
+          "Das Bild ist unscharf",
+          "Ich rufe zurück"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "internet-slang",
+      "topic": "chat",
+      "title": "Internet slang",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "That’s a flex",
+          "Same energy",
+          "I’m here for it",
+          "That’s so cringe",
+          "Rent-free in my head"
+        ],
+        "ru": [
+          "Вот это понты",
+          "Тот же вайб",
+          "Я только за",
+          "Какой кринж",
+          "Не выходит у меня из головы"
+        ],
+        "de": [
+          "Das ist Angeberei",
+          "Gleicher Vibe",
+          "Ich feier das",
+          "Das ist so peinlich",
+          "Das geht mir nicht aus dem Kopf"
+        ]
+      },
+      "icon": "star.fill"
+    },
+    {
+      "key": "offline-mode",
+      "topic": "chat",
+      "title": "Offline mode",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "I need a break",
+          "I deleted the app",
+          "I’m going offline",
+          "Call if it’s urgent",
+          "See you tomorrow"
+        ],
+        "ru": [
+          "Мне нужен перерыв",
+          "Я удалил приложение",
+          "Я ухожу из сети",
+          "Если срочно, звони",
+          "До завтра"
+        ],
+        "de": [
+          "Ich brauche eine Pause",
+          "Ich habe die App gelöscht",
+          "Ich gehe offline",
+          "Ruf an, wenn es dringend ist",
+          "Bis morgen"
+        ]
+      },
+      "icon": "leaf.fill"
+    },
+    {
+      "key": "mixed-signals",
+      "topic": "chat",
+      "title": "Mixed signals",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "That sounded harsh",
+          "I read it differently",
+          "What are you implying?",
+          "I meant it as a compliment",
+          "Glad we cleared that up"
+        ],
+        "ru": [
+          "Это прозвучало резко",
+          "Я понял это иначе",
+          "На что ты намекаешь?",
+          "Это был комплимент",
+          "Хорошо, что разобрались"
+        ],
+        "de": [
+          "Das klang hart",
+          "Ich habe das anders verstanden",
+          "Was willst du damit sagen?",
+          "Das war als Kompliment gemeint",
+          "Gut, dass wir das geklärt haben"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "finding-the-crew",
+      "topic": "chat",
+      "title": "Finding the crew",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Drop a pin",
+          "Which entrance?",
+          "Wave at me",
+          "I see you",
+          "Look behind you"
+        ],
+        "ru": [
+          "Скинь точку на карте",
+          "Какой вход?",
+          "Помаши мне",
+          "Я тебя вижу",
+          "Обернись"
+        ],
+        "de": [
+          "Schick mir den Standort",
+          "Welcher Eingang?",
+          "Wink mir mal",
+          "Ich sehe dich",
+          "Dreh dich um"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "game-night",
+      "topic": "entertainment",
+      "title": "Game night",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Shuffle the cards",
+          "Your turn",
+          "No peeking",
+          "I’ll pass",
+          "Best of three?"
+        ],
+        "ru": [
+          "Перетасуй карты",
+          "Твой ход",
+          "Не подглядывай",
+          "Я пас",
+          "До двух побед?"
+        ],
+        "de": [
+          "Misch die Karten",
+          "Du bist dran",
+          "Nicht spicken",
+          "Ich passe",
+          "Wer zuerst zweimal gewinnt?"
+        ]
+      },
+      "artwork": "dice.fill",
+      "icon": "star.fill"
+    },
+    {
+      "key": "plot-twists",
+      "topic": "entertainment",
+      "title": "Plot twists",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I called it",
+          "That came out of nowhere",
+          "It all adds up",
+          "They left it open",
+          "Watch it again"
+        ],
+        "ru": [
+          "Я так и знал",
+          "Вот это неожиданно",
+          "Теперь всё сходится",
+          "Концовку оставили открытой",
+          "Пересмотри"
+        ],
+        "de": [
+          "Ich hab’s doch gesagt",
+          "Das kam aus dem Nichts",
+          "Jetzt ergibt alles Sinn",
+          "Das Ende blieb offen",
+          "Schau es nochmal an"
+        ]
+      },
+      "artwork": "film.fill",
+      "icon": "book.fill"
+    },
+    {
+      "key": "karaoke",
+      "topic": "entertainment",
+      "title": "Karaoke",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Pick a song",
+          "I’m off key",
+          "Sing with me",
+          "I only know the chorus",
+          "Let’s do a duet"
+        ],
+        "ru": [
+          "Выбери песню",
+          "Я фальшивлю",
+          "Спой со мной",
+          "Я знаю только припев",
+          "Споём дуэтом"
+        ],
+        "de": [
+          "Such ein Lied aus",
+          "Ich singe schief",
+          "Sing mit mir",
+          "Ich kenne nur den Refrain",
+          "Singen wir ein Duett"
+        ]
+      },
+      "artwork": "music.mic",
+      "icon": "music.note"
+    },
+    {
+      "key": "online-games",
+      "topic": "entertainment",
+      "title": "Online games",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Invite me",
+          "My game crashed",
+          "I’m lagging",
+          "We need one more",
+          "Good game"
+        ],
+        "ru": [
+          "Пригласи меня",
+          "У меня игра вылетела",
+          "У меня лагает",
+          "Нам нужен ещё один человек",
+          "Хорошо сыграли"
+        ],
+        "de": [
+          "Lad mich ein",
+          "Mein Spiel ist abgestürzt",
+          "Bei mir ruckelt es",
+          "Uns fehlt noch jemand",
+          "Gutes Spiel"
+        ]
+      },
+      "artwork": "gamecontroller.fill",
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "binge-watching",
+      "topic": "entertainment",
+      "title": "Binge watching",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I’m hooked",
+          "It starts slow",
+          "Skip the intro",
+          "What a cliffhanger!",
+          "They canceled it"
+        ],
+        "ru": [
+          "Я подсел",
+          "Начало затянуто",
+          "Пропусти заставку",
+          "На самом интересном месте!",
+          "Сериал закрыли"
+        ],
+        "de": [
+          "Ich bin süchtig danach",
+          "Es geht langsam los",
+          "Überspring den Vorspann",
+          "Was für ein Cliffhanger!",
+          "Die Serie wurde abgesetzt"
+        ]
+      },
+      "artwork": "tv.fill",
+      "icon": "star.fill"
+    },
+    {
+      "key": "at-the-museum",
+      "topic": "entertainment",
+      "title": "At the museum",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Is entry free?",
+          "Where’s the cloakroom?",
+          "Can I take photos?",
+          "No flash",
+          "Who painted this?"
+        ],
+        "ru": [
+          "Вход бесплатный?",
+          "Где гардероб?",
+          "Можно фотографировать?",
+          "Без вспышки",
+          "Кто это написал?"
+        ],
+        "de": [
+          "Ist der Eintritt frei?",
+          "Wo ist die Garderobe?",
+          "Darf ich fotografieren?",
+          "Ohne Blitz",
+          "Wer hat das gemalt?"
+        ]
+      },
+      "artwork": "building.columns.fill",
+      "icon": "graduationcap.fill"
+    },
+    {
+      "key": "book-club",
+      "topic": "entertainment",
+      "title": "Book club",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I couldn’t put it down",
+          "The narrator lies",
+          "It dragged a bit",
+          "I skimmed that chapter",
+          "The ending felt rushed"
+        ],
+        "ru": [
+          "Я не мог оторваться",
+          "Рассказчик врёт",
+          "Было немного затянуто",
+          "Я пробежал эту главу глазами",
+          "Концовка скомкана"
+        ],
+        "de": [
+          "Ich konnte es nicht aus der Hand legen",
+          "Der Erzähler lügt",
+          "Es zog sich etwas hin",
+          "Ich habe das Kapitel überflogen",
+          "Das Ende wirkte überhastet"
+        ]
+      },
+      "artwork": "book.fill",
+      "icon": "book.fill"
+    },
+    {
+      "key": "dance-floor",
+      "topic": "entertainment",
+      "title": "Dance floor",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Show me the steps",
+          "Follow my lead",
+          "I lost the rhythm",
+          "Let’s switch partners",
+          "My feet hurt"
+        ],
+        "ru": [
+          "Покажи движения",
+          "Повторяй за мной",
+          "Я сбился с ритма",
+          "Давайте поменяемся партнёрами",
+          "У меня болят ноги"
+        ],
+        "de": [
+          "Zeig mir die Schritte",
+          "Mach mir nach",
+          "Ich bin aus dem Takt gekommen",
+          "Wechseln wir die Partner",
+          "Mir tun die Füße weh"
+        ]
+      },
+      "artwork": "figure.dance",
+      "icon": "music.note"
+    },
+    {
+      "key": "match-day",
+      "topic": "entertainment",
+      "title": "Match day",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "What’s the score?",
+          "We’re tied",
+          "That was a foul",
+          "Extra time",
+          "We won!"
+        ],
+        "ru": [
+          "Какой счёт?",
+          "У нас ничья",
+          "Это был фол",
+          "Дополнительное время",
+          "Мы выиграли!"
+        ],
+        "de": [
+          "Wie steht’s?",
+          "Es steht unentschieden",
+          "Das war ein Foul",
+          "Verlängerung",
+          "Wir haben gewonnen!"
+        ]
+      },
+      "artwork": "soccerball",
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "music-nerds",
+      "topic": "entertainment",
+      "title": "Music nerds",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "It’s a cover",
+          "The bass is heavy",
+          "It’s growing on me",
+          "That riff is catchy",
+          "Put it on repeat"
+        ],
+        "ru": [
+          "Это кавер",
+          "Бас мощный",
+          "Мне нравится всё больше",
+          "Этот рифф цепляет",
+          "Поставь на повтор"
+        ],
+        "de": [
+          "Das ist eine Coverversion",
+          "Der Bass ist wuchtig",
+          "Es gefällt mir immer besser",
+          "Das Riff bleibt im Ohr",
+          "Lass es in Dauerschleife laufen"
+        ]
+      },
+      "artwork": "headphones",
+      "icon": "music.note"
+    },
+    {
+      "key": "camping-out",
+      "topic": "entertainment",
+      "title": "Camping out",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Pitch the tent",
+          "Grab a flashlight",
+          "I forgot my sleeping bag",
+          "Look at the stars",
+          "Did you hear that?"
+        ],
+        "ru": [
+          "Поставь палатку",
+          "Возьми фонарик",
+          "Я забыл спальник",
+          "Посмотри на звёзды",
+          "Ты это слышал?"
+        ],
+        "de": [
+          "Bau das Zelt auf",
+          "Nimm eine Taschenlampe mit",
+          "Ich habe meinen Schlafsack vergessen",
+          "Schau dir die Sterne an",
+          "Hast du das gehört?"
+        ]
+      },
+      "artwork": "tent.fill",
+      "icon": "leaf.fill"
+    },
+    {
+      "key": "beach-day",
+      "topic": "entertainment",
+      "title": "Beach day",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Let’s go swimming",
+          "The water’s cold",
+          "I’m covered in sand",
+          "Where’s my towel?",
+          "Stay for sunset"
+        ],
+        "ru": [
+          "Пойдём купаться",
+          "Вода холодная",
+          "Я весь в песке",
+          "Где моё полотенце?",
+          "Останься до заката"
+        ],
+        "de": [
+          "Gehen wir schwimmen",
+          "Das Wasser ist kalt",
+          "Ich bin voller Sand",
+          "Wo ist mein Handtuch?",
+          "Bleib bis zum Sonnenuntergang"
+        ]
+      },
+      "artwork": "beach.umbrella.fill",
+      "icon": "sun.max.fill"
+    },
+    {
+      "key": "live-comedy",
+      "topic": "entertainment",
+      "title": "Live comedy",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "The crowd went silent",
+          "He nailed the timing",
+          "That joke bombed",
+          "She improvised",
+          "I was in tears"
+        ],
+        "ru": [
+          "Зал затих",
+          "Он идеально выбрал момент",
+          "Шутка не зашла",
+          "Она импровизировала",
+          "Я смеялся до слёз"
+        ],
+        "de": [
+          "Im Saal wurde es still",
+          "Sein Timing war perfekt",
+          "Der Witz kam nicht an",
+          "Sie hat improvisiert",
+          "Ich habe Tränen gelacht"
+        ]
+      },
+      "artwork": "theatermasks.fill",
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "pottery-class",
+      "topic": "entertainment",
+      "title": "Pottery class",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Wet your hands",
+          "Center the clay",
+          "Slow it down",
+          "It cracked",
+          "Pick a glaze"
+        ],
+        "ru": [
+          "Смочи руки",
+          "Выровняй глину по центру",
+          "Сбавь скорость",
+          "Появилась трещина",
+          "Выбери глазурь"
+        ],
+        "de": [
+          "Mach deine Hände nass",
+          "Zentriere den Ton",
+          "Mach langsamer",
+          "Es hat einen Riss bekommen",
+          "Such eine Glasur aus"
+        ]
+      },
+      "artwork": "paintbrush.fill",
+      "icon": "leaf.fill"
+    },
+    {
+      "key": "photo-walk",
+      "topic": "entertainment",
+      "title": "Photo walk",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Frame the shot",
+          "It’s backlit",
+          "Hold still",
+          "It’s overexposed",
+          "Catch the reflection"
+        ],
+        "ru": [
+          "Выстрой кадр",
+          "Свет падает сзади",
+          "Не двигайся",
+          "Кадр пересвечен",
+          "Поймай отражение"
+        ],
+        "de": [
+          "Wähl den Bildausschnitt",
+          "Das ist Gegenlicht",
+          "Halt still",
+          "Das Bild ist überbelichtet",
+          "Fang die Spiegelung ein"
+        ]
+      },
+      "artwork": "camera.fill",
+      "icon": "sun.max.fill"
+    },
+    {
+      "key": "escape-room",
+      "topic": "entertainment",
+      "title": "Escape room",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Find the key",
+          "Try the code",
+          "Read it backwards",
+          "We need a hint",
+          "Time’s up"
+        ],
+        "ru": [
+          "Найди ключ",
+          "Попробуй код",
+          "Прочитай наоборот",
+          "Нам нужна подсказка",
+          "Время вышло"
+        ],
+        "de": [
+          "Finde den Schlüssel",
+          "Probier den Code aus",
+          "Lies es rückwärts",
+          "Wir brauchen einen Hinweis",
+          "Die Zeit ist um"
+        ]
+      },
+      "artwork": "key.fill",
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "movie-tickets",
+      "topic": "entertainment",
+      "title": "Movie tickets",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Two tickets please",
+          "Back row",
+          "With subtitles?",
+          "Is it sold out?",
+          "Keep the tickets"
+        ],
+        "ru": [
+          "Два билета, пожалуйста",
+          "Последний ряд",
+          "С субтитрами?",
+          "Билеты закончились?",
+          "Сохрани билеты"
+        ],
+        "de": [
+          "Zwei Karten bitte",
+          "Letzte Reihe",
+          "Mit Untertiteln?",
+          "Ist es ausverkauft?",
+          "Heb die Karten auf"
+        ]
+      },
+      "artwork": "ticket.fill",
+      "icon": "star.fill"
+    },
+    {
+      "key": "festival-survival",
+      "topic": "entertainment",
+      "title": "Festival survival",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "The lineup changed",
+          "Which stage?",
+          "We missed the opener",
+          "The queue wraps around the block",
+          "Meet by the sound booth"
+        ],
+        "ru": [
+          "Состав участников изменился",
+          "Какая сцена?",
+          "Мы пропустили разогрев",
+          "Очередь огибает квартал",
+          "Встретимся у пульта"
+        ],
+        "de": [
+          "Das Line-up hat sich geändert",
+          "Welche Bühne?",
+          "Wir haben die Vorband verpasst",
+          "Die Schlange geht um den ganzen Block",
+          "Treffen wir uns am Mischpult"
+        ]
+      },
+      "artwork": "music.note",
+      "icon": "music.note"
+    },
+    {
+      "key": "at-the-gate",
+      "topic": "travel",
+      "title": "At the gate",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Boarding pass",
+          "Window seat",
+          "Carry-on bag",
+          "Final call",
+          "Gate change"
+        ],
+        "ru": [
+          "Посадочный талон",
+          "Место у окна",
+          "Ручная кладь",
+          "Последний вызов",
+          "Смена выхода"
+        ],
+        "de": [
+          "Bordkarte",
+          "Fensterplatz",
+          "Handgepäck",
+          "Letzter Aufruf",
+          "Gatewechsel"
+        ]
+      },
+      "icon": "airplane"
+    },
+    {
+      "key": "missed-connection",
+      "topic": "travel",
+      "title": "Missed connection",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "My flight was delayed",
+          "I missed my connection",
+          "Can you rebook me?",
+          "Is there a direct flight?",
+          "I’ll take the voucher"
+        ],
+        "ru": [
+          "Мой рейс задержали",
+          "Я не успел на пересадку",
+          "Можете перебронировать билет?",
+          "Есть прямой рейс?",
+          "Я возьму ваучер"
+        ],
+        "de": [
+          "Mein Flug hatte Verspätung",
+          "Ich habe meinen Anschluss verpasst",
+          "Können Sie mich umbuchen?",
+          "Gibt es einen Direktflug?",
+          "Ich nehme den Gutschein"
+        ]
+      },
+      "icon": "airplane"
+    },
+    {
+      "key": "lost-luggage",
+      "topic": "travel",
+      "title": "Lost luggage",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Baggage claim",
+          "My suitcase is missing",
+          "It has a red strap",
+          "Here’s my tag",
+          "Can you deliver it?"
+        ],
+        "ru": [
+          "Выдача багажа",
+          "Мой чемодан пропал",
+          "На нём красный ремень",
+          "Вот моя бирка",
+          "Можете его доставить?"
+        ],
+        "de": [
+          "Gepäckausgabe",
+          "Mein Koffer fehlt",
+          "Er hat einen roten Gurt",
+          "Hier ist mein Gepäckanhänger",
+          "Können Sie ihn liefern?"
+        ]
+      },
+      "icon": "airplane"
+    },
+    {
+      "key": "night-train",
+      "topic": "travel",
+      "title": "Night train",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Lower bunk",
+          "Quiet car",
+          "Wake me up",
+          "Next stop",
+          "We’re early"
+        ],
+        "ru": [
+          "Нижняя полка",
+          "Тихий вагон",
+          "Разбуди меня",
+          "Следующая остановка",
+          "Мы приехали раньше срока"
+        ],
+        "de": [
+          "Untere Liege",
+          "Ruhewagen",
+          "Weck mich",
+          "Nächster Halt",
+          "Wir sind zu früh da"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "hotel-check-in",
+      "topic": "travel",
+      "title": "Hotel check-in",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "I have a reservation",
+          "Is breakfast included?",
+          "Room key",
+          "Which floor?",
+          "Late checkout"
+        ],
+        "ru": [
+          "У меня бронь",
+          "Завтрак включён?",
+          "Ключ от номера",
+          "Какой этаж?",
+          "Поздний выезд"
+        ],
+        "de": [
+          "Ich habe reserviert",
+          "Ist Frühstück inbegriffen?",
+          "Zimmerschlüssel",
+          "Welche Etage?",
+          "Später Check-out"
+        ]
+      },
+      "icon": "house.fill"
+    },
+    {
+      "key": "room-trouble",
+      "topic": "travel",
+      "title": "Room trouble",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "The lock is jammed",
+          "There’s no hot water",
+          "The sheets are stained",
+          "Can we switch rooms?",
+          "That works for us"
+        ],
+        "ru": [
+          "Замок заело",
+          "Нет горячей воды",
+          "На простынях пятна",
+          "Можно поменять номер?",
+          "Нас это устраивает"
+        ],
+        "de": [
+          "Das Schloss klemmt",
+          "Es gibt kein warmes Wasser",
+          "Die Bettwäsche hat Flecken",
+          "Können wir das Zimmer wechseln?",
+          "Das passt für uns"
+        ]
+      },
+      "icon": "house.fill"
+    },
+    {
+      "key": "cab-ride",
+      "topic": "travel",
+      "title": "Cab ride",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Are you my driver?",
+          "Open the trunk",
+          "Take the next left",
+          "Stop here please",
+          "Could I get a receipt?"
+        ],
+        "ru": [
+          "Вы мой водитель?",
+          "Откройте багажник",
+          "На следующем повороте налево",
+          "Остановитесь здесь, пожалуйста",
+          "Можно квитанцию, пожалуйста?"
+        ],
+        "de": [
+          "Sind Sie mein Fahrer?",
+          "Öffnen Sie den Kofferraum",
+          "Die nächste links",
+          "Halten Sie bitte hier",
+          "Bekomme ich eine Quittung?"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "subway-map",
+      "topic": "travel",
+      "title": "Subway map",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Single ticket",
+          "Day pass",
+          "Change here",
+          "Wrong direction",
+          "Last train"
+        ],
+        "ru": [
+          "Билет на одну поездку",
+          "Дневной проездной",
+          "Здесь пересадка",
+          "Не в ту сторону",
+          "Последний поезд"
+        ],
+        "de": [
+          "Einzelfahrkarte",
+          "Tageskarte",
+          "Hier umsteigen",
+          "Falsche Richtung",
+          "Letzter Zug"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "car-rental",
+      "topic": "travel",
+      "title": "Car rental",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Is insurance included?",
+          "What’s the deductible?",
+          "There’s a dent",
+          "Full tank",
+          "Unlimited mileage"
+        ],
+        "ru": [
+          "Страховка включена?",
+          "Какая франшиза?",
+          "Здесь вмятина",
+          "Полный бак",
+          "Без ограничения пробега"
+        ],
+        "de": [
+          "Ist die Versicherung inbegriffen?",
+          "Wie hoch ist die Selbstbeteiligung?",
+          "Da ist eine Delle",
+          "Voller Tank",
+          "Unbegrenzte Kilometer"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "on-a-bike",
+      "topic": "travel",
+      "title": "On a bike",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Rent a bike",
+          "Flat tire",
+          "Bike lane",
+          "Lock it up",
+          "Uphill"
+        ],
+        "ru": [
+          "Взять велосипед напрокат",
+          "Спущенная шина",
+          "Велодорожка",
+          "Пристегни его",
+          "В гору"
+        ],
+        "de": [
+          "Ein Fahrrad mieten",
+          "Platter Reifen",
+          "Radweg",
+          "Schließ es ab",
+          "Bergauf"
+        ]
+      },
+      "icon": "leaf.fill"
+    },
+    {
+      "key": "ferry-crossing",
+      "topic": "travel",
+      "title": "Ferry crossing",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Round trip",
+          "Upper deck",
+          "The sea is rough",
+          "We’re docking",
+          "Where’s the pier?"
+        ],
+        "ru": [
+          "Туда и обратно",
+          "Верхняя палуба",
+          "Море неспокойное",
+          "Мы причаливаем",
+          "Где причал?"
+        ],
+        "de": [
+          "Hin und zurück",
+          "Oberdeck",
+          "Die See ist rau",
+          "Wir legen an",
+          "Wo ist der Anleger?"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "border-questions",
+      "topic": "travel",
+      "title": "Border questions",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I’m visiting friends",
+          "For ten days",
+          "Here’s my return ticket",
+          "Nothing to declare",
+          "Where do I sign?"
+        ],
+        "ru": [
+          "Я приехал к друзьям",
+          "На десять дней",
+          "Вот мой обратный билет",
+          "Декларировать нечего",
+          "Где расписаться?"
+        ],
+        "de": [
+          "Ich besuche Freunde",
+          "Für zehn Tage",
+          "Hier ist mein Rückflugticket",
+          "Nichts zu verzollen",
+          "Wo muss ich unterschreiben?"
+        ]
+      },
+      "icon": "airplane"
+    },
+    {
+      "key": "hostel-life",
+      "topic": "travel",
+      "title": "Hostel life",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Shared room",
+          "Is this bed free?",
+          "Locker",
+          "Quiet hours",
+          "Can I leave my bag?"
+        ],
+        "ru": [
+          "Общая комната",
+          "Эта кровать свободна?",
+          "Шкафчик с замком",
+          "Часы тишины",
+          "Можно оставить сумку?"
+        ],
+        "de": [
+          "Mehrbettzimmer",
+          "Ist dieses Bett frei?",
+          "Schließfach",
+          "Ruhezeiten",
+          "Kann ich meine Tasche hierlassen?"
+        ]
+      },
+      "icon": "house.fill"
+    },
+    {
+      "key": "travel-hiccups",
+      "topic": "travel",
+      "title": "Travel hiccups",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "We took a detour",
+          "The road is closed",
+          "We’re running low on fuel",
+          "We’re stranded",
+          "Help is on the way"
+        ],
+        "ru": [
+          "Мы поехали в объезд",
+          "Дорога перекрыта",
+          "Топливо на исходе",
+          "Мы застряли",
+          "Помощь уже в пути"
+        ],
+        "de": [
+          "Wir sind einen Umweg gefahren",
+          "Die Straße ist gesperrt",
+          "Der Sprit wird knapp",
+          "Wir sitzen fest",
+          "Hilfe ist unterwegs"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "weather-turns",
+      "topic": "travel",
+      "title": "Weather turns",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "It’s drizzling",
+          "It’s pouring",
+          "Take shelter",
+          "It’s clearing up",
+          "Double rainbow"
+        ],
+        "ru": [
+          "Моросит",
+          "Льёт как из ведра",
+          "Укройся",
+          "Проясняется",
+          "Двойная радуга"
+        ],
+        "de": [
+          "Es nieselt",
+          "Es schüttet",
+          "Unterstell dich",
+          "Es klart auf",
+          "Doppelter Regenbogen"
+        ]
+      },
+      "icon": "sun.max.fill"
+    },
+    {
+      "key": "local-secrets",
+      "topic": "travel",
+      "title": "Local secrets",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Where do locals eat?",
+          "Is there a shortcut?",
+          "Avoid the crowds",
+          "Hidden gem",
+          "Worth the trip"
+        ],
+        "ru": [
+          "Где едят местные?",
+          "Есть путь покороче?",
+          "Избегай толпы",
+          "Малоизвестная жемчужина",
+          "Стоит съездить"
+        ],
+        "de": [
+          "Wo essen die Einheimischen?",
+          "Gibt es eine Abkürzung?",
+          "Meide die Menschenmassen",
+          "Geheimtipp",
+          "Die Reise lohnt sich"
+        ]
+      },
+      "icon": "leaf.fill"
+    },
+    {
+      "key": "phone-abroad",
+      "topic": "travel",
+      "title": "Phone abroad",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Local SIM card",
+          "Data plan",
+          "No signal",
+          "Turn off roaming",
+          "Share your hotspot"
+        ],
+        "ru": [
+          "Местная сим-карта",
+          "Тариф для интернета",
+          "Нет сети",
+          "Выключи роуминг",
+          "Раздай интернет"
+        ],
+        "de": [
+          "Lokale SIM-Karte",
+          "Datentarif",
+          "Kein Empfang",
+          "Schalte Roaming aus",
+          "Teile deinen Hotspot"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "jet-lag",
+      "topic": "travel",
+      "title": "Jet lag",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I’m wide awake",
+          "My body clock is off",
+          "I dozed off",
+          "Stay up till dinner",
+          "I’m back on track"
+        ],
+        "ru": [
+          "Мне совсем не спится",
+          "Мои биологические часы сбились",
+          "Я задремал",
+          "Не спи до ужина",
+          "Я снова в режиме"
+        ],
+        "de": [
+          "Ich bin hellwach",
+          "Meine innere Uhr ist durcheinander",
+          "Ich bin eingenickt",
+          "Bleib bis zum Abendessen wach",
+          "Ich bin wieder im Rhythmus"
+        ]
+      },
+      "icon": "airplane"
+    },
+    {
+      "key": "bakery-run",
+      "topic": "food",
+      "title": "Bakery run",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Fresh bread",
+          "Still warm",
+          "Two rolls",
+          "Sliced please",
+          "Anything else?"
+        ],
+        "ru": [
+          "Свежий хлеб",
+          "Ещё тёплый",
+          "Две булочки",
+          "Нарежьте, пожалуйста",
+          "Что-нибудь ещё?"
+        ],
+        "de": [
+          "Frisches Brot",
+          "Noch warm",
+          "Zwei Brötchen",
+          "Bitte in Scheiben",
+          "Sonst noch etwas?"
+        ]
+      },
+      "artwork": "birthday.cake.fill",
+      "icon": "fork.knife"
+    },
+    {
+      "key": "brunch",
+      "topic": "food",
+      "title": "Brunch",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Poached eggs",
+          "Extra toast",
+          "Maple syrup",
+          "Freshly squeezed",
+          "Bottomless coffee"
+        ],
+        "ru": [
+          "Яйца пашот",
+          "Дополнительный тост",
+          "Кленовый сироп",
+          "Свежевыжатый",
+          "Кофе без ограничений"
+        ],
+        "de": [
+          "Pochierte Eier",
+          "Extra Toast",
+          "Ahornsirup",
+          "Frisch gepresst",
+          "Kaffee zum Nachfüllen"
+        ]
+      },
+      "artwork": "sun.max.fill",
+      "icon": "sun.max.fill"
+    },
+    {
+      "key": "coffee-nerds",
+      "topic": "food",
+      "title": "Coffee nerds",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Light roast",
+          "Grind it finer",
+          "A fruity note",
+          "It tastes burnt",
+          "Single origin"
+        ],
+        "ru": [
+          "Светлая обжарка",
+          "Смели помельче",
+          "Фруктовая нотка",
+          "У кофе горелый привкус",
+          "Из одного региона"
+        ],
+        "de": [
+          "Helle Röstung",
+          "Mahl es feiner",
+          "Eine fruchtige Note",
+          "Er schmeckt verbrannt",
+          "Aus einer Anbauregion"
+        ]
+      },
+      "artwork": "cup.and.saucer.fill",
+      "icon": "cup.and.saucer.fill"
+    },
+    {
+      "key": "noodle-bar",
+      "topic": "food",
+      "title": "Noodle bar",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Thick noodles",
+          "Rich broth",
+          "Extra chili",
+          "Chopsticks",
+          "Slurp"
+        ],
+        "ru": [
+          "Толстая лапша",
+          "Наваристый бульон",
+          "Побольше чили",
+          "Палочки для еды",
+          "Хлебать с шумом"
+        ],
+        "de": [
+          "Dicke Nudeln",
+          "Kräftige Brühe",
+          "Extra Chili",
+          "Essstäbchen",
+          "Schlürfen"
+        ]
+      },
+      "artwork": "takeoutbag.and.cup.and.straw.fill",
+      "icon": "fork.knife"
+    },
+    {
+      "key": "pizza-debate",
+      "topic": "food",
+      "title": "Pizza debate",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Thin crust",
+          "Half and half",
+          "No olives",
+          "Extra cheese",
+          "Last slice"
+        ],
+        "ru": [
+          "Тонкое тесто",
+          "Пополам",
+          "Без оливок",
+          "Побольше сыра",
+          "Последний кусок"
+        ],
+        "de": [
+          "Dünner Boden",
+          "Halb und halb",
+          "Ohne Oliven",
+          "Extra Käse",
+          "Letztes Stück"
+        ]
+      },
+      "artwork": "flame.fill",
+      "icon": "fork.knife"
+    },
+    {
+      "key": "street-food",
+      "topic": "food",
+      "title": "Street food",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "What’s inside?",
+          "One of each",
+          "Not too spicy",
+          "Sauce on the side",
+          "More napkins"
+        ],
+        "ru": [
+          "Что внутри?",
+          "По одному каждого вида",
+          "Не очень остро",
+          "Соус отдельно",
+          "Ещё салфетки"
+        ],
+        "de": [
+          "Was ist drin?",
+          "Von jedem eins",
+          "Nicht zu scharf",
+          "Soße separat",
+          "Mehr Servietten"
+        ]
+      },
+      "artwork": "cart.fill",
+      "icon": "fork.knife"
+    },
+    {
+      "key": "kitchen-disasters",
+      "topic": "food",
+      "title": "Kitchen disasters",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "It boiled over",
+          "The sauce split",
+          "I overdid the salt",
+          "The dough won’t rise",
+          "Let’s order in"
+        ],
+        "ru": [
+          "Содержимое кастрюли убежало",
+          "Соус расслоился",
+          "Я пересолил",
+          "Тесто не поднимается",
+          "Давай закажем еду на дом"
+        ],
+        "de": [
+          "Es ist übergekocht",
+          "Die Soße ist geronnen",
+          "Ich habe es versalzen",
+          "Der Teig geht nicht auf",
+          "Bestellen wir was"
+        ]
+      },
+      "artwork": "exclamationmark.triangle.fill",
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "baking-day",
+      "topic": "food",
+      "title": "Baking day",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Preheat the oven",
+          "Sift the flour",
+          "Knead the dough",
+          "Let it rest",
+          "Let it cool"
+        ],
+        "ru": [
+          "Разогрей духовку",
+          "Просей муку",
+          "Замеси тесто",
+          "Дай ему постоять",
+          "Дай остыть"
+        ],
+        "de": [
+          "Heiz den Ofen vor",
+          "Sieb das Mehl",
+          "Knete den Teig",
+          "Lass ihn ruhen",
+          "Lass es abkühlen"
+        ]
+      },
+      "artwork": "oven.fill",
+      "icon": "fork.knife"
+    },
+    {
+      "key": "texture-talk",
+      "topic": "food",
+      "title": "Texture talk",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Crunchy",
+          "Chewy",
+          "Soggy",
+          "Silky smooth",
+          "Crumbly"
+        ],
+        "ru": [
+          "Хрустящий",
+          "Жёсткий, трудно жевать",
+          "Размокший",
+          "Шелковистый",
+          "Рассыпчатый"
+        ],
+        "de": [
+          "Knusprig",
+          "Zäh",
+          "Durchweicht",
+          "Seidig glatt",
+          "Bröselig"
+        ]
+      },
+      "artwork": "carrot.fill",
+      "icon": "leaf.fill"
+    },
+    {
+      "key": "ice-cream-stop",
+      "topic": "food",
+      "title": "Ice cream stop",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "In a cone",
+          "In a cup",
+          "Two scoops",
+          "Can I try it?",
+          "It’s melting"
+        ],
+        "ru": [
+          "В рожке",
+          "В стаканчике",
+          "Два шарика",
+          "Можно попробовать?",
+          "Оно тает"
+        ],
+        "de": [
+          "In der Waffel",
+          "Im Becher",
+          "Zwei Kugeln",
+          "Darf ich probieren?",
+          "Es schmilzt"
+        ]
+      },
+      "artwork": "snowflake",
+      "icon": "sun.max.fill"
+    },
+    {
+      "key": "table-for-two",
+      "topic": "food",
+      "title": "Table for two",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "By the window",
+          "Outside please",
+          "We’re still deciding",
+          "What’s the special?",
+          "We’ll share"
+        ],
+        "ru": [
+          "У окна",
+          "На улице, пожалуйста",
+          "Мы ещё выбираем",
+          "Какое блюдо дня?",
+          "Мы возьмём на двоих"
+        ],
+        "de": [
+          "Am Fenster",
+          "Draußen bitte",
+          "Wir überlegen noch",
+          "Was ist das Tagesgericht?",
+          "Wir teilen uns das"
+        ]
+      },
+      "artwork": "heart.fill",
+      "icon": "heart.fill"
+    },
+    {
+      "key": "splitting-the-bill",
+      "topic": "food",
+      "title": "Splitting the bill",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "The check please",
+          "Separately please",
+          "It’s on me",
+          "How much do I owe you?",
+          "I’ll transfer it"
+        ],
+        "ru": [
+          "Счёт, пожалуйста",
+          "Раздельно, пожалуйста",
+          "Я угощаю",
+          "Сколько я тебе должен?",
+          "Я переведу деньги"
+        ],
+        "de": [
+          "Die Rechnung bitte",
+          "Getrennt bitte",
+          "Ich lade dich ein",
+          "Wie viel schulde ich dir?",
+          "Ich überweise es"
+        ]
+      },
+      "artwork": "creditcard.fill",
+      "icon": "cup.and.saucer.fill"
+    },
+    {
+      "key": "sending-it-back",
+      "topic": "food",
+      "title": "Sending it back",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "This isn’t what I ordered",
+          "It’s raw inside",
+          "It’s gone cold",
+          "Could you replace it?",
+          "Please take it off the bill"
+        ],
+        "ru": [
+          "Я заказывал другое",
+          "Внутри сырое",
+          "Всё остыло",
+          "Можете заменить?",
+          "Уберите это из счёта, пожалуйста"
+        ],
+        "de": [
+          "Das habe ich nicht bestellt",
+          "Es ist innen roh",
+          "Es ist kalt geworden",
+          "Könnten Sie es austauschen?",
+          "Streichen Sie das bitte von der Rechnung"
+        ]
+      },
+      "artwork": "arrow.uturn.backward",
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "picnic-basket",
+      "topic": "food",
+      "title": "Picnic basket",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Bring a blanket",
+          "Cut the fruit",
+          "Find some shade",
+          "Watch out for ants",
+          "Pack up the leftovers"
+        ],
+        "ru": [
+          "Захвати плед",
+          "Нарежь фрукты",
+          "Найди место в тени",
+          "Осторожно, муравьи",
+          "Собери остатки еды"
+        ],
+        "de": [
+          "Bring eine Decke mit",
+          "Schneid das Obst",
+          "Such ein schattiges Plätzchen",
+          "Vorsicht vor Ameisen",
+          "Pack die Reste ein"
+        ]
+      },
+      "artwork": "basket.fill",
+      "icon": "leaf.fill"
+    },
+    {
+      "key": "midnight-snacks",
+      "topic": "food",
+      "title": "Midnight snacks",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "I’m starving",
+          "Check the fridge",
+          "Heat it up",
+          "Just a bite",
+          "Don’t wake anyone"
+        ],
+        "ru": [
+          "Я умираю с голоду",
+          "Загляни в холодильник",
+          "Разогрей это",
+          "Только кусочек",
+          "Никого не разбуди"
+        ],
+        "de": [
+          "Ich verhungere",
+          "Schau in den Kühlschrank",
+          "Wärm es auf",
+          "Nur ein Bissen",
+          "Weck niemanden auf"
+        ]
+      },
+      "artwork": "moon.stars.fill",
+      "icon": "cup.and.saucer.fill"
+    },
+    {
+      "key": "flavor-detective",
+      "topic": "food",
+      "title": "Flavor detective",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "A hint of lemon",
+          "A bitter aftertaste",
+          "Too bland",
+          "Slightly smoky",
+          "It needs something"
+        ],
+        "ru": [
+          "Лёгкая нотка лимона",
+          "Горькое послевкусие",
+          "Слишком пресно",
+          "С лёгким дымком",
+          "Чего-то не хватает"
+        ],
+        "de": [
+          "Ein Hauch Zitrone",
+          "Ein bitterer Nachgeschmack",
+          "Zu fade",
+          "Leicht rauchig",
+          "Da fehlt noch was"
+        ]
+      },
+      "artwork": "magnifyingglass",
+      "icon": "fork.knife"
+    },
+    {
+      "key": "dinner-guests",
+      "topic": "food",
+      "title": "Dinner guests",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Come on in",
+          "Make yourself at home",
+          "Help yourself",
+          "Seconds?",
+          "I’m stuffed"
+        ],
+        "ru": [
+          "Заходите",
+          "Чувствуй себя как дома",
+          "Угощайся",
+          "Добавки?",
+          "Я объелся"
+        ],
+        "de": [
+          "Kommt rein",
+          "Fühl dich wie zu Hause",
+          "Bedien dich",
+          "Noch einen Nachschlag?",
+          "Ich bin pappsatt"
+        ]
+      },
+      "artwork": "person.2.fill",
+      "icon": "house.fill"
+    },
+    {
+      "key": "food-delivery",
+      "topic": "food",
+      "title": "Food delivery",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Leave it at the door",
+          "Ring twice",
+          "The order is late",
+          "My drink is missing",
+          "Wrong address"
+        ],
+        "ru": [
+          "Оставьте у двери",
+          "Позвоните дважды",
+          "Заказ задерживается",
+          "Не хватает напитка",
+          "Неверный адрес"
+        ],
+        "de": [
+          "Stellen Sie es vor die Tür",
+          "Klingeln Sie zweimal",
+          "Die Bestellung verspätet sich",
+          "Mein Getränk fehlt",
+          "Falsche Adresse"
+        ]
+      },
+      "artwork": "bicycle",
+      "icon": "fork.knife"
+    },
+    {
+      "key": "first-day",
+      "topic": "work",
+      "title": "First day",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Where do I sit?",
+          "Who’s my manager?",
+          "Access badge",
+          "Lunch break",
+          "See you Monday"
+        ],
+        "ru": [
+          "Где моё место?",
+          "Кто мой руководитель?",
+          "Пропуск",
+          "Обеденный перерыв",
+          "До понедельника"
+        ],
+        "de": [
+          "Wo sitze ich?",
+          "Wer ist meine Führungskraft?",
+          "Zugangskarte",
+          "Mittagspause",
+          "Bis Montag"
+        ]
+      },
+      "icon": "briefcase.fill"
+    },
+    {
+      "key": "job-interview",
+      "topic": "work",
+      "title": "Job interview",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "What drew you to this role?",
+          "I led a team",
+          "What’s the salary range?",
+          "Notice period",
+          "When can you start?"
+        ],
+        "ru": [
+          "Чем вас привлекла эта должность?",
+          "Я руководил командой",
+          "Какая вилка зарплат?",
+          "Срок уведомления об увольнении",
+          "Когда вы можете начать?"
+        ],
+        "de": [
+          "Was hat Sie an dieser Stelle gereizt?",
+          "Ich habe ein Team geleitet",
+          "Wie hoch ist die Gehaltsspanne?",
+          "Kündigungsfrist",
+          "Wann können Sie anfangen?"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "salary-talk",
+      "topic": "work",
+      "title": "Salary talk",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I’d like a raise",
+          "Market rate",
+          "There’s room to negotiate",
+          "Is that gross or net?",
+          "I’ll think it over"
+        ],
+        "ru": [
+          "Я хотел бы прибавку",
+          "Рыночная ставка",
+          "Есть пространство для переговоров",
+          "Это до или после налогов?",
+          "Я всё обдумаю"
+        ],
+        "de": [
+          "Ich hätte gern eine Gehaltserhöhung",
+          "Marktüblicher Satz",
+          "Es gibt Verhandlungsspielraum",
+          "Ist das brutto oder netto?",
+          "Ich werde es mir überlegen"
+        ]
+      },
+      "icon": "briefcase.fill"
+    },
+    {
+      "key": "calendar-chaos",
+      "topic": "work",
+      "title": "Calendar chaos",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Are you free at noon?",
+          "I’m double-booked",
+          "Move it to Friday",
+          "Send an invite",
+          "That time works"
+        ],
+        "ru": [
+          "Ты свободен в полдень?",
+          "У меня две встречи одновременно",
+          "Перенеси на пятницу",
+          "Пришли приглашение",
+          "Это время подходит"
+        ],
+        "de": [
+          "Hast du mittags Zeit?",
+          "Ich habe zwei Termine gleichzeitig",
+          "Verschieb es auf Freitag",
+          "Schick eine Einladung",
+          "Die Uhrzeit passt"
+        ]
+      },
+      "icon": "sun.max.fill"
+    },
+    {
+      "key": "meeting-rescue",
+      "topic": "work",
+      "title": "Meeting rescue",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Let’s stay on topic",
+          "We’re running over",
+          "Let’s park that",
+          "Who’s taking notes?",
+          "Let’s wrap up"
+        ],
+        "ru": [
+          "Давайте не отвлекаться",
+          "Мы выбились из графика",
+          "Отложим этот вопрос",
+          "Кто ведёт записи?",
+          "Давайте заканчивать"
+        ],
+        "de": [
+          "Bleiben wir beim Thema",
+          "Wir überziehen",
+          "Stellen wir das zurück",
+          "Wer schreibt mit?",
+          "Kommen wir zum Schluss"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "remote-life",
+      "topic": "work",
+      "title": "Remote life",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "I work from home",
+          "Share your screen",
+          "I lost connection",
+          "I’ll rejoin",
+          "I’m logging off"
+        ],
+        "ru": [
+          "Я работаю из дома",
+          "Покажи экран",
+          "Связь прервалась",
+          "Я переподключусь",
+          "Я заканчиваю работу"
+        ],
+        "de": [
+          "Ich arbeite von zu Hause",
+          "Teil deinen Bildschirm",
+          "Die Verbindung ist abgebrochen",
+          "Ich wähle mich neu ein",
+          "Ich mache Feierabend"
+        ]
+      },
+      "icon": "house.fill"
+    },
+    {
+      "key": "deadline-crunch",
+      "topic": "work",
+      "title": "Deadline crunch",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "We’re behind schedule",
+          "What’s blocking us?",
+          "Cut the scope",
+          "Buy us some time",
+          "We barely made it"
+        ],
+        "ru": [
+          "Мы отстаём от графика",
+          "Что нам мешает?",
+          "Сократи объём работ",
+          "Выиграй нам немного времени",
+          "Еле успели"
+        ],
+        "de": [
+          "Wir liegen im Rückstand",
+          "Was hält uns auf?",
+          "Reduziere den Umfang",
+          "Verschaff uns etwas Zeit",
+          "Wir haben es gerade so geschafft"
+        ]
+      },
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "bug-hunt",
+      "topic": "work",
+      "title": "Bug hunt",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "It keeps crashing",
+          "Can you reproduce it?",
+          "Check the logs",
+          "I found the cause",
+          "Try it now"
+        ],
+        "ru": [
+          "Постоянно вылетает",
+          "Можешь повторить ошибку?",
+          "Проверь логи",
+          "Я нашёл причину",
+          "Попробуй сейчас"
+        ],
+        "de": [
+          "Es stürzt ständig ab",
+          "Kannst du den Fehler reproduzieren?",
+          "Prüf die Protokolle",
+          "Ich habe die Ursache gefunden",
+          "Probier es jetzt"
+        ]
+      },
+      "icon": "graduationcap.fill"
+    },
+    {
+      "key": "design-critique",
+      "topic": "work",
+      "title": "Design critique",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "It feels cluttered",
+          "Make it stand out",
+          "Give it more space",
+          "The contrast is low",
+          "Show me both versions"
+        ],
+        "ru": [
+          "Выглядит перегруженно",
+          "Выдели это",
+          "Добавь воздуха",
+          "Слабый контраст",
+          "Покажи оба варианта"
+        ],
+        "de": [
+          "Es wirkt überladen",
+          "Heb es hervor",
+          "Gib dem Ganzen mehr Raum",
+          "Der Kontrast ist gering",
+          "Zeig mir beide Varianten"
+        ]
+      },
+      "icon": "star.fill"
+    },
+    {
+      "key": "feedback-time",
+      "topic": "work",
+      "title": "Feedback time",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "What went well?",
+          "Be specific",
+          "I overlooked that",
+          "Thanks for flagging it",
+          "I’ll work on it"
+        ],
+        "ru": [
+          "Что прошло хорошо?",
+          "Говори конкретнее",
+          "Я это упустил",
+          "Спасибо, что обратил внимание",
+          "Я над этим поработаю"
+        ],
+        "de": [
+          "Was lief gut?",
+          "Werd konkret",
+          "Das habe ich übersehen",
+          "Danke für den Hinweis",
+          "Ich werde daran arbeiten"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "freelance-life",
+      "topic": "work",
+      "title": "Freelance life",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Hourly rate",
+          "Fixed price",
+          "Upfront payment",
+          "Two rounds of revisions",
+          "The invoice is overdue"
+        ],
+        "ru": [
+          "Почасовая ставка",
+          "Фиксированная цена",
+          "Предоплата",
+          "Два раунда правок",
+          "Счёт просрочен"
+        ],
+        "de": [
+          "Stundensatz",
+          "Festpreis",
+          "Vorauszahlung",
+          "Zwei Korrekturrunden",
+          "Die Rechnung ist überfällig"
+        ]
+      },
+      "icon": "briefcase.fill"
+    },
+    {
+      "key": "office-kitchen",
+      "topic": "work",
+      "title": "Office kitchen",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Who made coffee?",
+          "We’re out of milk",
+          "That’s my mug",
+          "The sink is full",
+          "Your turn to clean"
+        ],
+        "ru": [
+          "Кто сварил кофе?",
+          "Молоко закончилось",
+          "Это моя кружка",
+          "Раковина полная",
+          "Твоя очередь убираться"
+        ],
+        "de": [
+          "Wer hat Kaffee gekocht?",
+          "Die Milch ist alle",
+          "Das ist meine Tasse",
+          "Das Spülbecken ist voll",
+          "Du bist mit Putzen dran"
+        ]
+      },
+      "icon": "cup.and.saucer.fill"
+    },
+    {
+      "key": "time-off",
+      "topic": "work",
+      "title": "Time off",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "I’m on vacation",
+          "Out of office",
+          "Can you cover for me?",
+          "I’m back on Tuesday",
+          "Enjoy your break"
+        ],
+        "ru": [
+          "Я в отпуске",
+          "Меня нет в офисе",
+          "Подменишь меня?",
+          "Я вернусь во вторник",
+          "Хорошего отдыха"
+        ],
+        "de": [
+          "Ich bin im Urlaub",
+          "Außer Haus",
+          "Kannst du mich vertreten?",
+          "Ich bin am Dienstag zurück",
+          "Erhol dich gut"
+        ]
+      },
+      "icon": "sun.max.fill"
+    },
+    {
+      "key": "brainstorm",
+      "topic": "work",
+      "title": "Brainstorm",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Think out loud",
+          "What if we flip it?",
+          "Build on that",
+          "It’s a long shot",
+          "It’s worth a try"
+        ],
+        "ru": [
+          "Рассуждай вслух",
+          "А если сделать наоборот?",
+          "Развей эту мысль",
+          "Шансов мало",
+          "Стоит попробовать"
+        ],
+        "de": [
+          "Denk laut nach",
+          "Was wäre, wenn wir es umdrehen?",
+          "Bau darauf auf",
+          "Die Chancen stehen schlecht",
+          "Einen Versuch ist es wert"
+        ]
+      },
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "business-numbers",
+      "topic": "work",
+      "title": "Business numbers",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Break even",
+          "Profit margin",
+          "Cash flow",
+          "Over budget",
+          "Year over year"
+        ],
+        "ru": [
+          "Выйти в ноль",
+          "Маржа",
+          "Денежный поток",
+          "Сверх бюджета",
+          "По сравнению с прошлым годом"
+        ],
+        "de": [
+          "Die Gewinnschwelle erreichen",
+          "Gewinnspanne",
+          "Cashflow",
+          "Über dem Budget",
+          "Im Jahresvergleich"
+        ]
+      },
+      "icon": "briefcase.fill"
+    },
+    {
+      "key": "handing-over",
+      "topic": "work",
+      "title": "Handing over",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Here’s where we stand",
+          "I’ll take over",
+          "Keep me posted",
+          "Tie up loose ends",
+          "It’s in your hands"
+        ],
+        "ru": [
+          "Вот как обстоят дела",
+          "Я возьму это на себя",
+          "Держи меня в курсе",
+          "Закончить оставшиеся дела",
+          "Теперь всё в твоих руках"
+        ],
+        "de": [
+          "So ist der aktuelle Stand",
+          "Ich übernehme",
+          "Halt mich auf dem Laufenden",
+          "Offene Punkte klären",
+          "Es liegt in deinen Händen"
+        ]
+      },
+      "icon": "briefcase.fill"
+    },
+    {
+      "key": "study-group",
+      "topic": "work",
+      "title": "Study group",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Compare notes",
+          "Quiz me",
+          "I drew a blank",
+          "Look it up",
+          "I passed!"
+        ],
+        "ru": [
+          "Сверить конспекты",
+          "Поспрашивай меня",
+          "Всё вылетело из головы",
+          "Поищи это",
+          "Я сдал!"
+        ],
+        "de": [
+          "Notizen vergleichen",
+          "Frag mich ab",
+          "Ich hatte einen Blackout",
+          "Schlag es nach",
+          "Ich habe bestanden!"
+        ]
+      },
+      "icon": "graduationcap.fill"
+    },
+    {
+      "key": "quitting-gracefully",
+      "topic": "work",
+      "title": "Quitting gracefully",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I’m handing in my notice",
+          "It wasn’t an easy decision",
+          "My last day",
+          "I’ve learned a lot",
+          "Let’s stay in touch"
+        ],
+        "ru": [
+          "Я подаю заявление об увольнении",
+          "Это было непростое решение",
+          "Мой последний день",
+          "Я многому научился",
+          "Давай оставаться на связи"
+        ],
+        "de": [
+          "Ich reiche meine Kündigung ein",
+          "Das war keine leichte Entscheidung",
+          "Mein letzter Tag",
+          "Ich habe viel gelernt",
+          "Bleiben wir in Kontakt"
+        ]
+      },
+      "icon": "briefcase.fill"
+    },
+    {
+      "key": "first-date",
+      "topic": "relationships",
+      "title": "First date",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "You look great",
+          "Have you been here before?",
+          "I’m a little nervous",
+          "I had fun",
+          "Let’s do this again"
+        ],
+        "ru": [
+          "Отлично выглядишь",
+          "Ты здесь раньше бывал?",
+          "Я немного волнуюсь",
+          "Мне было весело",
+          "Давай повторим"
+        ],
+        "de": [
+          "Du siehst toll aus",
+          "Warst du schon mal hier?",
+          "Ich bin etwas nervös",
+          "Ich hatte Spaß",
+          "Das sollten wir wiederholen"
+        ]
+      },
+      "icon": "heart.fill"
+    },
+    {
+      "key": "reading-the-room",
+      "topic": "relationships",
+      "title": "Reading the room",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "There’s a spark",
+          "We clicked",
+          "It felt forced",
+          "The feeling is mutual",
+          "I need some space"
+        ],
+        "ru": [
+          "Между нами искра",
+          "Мы сразу нашли общий язык",
+          "Всё было как-то натянуто",
+          "Это взаимно",
+          "Мне нужно личное пространство"
+        ],
+        "de": [
+          "Es funkt",
+          "Wir haben uns sofort verstanden",
+          "Es fühlte sich gezwungen an",
+          "Das beruht auf Gegenseitigkeit",
+          "Ich brauche etwas Abstand"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "letting-someone-down",
+      "topic": "relationships",
+      "title": "Letting someone down",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "You’re lovely",
+          "I’m not feeling it",
+          "Let’s just be friends",
+          "I don’t want to lead you on",
+          "Thanks for being honest"
+        ],
+        "ru": [
+          "Ты замечательный",
+          "У меня нет чувств",
+          "Давай останемся друзьями",
+          "Не хочу давать ложную надежду",
+          "Спасибо за честность"
+        ],
+        "de": [
+          "Du bist toll",
+          "Ich fühle es einfach nicht",
+          "Lass uns einfach Freunde bleiben",
+          "Ich will dir keine falschen Hoffnungen machen",
+          "Danke für deine Ehrlichkeit"
+        ]
+      },
+      "icon": "heart.fill"
+    },
+    {
+      "key": "roommates",
+      "topic": "relationships",
+      "title": "Roommates",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Rent is due",
+          "Take out the trash",
+          "Keep it down",
+          "I’ll clean the bathroom",
+          "Whose turn is it?"
+        ],
+        "ru": [
+          "Пора платить за квартиру",
+          "Вынеси мусор",
+          "Потише, пожалуйста",
+          "Я уберу в ванной",
+          "Чья очередь?"
+        ],
+        "de": [
+          "Die Miete ist fällig",
+          "Bring den Müll raus",
+          "Sei bitte leiser",
+          "Ich putze das Bad",
+          "Wer ist dran?"
+        ]
+      },
+      "icon": "house.fill"
+    },
+    {
+      "key": "making-amends",
+      "topic": "relationships",
+      "title": "Making amends",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I owe you an apology",
+          "I was out of line",
+          "That’s on me",
+          "How can I make it up to you?",
+          "No hard feelings"
+        ],
+        "ru": [
+          "Я должен извиниться",
+          "Я перегнул палку",
+          "Это моя вина",
+          "Как мне загладить вину?",
+          "Без обид"
+        ],
+        "de": [
+          "Ich schulde dir eine Entschuldigung",
+          "Ich bin zu weit gegangen",
+          "Das geht auf meine Kappe",
+          "Wie kann ich das wiedergutmachen?",
+          "Kein böses Blut"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "family-dinner",
+      "topic": "relationships",
+      "title": "Family dinner",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "How’s everyone?",
+          "You’ve grown so much",
+          "Pass the salt",
+          "Tell us everything",
+          "Drive safely"
+        ],
+        "ru": [
+          "Как все поживают?",
+          "Как ты вырос",
+          "Передай соль",
+          "Расскажи нам всё",
+          "Езжай осторожно"
+        ],
+        "de": [
+          "Wie geht’s allen?",
+          "Du bist aber groß geworden",
+          "Reich mir das Salz",
+          "Erzähl uns alles",
+          "Fahr vorsichtig"
+        ]
+      },
+      "icon": "fork.knife"
+    },
+    {
+      "key": "awkward-silence",
+      "topic": "relationships",
+      "title": "Awkward silence",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "This is awkward",
+          "Where were we?",
+          "Speaking of which",
+          "Let’s change the subject",
+          "I should get going"
+        ],
+        "ru": [
+          "Как-то неловко",
+          "На чём мы остановились?",
+          "Кстати об этом",
+          "Давай сменим тему",
+          "Мне пора идти"
+        ],
+        "de": [
+          "Das ist unangenehm",
+          "Wo waren wir stehen geblieben?",
+          "Apropos",
+          "Wechseln wir das Thema",
+          "Ich sollte langsam los"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "new-neighbors",
+      "topic": "relationships",
+      "title": "New neighbors",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "I just moved in",
+          "I live upstairs",
+          "Need a hand?",
+          "A package for you",
+          "See you around"
+        ],
+        "ru": [
+          "Я только что въехал",
+          "Я живу этажом выше",
+          "Помочь?",
+          "Вам посылка",
+          "Увидимся"
+        ],
+        "de": [
+          "Ich bin gerade eingezogen",
+          "Ich wohne oben",
+          "Brauchst du Hilfe?",
+          "Ein Paket für Sie",
+          "Man sieht sich"
+        ]
+      },
+      "icon": "house.fill"
+    },
+    {
+      "key": "trust-issues",
+      "topic": "relationships",
+      "title": "Trust issues",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I gave you my word",
+          "You let me down",
+          "I had my doubts",
+          "Give me a chance",
+          "It takes time"
+        ],
+        "ru": [
+          "Я дал тебе слово",
+          "Ты меня подвёл",
+          "У меня были сомнения",
+          "Дай мне шанс",
+          "Для этого нужно время"
+        ],
+        "de": [
+          "Ich habe dir mein Wort gegeben",
+          "Du hast mich enttäuscht",
+          "Ich hatte meine Zweifel",
+          "Gib mir eine Chance",
+          "Das braucht Zeit"
+        ]
+      },
+      "icon": "heart.fill"
+    },
+    {
+      "key": "long-distance",
+      "topic": "relationships",
+      "title": "Long distance",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "I miss you",
+          "What time is it there?",
+          "Call before bed",
+          "I’m counting the days",
+          "See you soon"
+        ],
+        "ru": [
+          "Я скучаю по тебе",
+          "Который у тебя час?",
+          "Позвони перед сном",
+          "Я считаю дни",
+          "До скорого"
+        ],
+        "de": [
+          "Du fehlst mir",
+          "Wie spät ist es bei dir?",
+          "Ruf vor dem Schlafengehen an",
+          "Ich zähle die Tage",
+          "Bis bald"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "cheering-someone-on",
+      "topic": "relationships",
+      "title": "Cheering someone on",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "You’ve got this",
+          "I’m rooting for you",
+          "One step at a time",
+          "Look how far you’ve come",
+          "You earned it"
+        ],
+        "ru": [
+          "Ты справишься",
+          "Я за тебя болею",
+          "Шаг за шагом",
+          "Посмотри, сколько ты уже сделал",
+          "Ты это заслужил"
+        ],
+        "de": [
+          "Du schaffst das",
+          "Ich drücke dir die Daumen",
+          "Schritt für Schritt",
+          "Schau, wie weit du gekommen bist",
+          "Das hast du dir verdient"
+        ]
+      },
+      "icon": "star.fill"
+    },
+    {
+      "key": "dog-park",
+      "topic": "relationships",
+      "title": "Dog park",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "What’s his name?",
+          "Can I pet him?",
+          "He’s friendly",
+          "She loves people",
+          "Fetch!"
+        ],
+        "ru": [
+          "Как его зовут?",
+          "Можно его погладить?",
+          "Он дружелюбный",
+          "Она любит людей",
+          "Апорт!"
+        ],
+        "de": [
+          "Wie heißt er?",
+          "Darf ich ihn streicheln?",
+          "Er ist freundlich",
+          "Sie liebt Menschen",
+          "Hol’s!"
+        ]
+      },
+      "icon": "leaf.fill"
+    },
+    {
+      "key": "reunion",
+      "topic": "relationships",
+      "title": "Reunion",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "It’s been ages",
+          "You haven’t changed a bit",
+          "We drifted apart",
+          "Remember that summer?",
+          "Just like old times"
+        ],
+        "ru": [
+          "Сто лет не виделись",
+          "Ты совсем не изменился",
+          "Мы отдалились друг от друга",
+          "Помнишь то лето?",
+          "Как в старые добрые времена"
+        ],
+        "de": [
+          "Das ist ewig her",
+          "Du hast dich kein bisschen verändert",
+          "Wir haben uns auseinandergelebt",
+          "Weißt du noch, der Sommer damals?",
+          "Wie in alten Zeiten"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "wedding-day",
+      "topic": "relationships",
+      "title": "Wedding day",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Congratulations!",
+          "The bride",
+          "The groom",
+          "First dance",
+          "To the newlyweds!"
+        ],
+        "ru": [
+          "Поздравляю!",
+          "Невеста",
+          "Жених",
+          "Первый танец",
+          "За молодожёнов!"
+        ],
+        "de": [
+          "Herzlichen Glückwunsch!",
+          "Die Braut",
+          "Der Bräutigam",
+          "Erster Tanz",
+          "Auf das Brautpaar!"
+        ]
+      },
+      "icon": "heart.fill"
+    },
+    {
+      "key": "calling-a-truce",
+      "topic": "relationships",
+      "title": "Calling a truce",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Let’s cool off",
+          "I hear you",
+          "We both messed up",
+          "Meet me halfway",
+          "Let’s start over"
+        ],
+        "ru": [
+          "Давай остынем",
+          "Я тебя понимаю",
+          "Мы оба накосячили",
+          "Пойди мне навстречу",
+          "Давай начнём сначала"
+        ],
+        "de": [
+          "Lass uns erst mal runterkommen",
+          "Ich verstehe dich",
+          "Wir haben beide Mist gebaut",
+          "Komm mir entgegen",
+          "Fangen wir von vorne an"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "house-party",
+      "topic": "relationships",
+      "title": "House party",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Can I bring someone?",
+          "Shoes off please",
+          "Who’s the host?",
+          "I’ll get the door",
+          "Thanks for having me"
+        ],
+        "ru": [
+          "Можно прийти с кем-нибудь?",
+          "Разуйтесь, пожалуйста",
+          "Кто устроил вечеринку?",
+          "Я открою дверь",
+          "Спасибо за приглашение"
+        ],
+        "de": [
+          "Kann ich jemanden mitbringen?",
+          "Bitte Schuhe ausziehen",
+          "Wer ist der Gastgeber?",
+          "Ich gehe an die Tür",
+          "Danke für die Einladung"
+        ]
+      },
+      "icon": "music.note"
+    },
+    {
+      "key": "compliments",
+      "topic": "relationships",
+      "title": "Compliments",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "That suits you",
+          "You have great taste",
+          "You made my day",
+          "I’m flattered",
+          "That means a lot"
+        ],
+        "ru": [
+          "Тебе это идёт",
+          "У тебя отличный вкус",
+          "Ты поднял мне настроение",
+          "Мне лестно",
+          "Это много для меня значит"
+        ],
+        "de": [
+          "Das steht dir",
+          "Du hast einen tollen Geschmack",
+          "Du hast mir den Tag versüßt",
+          "Ich fühle mich geschmeichelt",
+          "Das bedeutet mir viel"
+        ]
+      },
+      "icon": "star.fill"
+    },
+    {
+      "key": "big-news",
+      "topic": "relationships",
+      "title": "Big news",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Guess what!",
+          "We’re moving",
+          "I got the job",
+          "We’re engaged",
+          "I’m so happy for you"
+        ],
+        "ru": [
+          "Представляешь!",
+          "Мы переезжаем",
+          "Меня взяли на работу",
+          "Мы помолвлены",
+          "Я так за тебя рад"
+        ],
+        "de": [
+          "Rate mal!",
+          "Wir ziehen um",
+          "Ich habe den Job bekommen",
+          "Wir sind verlobt",
+          "Ich freue mich so für dich"
+        ]
+      },
+      "icon": "house.fill"
+    },
+    {
+      "key": "fitting-room",
+      "topic": "shopping",
+      "title": "Fitting room",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Where can I try this on?",
+          "One size up",
+          "Too tight",
+          "Too loose",
+          "It fits perfectly"
+        ],
+        "ru": [
+          "Где можно это примерить?",
+          "На размер больше",
+          "Слишком тесно",
+          "Слишком свободно",
+          "Сидит идеально"
+        ],
+        "de": [
+          "Wo kann ich das anprobieren?",
+          "Eine Nummer größer",
+          "Zu eng",
+          "Zu locker",
+          "Es passt perfekt"
+        ]
+      },
+      "icon": "star.fill"
+    },
+    {
+      "key": "sneaker-hunt",
+      "topic": "shopping",
+      "title": "Sneaker hunt",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Do you have my size?",
+          "The left one pinches",
+          "Try both on",
+          "These run small",
+          "I’ll take this pair"
+        ],
+        "ru": [
+          "Есть мой размер?",
+          "Левый жмёт",
+          "Примерь оба",
+          "Они маломерят",
+          "Возьму эту пару"
+        ],
+        "de": [
+          "Haben Sie meine Größe?",
+          "Der linke drückt",
+          "Probier beide an",
+          "Die fallen klein aus",
+          "Ich nehme dieses Paar"
+        ]
+      },
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "return-policy",
+      "topic": "shopping",
+      "title": "Return policy",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "I’d like a refund",
+          "I lost the receipt",
+          "Store credit",
+          "Original packaging",
+          "Final sale"
+        ],
+        "ru": [
+          "Я хотел бы вернуть деньги",
+          "Я потерял чек",
+          "Кредит на покупки в магазине",
+          "Оригинальная упаковка",
+          "Возврату не подлежит"
+        ],
+        "de": [
+          "Ich hätte gern mein Geld zurück",
+          "Ich habe den Kassenbon verloren",
+          "Ladenguthaben",
+          "Originalverpackung",
+          "Vom Umtausch ausgeschlossen"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "checkout-line",
+      "topic": "shopping",
+      "title": "Checkout line",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Are you in line?",
+          "Cash or card?",
+          "No bag thanks",
+          "Tap your card",
+          "Payment declined"
+        ],
+        "ru": [
+          "Вы стоите в очереди?",
+          "Наличными или картой?",
+          "Пакет не нужен, спасибо",
+          "Приложите карту",
+          "Платёж отклонён"
+        ],
+        "de": [
+          "Stehen Sie an?",
+          "Bar oder mit Karte?",
+          "Keine Tüte, danke",
+          "Halten Sie die Karte dran",
+          "Zahlung abgelehnt"
+        ]
+      },
+      "icon": "cup.and.saucer.fill"
+    },
+    {
+      "key": "sale-season",
+      "topic": "shopping",
+      "title": "Sale season",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Half price",
+          "While stocks last",
+          "Buy one get one free",
+          "Discount code",
+          "It’s a steal"
+        ],
+        "ru": [
+          "За полцены",
+          "Пока товар в наличии",
+          "Два по цене одного",
+          "Промокод",
+          "Почти даром"
+        ],
+        "de": [
+          "Zum halben Preis",
+          "Solange der Vorrat reicht",
+          "Zwei zum Preis von einem",
+          "Rabattcode",
+          "Das ist ein Schnäppchen"
+        ]
+      },
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "online-cart",
+      "topic": "shopping",
+      "title": "Online cart",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Add to cart",
+          "Out of stock",
+          "Free shipping",
+          "Track my order",
+          "Cancel my order"
+        ],
+        "ru": [
+          "Добавить в корзину",
+          "Нет в наличии",
+          "Бесплатная доставка",
+          "Отследить заказ",
+          "Отменить заказ"
+        ],
+        "de": [
+          "In den Warenkorb legen",
+          "Ausverkauft",
+          "Kostenloser Versand",
+          "Bestellung verfolgen",
+          "Bestellung stornieren"
+        ]
+      },
+      "icon": "globe.americas.fill"
+    },
+    {
+      "key": "apartment-hunt",
+      "topic": "shopping",
+      "title": "Apartment hunt",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Is it furnished?",
+          "Utilities included",
+          "Security deposit",
+          "When can I view it?",
+          "Minimum lease"
+        ],
+        "ru": [
+          "Квартира с мебелью?",
+          "Коммунальные услуги включены",
+          "Залог",
+          "Когда можно посмотреть?",
+          "Минимальный срок аренды"
+        ],
+        "de": [
+          "Ist die Wohnung möbliert?",
+          "Nebenkosten inklusive",
+          "Kaution",
+          "Wann kann ich sie besichtigen?",
+          "Mindestmietdauer"
+        ]
+      },
+      "icon": "house.fill"
+    },
+    {
+      "key": "furniture-store",
+      "topic": "shopping",
+      "title": "Furniture store",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Measure the doorway",
+          "It won’t fit",
+          "Solid wood",
+          "Assembly required",
+          "Delivery date"
+        ],
+        "ru": [
+          "Измерь дверной проём",
+          "Не поместится",
+          "Массив дерева",
+          "Требуется сборка",
+          "Дата доставки"
+        ],
+        "de": [
+          "Miss die Türöffnung aus",
+          "Das passt nicht rein",
+          "Massivholz",
+          "Selbstmontage erforderlich",
+          "Liefertermin"
+        ]
+      },
+      "icon": "house.fill"
+    },
+    {
+      "key": "warranty-claim",
+      "topic": "shopping",
+      "title": "Warranty claim",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "It stopped working",
+          "Still under warranty",
+          "Proof of purchase",
+          "Replacement part",
+          "How long will repairs take?"
+        ],
+        "ru": [
+          "Перестало работать",
+          "Ещё на гарантии",
+          "Подтверждение покупки",
+          "Запасная деталь",
+          "Сколько займёт ремонт?"
+        ],
+        "de": [
+          "Es funktioniert nicht mehr",
+          "Noch in der Garantiezeit",
+          "Kaufbeleg",
+          "Ersatzteil",
+          "Wie lange dauert die Reparatur?"
+        ]
+      },
+      "icon": "briefcase.fill"
+    },
+    {
+      "key": "gift-shopping",
+      "topic": "shopping",
+      "title": "Gift shopping",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "It’s a gift",
+          "Can you wrap it?",
+          "Remove the price tag",
+          "Gift card",
+          "Add a ribbon"
+        ],
+        "ru": [
+          "Это подарок",
+          "Можете упаковать?",
+          "Уберите ценник",
+          "Подарочный сертификат",
+          "Добавьте ленту"
+        ],
+        "de": [
+          "Das ist ein Geschenk",
+          "Können Sie es einpacken?",
+          "Entfernen Sie das Preisschild",
+          "Geschenkgutschein",
+          "Binden Sie eine Schleife darum"
+        ]
+      },
+      "icon": "heart.fill"
+    },
+    {
+      "key": "grocery-run",
+      "topic": "shopping",
+      "title": "Grocery run",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Shopping list",
+          "Which aisle?",
+          "By weight",
+          "Expiry date",
+          "Self-checkout"
+        ],
+        "ru": [
+          "Список покупок",
+          "В каком ряду?",
+          "На развес",
+          "Срок годности",
+          "Касса самообслуживания"
+        ],
+        "de": [
+          "Einkaufsliste",
+          "In welchem Gang?",
+          "Nach Gewicht",
+          "Verfallsdatum",
+          "Selbstbedienungskasse"
+        ]
+      },
+      "icon": "fork.knife"
+    },
+    {
+      "key": "reading-reviews",
+      "topic": "shopping",
+      "title": "Reading reviews",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Verified purchase",
+          "Looks cheap",
+          "As advertised",
+          "Not worth the money",
+          "Would buy again"
+        ],
+        "ru": [
+          "Подтверждённая покупка",
+          "Выглядит дёшево",
+          "Как в рекламе",
+          "Не стоит своих денег",
+          "Купил бы снова"
+        ],
+        "de": [
+          "Verifizierter Kauf",
+          "Sieht billig aus",
+          "Wie beworben",
+          "Das Geld nicht wert",
+          "Würde ich wieder kaufen"
+        ]
+      },
+      "icon": "book.fill"
+    },
+    {
+      "key": "plant-shop",
+      "topic": "shopping",
+      "title": "Plant shop",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Indoor plant",
+          "Direct sunlight",
+          "Water weekly",
+          "Larger pot",
+          "New leaves"
+        ],
+        "ru": [
+          "Комнатное растение",
+          "Прямой солнечный свет",
+          "Поливать раз в неделю",
+          "Горшок побольше",
+          "Новые листья"
+        ],
+        "de": [
+          "Zimmerpflanze",
+          "Direktes Sonnenlicht",
+          "Wöchentlich gießen",
+          "Größerer Topf",
+          "Neue Blätter"
+        ]
+      },
+      "icon": "leaf.fill"
+    },
+    {
+      "key": "tailor-visit",
+      "topic": "shopping",
+      "title": "Tailor visit",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Shorten the sleeves",
+          "Take in the waist",
+          "Replace the zipper",
+          "Loose seam",
+          "Ready by Friday?"
+        ],
+        "ru": [
+          "Укоротить рукава",
+          "Ушить в талии",
+          "Заменить молнию",
+          "Разошедшийся шов",
+          "Будет готово к пятнице?"
+        ],
+        "de": [
+          "Die Ärmel kürzen",
+          "Die Taille enger machen",
+          "Den Reißverschluss ersetzen",
+          "Aufgegangene Naht",
+          "Bis Freitag fertig?"
+        ]
+      },
+      "icon": "star.fill"
+    },
+    {
+      "key": "at-the-barber",
+      "topic": "shopping",
+      "title": "At the barber",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Just a trim",
+          "Shorter on the sides",
+          "Leave the length",
+          "No gel",
+          "Show me the back"
+        ],
+        "ru": [
+          "Только подровнять",
+          "По бокам покороче",
+          "Оставьте длину",
+          "Без геля",
+          "Покажите сзади"
+        ],
+        "de": [
+          "Nur die Spitzen",
+          "An den Seiten kürzer",
+          "Die Länge beibehalten",
+          "Ohne Gel",
+          "Zeigen Sie mir den Hinterkopf"
+        ]
+      },
+      "icon": "bubble.left.and.bubble.right.fill"
+    },
+    {
+      "key": "subscriptions",
+      "topic": "shopping",
+      "title": "Subscriptions",
+      "level": "advanced",
+      "words": {
+        "en": [
+          "Free trial",
+          "Monthly fee",
+          "Automatic renewal",
+          "I was charged twice",
+          "Cancel anytime"
+        ],
+        "ru": [
+          "Бесплатный пробный период",
+          "Ежемесячная плата",
+          "Автоматическое продление",
+          "С меня списали дважды",
+          "Можно отменить в любой момент"
+        ],
+        "de": [
+          "Kostenloses Probeabo",
+          "Monatliche Gebühr",
+          "Automatische Verlängerung",
+          "Mir wurde zweimal etwas abgebucht",
+          "Jederzeit kündbar"
+        ]
+      },
+      "icon": "bolt.fill"
+    },
+    {
+      "key": "post-office",
+      "topic": "shopping",
+      "title": "Post office",
+      "level": "intermediate",
+      "words": {
+        "en": [
+          "Send a parcel",
+          "Stamps",
+          "Registered mail",
+          "Tracking number",
+          "Sign here"
+        ],
+        "ru": [
+          "Отправить посылку",
+          "Почтовые марки",
+          "Заказное письмо",
+          "Номер отслеживания",
+          "Распишитесь здесь"
+        ],
+        "de": [
+          "Ein Paket verschicken",
+          "Briefmarken",
+          "Einschreiben",
+          "Sendungsnummer",
+          "Hier unterschreiben"
+        ]
+      },
+      "icon": "globe.americas.fill"
     }
   ]
 }

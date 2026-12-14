@@ -131,3 +131,31 @@
 "packs.preview" = "معاينة المجموعة";
 /* Context menu action to study a saved pack. */
 "packs.study" = "دراسة";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "دردشة";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "ترفيه";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "سفر";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "طعام";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "عمل";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "علاقات";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "تسوّق";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "دردشة مع الأصدقاء";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "بعد الدوام";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "على الطريق";
+/* Heading for a themed collection of packs. */
+"collection.food" = "من المقهى إلى المطبخ";
+/* Heading for a themed collection of packs. */
+"collection.work" = "في العمل";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "من القلب إلى القلب";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "بحثًا عن صفقة";

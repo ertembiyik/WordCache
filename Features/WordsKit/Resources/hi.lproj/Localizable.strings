@@ -131,3 +131,31 @@
 "packs.preview" = "पैक का पूर्वावलोकन";
 /* Context menu action to study a saved pack. */
 "packs.study" = "अभ्यास करें";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "चैट";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "मनोरंजन";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "यात्रा";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "खाना";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "काम";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "रिश्ते";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "खरीदारी";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "दोस्तों के साथ चैट";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "काम के बाद";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "सफ़र में";
+/* Heading for a themed collection of packs. */
+"collection.food" = "कैफ़े से रसोई तक";
+/* Heading for a themed collection of packs. */
+"collection.work" = "काम पर";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "दिल की बात";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "अच्छे सौदे की तलाश";

@@ -16,6 +16,7 @@ public struct PacksView<Study: View>: View {
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Binding private var path: [PackDestination]
+    @State private var topic: PackTopic?
     @State private var sheet: Sheet?
     @Injected(\Container.vocabulary) private var vocabulary
     @Injected(\Container.reminders) private var reminders
@@ -59,20 +60,38 @@ public struct PacksView<Study: View>: View {
         NavigationStack(path: self.$path) {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 24) {
-                    if !self.packs.isEmpty {
-                        self.library
-                    }
                     if let settings = self.settings {
                         let discovery = PackDiscovery(
                             learn: settings.selectedLanguage,
                             speak: settings.translationLanguage,
                             rows: self.packs,
                         )
-                        let available = discovery.remaining
-                        self.featured(discovery.featured)
-                        ForEach(StarterPack.Level.allCases, id: \.self) { level in
-                            self.collection(level.title, packs: available.filter { $0.level == level })
+                        if !discovery.featured.isEmpty || self.packs.contains(where: { $0.pack.starterKey != nil }) {
+                            PackTopics(selection: self.$topic)
                         }
+                        if let topic = self.topic {
+                            let matches = topic.packs(in: discovery.featured + discovery.remaining)
+                            let saved = self.packs.filter { StarterPack.topic(for: $0.pack.starterKey ?? "") == topic }
+                            self.featured(Array(matches.prefix(1)), heading: topic.heading).id(topic)
+                            self.library(saved)
+                            self.topicRows(Array(matches.dropFirst()))
+                            if matches.isEmpty, saved.isEmpty {
+                                ContentUnavailableView(topic.title, systemImage: topic.symbol)
+                            }
+                        } else {
+                            self.featured(discovery.featured, heading: WordsKitStrings.Packs.forYou)
+                            self.library(self.packs)
+                            ForEach(PackTopic.allCases, id: \.self) { topic in
+                                let packs = topic.packs(in: discovery.remaining)
+                                if topic == .entertainment || topic == .food {
+                                    self.spotlight(topic, packs: packs)
+                                } else {
+                                    self.collection(topic.heading, packs: packs)
+                                }
+                            }
+                        }
+                    } else {
+                        self.library(self.packs)
                     }
                 }.padding(.vertical, 12).readableWidth()
             }
@@ -140,58 +159,67 @@ public struct PacksView<Study: View>: View {
         .errorAlert(self.$error)
     }
 
-    private var library: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            self.heading(WordsKitStrings.Packs.yours)
-            ScrollView(.horizontal) {
-                HStack(alignment: .top, spacing: 12) {
-                    ForEach(self.packs, id: \.pack.id) { row in
-                        Button { self.path.append(.pack(row.pack.id)) } label: {
-                            PackTile(
-                                starterKey: row.pack.starterKey,
-                                title: row.pack.title,
-                                count: row.total,
-                                color: row.pack.color,
-                                icon: row.pack.icon,
-                                usesThumbnail: true,
-                                mastered: row.mastered,
-                            )
-                            .containerRelativeFrame(.horizontal, count: self.typeSize.isAccessibilitySize ? 2 : 3, spacing: 12)
-                        }.buttonStyle(.plain)
-                            .contextMenu {
-                                Button(WordsKitStrings.Packs.study, systemImage: "play.fill") {
-                                    self.path = [.pack(row.pack.id), .study(row.pack.id)]
-                                }.disabled(row.total == 0)
-                                if row.pack.origin == .own {
-                                    Button(WordsKitStrings.Packs.edit, systemImage: "pencil") { self.action = .edit(row.pack.id) }
-                                }
-                                if row.pack.deleteToken == nil {
-                                    Button(WordsKitStrings.Packs.delete, systemImage: "trash", role: .destructive) {
-                                        self.action = .confirm(row.pack.id)
+    @ViewBuilder
+    private func library(_ rows: [PacksRequest.Row]) -> some View {
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                self.heading(WordsKitStrings.Packs.yours)
+                ScrollView(.horizontal) {
+                    HStack(alignment: .top, spacing: 12) {
+                        ForEach(rows, id: \.pack.id) { row in
+                            Button { self.path.append(.pack(row.pack.id)) } label: {
+                                PackTile(
+                                    starterKey: row.pack.starterKey,
+                                    title: row.pack.title,
+                                    count: row.total,
+                                    color: row.pack.color,
+                                    icon: row.pack.icon,
+                                    usesThumbnail: true,
+                                    mastered: row.mastered,
+                                )
+                                .containerRelativeFrame(
+                                    .horizontal,
+                                    count: self.typeSize.isAccessibilitySize ? 2 : 3,
+                                    spacing: 12,
+                                )
+                            }.buttonStyle(.plain)
+                                .contextMenu {
+                                    Button(WordsKitStrings.Packs.study, systemImage: "play.fill") {
+                                        self.path = [.pack(row.pack.id), .study(row.pack.id)]
+                                    }.disabled(row.total == 0)
+                                    if row.pack.origin == .own {
+                                        Button(WordsKitStrings.Packs.edit, systemImage: "pencil") {
+                                            self.action = .edit(row.pack.id)
+                                        }
+                                    }
+                                    if row.pack.deleteToken == nil {
+                                        Button(WordsKitStrings.Packs.delete, systemImage: "trash", role: .destructive) {
+                                            self.action = .confirm(row.pack.id)
+                                        }
                                     }
                                 }
-                            }
-                            .confirmationDialog(row.pack.title, isPresented: Binding(
-                                get: { self.removal?.pack.id == row.pack.id },
-                                set: {
-                                    if !$0, self.removal?.pack.id == row.pack.id {
-                                        self.removal = nil
-                                    }
-                                },
-                            ), titleVisibility: .visible, presenting: self.removal) { snapshot in
-                                PackRemovalActions { self.action = .delete(snapshot, $0) }
-                            }
-                    }
-                }.scrollTargetLayout()
-            }.contentMargins(.horizontal, 12).scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
+                                .confirmationDialog(row.pack.title, isPresented: Binding(
+                                    get: { self.removal?.pack.id == row.pack.id },
+                                    set: {
+                                        if !$0, self.removal?.pack.id == row.pack.id {
+                                            self.removal = nil
+                                        }
+                                    },
+                                ), titleVisibility: .visible, presenting: self.removal) { snapshot in
+                                    PackRemovalActions { self.action = .delete(snapshot, $0) }
+                                }
+                        }
+                    }.scrollTargetLayout()
+                }.contentMargins(.horizontal, 12).scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
+            }
         }
     }
 
     @ViewBuilder
-    private func featured(_ packs: [StarterPack]) -> some View {
+    private func featured(_ packs: [StarterPack], heading: String) -> some View {
         if !packs.isEmpty {
             VStack(alignment: .leading, spacing: 14) {
-                self.heading(WordsKitStrings.Packs.forYou)
+                self.heading(heading)
                 ScrollView(.horizontal) {
                     HStack(spacing: 12) {
                         ForEach(packs) { pack in
@@ -212,6 +240,59 @@ public struct PacksView<Study: View>: View {
     }
 
     @ViewBuilder
+    private func spotlight(_ topic: PackTopic, packs: [StarterPack]) -> some View {
+        if !packs.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                self.heading(topic.heading)
+                ScrollView(.horizontal) {
+                    HStack(spacing: 12) {
+                        ForEach(packs) { pack in
+                            self.catalogButton(pack) {
+                                PackSpotlight(pack: pack)
+                                    .containerRelativeFrame(.horizontal) { width, _ in
+                                        if packs.count == 1 {
+                                            return width
+                                        }
+                                        return width >= 580 ? (width - 12) / 2 : width * 0.8
+                                    }
+                            }
+                        }
+                    }.scrollTargetLayout()
+                }.contentMargins(.horizontal, 20).scrollIndicators(.hidden).scrollTargetBehavior(.viewAligned)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func topicRows(_ packs: [StarterPack]) -> some View {
+        if !packs.isEmpty {
+            VStack(spacing: 0) {
+                ForEach(packs) { pack in
+                    if pack.id != packs.first?.id {
+                        Divider().padding(.leading, 84)
+                    }
+                    self.row(pack)
+                }
+            }.padding(.horizontal, 20)
+        }
+    }
+
+    private func row(_ pack: StarterPack) -> some View {
+        HStack(spacing: 6) {
+            self.catalogButton(pack) {
+                CatalogRow(pack: pack, showsLevel: true).padding(.vertical, 12)
+            }
+            Button {
+                self.action = .add(pack)
+            } label: {
+                Image(systemName: "plus").font(.body.bold()).frame(width: 50, height: 32)
+                    .background(Color.secondary.opacity(0.14), in: .capsule).frame(minHeight: 44)
+            }.buttonStyle(.borderless).accessibilityLabel(WordsKitStrings.Packs.add)
+                .accessibilityValue(pack.document.title)
+        }
+    }
+
+    @ViewBuilder
     private func collection(_ heading: String, packs: [StarterPack]) -> some View {
         if !packs.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
@@ -224,9 +305,7 @@ public struct PacksView<Study: View>: View {
                                     if pack.id != packs[start].id {
                                         Divider().padding(.leading, 84)
                                     }
-                                    self.catalogButton(pack) {
-                                        CatalogRow(pack: pack).padding(.vertical, 12)
-                                    }
+                                    self.row(pack)
                                 }
                             }
                             .containerRelativeFrame(.horizontal) { width, _ in

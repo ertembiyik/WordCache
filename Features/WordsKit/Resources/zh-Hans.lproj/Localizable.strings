@@ -131,3 +131,31 @@
 "packs.preview" = "预览词包";
 /* Context menu action to study a saved pack. */
 "packs.study" = "学习";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "聊天";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "娱乐";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "旅行";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "美食";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "工作";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "人际关系";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "购物";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "和朋友发消息";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "下班以后";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "在路上";
+/* Heading for a themed collection of packs. */
+"collection.food" = "从咖啡馆到厨房";
+/* Heading for a themed collection of packs. */
+"collection.work" = "职场日常";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "说说心里话";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "淘到好价";

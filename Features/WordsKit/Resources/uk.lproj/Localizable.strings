@@ -131,3 +131,31 @@
 "packs.preview" = "Переглянути набір";
 /* Context menu action to study a saved pack. */
 "packs.study" = "Вчити";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "Спілкування";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "Дозвілля";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "Подорожі";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "Їжа";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "Робота";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "Стосунки";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "Покупки";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "Як пишуть у чатах";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "Плани на вечір";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "У дорозі";
+/* Heading for a themed collection of packs. */
+"collection.food" = "У кафе й на кухні";
+/* Heading for a themed collection of packs. */
+"collection.work" = "На роботі";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "Відверта розмова";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "У пошуках знижок";

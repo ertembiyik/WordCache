@@ -48,6 +48,19 @@ struct PackTests {
     }
 
     @Test
+    func `expanded catalog`() {
+        for source in ["de", "en", "ru"] {
+            for target in ["de", "en", "ru"] where target != source {
+                let packs = StarterPack.discover(learn: .init(identifier: source), speak: .init(identifier: target))
+                #expect(Set(packs.map(\.id)).count >= 150)
+                #expect(packs.allSatisfy { $0.document.cards.count >= 5 })
+                let words = packs.flatMap(\.document.cards).map { $0.word.lowercased() }
+                #expect(Set(words).count == words.count)
+            }
+        }
+    }
+
+    @Test
     func conversations() {
         #expect(StarterPack.discover(learn: .init(identifier: "en-GB"), speak: .init(identifier: "en-US")).isEmpty)
         #expect(!StarterPack.sameLanguage(.init(identifier: "zh-Hant"), .init(identifier: "zh-Hans")))
@@ -55,7 +68,7 @@ struct PackTests {
         for code in codes.split(separator: " ") {
             let language = Locale.Language(identifier: String(code))
             let other = code == "en" ? self.german : self.english
-            let packs = StarterPack.discover(learn: language, speak: other).filter { $0.level != .starter }
+            let packs = StarterPack.discover(learn: language, speak: other).prefix(25).filter { $0.level != .starter }
             expectNoDifference(packs.prefix(4).map(\.id), ["plans", "reactions", "nuance", "idioms"])
             expectNoDifference(packs.count, 19)
             let additions = packs.dropFirst(4).flatMap(\.document.cards)

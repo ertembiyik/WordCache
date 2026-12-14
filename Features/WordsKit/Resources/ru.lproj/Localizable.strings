@@ -131,3 +131,31 @@
 "packs.preview" = "Посмотреть набор";
 /* Context menu action to study a saved pack. */
 "packs.study" = "Учить";
+/* Short topic filter in the pack catalog. */
+"topic.chat" = "Общение";
+/* Short topic filter in the pack catalog. */
+"topic.entertainment" = "Досуг";
+/* Short topic filter in the pack catalog. */
+"topic.travel" = "Путешествия";
+/* Short topic filter in the pack catalog. */
+"topic.food" = "Еда";
+/* Short topic filter in the pack catalog. */
+"topic.work" = "Работа";
+/* Short topic filter in the pack catalog. */
+"topic.relationships" = "Отношения";
+/* Short topic filter in the pack catalog. */
+"topic.shopping" = "Покупки";
+/* Heading for a themed collection of packs. */
+"collection.chat" = "Как пишут в чатах";
+/* Heading for a themed collection of packs. */
+"collection.entertainment" = "Планы на вечер";
+/* Heading for a themed collection of packs. */
+"collection.travel" = "В дороге";
+/* Heading for a themed collection of packs. */
+"collection.food" = "В кафе и на кухне";
+/* Heading for a themed collection of packs. */
+"collection.work" = "На работе";
+/* Heading for a themed collection of packs. */
+"collection.relationships" = "По душам";
+/* Heading for a themed collection of packs. */
+"collection.shopping" = "В поисках скидок";
