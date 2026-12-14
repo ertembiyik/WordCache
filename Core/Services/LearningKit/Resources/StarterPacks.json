@@ -3656,7 +3656,7 @@
           "Я за",
           "В семь тебе удобно?",
           "Можем на час попозже?",
-          "У меня тут дело появилось",
+          "У меня появились дела",
           "Давай в другой раз?",
           "Я опоздаю на десять минут",
           "Мне ещё два квартала"
@@ -3764,7 +3764,7 @@
           "Auf gar keinen Fall",
           "Ich schmeiß mich weg",
           "Fühl ich total",
-          "Ohne Witz",
+          "Ganz ohne Übertreibung",
           "Voll ins Schwarze getroffen"
         ],
         "en": [
@@ -4024,7 +4024,7 @@
           "Lad os være enige om at være uenige"
         ],
         "de": [
-          "Ich verstehe, worauf du hinauswillst",
+          "Ich kann deinen Standpunkt nachvollziehen",
           "Ich habe da so meine Vorbehalte",
           "So weit würde ich nicht gehen",
           "Das ist ein berechtigter Einwand",
@@ -4293,11 +4293,11 @@
           "Ich bin noch hin- und hergerissen",
           "Nichts überstürzen",
           "Das ist nur die Spitze des Eisbergs",
-          "Reden wir Klartext",
+          "Nennen wir das Kind beim Namen",
           "Machen wir Feierabend",
           "Wir sind wieder bei null",
           "Besser spät als nie",
-          "Der Ball liegt bei dir"
+          "Du bist am Zug"
         ],
         "en": [
           "I’m still on the fence",
@@ -4457,7 +4457,7 @@
           "Давай на сегодня закруглимся",
           "Мы опять на исходной точке",
           "Лучше поздно, чем никогда",
-          "Теперь мяч на твоей стороне"
+          "Слово за тобой"
         ],
         "sv": [
           "Jag velar fortfarande",
@@ -4561,7 +4561,7 @@
         ],
         "de": [
           "Was ist hier zu empfehlen?",
-          "Geht das auch auf Eis?",
+          "Geht das auch mit Eis?",
           "Nur einen Schuss Milch",
           "Bitte nicht so viel Eis",
           "Ist der Platz schon besetzt?",
@@ -5078,7 +5078,7 @@
           "Я тебя еле слышу",
           "Они играют нашу песню",
           "Я знаю все слова наизусть",
-          "Я голос сорвал",
+          "У меня пропал голос",
           "Ещё одну!",
           "В ушах до сих пор звенит"
         ],
@@ -5837,8 +5837,8 @@
           "Was riecht denn hier so?",
           "Lass mich mal probieren",
           "Da fehlt noch etwas Salz",
-          "Das hab ich nach Augenmaß gemacht",
-          "Dreh die Hitze runter",
+          "Das hab ich Pi mal Daumen gemacht",
+          "Dreh den Herd runter",
           "Es klebt an der Pfanne fest",
           "Das ist die Geheimzutat",
           "Lass mir was übrig",
@@ -6029,7 +6029,7 @@
           "Чем это пахнет?",
           "Дай попробовать",
           "Немного соли не хватает",
-          "Я на глаз добавил",
+          "Это я на глаз",
           "Убавь огонь",
           "Прилипает к сковородке",
           "Вот он, секретный ингредиент",
@@ -6346,11 +6346,11 @@
         ],
         "ru": [
           "Только без спойлеров",
-          "Я пока только две серии посмотрел",
+          "Я только на второй серии",
           "А дальше интереснее?",
           "Терпеть не могу этого персонажа",
-          "Где я уже видел этого актёра?",
-          "Вот уж не ожидал",
+          "Откуда мне знаком этот актёр?",
+          "Вот это поворот!",
           "Эта сцена просто разбила мне сердце",
           "Книга была лучше",
           "Это основано на реальных событиях",
@@ -6479,7 +6479,7 @@
           "Meine Nachricht ist nicht durchgegangen",
           "Ich sehe das jetzt erst",
           "Ich vergesse ständig zu antworten",
-          "Soll das ein Hinweis sein?",
+          "Soll das ein Wink sein?",
           "Schick mir den Link",
           "Die Einzelheiten erspare ich dir"
         ],
@@ -6669,7 +6669,7 @@
           "Это всё автозамена",
           "Я тебе голосовое оставил",
           "У меня сообщение не отправилось",
-          "Только сейчас увидел",
+          "Только сейчас это вижу",
           "Я вечно забываю отвечать",
           "Это намёк?",
           "Скинь мне ссылку",
@@ -7117,7 +7117,7 @@
           "Ich kann die ganze Stadt sehen",
           "Es wird dunkel",
           "Wir sollten uns auf den Rückweg machen",
-          "Meine Beine sind wie Pudding"
+          "Ich hab Pudding in den Beinen"
         ],
         "en": [
           "How far to the top?",
@@ -7430,7 +7430,7 @@
           "Wo soll ich bloß anfangen?",
           "Da stand ich also",
           "Wie aus dem Nichts",
-          "Schön wär’s, wenn das ein Witz wäre",
+          "Ich wünschte, das wäre ein Witz",
           "Das Beste kommt erst noch",
           "Lange Rede, kurzer Sinn",
           "Aber jetzt greife ich vor",
@@ -7621,8 +7621,8 @@
           "Ни за что не угадаешь, что случилось",
           "С чего бы вообще начать?",
           "И вот стою я там",
-          "Как гром среди ясного неба",
-          "Если бы я шутил",
+          "Откуда ни возьмись",
+          "Если бы это была шутка…",
           "И это ещё не самое интересное",
           "Короче говоря",
           "Что-то я забегаю вперёд",
@@ -7943,9 +7943,9 @@
           "Ничего не могу обещать",
           "Для меня это однозначно нет",
           "Я не обязан перед тобой отчитываться",
-          "Мне нужно переспать с этой мыслью",
+          "Дай мне подумать до завтра",
           "Не ставь меня в неловкое положение, пожалуйста",
-          "Я уже всё решил",
+          "Решение уже принято",
           "Спасибо за понимание"
         ],
         "sv": [
@@ -8389,7 +8389,7 @@
           "Du gehst zu hart mit dir ins Gericht",
           "Du darfst deine Meinung ändern",
           "Wie kann ich dir helfen?",
-          "Ich halte dir den Rücken frei",
+          "Ich steh hinter dir",
           "Ich bin stolz auf dich"
         ],
         "en": [
@@ -8576,7 +8576,7 @@
           "Хочешь об этом поговорить?",
           "Я внимательно слушаю",
           "Не торопись",
-          "Звучит изматывающе",
+          "Да уж, это выматывает",
           "Мне это знакомо",
           "Ты слишком строг к себе",
           "Передумать — это нормально",
@@ -8705,7 +8705,7 @@
           "Zu früh für solche Witze?",
           "Das hab ich überhaupt nicht kapiert",
           "Ich finde allein raus",
-          "So viel zu dem Plan",
+          "Das war’s dann wohl mit dem Plan",
           "Was soll da schon schiefgehen?",
           "Berühmte letzte Worte",
           "Das werde ich mir ewig anhören müssen"
@@ -9332,7 +9332,7 @@
           "Wo sind denn alle hin?",
           "Jetzt bin ich auf dem Laufenden",
           "Was hab ich verpasst?",
-          "Fass dich kurz",
+          "Gib mir die Kurzfassung",
           "Scroll hoch"
         ]
       },
@@ -9363,7 +9363,7 @@
           "Alle teilen das",
           "Das ist schlecht gealtert",
           "Sie haben einen alten Beitrag ausgegraben",
-          "Die Antworten sind der Hammer"
+          "Die Antworten sind völlig irre"
         ]
       },
       "icon": "bolt.fill"
@@ -9412,7 +9412,7 @@
           "That’s oddly specific"
         ],
         "ru": [
-          "Это постоянная шутка",
+          "Это у нас дежурная шутка",
           "Это шутка для своих",
           "Я не понимаю отсылку",
           "Без контекста это смешно",
@@ -9423,7 +9423,7 @@
           "Das ist ein Insiderwitz",
           "Ich verstehe die Anspielung nicht",
           "Ohne Kontext ist das lustig",
-          "Das ist seltsam spezifisch"
+          "Das ist verdächtig konkret"
         ]
       },
       "icon": "star.fill"
@@ -9469,21 +9469,21 @@
           "That’s a stretch",
           "I stand by it",
           "You lost me there",
-          "Fair point"
+          "That’s a bold take"
         ],
         "ru": [
-          "Дай мне договорить",
+          "Сначала выслушай меня",
           "Это притянуто за уши",
           "Я от своих слов не отказываюсь",
-          "Вот тут я перестал тебя понимать",
-          "Разумное замечание"
+          "Вот тут я тебя уже не понимаю",
+          "Смелое заявление"
         ],
         "de": [
           "Hör mich erst mal an",
           "Das ist weit hergeholt",
           "Ich stehe dazu",
           "Da komme ich nicht mehr mit",
-          "Guter Einwand"
+          "Das ist eine steile These"
         ]
       },
       "icon": "bolt.fill"
@@ -9533,7 +9533,7 @@
         ],
         "ru": [
           "Пришли оригинал",
-          "Обрежь фото так, чтобы меня не было",
+          "Вырежи меня с фото",
           "Не отмечай меня",
           "Свет идеальный",
           "Какую выложить?"
@@ -9739,7 +9739,7 @@
           "Same energy",
           "I’m here for it",
           "That’s so cringe",
-          "Rent-free in my head"
+          "It’s living rent-free in my head"
         ],
         "ru": [
           "Вот это понты",
@@ -9832,7 +9832,7 @@
           "Look behind you"
         ],
         "ru": [
-          "Скинь точку на карте",
+          "Скинь геолокацию",
           "Какой вход?",
           "Помаши мне",
           "Я тебя вижу",
@@ -9871,7 +9871,7 @@
         "de": [
           "Misch die Karten",
           "Du bist dran",
-          "Nicht spicken",
+          "Nicht gucken!",
           "Ich passe",
           "Wer zuerst zweimal gewinnt?"
         ]
@@ -9895,12 +9895,12 @@
         "ru": [
           "Я так и знал",
           "Вот это неожиданно",
-          "Теперь всё сходится",
+          "Теперь всё встало на свои места",
           "Концовку оставили открытой",
           "Пересмотри"
         ],
         "de": [
-          "Ich hab’s doch gesagt",
+          "Hab ich’s doch gewusst!",
           "Das kam aus dem Nichts",
           "Jetzt ergibt alles Sinn",
           "Das Ende blieb offen",
@@ -9986,7 +9986,7 @@
           "They canceled it"
         ],
         "ru": [
-          "Я подсел",
+          "Меня затянуло",
           "Начало затянуто",
           "Пропусти заставку",
           "На самом интересном месте!",
@@ -10080,14 +10080,14 @@
         ],
         "ru": [
           "Покажи движения",
-          "Повторяй за мной",
+          "Я веду, следуй за мной",
           "Я сбился с ритма",
           "Давайте поменяемся партнёрами",
           "У меня болят ноги"
         ],
         "de": [
           "Zeig mir die Schritte",
-          "Mach mir nach",
+          "Lass dich von mir führen",
           "Ich bin aus dem Takt gekommen",
           "Wechseln wir die Partner",
           "Mir tun die Füße weh"
@@ -10111,7 +10111,7 @@
         ],
         "ru": [
           "Какой счёт?",
-          "У нас ничья",
+          "Счёт равный",
           "Это был фол",
           "Дополнительное время",
           "Мы выиграли!"
@@ -10235,10 +10235,10 @@
         ],
         "ru": [
           "Зал затих",
-          "Он идеально выбрал момент",
+          "Он выбрал идеальный момент",
           "Шутка не зашла",
           "Она импровизировала",
-          "Я смеялся до слёз"
+          "У меня аж слёзы от смеха потекли"
         ],
         "de": [
           "Im Saal wurde es still",
@@ -10385,21 +10385,21 @@
           "The lineup changed",
           "Which stage?",
           "We missed the opener",
-          "The queue wraps around the block",
+          "My wristband fell off",
           "Meet by the sound booth"
         ],
         "ru": [
           "Состав участников изменился",
           "Какая сцена?",
           "Мы пропустили разогрев",
-          "Очередь огибает квартал",
+          "У меня слетел браслет",
           "Встретимся у пульта"
         ],
         "de": [
           "Das Line-up hat sich geändert",
           "Welche Bühne?",
           "Wir haben die Vorband verpasst",
-          "Die Schlange geht um den ganzen Block",
+          "Mein Bändchen ist abgegangen",
           "Treffen wir uns am Mischpult"
         ]
       },
@@ -10423,8 +10423,8 @@
           "Посадочный талон",
           "Место у окна",
           "Ручная кладь",
-          "Последний вызов",
-          "Смена выхода"
+          "Посадка заканчивается",
+          "Выход на посадку изменён"
         ],
         "de": [
           "Bordkarte",
@@ -10445,21 +10445,21 @@
         "en": [
           "My flight was delayed",
           "I missed my connection",
-          "Can you rebook me?",
+          "Can you rebook me on another flight?",
           "Is there a direct flight?",
           "I’ll take the voucher"
         ],
         "ru": [
           "Мой рейс задержали",
           "Я не успел на пересадку",
-          "Можете перебронировать билет?",
+          "Можете пересадить меня на другой рейс?",
           "Есть прямой рейс?",
           "Я возьму ваучер"
         ],
         "de": [
           "Mein Flug hatte Verspätung",
           "Ich habe meinen Anschluss verpasst",
-          "Können Sie mich umbuchen?",
+          "Können Sie mich auf einen anderen Flug umbuchen?",
           "Gibt es einen Direktflug?",
           "Ich nehme den Gutschein"
         ]
@@ -10581,7 +10581,7 @@
           "Es gibt kein warmes Wasser",
           "Die Bettwäsche hat Flecken",
           "Können wir das Zimmer wechseln?",
-          "Das passt für uns"
+          "Das passt uns gut"
         ]
       },
       "icon": "house.fill"
@@ -10597,21 +10597,21 @@
           "Open the trunk",
           "Take the next left",
           "Stop here please",
-          "Could I get a receipt?"
+          "Can I pay by card?"
         ],
         "ru": [
           "Вы мой водитель?",
           "Откройте багажник",
           "На следующем повороте налево",
           "Остановитесь здесь, пожалуйста",
-          "Можно квитанцию, пожалуйста?"
+          "Можно картой?"
         ],
         "de": [
           "Sind Sie mein Fahrer?",
           "Öffnen Sie den Kofferraum",
           "Die nächste links",
           "Halten Sie bitte hier",
-          "Bekomme ich eine Quittung?"
+          "Kann ich mit Karte zahlen?"
         ]
       },
       "icon": "globe.americas.fill"
@@ -10750,7 +10750,7 @@
           "Where do I sign?"
         ],
         "ru": [
-          "Я приехал к друзьям",
+          "Я в гостях у друзей",
           "На десять дней",
           "Вот мой обратный билет",
           "Декларировать нечего",
@@ -10780,7 +10780,7 @@
           "Can I leave my bag?"
         ],
         "ru": [
-          "Общая комната",
+          "Общий номер",
           "Эта кровать свободна?",
           "Шкафчик с замком",
           "Часы тишины",
@@ -11019,21 +11019,21 @@
           "Grind it finer",
           "A fruity note",
           "It tastes burnt",
-          "Single origin"
+          "Single-origin coffee"
         ],
         "ru": [
           "Светлая обжарка",
           "Смели помельче",
           "Фруктовая нотка",
           "У кофе горелый привкус",
-          "Из одного региона"
+          "Кофе из одного региона"
         ],
         "de": [
           "Helle Röstung",
           "Mahl es feiner",
           "Eine fruchtige Note",
           "Er schmeckt verbrannt",
-          "Aus einer Anbauregion"
+          "Kaffee aus einer Anbauregion"
         ]
       },
       "artwork": "cup.and.saucer.fill",
@@ -11050,21 +11050,21 @@
           "Rich broth",
           "Extra chili",
           "Chopsticks",
-          "Slurp"
+          "Can I get a fork?"
         ],
         "ru": [
           "Толстая лапша",
           "Наваристый бульон",
           "Побольше чили",
           "Палочки для еды",
-          "Хлебать с шумом"
+          "Можно вилку?"
         ],
         "de": [
           "Dicke Nudeln",
           "Kräftige Brühe",
           "Extra Chili",
           "Essstäbchen",
-          "Schlürfen"
+          "Kann ich eine Gabel haben?"
         ]
       },
       "artwork": "takeoutbag.and.cup.and.straw.fill",
@@ -11116,7 +11116,7 @@
         ],
         "ru": [
           "Что внутри?",
-          "По одному каждого вида",
+          "Каждого по одному",
           "Не очень остро",
           "Соус отдельно",
           "Ещё салфетки"
@@ -11146,7 +11146,7 @@
           "Let’s order in"
         ],
         "ru": [
-          "Содержимое кастрюли убежало",
+          "Всё убежало!",
           "Соус расслоился",
           "Я пересолил",
           "Тесто не поднимается",
@@ -11202,21 +11202,21 @@
       "words": {
         "en": [
           "Crunchy",
-          "Chewy",
+          "Chewy caramel",
           "Soggy",
           "Silky smooth",
           "Crumbly"
         ],
         "ru": [
           "Хрустящий",
-          "Жёсткий, трудно жевать",
+          "Тягучая карамель",
           "Размокший",
           "Шелковистый",
           "Рассыпчатый"
         ],
         "de": [
           "Knusprig",
-          "Zäh",
+          "Zähes Karamell",
           "Durchweicht",
           "Seidig glatt",
           "Bröselig"
@@ -11304,7 +11304,7 @@
           "Счёт, пожалуйста",
           "Раздельно, пожалуйста",
           "Я угощаю",
-          "Сколько я тебе должен?",
+          "Сколько с меня?",
           "Я переведу деньги"
         ],
         "de": [
@@ -11332,7 +11332,7 @@
           "Please take it off the bill"
         ],
         "ru": [
-          "Я заказывал другое",
+          "Это не мой заказ",
           "Внутри сырое",
           "Всё остыло",
           "Можете заменить?",
@@ -11460,7 +11460,7 @@
           "Чувствуй себя как дома",
           "Угощайся",
           "Добавки?",
-          "Я объелся"
+          "В меня больше не влезет"
         ],
         "de": [
           "Kommt rein",
@@ -11526,7 +11526,7 @@
         ],
         "de": [
           "Wo sitze ich?",
-          "Wer ist meine Führungskraft?",
+          "Wer ist mein Vorgesetzter?",
           "Zugangskarte",
           "Mittagspause",
           "Bis Montag"
@@ -11571,25 +11571,25 @@
       "level": "advanced",
       "words": {
         "en": [
-          "I’d like a raise",
+          "Can we talk about a raise?",
           "Market rate",
           "There’s room to negotiate",
           "Is that gross or net?",
-          "I’ll think it over"
+          "Can I get that in writing?"
         ],
         "ru": [
-          "Я хотел бы прибавку",
+          "Можно обсудить повышение зарплаты?",
           "Рыночная ставка",
-          "Есть пространство для переговоров",
+          "Есть простор для торга",
           "Это до или после налогов?",
-          "Я всё обдумаю"
+          "Можно это письменно?"
         ],
         "de": [
-          "Ich hätte gern eine Gehaltserhöhung",
+          "Können wir über eine Gehaltserhöhung sprechen?",
           "Marktüblicher Satz",
           "Es gibt Verhandlungsspielraum",
           "Ist das brutto oder netto?",
-          "Ich werde es mir überlegen"
+          "Kann ich das schriftlich haben?"
         ]
       },
       "icon": "briefcase.fill"
@@ -11639,7 +11639,7 @@
         ],
         "ru": [
           "Давайте не отвлекаться",
-          "Мы выбились из графика",
+          "Мы не укладываемся по времени",
           "Отложим этот вопрос",
           "Кто ведёт записи?",
           "Давайте заканчивать"
@@ -11729,7 +11729,7 @@
         ],
         "ru": [
           "Постоянно вылетает",
-          "Можешь повторить ошибку?",
+          "Можешь воспроизвести баг?",
           "Проверь логи",
           "Я нашёл причину",
           "Попробуй сейчас"
@@ -11737,7 +11737,7 @@
         "de": [
           "Es stürzt ständig ab",
           "Kannst du den Fehler reproduzieren?",
-          "Prüf die Protokolle",
+          "Schau in die Logs",
           "Ich habe die Ursache gefunden",
           "Probier es jetzt"
         ]
@@ -11758,7 +11758,7 @@
           "Show me both versions"
         ],
         "ru": [
-          "Выглядит перегруженно",
+          "Всё выглядит перегруженным",
           "Выдели это",
           "Добавь воздуха",
           "Слабый контраст",
@@ -11916,7 +11916,7 @@
         ],
         "de": [
           "Denk laut nach",
-          "Was wäre, wenn wir es umdrehen?",
+          "Und wenn wir es umdrehen?",
           "Bau darauf auf",
           "Die Chancen stehen schlecht",
           "Einen Versuch ist es wert"
@@ -12052,24 +12052,24 @@
       "words": {
         "en": [
           "You look great",
-          "Have you been here before?",
+          "Is this your first time here?",
           "I’m a little nervous",
           "I had fun",
-          "Let’s do this again"
+          "Can I walk you home?"
         ],
         "ru": [
           "Отлично выглядишь",
-          "Ты здесь раньше бывал?",
+          "Ты здесь в первый раз?",
           "Я немного волнуюсь",
           "Мне было весело",
-          "Давай повторим"
+          "Проводить тебя домой?"
         ],
         "de": [
           "Du siehst toll aus",
-          "Warst du schon mal hier?",
+          "Bist du zum ersten Mal hier?",
           "Ich bin etwas nervös",
           "Ich hatte Spaß",
-          "Das sollten wir wiederholen"
+          "Soll ich dich nach Hause bringen?"
         ]
       },
       "icon": "heart.fill"
@@ -12085,21 +12085,21 @@
           "We clicked",
           "It felt forced",
           "The feeling is mutual",
-          "I need some space"
+          "Is this a date?"
         ],
         "ru": [
           "Между нами искра",
           "Мы сразу нашли общий язык",
           "Всё было как-то натянуто",
           "Это взаимно",
-          "Мне нужно личное пространство"
+          "Это свидание?"
         ],
         "de": [
           "Es funkt",
           "Wir haben uns sofort verstanden",
           "Es fühlte sich gezwungen an",
           "Das beruht auf Gegenseitigkeit",
-          "Ich brauche etwas Abstand"
+          "Ist das ein Date?"
         ]
       },
       "icon": "bubble.left.and.bubble.right.fill"
@@ -12119,14 +12119,14 @@
         ],
         "ru": [
           "Ты замечательный",
-          "У меня нет чувств",
+          "Между нами нет химии",
           "Давай останемся друзьями",
           "Не хочу давать ложную надежду",
           "Спасибо за честность"
         ],
         "de": [
           "Du bist toll",
-          "Ich fühle es einfach nicht",
+          "Es funkt einfach nicht",
           "Lass uns einfach Freunde bleiben",
           "Ich will dir keine falschen Hoffnungen machen",
           "Danke für deine Ehrlichkeit"
@@ -12178,7 +12178,7 @@
           "No hard feelings"
         ],
         "ru": [
-          "Я должен извиниться",
+          "Мне нужно извиниться",
           "Я перегнул палку",
           "Это моя вина",
           "Как мне загладить вину?",
@@ -12189,7 +12189,7 @@
           "Ich bin zu weit gegangen",
           "Das geht auf meine Kappe",
           "Wie kann ich das wiedergutmachen?",
-          "Kein böses Blut"
+          "Nichts für ungut"
         ]
       },
       "icon": "bubble.left.and.bubble.right.fill"
@@ -12232,21 +12232,21 @@
       "words": {
         "en": [
           "This is awkward",
-          "Where were we?",
+          "Anyway…",
           "Speaking of which",
           "Let’s change the subject",
           "I should get going"
         ],
         "ru": [
           "Как-то неловко",
-          "На чём мы остановились?",
+          "Ну, в общем…",
           "Кстати об этом",
           "Давай сменим тему",
           "Мне пора идти"
         ],
         "de": [
           "Das ist unangenehm",
-          "Wo waren wir stehen geblieben?",
+          "Na ja, jedenfalls…",
           "Apropos",
           "Wechseln wir das Thema",
           "Ich sollte langsam los"
@@ -12277,7 +12277,7 @@
         "de": [
           "Ich bin gerade eingezogen",
           "Ich wohne oben",
-          "Brauchst du Hilfe?",
+          "Brauchen Sie Hilfe?",
           "Ein Paket für Sie",
           "Man sieht sich"
         ]
@@ -12361,8 +12361,8 @@
           "Ты справишься",
           "Я за тебя болею",
           "Шаг за шагом",
-          "Посмотри, сколько ты уже сделал",
-          "Ты это заслужил"
+          "Посмотри, какие у тебя уже успехи",
+          "Это заслуженно"
         ],
         "de": [
           "Du schaffst das",
@@ -12397,7 +12397,7 @@
         "de": [
           "Wie heißt er?",
           "Darf ich ihn streicheln?",
-          "Er ist freundlich",
+          "Der ist lieb",
           "Sie liebt Menschen",
           "Hol’s!"
         ]
@@ -12572,7 +12572,7 @@
           "Мы переезжаем",
           "Меня взяли на работу",
           "Мы помолвлены",
-          "Я так за тебя рад"
+          "Я так за тебя радуюсь"
         ],
         "de": [
           "Rate mal!",
@@ -12608,7 +12608,7 @@
           "Wo kann ich das anprobieren?",
           "Eine Nummer größer",
           "Zu eng",
-          "Zu locker",
+          "Zu weit",
           "Es passt perfekt"
         ]
       },
@@ -12658,9 +12658,9 @@
           "Final sale"
         ],
         "ru": [
-          "Я хотел бы вернуть деньги",
-          "Я потерял чек",
-          "Кредит на покупки в магазине",
+          "Хочу вернуть деньги",
+          "У меня потерялся чек",
+          "Сумма на счёте в магазине",
           "Оригинальная упаковка",
           "Возврату не подлежит"
         ],
@@ -12841,7 +12841,7 @@
           "Перестало работать",
           "Ещё на гарантии",
           "Подтверждение покупки",
-          "Запасная деталь",
+          "Запчасть",
           "Сколько займёт ремонт?"
         ],
         "de": [
@@ -12908,7 +12908,7 @@
           "Einkaufsliste",
           "In welchem Gang?",
           "Nach Gewicht",
-          "Verfallsdatum",
+          "Haltbarkeitsdatum",
           "Selbstbedienungskasse"
         ]
       },
@@ -12930,14 +12930,14 @@
         "ru": [
           "Подтверждённая покупка",
           "Выглядит дёшево",
-          "Как в рекламе",
+          "Соответствует описанию",
           "Не стоит своих денег",
-          "Купил бы снова"
+          "Куплю ещё"
         ],
         "de": [
           "Verifizierter Kauf",
           "Sieht billig aus",
-          "Wie beworben",
+          "Wie beschrieben",
           "Das Geld nicht wert",
           "Würde ich wieder kaufen"
         ]
