@@ -5,20 +5,27 @@
   "type": "module",
   "packageManager": "bun@1.4.4",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "check": "astro check",
-    "preview": "astro preview",
-    "deploy": "astro build && cf deploy dist"
+    "dev": "astro build && vite",
+    "build": "astro build && vite build",
+    "check": "cf workers types && astro check && tsc -p tsconfig.worker.json",
+    "test": "bun test",
+    "preview": "vite preview",
+    "deploy": ": \"${PACKS_KV_ID:?Set PACKS_KV_ID in site/.env.local}\" && bun run build && cf deploy --prebuilt"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.5",
-    "astro": "7.4.12"
+    "@expo-google-fonts/inter": "^0.4.2",
+    "@resvg/resvg-wasm": "^2.6.2",
+    "astro": "7.4.12",
+    "hono": "4.13.23"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
+    "@cloudflare/vite-plugin": "2.0.0-rc.9",
+    "@types/bun": "1.4.5",
     "cf": "1.0.0",
     "sharp": "0.35.5",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "8.4.1"
   }
 }

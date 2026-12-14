@@ -1,0 +1,5 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": { "types": ["vite/client", "bun"] },
+  "include": [".cloudflare/types/index.d.ts", "vite.config.ts", "src/worker/**/*", "tests/**/*"]
+}
