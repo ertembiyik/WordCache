@@ -28,10 +28,10 @@ struct PackVisibilityTests {
             try vocabulary.updateSettings { $0.showPackWords = visible }
             try await self.database.read { db in
                 let stats = try StatisticsRequest(language: language, period: .week).fetch(db)
-                expectNoDifference(stats.wordCount, visible ? 2 : 0)
-                expectNoDifference(stats.reviewCount, visible ? 1 : 0)
-                expectNoDifference(stats.streak, visible ? 1 : 0)
-                expectNoDifference(stats.recentWords.count, visible ? 2 : 0)
+                expectNoDifference(stats.wordCount, 2)
+                expectNoDifference(stats.reviewCount, 1)
+                expectNoDifference(stats.streak, 1)
+                expectNoDifference(stats.recentWords.count, 2)
             }
         }
     }

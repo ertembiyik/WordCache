@@ -43,7 +43,7 @@
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Слова з архіву зберігаються тут і не потрапляють у тренування.";
 /* Section for packs in the library. */
-"packs.yours" = "Ваші набори";
+"packs.yours" = "Мої набори";
 /* Difficulty heading for packs. */
 "packs.beginner" = "Початковий рівень";
 /* Create a pack. */
@@ -170,3 +170,21 @@
 "packs.fileFallback" = "Набором можна поділитися як файлом.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "Спробуйте знову за хвилину.";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "Усі слова";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "З наборів";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "Додати до набору";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "Перемістити до набору";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "Прибрати з набору";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "Ваші набори";

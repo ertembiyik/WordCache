@@ -73,6 +73,55 @@ struct PackVisibilityTests {
     }
 
     @Test
+    func membership() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        let de = Locale.Language(identifier: "de")
+        let en = Locale.Language(identifier: "en")
+        let word = try vocabulary.add(term: "Ei", translation: "egg", sourceLanguage: de, targetLanguage: en)
+        let graded = try await vocabulary.grade(word, .remembered, at: Date(timeIntervalSince1970: 1_800_000_000))
+        let document = try WordPackDocument(
+            title: "Food",
+            learn: "de",
+            speak: "en",
+            cards: [.init(word: "Tee", translation: "tea")],
+        )
+        let first = try await vocabulary.importPack(document, origin: .starter)
+        let second = try await vocabulary.importPack(document, origin: .shared)
+        try await vocabulary.assign(graded, to: first.pack.id)
+        await #expect(throws: WordPackDocument.Failure.changed) {
+            try await vocabulary.assign(graded, to: second.pack.id)
+        }
+        let saved = try await vocabulary.snapshot(first.pack.id)
+        let attached = try #require(saved.words.first { $0.id == word.id })
+        try await vocabulary.assign(attached, to: second.pack.id)
+        let moved = try await vocabulary.snapshot(second.pack.id)
+        try await vocabulary.assign(try #require(moved.words.first { $0.id == word.id }), to: nil)
+        try vocabulary.setArchived(true, ids: [first.words[0].id])
+        try await self.database.read { db in
+            let mine = try WordsRequest(language: de, source: .personal, stage: nil).fetch(db)
+            expectNoDifference(mine.words.map(\.id), [word.id])
+            expectNoDifference(mine.words.first?.memory, graded.memory)
+            expectNoDifference(mine.archivedCount, 0)
+            let packs = try WordsRequest(language: de, source: .packs, stage: .new).fetch(db)
+            expectNoDifference(packs.words.map(\.id), [second.words[0].id])
+            expectNoDifference(packs.archivedCount, 1)
+            expectNoDifference(packs.counts[.new], 1)
+            let source = WordSource.pack(second.pack.id)
+            expectNoDifference(WordSource(rawValue: source.rawValue), source)
+            let selected = try WordsRequest(language: de, source: source, stage: nil).fetch(db)
+            expectNoDifference(selected.words.map(\.id), [second.words[0].id])
+            expectNoDifference(selected.archivedCount, 0)
+            let archived = try WordsRequest(language: de, source: .pack(first.pack.id), stage: nil).fetch(db)
+            expectNoDifference(archived.words.count, 0)
+            expectNoDifference(archived.archivedCount, 1)
+        }
+        let wrong = try vocabulary.add(term: "one", translation: "eins", sourceLanguage: en, targetLanguage: de)
+        await #expect(throws: WordPackDocument.Failure.invalid) {
+            try await vocabulary.assign(wrong, to: second.pack.id)
+        }
+    }
+
+    @Test
     func visibility() async throws {
         let vocabulary = Vocabulary(database: self.database)
         let language = Locale.Language(identifier: "de")
@@ -93,9 +142,9 @@ struct PackVisibilityTests {
                 let page = try PackRequest(id: snapshot.pack.id).fetch(db)
                 expectNoDifference(page.words.count, 2)
                 expectNoDifference(page.mastered, 0)
-                let words = try WordsRequest(language: language, stage: nil).fetch(db)
-                expectNoDifference(words.words.count, visible ? 2 : 0)
-                expectNoDifference(words.counts[.learning], visible ? 1 : 0)
+                let words = try WordsRequest(language: language, source: .all, stage: nil).fetch(db)
+                expectNoDifference(words.words.count, 2)
+                expectNoDifference(words.counts[.learning], 1)
             }
         }
     }

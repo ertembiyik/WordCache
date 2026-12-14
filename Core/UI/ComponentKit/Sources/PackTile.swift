@@ -26,7 +26,7 @@ public struct PackTile: View {
     }
 
     public var body: some View {
-        VStack(spacing: 3) {
+        VStack(alignment: self.usesThumbnail ? .leading : .center, spacing: 3) {
             Group {
                 if self.usesThumbnail {
                     self.cover.thumbnail
@@ -44,9 +44,9 @@ public struct PackTile: View {
                     .padding(.top, 3)
             }
         }
-        .multilineTextAlignment(.center)
+        .multilineTextAlignment(self.usesThumbnail ? .leading : .center)
         .padding(8)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: self.usesThumbnail ? .leading : .center)
         .background(self.cover.tint.swatch.opacity(self.selected ? 0.10 : 0), in: .rect(cornerRadius: 20))
         .overlay {
             if self.selected {

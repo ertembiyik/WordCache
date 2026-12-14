@@ -43,7 +43,7 @@
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Las palabras que archives se quedan aquí, fuera de la práctica.";
 /* Section for packs in the library. */
-"packs.yours" = "Tus paquetes";
+"packs.yours" = "Mis paquetes";
 /* Difficulty heading for packs. */
 "packs.beginner" = "Principiante";
 /* Create a pack. */
@@ -170,3 +170,21 @@
 "packs.fileFallback" = "Puedes compartir el paquete como archivo.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "Vuelve a intentarlo dentro de un minuto.";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "Todas las palabras";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "De paquetes";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "Añadir a un paquete";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "Mover a un paquete";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "Quitar del paquete";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "Tus paquetes";

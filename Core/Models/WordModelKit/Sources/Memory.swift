@@ -63,11 +63,18 @@ public struct Memory: Hashable, Sendable {
 
     /// How far the word is from mastered, 0...1, for the stage icon.
     public var mastery: Double {
-        guard self.state != .new else {
+        switch self.state {
+        case .new:
             return 0
+        case .learning:
+            return self.learningSteps > 0 ? 0.25 : 0.12
+        case .relearning:
+            return 0.12
+        case .review:
+            // Give short intervals more visible space as the first successful recalls accumulate.
+            let ratio = Swift.min(Swift.max(self.stability / Self.masteredStability, 0), 1)
+            return 0.35 + 0.65 * ratio.squareRoot()
         }
-
-        return Swift.min(Swift.max(self.stability / Self.masteredStability, 0), 1)
     }
 
 }

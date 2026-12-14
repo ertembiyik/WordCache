@@ -97,3 +97,31 @@ public struct PackCover: View {
             .padding(.bottom, width * 0.09)
     }
 }
+
+public struct PackMenuLabel: View {
+    private let pack: WordPack
+    @Environment(\.displayScale) private var scale
+    @Environment(\.colorScheme) private var scheme
+
+    public init(pack: WordPack) {
+        self.pack = pack
+    }
+
+    public var body: some View {
+        Label { Text(self.pack.title) } icon: { self.miniature(self.pack) }
+    }
+
+    private func miniature(_ pack: WordPack) -> Image {
+        let renderer = ImageRenderer(content: PackCover(
+            starterKey: pack.starterKey,
+            title: pack.title,
+            color: pack.color,
+            icon: pack.icon,
+        ).frame(width: 28, height: 23).environment(\.colorScheme, self.scheme))
+        renderer.scale = self.scale
+        guard let image = renderer.cgImage else {
+            return Image(systemName: "folder")
+        }
+        return Image(decorative: image, scale: self.scale).renderingMode(.original)
+    }
+}

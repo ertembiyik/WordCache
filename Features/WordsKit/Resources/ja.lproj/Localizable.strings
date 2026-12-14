@@ -170,3 +170,21 @@
 "packs.fileFallback" = "パックをファイルとして共有できます。";
 /* Pack link upload failure. */
 "packs.rateLimit" = "1分後にもう一度お試しください。";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "すべての単語";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "パック内の単語";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "パックに追加";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "パックに移動";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "パックから外す";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "あなたのパック";

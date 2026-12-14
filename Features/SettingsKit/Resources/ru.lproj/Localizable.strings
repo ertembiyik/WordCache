@@ -146,8 +146,6 @@
 "mcp.failed" = "Не удалось запустить сервер: его порты заняты другими приложениями. Закройте их и включите его снова.";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "Примеры предложений";
-/* Include words from packs in the general library. */
-"settings.showPackWords" = "Слова из наборов в разделе «Все»";
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "Изучаемый язык";

@@ -9,12 +9,14 @@ import WordModelKit
 /// Every word of the selected language, filtered by stage. Tap a word to hear it; turn the phone face down and up to reveal translations.
 /// Reloads the request when the language or the stage filter changes.
 private struct WordsTaskID: Hashable {
+    let source: WordSource
     let language: Locale.Language?
     let stage: Stage?
 }
 
 public struct WordsView: View {
 
+    @AppStorage("words.source") private var source = WordSource.all
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
     @Fetch private var response = WordsRequest.Value()
@@ -28,6 +30,7 @@ public struct WordsView: View {
     /// Words whose translation a tap revealed while the rest stay hidden.
     @State private var revealedIDs = Set<Word.ID>()
 
+    @State private var newPackWord: Word?
     @State private var error: any Error?
 
     /// Height of the stage filters, so the empty state centres in what's left under them.
@@ -61,7 +64,8 @@ public struct WordsView: View {
 
                 if self.response.archivedCount > 0, let language = self.settings?.selectedLanguage {
                     NavigationLink {
-                        ArchivedWordsView(language: language)
+                        ArchivedWordsView(language: language, source: self.source)
+                            .id(self.source)
                     } label: {
                         LabeledContent {
                             Text(self.response.archivedCount, format: .number)
@@ -77,6 +81,8 @@ public struct WordsView: View {
                 ForEach(self.response.words) { word in
                     WordListRow(
                         word: word,
+                        packs: self.response.packs,
+                        newPackWord: self.$newPackWord,
                         isTranslationHidden: self.isTranslationHidden && !self.revealedIDs.contains(word.id),
                         onToggleReveal: {
                             if self.revealedIDs.remove(word.id) == nil {
@@ -100,22 +106,30 @@ public struct WordsView: View {
             .inlineNavigationTitle()
             .toolbar {
                 LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
+                ToolbarItem(placement: .barTrailing) { WordSourceMenu(
+                    source: self.$source,
+                    language: self.settings?.selectedLanguage,
+                ) }
                 ToolbarItem(placement: .barTrailing) {
                     Button(WordsKitStrings.Words.settings, systemImage: "gear", action: self.onOpenSettings)
                 }
             }
-            .task(id: WordsTaskID(language: self.settings?.selectedLanguage, stage: self.stage)) {
+            .task(id: WordsTaskID(source: self.source, language: self.settings?.selectedLanguage, stage: self.stage)) {
                 await self.load()
             }
             .task {
                 self.languages = await SupportedLanguages.load()
             }
+            .onChange(of: self.source) { self.stage = nil }
             .onFaceDownAndUp {
                 withAnimation {
                     self.isTranslationHidden.toggle()
                     self.revealedIDs = []
                 }
                 Haptics.warning()
+            }
+            .sheet(item: self.$newPackWord) { word in
+                PackEditor(learn: word.sourceLanguage.id, speak: word.targetLanguage.id, seed: word) { _ in }
             }
             .errorAlert(self.$error)
         }
@@ -138,7 +152,10 @@ public struct WordsView: View {
         }
 
         do {
-            try await self.$response.load(WordsRequest(language: language, stage: self.stage), animation: .default)
+            try await self.$response.load(
+                WordsRequest(language: language, source: self.source, stage: self.stage),
+                animation: .default,
+            )
         } catch {
             self.error = error
         }

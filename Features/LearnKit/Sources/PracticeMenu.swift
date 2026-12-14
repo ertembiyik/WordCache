@@ -29,7 +29,7 @@ struct PracticeMenu: ToolbarContent {
                 }
                 Divider()
                 ForEach(self.packs) { pack in
-                    Toggle(pack.title, isOn: Binding {
+                    Toggle(isOn: Binding {
                         self.selection.contains(pack.id)
                     } set: { selected in
                         if selected {
@@ -37,7 +37,9 @@ struct PracticeMenu: ToolbarContent {
                         } else {
                             self.selection.remove(pack.id)
                         }
-                    })
+                    }) {
+                        PackMenuLabel(pack: pack)
+                    }
                     #if os(iOS)
                     .menuActionDismissBehavior(.disabled)
                     #endif

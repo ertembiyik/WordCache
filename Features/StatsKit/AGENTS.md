@@ -6,7 +6,7 @@
 
 ## Rules
 
-- Apply `Word.library` to all totals, charts, streaks and share cards, including the words behind reviews.
+- Include all words in the selected language in totals, charts, streaks and share cards, independent of practice filters.
 
 - Week and Month count per day, Year per month; every period ends today.
 - The three tiles (Added · Reviews · Mastered) are the period's totals and pick what the chart shows. They are the Words tab's `CountTile`s, with the stage colours.

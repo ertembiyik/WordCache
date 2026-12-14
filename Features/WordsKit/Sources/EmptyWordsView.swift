@@ -10,13 +10,16 @@ struct EmptyWordsView: View {
 
     @State private var isArrowDrawn = false
 
+    #if os(iOS)
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    #endif
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     /// The + sits at the bottom trailing corner, as on iPhone. A regular-width iPad puts the tab bar at the top, and a Mac
     /// has the + in its toolbar, where the arrow has nothing to point at.
     private var isAddButtonAtBottom: Bool {
         #if os(iOS)
-        UIDevice.current.userInterfaceIdiom != .pad || self.horizontalSizeClass == .compact
+        self.verticalSizeClass == .compact || self.horizontalSizeClass == .compact
         #else
         false
         #endif

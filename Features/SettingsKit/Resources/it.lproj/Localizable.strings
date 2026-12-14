@@ -146,8 +146,6 @@
 "mcp.failed" = "Impossibile avviare il server: altre app usano le sue porte. Chiudile e riattivalo.";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "Frasi di esempio";
-/* Include words from packs in the general library. */
-"settings.showPackWords" = "Mostra le parole dei pacchetti in Tutte";
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "Lingua da imparare";

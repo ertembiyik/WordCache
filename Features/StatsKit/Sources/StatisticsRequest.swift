@@ -31,7 +31,7 @@ struct StatisticsRequest: FetchKeyRequest, Hashable {
     func fetch(_ db: Database) throws -> Value {
         let now = Date()
         let start = Date.SecondsRepresentation(queryOutput: self.period.start(now: now, calendar: .current))
-        let words = Word.library.where { $0.sourceLanguage.eq(self.language) }
+        let words = Word.where { $0.sourceLanguage.eq(self.language) }
         let reviews = Review
             .join(Word.all) { $0.wordID.eq($1.id) }
             .where { review, _ in review.wordID.in(words.select(\.id)) }

@@ -43,7 +43,7 @@
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Arşivlediğiniz kelimeler burada kalır ve pratikte çıkmaz.";
 /* Section for packs in the library. */
-"packs.yours" = "Paketlerin";
+"packs.yours" = "Paketlerim";
 /* Difficulty heading for packs. */
 "packs.beginner" = "Başlangıç";
 /* Create a pack. */
@@ -170,3 +170,21 @@
 "packs.fileFallback" = "Paketi dosya olarak paylaşabilirsin.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "Bir dakika sonra tekrar dene.";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "Tüm kelimeler";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "Paketlerden";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "Pakete ekle";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "Pakete taşı";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "Paketten çıkar";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "Paketlerin";

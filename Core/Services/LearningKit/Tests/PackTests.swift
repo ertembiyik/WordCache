@@ -165,15 +165,13 @@ struct PackTests {
         expectNoDifference(initialCount, 3)
         try vocabulary.updateSettings { $0.showPackWords = false }
         let ordinaryIDs = try await vocabulary.sessionPlan().words.map(\.id)
-        expectNoDifference(ordinaryIDs, [ordinary.id])
+        expectNoDifference(Set(ordinaryIDs), Set([ordinary.id] + pack.words.map(\.id)))
         let plan = try await vocabulary.sessionPlan(packIDs: [pack.pack.id])
         expectNoDifference(plan.words.map(\.id), pack.words.map(\.id))
         expectNoDifference(plan.examples.count, 1)
         try await vocabulary.grade(try #require(plan.words.first), .remembered)
         let forecast = try await self.database.read { try DueForecastRequest().fetch($0) }
-        expectNoDifference(forecast.count(at: Date()), 1)
-        let watchVisibility = try await self.database.read { try PackVisibility.all.fetchOne($0)?.show }
-        expectNoDifference(watchVisibility, false)
+        expectNoDifference(forecast.count(at: Date()), 2)
     }
 
     @Test

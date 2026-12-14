@@ -146,8 +146,6 @@
 "mcp.failed" = "تعذّر تشغيل الخادم: تطبيقات أخرى تستخدم منافذه. أغلقها ثم شغّله من جديد.";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "أمثلة في جمل";
-/* Include words from packs in the general library. */
-"settings.showPackWords" = "إظهار كلمات المجموعات في الكل";
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "لغة التعلّم";

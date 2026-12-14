@@ -170,3 +170,21 @@
 "packs.fileFallback" = "你仍可将词包作为文件分享。";
 /* Pack link upload failure. */
 "packs.rateLimit" = "请稍等一分钟再试。";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "全部单词";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "来自词包";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "添加到词包";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "移至词包";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "从词包移除";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "你的词包";

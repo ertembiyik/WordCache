@@ -9,6 +9,7 @@ import WordModelKit
 /// beside it, as archived words are not among All. They tag themselves with the `WordsFilter` the sidebar selects.
 public struct WordsSidebarRows: View {
 
+    @AppStorage("words.source") private var source = WordSource.all
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
     @Fetch private var response = WordCountsRequest.Value()
@@ -40,13 +41,13 @@ public struct WordsSidebarRows: View {
                 .badge(self.response.archivedCount)
                 .tag(WordsFilter.archived)
         }
-        .task(id: self.settings?.selectedLanguage) {
+        .task(id: self.settings.map { WordCountsRequest(language: $0.selectedLanguage, source: self.source) }) {
             guard let language = self.settings?.selectedLanguage else {
                 return
             }
 
             do {
-                try await self.$response.load(WordCountsRequest(language: language))
+                try await self.$response.load(WordCountsRequest(language: language, source: self.source))
             } catch {
                 Logger.words.notice("Couldn't count words for the sidebar: \(error, privacy: .public)")
             }

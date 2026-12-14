@@ -107,7 +107,7 @@ public struct Vocabulary: Sendable {
         if packIDs.count > 1 {
             unstudied = SessionPlan.interleaved(unstudied)
         }
-        let scope = Word.practiceScope(packIDs: packIDs)
+        let scope = Word.practiceScope(in: language, packIDs: packIDs)
         let introducedToday = try Review.introductions(since: calendar.startOfDay(for: date))
             .where { $0.wordID.in(scope.select(\.id)) }.fetchCount(db)
         var plan = SessionPlan(due: due, unstudied: unstudied, introducedToday: introducedToday, settings: settings)
@@ -161,7 +161,7 @@ public struct Vocabulary: Sendable {
     }
 
     private static func languagesWithWords(_ db: Database) throws -> [Locale.Language] {
-        try Word.library.where { !$0.isArchived }
+        try Word.where { !$0.isArchived }
             .group(by: \.sourceLanguage)
             .order { $0.createdAt.max().desc() }
             .select(\.sourceLanguage)
@@ -171,11 +171,7 @@ public struct Vocabulary: Sendable {
     public func updateSettings(_ change: @Sendable (inout AppSettings) -> Void) throws {
         try self.database.write { db in
             var settings = try AppSettings.find().fetchOne(db) ?? AppSettings.default(locale: .current)
-            let previous = settings.showPackWords
             change(&settings)
-            if previous != settings.showPackWords {
-                try PackVisibility.upsert { PackVisibility(show: settings.showPackWords) }.execute(db)
-            }
             try AppSettings.upsert { settings }.execute(db)
         }
     }

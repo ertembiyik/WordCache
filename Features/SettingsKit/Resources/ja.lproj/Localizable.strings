@@ -146,8 +146,6 @@
 "mcp.failed" = "サーバを開始できませんでした。ほかのアプリがポートを使用しています。それらを終了してから、もう一度オンにしてください。";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "例文";
-/* Include words from packs in the general library. */
-"settings.showPackWords" = "「すべて」にパックの単語を表示";
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "学習言語";

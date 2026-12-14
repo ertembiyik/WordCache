@@ -146,8 +146,6 @@
 "mcp.failed" = "伺服器無法啟動：其他 App 正在使用它的連接埠。請結束這些 App，然後重新開啟。";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "例句";
-/* Include words from packs in the general library. */
-"settings.showPackWords" = "在「全部」中顯示單字包的單字";
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "學習語言";

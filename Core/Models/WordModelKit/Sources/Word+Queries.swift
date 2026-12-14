@@ -2,29 +2,16 @@ public import Foundation
 public import SQLiteData
 
 extension Word {
-    public static var library: Where<Word> {
-        #if os(watchOS)
-        let hidden = PackVisibility.where { !$0.show }.exists()
-        #else
-        let hidden = AppSettings.find().where { !$0.showPackWords }.exists()
-        #endif
-        return Self.where { $0.packID.is(nil) || !hidden }
-    }
-
-    public static func practiceScope(packIDs: Set<UUID>) -> Where<Word> {
+    public static func practiceScope(in language: Locale.Language, packIDs: Set<UUID> = []) -> Where<Word> {
         guard !packIDs.isEmpty else {
-            return Self.library
+            return Self.where { $0.sourceLanguage.eq(language) }
         }
         let ids = packIDs.map(Optional.some)
         return Self.where { $0.packID.in(ids) }
     }
 
     public static func practice(in language: Locale.Language, packIDs: Set<UUID> = []) -> Where<Word> {
-        let scope = Self.practiceScope(packIDs: packIDs).where { !$0.isArchived }
-        guard packIDs.isEmpty else {
-            return scope
-        }
-        return scope.where { $0.sourceLanguage.eq(language) }
+        Self.practiceScope(in: language, packIDs: packIDs).where { !$0.isArchived }
     }
 
     public static func filtered(_ active: Where<Word>, stage: Stage?) -> Where<Word> {

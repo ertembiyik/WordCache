@@ -50,7 +50,7 @@ struct LearningTests {
     }
 
     @Test
-    func `A session shows due words first, then new words within today's allowance`() {
+    func `A session mixes new words within today's allowance`() {
         let due = (1...3).map { self.word("due\($0)") }
         let unstudied = (1...10).map { self.word("new\($0)") }
         var settings = AppSettings(
@@ -61,13 +61,38 @@ struct LearningTests {
         settings.newWordsPerDay = 5
 
         let plan = SessionPlan(due: due, unstudied: unstudied, introducedToday: 3, settings: settings)
-        expectNoDifference(plan.words.map(\.term), ["due1", "due2", "due3", "new1", "new2"])
+        expectNoDifference(plan.words.map(\.term), ["due1", "new10", "due2", "new1", "due3"])
         expectNoDifference(plan.dueRemaining, 0)
 
         settings.cardsPerSession = 2
         let full = SessionPlan(due: due, unstudied: unstudied, introducedToday: 0, settings: settings)
-        expectNoDifference(full.words.map(\.term), ["due1", "due2"])
-        expectNoDifference(full.dueRemaining, 1)
+        expectNoDifference(full.words.map(\.term), ["due1", "new10"])
+        expectNoDifference(full.dueRemaining, 2)
+    }
+
+    @Test
+    func `A full backlog leaves space for recent captures and older waiting words`() {
+        let due = (1...35).map { self.word("due\($0)") }
+        let waiting = (1...31).map { self.word("new\($0)") }
+        let settings = AppSettings.default(locale: .current)
+        let plan = SessionPlan(due: due, unstudied: waiting, introducedToday: 0, settings: settings)
+        expectNoDifference(plan.words.count, 20)
+        expectNoDifference(plan.dueRemaining, 20)
+        expectNoDifference([1, 5, 9, 13, 17].map { plan.words[$0].term }, ["new31", "new1", "new30", "new2", "new29"])
+        expectNoDifference(plan.words.filter { $0.term.hasPrefix("due") }, Array(due.prefix(15)))
+        let capped = SessionPlan(due: due, unstudied: waiting, introducedToday: 10, settings: settings)
+        expectNoDifference(capped.words, Array(due.prefix(20)))
+    }
+
+    @Test
+    func `Successful early steps visibly advance mastery after a miss`() throws {
+        let scheduler = Scheduler()
+        var word = try scheduler.grade(self.word("Hund"), .forgot, at: self.start).word
+        for _ in 0..<3 {
+            let before = word.memory.mastery
+            word = try scheduler.grade(word, .remembered, at: word.memory.dueAt).word
+            #expect(word.memory.mastery > before)
+        }
     }
 
     @Test
@@ -216,7 +241,7 @@ struct LearningTests {
         for term in ["Katze", "Maus", "Vogel"] {
             try vocabulary.add(term: term, translation: term, sourceLanguage: german, targetLanguage: english, at: past)
         }
-        try vocabulary.add(
+        let french = try vocabulary.add(
             term: "chien",
             translation: "dog",
             sourceLanguage: Locale.Language(identifier: "fr"),
@@ -224,6 +249,9 @@ struct LearningTests {
             at: past,
         )
 
+        try await vocabulary.grade(french, .remembered)
+        let plan = try await vocabulary.sessionPlan()
+        expectNoDifference(plan.words.count, 3)
         let forecast = try await self.database.read { db in try DueForecastRequest().fetch(db) }
         expectNoDifference(forecast.points.first?.count, 3)
     }

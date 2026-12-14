@@ -146,8 +146,6 @@
 "mcp.failed" = "सर्वर शुरू नहीं हो सका: दूसरे ऐप इसके पोर्ट इस्तेमाल कर रहे हैं। उन्हें बंद करके इसे फिर से चालू करें।";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "उदाहरण वाक्य";
-/* Include words from packs in the general library. */
-"settings.showPackWords" = "सभी में पैक के शब्द दिखाएँ";
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "सीखने की भाषा";

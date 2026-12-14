@@ -21,7 +21,7 @@ public struct WatchLearnView: View {
     private static let firstSyncPatience = Duration.seconds(15)
 
     @FetchAll(
-        Word.library.where { !$0.isArchived }
+        Word.where { !$0.isArchived }
             .group(by: \.sourceLanguage)
             .select(\.sourceLanguage)
     ) private var languages: [Locale.Language]

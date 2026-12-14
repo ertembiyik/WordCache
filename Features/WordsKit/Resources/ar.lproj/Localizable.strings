@@ -43,7 +43,7 @@
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "تبقى الكلمات التي تؤرشفها هنا خارج التدريب.";
 /* Section for packs in the library. */
-"packs.yours" = "مجموعاتك";
+"packs.yours" = "حزمي";
 /* Difficulty heading for packs. */
 "packs.beginner" = "مبتدئ";
 /* Create a pack. */
@@ -170,3 +170,21 @@
 "packs.fileFallback" = "يمكنك مشاركة الحزمة كملف.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "حاول مجددًا بعد دقيقة.";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "كل الكلمات";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "من الحزم";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "إضافة إلى حزمة";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "نقل إلى حزمة";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "إزالة من الحزمة";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "حزمك";

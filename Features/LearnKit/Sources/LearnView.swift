@@ -73,14 +73,13 @@ public struct LearnView<SummaryAccessory: View>: View {
 
     private struct Scope: Equatable {
         let language: String?
-        let showPackWords: Bool?
         let selection: Set<UUID>
     }
 
     private var practice: some View {
         let language = self.settings?.selectedLanguage.id
-        let packs = self.packs.filter { $0.learn == language }
-        let scope = Scope(language: language, showPackWords: self.settings?.showPackWords, selection: self.model.selection)
+        let packs = self.packs.filter { Locale.Language(identifier: $0.learn).id == language }
+        let scope = Scope(language: language, selection: self.model.selection)
         return VStack(spacing: 0) { self.content }
             .animation(.smooth(duration: 0.3), value: self.isSummary)
             .toolbar {

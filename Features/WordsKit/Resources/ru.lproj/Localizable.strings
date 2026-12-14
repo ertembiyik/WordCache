@@ -43,7 +43,7 @@
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "Слова из архива хранятся здесь и не попадают в тренировки.";
 /* Section for packs in the library. */
-"packs.yours" = "Ваши наборы";
+"packs.yours" = "Мои наборы";
 /* Difficulty heading for packs. */
 "packs.beginner" = "Начальный уровень";
 /* Create a pack. */
@@ -170,3 +170,21 @@
 "packs.fileFallback" = "Можно отправить набор файлом.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "Попробуйте снова через минуту.";
+
+/* Word source or pack action in the Words menu. */
+"words.allWords" = "Все слова";
+
+/* Word source or pack action in the Words menu. */
+"words.fromPacks" = "Из наборов";
+
+/* Word source or pack action in the Words menu. */
+"words.addToPack" = "Добавить в набор";
+
+/* Word source or pack action in the Words menu. */
+"words.moveToPack" = "Переместить в набор";
+
+/* Word source or pack action in the Words menu. */
+"words.removeFromPack" = "Убрать из набора";
+
+/* Word source or pack action in the Words menu. */
+"words.yourPacks" = "Ваши наборы";
