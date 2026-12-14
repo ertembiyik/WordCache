@@ -1,4 +1,4 @@
-import { listings, watchHeadlines } from "./copy";
+import { listings, packHeadlines, watchHeadlines } from "./copy";
 import { chromium } from "playwright-core";
 import { $ } from "bun";
 import { pathToFileURL } from "node:url";
@@ -16,9 +16,12 @@ const copy = listings[language];
 if (!copy) throw new Error(`Unknown listing ${language}`);
 const [words, capture, swipe, schedule, statistics, privacy, question, answer] = copy;
 const [title, subtitle, support] = words;
+const [topic, packs] = packHeadlines[language];
+const selected = new Set(process.argv.slice(4));
 
 const iphone: Frame[] = [
-  ["words", title, subtitle, "blue", 91, 27, -3, support],
+  ["words", title, subtitle, "blue", 74, 27, -3, support],
+  ["packs", topic, packs, "blue", 78, 23, 3],
   ["capture", capture[0], capture[1], "blue", 91, 23, 3],
   ["swipe", swipe[0], swipe[1], "orange", 80, 22, -4],
   ["schedule", schedule[0], schedule[1], "orange", 95, 23, 2],
@@ -28,6 +31,7 @@ const iphone: Frame[] = [
 
 const ipad: Frame[] = [
   ["words", title, subtitle, "blue", 87, 26, -2],
+  ["packs", topic, packs, "blue", 87, 26, 2],
   ["question", question[0], question[1], "orange", 80, 26, 2],
   ["answer", answer[0], answer[1], "orange", 84, 34, -2],
   ["statistics", statistics[0], statistics[1], "green", 88, 30, -2],
@@ -41,10 +45,10 @@ const watch: Frame[] = [
 ];
 
 const mac: Frame[] = [
-  ["words", "Look it up once.", "Keep it for good.", "blue", 88, 6, -1.5, "Free. No ads. No subscription."],
+  ["words", "Look it up once.", "Keep it for good.", "blue", 94, 4, -1.5, "Free. No ads. No subscription."],
+  ["packs", topic, packs, "blue", 77, 18, -1],
   ["learn", "Practise", "one card at a time.", "orange", 80, 17, 1],
-  ["statistics", "See what", "sticks.", "green", 90, 21, -2],
-  ["agents", "AI agents can", "add words.", "blue", 44, 15, 2, "Connect via MCP on your Mac.\nLocal and off by default."],
+  ["statistics", "See what", "sticks.", "green", 78, 17, -1],
 ];
 
 const platforms = {
@@ -60,6 +64,9 @@ try {
   for (const [name, { width, height, frames, bezel }] of Object.entries(platforms)) {
     if (language !== "en" && name === "mac") continue;
     if (process.argv[2] && process.argv[2] !== name) continue;
+    for (const slug of selected) {
+      if (!frames.some(frame => frame[0] === slug)) throw new Error(`Unknown frame ${name}/${slug}`);
+    }
     const page = await browser.newPage({ viewport: { width, height } });
     await page.goto(pathToFileURL(import.meta.dir + "/frame.html").href);
     const paths: string[] = [];
@@ -68,6 +75,10 @@ try {
       const [color, ink] = colors[stage];
       const path = `out/${language}/${name}/${String(index + 1).padStart(2, "0")}-${slug}.png`;
       paths.push(path);
+      if (selected.size && !selected.has(slug)) {
+        if (!(await Bun.file(path).exists())) throw new Error(`Missing previously rendered frame ${path}`);
+        continue;
+      }
       await page.evaluate(async (data) => {
         const { language, name, slug, first, second, size, top, tilt, support, color, ink, bezel, index } = data;
         const body = document.body;
@@ -90,7 +101,7 @@ try {
         else rim?.remove();
         await Promise.all([...document.images].map(image => image.decode()));
         const heading = document.querySelector("header")!;
-        if (name === "ipad" || name === "watch") {
+        if (name === "ipad" || name === "watch" || slug === "packs") {
           heading.style.removeProperty("font-size");
           const lines = heading.querySelectorAll("span, strong");
           const widest = Math.max(...Array.from(lines, line => {

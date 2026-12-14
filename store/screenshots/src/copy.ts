@@ -171,3 +171,21 @@ export const watchHeadlines: Record<string, [string, string, string]> = {
   tr: ["İlerlemeni gör.", "Her yerde çalış.", "Kelimelerin."],
   uk: ["Твій поступ.", "Вчися будь-де.", "Твої слова."],
 };
+
+export const packHeadlines: Record<string, Lines> = {
+  en: ["Pick a topic.", "Try a pack."],
+  ar: ["اختر موضوعًا", "وجرّب مجموعة"],
+  "zh-Hans": ["选个主题，", "试试词包。"],
+  "zh-Hant": ["選個主題，", "試試單字包。"],
+  fr: ["Un thème,", "un lot de mots."],
+  de: ["Thema wählen.", "Paket starten."],
+  hi: ["विषय चुनें।", "पैक आज़माएँ।"],
+  it: ["Scegli un tema.", "Prova un pacchetto."],
+  ja: ["テーマを選んで", "パックで練習。"],
+  pl: ["Wybierz temat.", "Poznaj zestaw."],
+  pt: ["Escolha o tema.", "Teste um pacote."],
+  ru: ["Выбери тему.", "Открой набор."],
+  es: ["Elige un tema.", "Prueba un paquete."],
+  tr: ["Bir konu seç.", "Bir paket dene."],
+  uk: ["Обери тему.", "Відкрий набір."],
+};

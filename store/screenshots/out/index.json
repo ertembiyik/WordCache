@@ -2,316 +2,427 @@
   "en": {
     "iphone": [
       "en/iphone/01-words.png",
-      "en/iphone/02-capture.png",
-      "en/iphone/03-swipe.png",
-      "en/iphone/04-schedule.png",
-      "en/iphone/05-statistics.png",
-      "en/iphone/06-private.png"
+      "en/iphone/02-packs.png",
+      "en/iphone/03-capture.png",
+      "en/iphone/04-swipe.png",
+      "en/iphone/05-schedule.png",
+      "en/iphone/06-statistics.png",
+      "en/iphone/07-private.png"
     ],
     "ipad": [
       "en/ipad/01-words.png",
-      "en/ipad/02-question.png",
-      "en/ipad/03-answer.png",
-      "en/ipad/04-statistics.png"
+      "en/ipad/02-packs.png",
+      "en/ipad/03-question.png",
+      "en/ipad/04-answer.png",
+      "en/ipad/05-statistics.png"
     ],
     "watch": [
       "en/watch/01-statistics.png",
       "en/watch/02-game.png",
       "en/watch/03-words.png"
+    ],
+    "duo": [
+      "en/duo/01-words.png",
+      "en/duo/02-packs.png",
+      "en/duo/03-learn.png"
+    ],
+    "mac": [
+      "en/mac/01-words.png",
+      "en/mac/02-packs.png",
+      "en/mac/03-learn.png",
+      "en/mac/04-statistics.png"
     ]
   },
   "ar": {
     "iphone": [
       "ar/iphone/01-words.png",
-      "ar/iphone/02-capture.png",
-      "ar/iphone/03-swipe.png",
-      "ar/iphone/04-schedule.png",
-      "ar/iphone/05-statistics.png",
-      "ar/iphone/06-private.png"
+      "ar/iphone/02-packs.png",
+      "ar/iphone/03-capture.png",
+      "ar/iphone/04-swipe.png",
+      "ar/iphone/05-schedule.png",
+      "ar/iphone/06-statistics.png",
+      "ar/iphone/07-private.png"
     ],
     "ipad": [
       "ar/ipad/01-words.png",
-      "ar/ipad/02-question.png",
-      "ar/ipad/03-answer.png",
-      "ar/ipad/04-statistics.png"
+      "ar/ipad/02-packs.png",
+      "ar/ipad/03-question.png",
+      "ar/ipad/04-answer.png",
+      "ar/ipad/05-statistics.png"
     ],
     "watch": [
       "ar/watch/01-statistics.png",
       "ar/watch/02-game.png",
       "ar/watch/03-words.png"
+    ],
+    "duo": [
+      "ar/duo/01-words.png",
+      "ar/duo/02-packs.png",
+      "ar/duo/03-learn.png"
     ]
   },
   "zh-Hans": {
     "iphone": [
       "zh-Hans/iphone/01-words.png",
-      "zh-Hans/iphone/02-capture.png",
-      "zh-Hans/iphone/03-swipe.png",
-      "zh-Hans/iphone/04-schedule.png",
-      "zh-Hans/iphone/05-statistics.png",
-      "zh-Hans/iphone/06-private.png"
+      "zh-Hans/iphone/02-packs.png",
+      "zh-Hans/iphone/03-capture.png",
+      "zh-Hans/iphone/04-swipe.png",
+      "zh-Hans/iphone/05-schedule.png",
+      "zh-Hans/iphone/06-statistics.png",
+      "zh-Hans/iphone/07-private.png"
     ],
     "ipad": [
       "zh-Hans/ipad/01-words.png",
-      "zh-Hans/ipad/02-question.png",
-      "zh-Hans/ipad/03-answer.png",
-      "zh-Hans/ipad/04-statistics.png"
+      "zh-Hans/ipad/02-packs.png",
+      "zh-Hans/ipad/03-question.png",
+      "zh-Hans/ipad/04-answer.png",
+      "zh-Hans/ipad/05-statistics.png"
     ],
     "watch": [
       "zh-Hans/watch/01-statistics.png",
       "zh-Hans/watch/02-game.png",
       "zh-Hans/watch/03-words.png"
+    ],
+    "duo": [
+      "zh-Hans/duo/01-words.png",
+      "zh-Hans/duo/02-packs.png",
+      "zh-Hans/duo/03-learn.png"
     ]
   },
   "zh-Hant": {
     "iphone": [
       "zh-Hant/iphone/01-words.png",
-      "zh-Hant/iphone/02-capture.png",
-      "zh-Hant/iphone/03-swipe.png",
-      "zh-Hant/iphone/04-schedule.png",
-      "zh-Hant/iphone/05-statistics.png",
-      "zh-Hant/iphone/06-private.png"
+      "zh-Hant/iphone/02-packs.png",
+      "zh-Hant/iphone/03-capture.png",
+      "zh-Hant/iphone/04-swipe.png",
+      "zh-Hant/iphone/05-schedule.png",
+      "zh-Hant/iphone/06-statistics.png",
+      "zh-Hant/iphone/07-private.png"
     ],
     "ipad": [
       "zh-Hant/ipad/01-words.png",
-      "zh-Hant/ipad/02-question.png",
-      "zh-Hant/ipad/03-answer.png",
-      "zh-Hant/ipad/04-statistics.png"
+      "zh-Hant/ipad/02-packs.png",
+      "zh-Hant/ipad/03-question.png",
+      "zh-Hant/ipad/04-answer.png",
+      "zh-Hant/ipad/05-statistics.png"
     ],
     "watch": [
       "zh-Hant/watch/01-statistics.png",
       "zh-Hant/watch/02-game.png",
       "zh-Hant/watch/03-words.png"
+    ],
+    "duo": [
+      "zh-Hant/duo/01-words.png",
+      "zh-Hant/duo/02-packs.png",
+      "zh-Hant/duo/03-learn.png"
     ]
   },
   "fr": {
     "iphone": [
       "fr/iphone/01-words.png",
-      "fr/iphone/02-capture.png",
-      "fr/iphone/03-swipe.png",
-      "fr/iphone/04-schedule.png",
-      "fr/iphone/05-statistics.png",
-      "fr/iphone/06-private.png"
+      "fr/iphone/02-packs.png",
+      "fr/iphone/03-capture.png",
+      "fr/iphone/04-swipe.png",
+      "fr/iphone/05-schedule.png",
+      "fr/iphone/06-statistics.png",
+      "fr/iphone/07-private.png"
     ],
     "ipad": [
       "fr/ipad/01-words.png",
-      "fr/ipad/02-question.png",
-      "fr/ipad/03-answer.png",
-      "fr/ipad/04-statistics.png"
+      "fr/ipad/02-packs.png",
+      "fr/ipad/03-question.png",
+      "fr/ipad/04-answer.png",
+      "fr/ipad/05-statistics.png"
     ],
     "watch": [
       "fr/watch/01-statistics.png",
       "fr/watch/02-game.png",
       "fr/watch/03-words.png"
+    ],
+    "duo": [
+      "fr/duo/01-words.png",
+      "fr/duo/02-packs.png",
+      "fr/duo/03-learn.png"
     ]
   },
   "de": {
     "iphone": [
       "de/iphone/01-words.png",
-      "de/iphone/02-capture.png",
-      "de/iphone/03-swipe.png",
-      "de/iphone/04-schedule.png",
-      "de/iphone/05-statistics.png",
-      "de/iphone/06-private.png"
+      "de/iphone/02-packs.png",
+      "de/iphone/03-capture.png",
+      "de/iphone/04-swipe.png",
+      "de/iphone/05-schedule.png",
+      "de/iphone/06-statistics.png",
+      "de/iphone/07-private.png"
     ],
     "ipad": [
       "de/ipad/01-words.png",
-      "de/ipad/02-question.png",
-      "de/ipad/03-answer.png",
-      "de/ipad/04-statistics.png"
+      "de/ipad/02-packs.png",
+      "de/ipad/03-question.png",
+      "de/ipad/04-answer.png",
+      "de/ipad/05-statistics.png"
     ],
     "watch": [
       "de/watch/01-statistics.png",
       "de/watch/02-game.png",
       "de/watch/03-words.png"
+    ],
+    "duo": [
+      "de/duo/01-words.png",
+      "de/duo/02-packs.png",
+      "de/duo/03-learn.png"
     ]
   },
   "hi": {
     "iphone": [
       "hi/iphone/01-words.png",
-      "hi/iphone/02-capture.png",
-      "hi/iphone/03-swipe.png",
-      "hi/iphone/04-schedule.png",
-      "hi/iphone/05-statistics.png",
-      "hi/iphone/06-private.png"
+      "hi/iphone/02-packs.png",
+      "hi/iphone/03-capture.png",
+      "hi/iphone/04-swipe.png",
+      "hi/iphone/05-schedule.png",
+      "hi/iphone/06-statistics.png",
+      "hi/iphone/07-private.png"
     ],
     "ipad": [
       "hi/ipad/01-words.png",
-      "hi/ipad/02-question.png",
-      "hi/ipad/03-answer.png",
-      "hi/ipad/04-statistics.png"
+      "hi/ipad/02-packs.png",
+      "hi/ipad/03-question.png",
+      "hi/ipad/04-answer.png",
+      "hi/ipad/05-statistics.png"
     ],
     "watch": [
       "hi/watch/01-statistics.png",
       "hi/watch/02-game.png",
       "hi/watch/03-words.png"
+    ],
+    "duo": [
+      "hi/duo/01-words.png",
+      "hi/duo/02-packs.png",
+      "hi/duo/03-learn.png"
     ]
   },
   "it": {
     "iphone": [
       "it/iphone/01-words.png",
-      "it/iphone/02-capture.png",
-      "it/iphone/03-swipe.png",
-      "it/iphone/04-schedule.png",
-      "it/iphone/05-statistics.png",
-      "it/iphone/06-private.png"
+      "it/iphone/02-packs.png",
+      "it/iphone/03-capture.png",
+      "it/iphone/04-swipe.png",
+      "it/iphone/05-schedule.png",
+      "it/iphone/06-statistics.png",
+      "it/iphone/07-private.png"
     ],
     "ipad": [
       "it/ipad/01-words.png",
-      "it/ipad/02-question.png",
-      "it/ipad/03-answer.png",
-      "it/ipad/04-statistics.png"
+      "it/ipad/02-packs.png",
+      "it/ipad/03-question.png",
+      "it/ipad/04-answer.png",
+      "it/ipad/05-statistics.png"
     ],
     "watch": [
       "it/watch/01-statistics.png",
       "it/watch/02-game.png",
       "it/watch/03-words.png"
+    ],
+    "duo": [
+      "it/duo/01-words.png",
+      "it/duo/02-packs.png",
+      "it/duo/03-learn.png"
     ]
   },
   "ja": {
     "iphone": [
       "ja/iphone/01-words.png",
-      "ja/iphone/02-capture.png",
-      "ja/iphone/03-swipe.png",
-      "ja/iphone/04-schedule.png",
-      "ja/iphone/05-statistics.png",
-      "ja/iphone/06-private.png"
+      "ja/iphone/02-packs.png",
+      "ja/iphone/03-capture.png",
+      "ja/iphone/04-swipe.png",
+      "ja/iphone/05-schedule.png",
+      "ja/iphone/06-statistics.png",
+      "ja/iphone/07-private.png"
     ],
     "ipad": [
       "ja/ipad/01-words.png",
-      "ja/ipad/02-question.png",
-      "ja/ipad/03-answer.png",
-      "ja/ipad/04-statistics.png"
+      "ja/ipad/02-packs.png",
+      "ja/ipad/03-question.png",
+      "ja/ipad/04-answer.png",
+      "ja/ipad/05-statistics.png"
     ],
     "watch": [
       "ja/watch/01-statistics.png",
       "ja/watch/02-game.png",
       "ja/watch/03-words.png"
+    ],
+    "duo": [
+      "ja/duo/01-words.png",
+      "ja/duo/02-packs.png",
+      "ja/duo/03-learn.png"
     ]
   },
   "pl": {
     "iphone": [
       "pl/iphone/01-words.png",
-      "pl/iphone/02-capture.png",
-      "pl/iphone/03-swipe.png",
-      "pl/iphone/04-schedule.png",
-      "pl/iphone/05-statistics.png",
-      "pl/iphone/06-private.png"
+      "pl/iphone/02-packs.png",
+      "pl/iphone/03-capture.png",
+      "pl/iphone/04-swipe.png",
+      "pl/iphone/05-schedule.png",
+      "pl/iphone/06-statistics.png",
+      "pl/iphone/07-private.png"
     ],
     "ipad": [
       "pl/ipad/01-words.png",
-      "pl/ipad/02-question.png",
-      "pl/ipad/03-answer.png",
-      "pl/ipad/04-statistics.png"
+      "pl/ipad/02-packs.png",
+      "pl/ipad/03-question.png",
+      "pl/ipad/04-answer.png",
+      "pl/ipad/05-statistics.png"
     ],
     "watch": [
       "pl/watch/01-statistics.png",
       "pl/watch/02-game.png",
       "pl/watch/03-words.png"
+    ],
+    "duo": [
+      "pl/duo/01-words.png",
+      "pl/duo/02-packs.png",
+      "pl/duo/03-learn.png"
     ]
   },
   "pt": {
     "iphone": [
       "pt/iphone/01-words.png",
-      "pt/iphone/02-capture.png",
-      "pt/iphone/03-swipe.png",
-      "pt/iphone/04-schedule.png",
-      "pt/iphone/05-statistics.png",
-      "pt/iphone/06-private.png"
+      "pt/iphone/02-packs.png",
+      "pt/iphone/03-capture.png",
+      "pt/iphone/04-swipe.png",
+      "pt/iphone/05-schedule.png",
+      "pt/iphone/06-statistics.png",
+      "pt/iphone/07-private.png"
     ],
     "ipad": [
       "pt/ipad/01-words.png",
-      "pt/ipad/02-question.png",
-      "pt/ipad/03-answer.png",
-      "pt/ipad/04-statistics.png"
+      "pt/ipad/02-packs.png",
+      "pt/ipad/03-question.png",
+      "pt/ipad/04-answer.png",
+      "pt/ipad/05-statistics.png"
     ],
     "watch": [
       "pt/watch/01-statistics.png",
       "pt/watch/02-game.png",
       "pt/watch/03-words.png"
+    ],
+    "duo": [
+      "pt/duo/01-words.png",
+      "pt/duo/02-packs.png",
+      "pt/duo/03-learn.png"
     ]
   },
   "ru": {
     "iphone": [
       "ru/iphone/01-words.png",
-      "ru/iphone/02-capture.png",
-      "ru/iphone/03-swipe.png",
-      "ru/iphone/04-schedule.png",
-      "ru/iphone/05-statistics.png",
-      "ru/iphone/06-private.png"
+      "ru/iphone/02-packs.png",
+      "ru/iphone/03-capture.png",
+      "ru/iphone/04-swipe.png",
+      "ru/iphone/05-schedule.png",
+      "ru/iphone/06-statistics.png",
+      "ru/iphone/07-private.png"
     ],
     "ipad": [
       "ru/ipad/01-words.png",
-      "ru/ipad/02-question.png",
-      "ru/ipad/03-answer.png",
-      "ru/ipad/04-statistics.png"
+      "ru/ipad/02-packs.png",
+      "ru/ipad/03-question.png",
+      "ru/ipad/04-answer.png",
+      "ru/ipad/05-statistics.png"
     ],
     "watch": [
       "ru/watch/01-statistics.png",
       "ru/watch/02-game.png",
       "ru/watch/03-words.png"
+    ],
+    "duo": [
+      "ru/duo/01-words.png",
+      "ru/duo/02-packs.png",
+      "ru/duo/03-learn.png"
     ]
   },
   "es": {
     "iphone": [
       "es/iphone/01-words.png",
-      "es/iphone/02-capture.png",
-      "es/iphone/03-swipe.png",
-      "es/iphone/04-schedule.png",
-      "es/iphone/05-statistics.png",
-      "es/iphone/06-private.png"
+      "es/iphone/02-packs.png",
+      "es/iphone/03-capture.png",
+      "es/iphone/04-swipe.png",
+      "es/iphone/05-schedule.png",
+      "es/iphone/06-statistics.png",
+      "es/iphone/07-private.png"
     ],
     "ipad": [
       "es/ipad/01-words.png",
-      "es/ipad/02-question.png",
-      "es/ipad/03-answer.png",
-      "es/ipad/04-statistics.png"
+      "es/ipad/02-packs.png",
+      "es/ipad/03-question.png",
+      "es/ipad/04-answer.png",
+      "es/ipad/05-statistics.png"
     ],
     "watch": [
       "es/watch/01-statistics.png",
       "es/watch/02-game.png",
       "es/watch/03-words.png"
+    ],
+    "duo": [
+      "es/duo/01-words.png",
+      "es/duo/02-packs.png",
+      "es/duo/03-learn.png"
     ]
   },
   "tr": {
     "iphone": [
       "tr/iphone/01-words.png",
-      "tr/iphone/02-capture.png",
-      "tr/iphone/03-swipe.png",
-      "tr/iphone/04-schedule.png",
-      "tr/iphone/05-statistics.png",
-      "tr/iphone/06-private.png"
+      "tr/iphone/02-packs.png",
+      "tr/iphone/03-capture.png",
+      "tr/iphone/04-swipe.png",
+      "tr/iphone/05-schedule.png",
+      "tr/iphone/06-statistics.png",
+      "tr/iphone/07-private.png"
     ],
     "ipad": [
       "tr/ipad/01-words.png",
-      "tr/ipad/02-question.png",
-      "tr/ipad/03-answer.png",
-      "tr/ipad/04-statistics.png"
+      "tr/ipad/02-packs.png",
+      "tr/ipad/03-question.png",
+      "tr/ipad/04-answer.png",
+      "tr/ipad/05-statistics.png"
     ],
     "watch": [
       "tr/watch/01-statistics.png",
       "tr/watch/02-game.png",
       "tr/watch/03-words.png"
+    ],
+    "duo": [
+      "tr/duo/01-words.png",
+      "tr/duo/02-packs.png",
+      "tr/duo/03-learn.png"
     ]
   },
   "uk": {
     "iphone": [
       "uk/iphone/01-words.png",
-      "uk/iphone/02-capture.png",
-      "uk/iphone/03-swipe.png",
-      "uk/iphone/04-schedule.png",
-      "uk/iphone/05-statistics.png",
-      "uk/iphone/06-private.png"
+      "uk/iphone/02-packs.png",
+      "uk/iphone/03-capture.png",
+      "uk/iphone/04-swipe.png",
+      "uk/iphone/05-schedule.png",
+      "uk/iphone/06-statistics.png",
+      "uk/iphone/07-private.png"
     ],
     "ipad": [
       "uk/ipad/01-words.png",
-      "uk/ipad/02-question.png",
-      "uk/ipad/03-answer.png",
-      "uk/ipad/04-statistics.png"
+      "uk/ipad/02-packs.png",
+      "uk/ipad/03-question.png",
+      "uk/ipad/04-answer.png",
+      "uk/ipad/05-statistics.png"
     ],
     "watch": [
       "uk/watch/01-statistics.png",
       "uk/watch/02-game.png",
       "uk/watch/03-words.png"
+    ],
+    "duo": [
+      "uk/duo/01-words.png",
+      "uk/duo/02-packs.png",
+      "uk/duo/03-learn.png"
     ]
   }
 }
