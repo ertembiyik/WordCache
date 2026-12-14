@@ -100,11 +100,12 @@ struct SidebarView: View {
             WordsBrowser(filter: self.navigation.wordsFilter)
                 .onGeometryChange(for: Bool.self) { geometry in
                     // Below this width the five segments spill into toolbar overflow.
-                    geometry.size.width < 700
+                    geometry.size.width < 860
                 } action: { compact in
                     self.compactFilters = compact
                 }
                 .navigationTitle("")
+                .toolbar(removing: .title)
 
         case .packs: EmptyView()
 
