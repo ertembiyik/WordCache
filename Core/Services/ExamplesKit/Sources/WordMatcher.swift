@@ -1,6 +1,11 @@
 import Foundation
 
-struct WordMatcher: Sendable {
+public struct WordMatcher: Sendable {
+    public init(language: String, term: String) {
+        self.language = language
+        self.term = term
+    }
+
     let language: String
     let term: String
 
@@ -25,34 +30,43 @@ struct WordMatcher: Sendable {
               !text.dropLast().contains(where: { ".?!。？！".contains($0) }) else {
             return false
         }
-        switch self.language {
-        case "zh":
-            return text.contains(target)
+        return self.range(in: sentence) != nil
+    }
 
-        case "ja":
-            if target.count >= 3, target.hasSuffix("る") {
-                return ["る", "た", "て", "ます", "ました", "ない"].contains { text.contains(target.dropLast() + $0) }
+    public func range(in sentence: String) -> Range<String.Index>? {
+        let target = self.normalize(self.term)
+        guard !target.isEmpty else {
+            return nil
+        }
+        if self.language == "zh" || self.language == "ja" {
+            if self.language == "ja", target.count >= 3, target.hasSuffix("る") {
+                for suffix in ["る", "た", "て", "ました", "ます", "ない"] {
+                    if let range = sentence.range(of: target.dropLast() + suffix) {
+                        return range
+                    }
+                }
+                return nil
             }
-            return text.contains(target)
-
-        default:
-            break
+            return sentence.range(of: target, options: .caseInsensitive)
         }
 
-        var parts = self.tokens(target)[...]
+        let parts = self.tokens(target)
         guard let first = parts.first else {
-            return false
+            return nil
         }
-        if parts.count > 1, Self.optionalPrefixes[self.language]?.contains(String(first)) == true {
-            parts = parts.dropFirst()
+        let original = self.tokens(sentence)
+        // Keep indices in the original sentence even when case folding changes its length.
+        let tokens = original.map { self.normalize(String($0))[...] }
+        let optional = parts.count > 1 && Self.optionalPrefixes[self.language]?.contains(String(first)) == true
+        for offset in 0...(optional ? 1 : 0) {
+            let phrase = parts.dropFirst(offset)
+            for start in tokens.indices.dropLast(phrase.count - 1) {
+                if zip(phrase, tokens[start...]).allSatisfy({ self.matches($0, token: $1) }) {
+                    return original[start].startIndex..<original[start + phrase.count - 1].endIndex
+                }
+            }
         }
-        let tokens = self.tokens(text)
-        guard tokens.count >= parts.count else {
-            return false
-        }
-        return tokens.indices.dropLast(parts.count - 1).contains { start in
-            zip(parts, tokens[start...]).allSatisfy { self.matches($0, token: $1) }
-        }
+        return nil
     }
 
     private func normalize(_ string: String) -> String {

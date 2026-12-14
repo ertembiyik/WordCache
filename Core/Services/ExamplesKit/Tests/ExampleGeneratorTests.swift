@@ -6,6 +6,21 @@ import Testing
 @Suite(.timeLimit(.minutes(1)))
 struct ExampleGeneratorTests {
     @Test
+    func `highlighted phrases`() throws {
+        for (language, term, sentence, match) in [
+            ("en", "feel reluctant to", "I feel reluctant to ask for help.", "feel reluctant to"),
+            ("en", "to be on the fence", "We are on the fence.", "are on the fence"),
+            ("de", "der Schlüssel", "Ich brauche den Schlüssel.", "Schlüssel"),
+            ("ja", "諦める", "試合を諦めました。", "諦めました"),
+            ("en", "art", "A party for ART students.", "ART"),
+            ("tr", "ışık", "IŞIK açık.", "IŞIK"),
+        ] {
+            let range = try #require(WordMatcher(language: language, term: term).range(in: sentence))
+            expectNoDifference(String(sentence[range]), match)
+        }
+    }
+
+    @Test
     func datasets() throws {
         let original = try ExampleInput.load("original")
         let fresh = try ExampleInput.load("fresh")
