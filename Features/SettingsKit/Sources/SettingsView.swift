@@ -213,7 +213,10 @@ public struct SettingsView<StatisticsPage: View>: View {
                         Text(SettingsKitStrings.Settings.exampleSentences)
                         Text(SettingsKitStrings.Settings.generated)
                     } icon: {
-                        SettingsIcon("apple.intelligence", color: .systemTeal)
+                        SettingsIcon("apple.intelligence", onWhite: AngularGradient(
+                            colors: [.pink, .purple, .blue, .cyan, .orange, .pink],
+                            center: .center,
+                        ))
                     }
                 }
             }

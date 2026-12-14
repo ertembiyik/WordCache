@@ -6,6 +6,7 @@ public struct SettingsIcon: View {
 
     private enum Content {
         case symbol(String, PlatformColor)
+        case symbolOnWhite(String, AngularGradient)
         case glyph(PlatformImage, PlatformColor)
         case artwork(Image)
     }
@@ -18,6 +19,10 @@ public struct SettingsIcon: View {
 
     public init(_ systemName: String, color: PlatformColor) {
         self.content = .symbol(systemName, color)
+    }
+
+    public init(_ systemName: String, onWhite gradient: AngularGradient) {
+        self.content = .symbolOnWhite(systemName, gradient)
     }
 
     /// A template image, such as another service's mark, drawn white on the tile.
@@ -51,6 +56,18 @@ public struct SettingsIcon: View {
                     .font(.system(size: self.side * 0.55, weight: .semibold))
             }
             #endif
+
+        case .symbolOnWhite(let systemName, let gradient):
+            let side = self.side.rounded()
+            let shape = RoundedRectangle(cornerRadius: side * 0.2237)
+            shape.fill(.white)
+                .frame(width: side, height: side)
+                .overlay {
+                    Image(systemName: systemName)
+                        .font(.system(size: side * 0.68, weight: .medium))
+                        .foregroundStyle(gradient)
+                }
+                .overlay { shape.strokeBorder(.black.opacity(0.09), lineWidth: 1 / self.environment.displayScale) }
 
         case .glyph(let glyph, let color):
             #if os(iOS)
