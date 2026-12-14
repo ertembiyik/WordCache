@@ -8,7 +8,7 @@ WordCache works offline and has no accounts, analytics, advertising or tracking.
   are stored in a database inside the app.
 - **In your own iCloud.** If you're signed in to iCloud, your packs (including link deletion tokens and reminder choices), words, example sentences and practice history sync through your private
   iCloud database, so they appear on your other devices. That data is stored by Apple under your Apple Account; we
-  can't read it. The Watch receives your choice about showing pack words. Other app settings stay on each device. To stop syncing, turn WordCache off under Settings → your name →
+  can't read it. The Watch includes pack words in practice. Your Words filter stays on the device where you set it. To stop syncing, turn WordCache off under Settings → your name →
   iCloud, or sign out of iCloud; the app keeps working from the device.
 - **Deleting the app** deletes the copy on that device. Synced packs and words stay in your iCloud until you delete them in the
   app or remove WordCache's data under Settings → your name → iCloud → Manage Storage.
