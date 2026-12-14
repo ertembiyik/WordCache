@@ -34,7 +34,7 @@ sandbox container (`~/Library/Containers/<bundle id>`).
 
 `ios:run` uses the booted simulator (`SIMULATOR=<udid>` when several are booted) and boots one when none is.
 `ios:test` and CI pick their simulator with `mise run -q ios:simulator-id`: an iPhone on the selected Xcode's iOS
-runtime. The `WordCache` scheme tests `WordModelKitTests`, `LearningKitTests`, `SpeechKitTests`,
+runtime. The `WordCache` scheme tests `WordModelKitTests`, `DueForecastKitTests`, `LearningKitTests`, `ExamplesKitTests`, `SpeechKitTests`,
 `RemindersKitTests` and `MCPServerKitTests` (Swift Testing), in English (UK) whatever the simulator's language (`testActionOptions` in
 `Tuist/ProjectDescriptionHelpers/Settings.swift`).
 

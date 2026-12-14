@@ -12,7 +12,7 @@
 "settings.off" = "Off";
 /* Settings row that opens the statistics. */
 "settings.statistics" = "Statistics";
-/* Settings toggle: sync words and reviews through the person's own iCloud. */
+/* Settings toggle: sync words, examples and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud Sync";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
 "settings.iCloudSyncFooter" = "Your words and reviews sync through your own private iCloud. Turning this off stops syncing on this device; nothing is deleted.";
@@ -144,3 +144,5 @@
 "mcp.copy" = "Copy";
 /* Mac only. Shown when the MCP server is switched on but couldn't start. */
 "mcp.failed" = "The server couldn’t start: other apps are using its ports. Quit them and switch it on again.";
+/* Switch that generates example sentences on this device. */
+"settings.exampleSentences" = "Example Sentences";

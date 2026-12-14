@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud同期";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "単語と復習の記録は、あなた専用のiCloudを通じて同期されます。オフにするとこのデバイスでの同期が止まりますが、何も削除されません。";
+"settings.iCloudSyncFooter" = "単語、例文、復習の記録は、あなた専用のiCloudを通じて同期されます。オフにするとこのデバイスでの同期が止まりますが、何も削除されません。";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "紹介をもう一度見る";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -144,3 +144,5 @@
 "mcp.copy" = "コピー";
 /* Mac only. Shown when the MCP server is switched on but couldn't start. */
 "mcp.failed" = "サーバを開始できませんでした。ほかのアプリがポートを使用しています。それらを終了してから、もう一度オンにしてください。";
+/* Switch that generates example sentences on this device. */
+"settings.exampleSentences" = "例文";

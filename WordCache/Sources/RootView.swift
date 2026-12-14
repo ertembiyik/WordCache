@@ -1,3 +1,5 @@
+import ExamplesKit
+import FactoryKit
 import OnboardingKit
 import SQLiteData
 import SwiftUI
@@ -7,6 +9,10 @@ import WordModelKit
 struct RootView: View {
 
     @Bindable var navigation: AppNavigation
+
+    let phase: ScenePhase
+
+    @Injected(\Container.exampleQueue) private var examples
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
@@ -20,6 +26,11 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
+        .onChange(of: self.exampleState, initial: true) { _, state in
+            if let state {
+                self.examples.setState(state)
+            }
+        }
         .onChange(of: self.settings?.appearance ?? .system, initial: true) { _, appearance in
             AppearanceOverride.apply(appearance)
         }
@@ -29,6 +40,20 @@ struct RootView: View {
             if hasSeen == false {
                 self.navigation.sheet = nil
             }
+        }
+    }
+
+    private var exampleState: ExampleQueue.State? {
+        guard self.settings?.exampleSentencesEnabled == true else {
+            return .paused
+        }
+        guard ExampleQueue.isAvailable else {
+            return .unavailable
+        }
+        switch self.phase {
+        case .active: return .active
+        case .background: return .paused
+        default: return nil
         }
     }
 

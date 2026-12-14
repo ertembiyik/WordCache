@@ -6,7 +6,7 @@ public let appDestinations: Destinations = [.iPhone, .iPad, .mac]
 /// For modules the Watch app uses too.
 public let allDestinations: Destinations = [.iPhone, .iPad, .mac, .appleWatch]
 
-/// A module builds for iOS alone unless it says otherwise; its tests always run on iOS.
+/// A module builds for iOS alone unless it says otherwise; its tests default to iOS.
 public func moduleProject(name: String,
                           destinations: Destinations = .iOS,
                           dependencies: [TargetDependency],
@@ -14,6 +14,7 @@ public func moduleProject(name: String,
                           buildableFolders: [BuildableFolder] = ["Sources"],
                           additionalBaseSettings: SettingsDictionary = [:],
                           hasTests: Bool = false,
+                          testDestinations: Destinations = .iOS,
                           testDependencies: [TargetDependency] = []) -> Project {
     let bundlePrefix = "com.ertembiyik.wordcache"
 
@@ -40,10 +41,10 @@ public func moduleProject(name: String,
         targets.append(
             .target(
                 name: "\(name)Tests",
-                destinations: .iOS,
+                destinations: testDestinations,
                 product: .unitTests,
                 bundleId: "\(bundlePrefix).\(name)Tests",
-                deploymentTargets: deploymentTargets,
+                deploymentTargets: deploymentTargets(for: testDestinations),
                 buildableFolders: ["Tests"],
                 dependencies: [.target(name: name)] + testDependencies,
                 settings: .settings(

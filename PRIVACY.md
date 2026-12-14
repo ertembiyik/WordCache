@@ -5,15 +5,17 @@ tracking. This policy applies to the WordCache app for iPhone, iPad and Mac.
 
 ## Where your data lives
 
-- **On your device.** Your words and translations, the cards you practise, your practice history and your settings
+- **On your device.** Your words, translations, example sentences, the cards you practise, your practice history and your settings
   are stored in a database inside the app. They're never sent to us or to anyone else. We have no copy and can't see
   them.
-- **In your own iCloud.** If you're signed in to iCloud, your words and practice history sync through your private
+- **In your own iCloud.** If you're signed in to iCloud, your words, example sentences and practice history sync through your private
   iCloud database, so they appear on your other devices. That data is stored by Apple under your Apple Account; we
   can't read it. Settings stay on each device. To stop syncing, turn WordCache off under Settings → your name →
   iCloud, or sign out of iCloud; the app keeps working from the device.
 - **Deleting the app** deletes the copy on that device. Synced words stay in your iCloud until you delete them in the
   app or remove WordCache's data under Settings → your name → iCloud → Manage Storage.
+
+On supported devices, Apple’s on-device model writes examples. Translation runs on the device too. You can turn off Example Sentences in Settings without losing saved examples.
 
 ## Permissions
 

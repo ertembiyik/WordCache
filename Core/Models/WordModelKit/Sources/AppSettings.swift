@@ -36,6 +36,8 @@ public struct AppSettings: Identifiable, Equatable, Sendable {
     /// Off stops syncing on this device; what's already here and in iCloud stays.
     public var iCloudSyncEnabled: Bool
 
+    public var exampleSentencesEnabled = true
+
     public var appearance: Appearance
 
     public init(id: String = Self.id,

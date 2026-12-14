@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "مزامنة iCloud";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "تتم مزامنة كلماتك ومراجعاتك عبر حساب iCloud الخاص بك. إيقاف هذا الخيار يوقف المزامنة على هذا الجهاز، ولا يُحذف أي شيء.";
+"settings.iCloudSyncFooter" = "تتم مزامنة كلماتك وأمثلتك ومراجعاتك عبر حساب iCloud الخاص بك. إيقاف هذا الخيار يوقف المزامنة على هذا الجهاز، ولا يُحذف أي شيء.";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "إعادة عرض المقدمة";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -144,3 +144,5 @@
 "mcp.copy" = "نسخ";
 /* Mac only. Shown when the MCP server is switched on but couldn't start. */
 "mcp.failed" = "تعذّر تشغيل الخادم: تطبيقات أخرى تستخدم منافذه. أغلقها ثم شغّله من جديد.";
+/* Switch that generates example sentences on this device. */
+"settings.exampleSentences" = "أمثلة في جمل";
