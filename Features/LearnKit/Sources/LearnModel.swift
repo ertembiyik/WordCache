@@ -1,3 +1,4 @@
+import ComponentKit
 import FactoryKit
 import Foundation
 import LearningKit
@@ -24,12 +25,15 @@ final class LearnModel {
         var words: [Word]
         /// Words shown translation first: about half of those already studied, so recall is practised both ways.
         let reversedIDs: Set<Word.ID>
+        /// Each card's colour for the round, set once so a card keeps it while the stack shrinks.
+        let tints: [Word.ID: CardTint]
         var score = 0
         var answered = 0
 
         init(words: [Word]) {
             self.words = words
             self.reversedIDs = Set(words.filter { $0.memory.state != .new && Bool.random() }.map(\.id))
+            self.tints = CardTint.spread(over: words.map(\.id))
         }
     }
 
