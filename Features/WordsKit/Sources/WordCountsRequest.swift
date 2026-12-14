@@ -2,7 +2,7 @@ import Foundation
 import SQLiteData
 import WordModelKit
 
-/// How many words a language has at each stage and in the archive, for the Mac sidebar's badges.
+/// How many words a language has at each stage and in the archive, for the Mac filter counts.
 struct WordCountsRequest: FetchKeyRequest, Hashable {
 
     struct Value: Equatable {

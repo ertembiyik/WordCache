@@ -5,7 +5,7 @@ import Observation
 import WordModelKit
 import WordsKit
 
-/// Where the app is: the tab, on a Mac also the sidebar's filter for the Words tab, and the sheet on top. Notification
+/// Where the app is: the tab, on a Mac also the filter for the Words tab, and the sheet on top. Notification
 /// taps, the Add Word shortcut and the Mac's menus steer it.
 @MainActor
 @Observable
@@ -19,8 +19,7 @@ final class AppNavigation {
         case statistics
     }
 
-    /// Optional only because a sidebar can have nothing selected; the window then shows every word.
-    var wordsFilter: WordsFilter? = .all
+    var wordsFilter = WordsFilter.all
     #else
     enum Tab: Hashable {
         case words

@@ -12,9 +12,6 @@ import SwiftUI
 import WordModelKit
 import WordsKit
 
-/// The Mac's window: Words, Learn and Statistics switched in the toolbar's centre, beside the language being learned
-/// and the + that adds a word. The sidebar only narrows the words, so it is there for the Words tab alone; Settings has
-/// its own window.
 struct SidebarView: View {
 
     @Bindable var navigation: AppNavigation
@@ -25,10 +22,6 @@ struct SidebarView: View {
 
     @State private var error: any Error?
 
-    /// What the person chose for the Words tab; the other tabs have no sidebar. Not `.automatic`, which would keep the
-    /// sidebar closed after another tab closed it.
-    @State private var sidebarVisibility = NavigationSplitViewVisibility.all
-
     @Environment(\.scenePhase) private var scenePhase
 
     @Injected(\Container.vocabulary) private var vocabulary
@@ -36,12 +29,15 @@ struct SidebarView: View {
     @Injected(\Container.reminders) private var reminders
 
     var body: some View {
-        NavigationSplitView(columnVisibility: self.columnVisibility) {
-            List(selection: self.$navigation.wordsFilter) {
-                WordsSidebarRows()
+        NavigationSplitView {
+            List(selection: self.$navigation.tab) {
+                Label(WordCacheStrings.Tab.words, systemImage: "list.clipboard").tag(AppNavigation.Tab.words)
+                Label(WordCacheStrings.Tab.packs, systemImage: "rectangle.stack").tag(AppNavigation.Tab.packs)
+                Label(WordCacheStrings.Tab.learn, systemImage: "globe.desk").tag(AppNavigation.Tab.learn)
+                Label(SettingsKitStrings.Settings.statistics, systemImage: "chart.bar").tag(AppNavigation.Tab.statistics)
             }
+            .listStyle(.sidebar)
             .navigationSplitViewColumnWidth(min: 180, ideal: 210, max: 300)
-            .toolbar(removing: self.navigation.tab == .words ? nil : .sidebarToggle)
         } detail: {
             if self.navigation.tab == .packs {
                 PacksView(title: WordCacheStrings.Tab.packs, path: self.$navigation.packPath) { id, suggestion in
@@ -55,16 +51,10 @@ struct SidebarView: View {
             if self.navigation.tab != .learn {
                 LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
             }
-            ToolbarItem(placement: .principal) {
-                Picker(selection: self.$navigation.tab) {
-                    Text(WordCacheStrings.Tab.words).tag(AppNavigation.Tab.words)
-                    Text(WordCacheStrings.Tab.packs).tag(AppNavigation.Tab.packs)
-                    Text(WordCacheStrings.Tab.learn).tag(AppNavigation.Tab.learn)
-                    Text(SettingsKitStrings.Settings.statistics).tag(AppNavigation.Tab.statistics)
-                } label: {
-                    EmptyView()
+            if self.navigation.tab == .words {
+                ToolbarItem(placement: .principal) {
+                    WordsFilterPicker(selection: self.$navigation.wordsFilter)
                 }
-                .pickerStyle(.segmented)
             }
             ToolbarItem(placement: .primaryAction) {
                 Button(WordCacheStrings.Intent.AddWord.title, systemImage: "plus") {
@@ -105,7 +95,8 @@ struct SidebarView: View {
     private var detail: some View {
         switch self.navigation.tab {
         case .words:
-            WordsBrowser(filter: self.navigation.wordsFilter ?? .all)
+            WordsBrowser(filter: self.navigation.wordsFilter)
+                .navigationTitle("")
 
         case .packs: EmptyView()
 
@@ -117,18 +108,6 @@ struct SidebarView: View {
 
         case .statistics:
             StatisticsView()
-        }
-    }
-
-    private var columnVisibility: Binding<NavigationSplitViewVisibility> {
-        Binding {
-            self.navigation.tab == .words ? self.sidebarVisibility : .detailOnly
-        } set: { visibility in
-            guard self.navigation.tab == .words else {
-                return
-            }
-
-            self.sidebarVisibility = visibility
         }
     }
 

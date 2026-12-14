@@ -4,15 +4,13 @@ import SQLiteData
 public import SwiftUI
 import WordModelKit
 
-/// Reloads the request when the language or the sidebar's filter changes.
+/// Reloads the request when the language or the filter changes.
 private struct WordsBrowserTaskID: Hashable {
     let source: WordSource
     let language: Locale.Language?
     let filter: WordsFilter
 }
 
-/// The words the Mac sidebar selected, as the window's content. A click reveals a word's translation, the toolbar's eye
-/// reveals them all, and the context menu pronounces, archives and deletes.
 public struct WordsBrowser: View {
 
     @AppStorage("words.source") private var source = WordSource.all
@@ -45,7 +43,6 @@ public struct WordsBrowser: View {
                 self.list
             }
         }
-        .navigationTitle(self.filter.title)
         .toolbar { ToolbarItem { WordSourceMenu(source: self.$source, language: self.settings?.selectedLanguage) } }
     }
 

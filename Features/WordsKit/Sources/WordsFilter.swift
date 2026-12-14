@@ -1,7 +1,7 @@
 import ComponentKit
 public import WordModelKit
 
-/// Which words the Mac window lists: the sidebar's rows.
+/// Which words the Mac window lists.
 public enum WordsFilter: Hashable, Sendable {
     case all
     case stage(Stage)
@@ -15,14 +15,4 @@ public enum WordsFilter: Hashable, Sendable {
         return stage
     }
 
-    var title: String {
-        switch self {
-        case .all:
-            WordsKitStrings.Words.title
-        case .stage(let stage):
-            stage.title
-        case .archived:
-            WordsKitStrings.Words.archived
-        }
-    }
 }
