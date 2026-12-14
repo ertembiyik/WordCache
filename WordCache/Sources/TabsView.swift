@@ -32,6 +32,9 @@ struct TabsView: View {
                 PacksView(title: WordCacheStrings.Tab.packs, path: self.$navigation.packPath) { id, suggestion in
                     LearnView(packID: id) { suggestion }
                 }
+                .background {
+                    PackTabBar(hidden: self.navigation.tab == .packs && !self.navigation.packPath.isEmpty)
+                }
             }
 
             Tab(WordCacheStrings.Tab.learn, systemImage: "globe.desk", value: AppNavigation.Tab.learn) {

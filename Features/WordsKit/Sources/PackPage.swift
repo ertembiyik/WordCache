@@ -127,7 +127,6 @@ struct PackPage: View {
         }
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarVisibility(.hidden, for: .tabBar)
         #else
         .navigationTitle(self.response.pack?.title ?? "")
         #endif
