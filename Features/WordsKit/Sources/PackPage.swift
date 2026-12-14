@@ -104,11 +104,12 @@ struct PackPage: View {
                         Button(action: self.study) {
                             Text(ComponentKitStrings.Pack.study(self.response.due))
                                 .font(.system(.body, design: .rounded, weight: .semibold))
-                                .frame(maxWidth: .infinity)
+                                .foregroundStyle(Color.systemBackground)
+                                .frame(maxWidth: .infinity, minHeight: 52)
+                                .background(self.response.due == 0 ? Color.gray : Color.primary, in: .capsule)
+                                .contentShape(.capsule)
                         }
-                        .buttonStyle(.glass)
-                        .controlSize(.extraLarge)
-                        .buttonBorderShape(.capsule)
+                        .buttonStyle(.plain)
                         .disabled(self.response.due == 0)
                         .padding(.horizontal, 20)
                         .padding(.vertical, 12)
