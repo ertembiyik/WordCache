@@ -23,13 +23,18 @@ final class LearnModel {
     struct Session {
         /// Identifies the round, so a new round with the same words still resets the card stack.
         let id = UUID()
-        var words: [Word]
+        var words: [Word] {
+            didSet {
+                // Archiving or deleting a card can bring two matching tints together.
+                self.tints = CardTint.spread(over: self.words.map(\.id))
+            }
+        }
+
         var examples: [Word.ID: FlashcardExample]
 
         /// Words shown translation first: about half of those already studied, so recall is practised both ways.
         let reversedIDs: Set<Word.ID>
-        /// Each card's colour for the round, set once so a card keeps it while the stack shrinks.
-        let tints: [Word.ID: CardTint]
+        private(set) var tints: [Word.ID: CardTint]
         var score = 0
         var answered = 0
 

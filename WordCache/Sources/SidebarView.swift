@@ -18,6 +18,8 @@ struct SidebarView: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
+    @State private var compactFilters = false
+
     @State private var languages = [Locale.Language]()
 
     @State private var error: any Error?
@@ -53,7 +55,7 @@ struct SidebarView: View {
             }
             if self.navigation.tab == .words {
                 ToolbarItem(placement: .principal) {
-                    WordsFilterPicker(selection: self.$navigation.wordsFilter)
+                    WordsFilterPicker(selection: self.$navigation.wordsFilter, compact: self.compactFilters)
                 }
             }
             ToolbarItem(placement: .primaryAction) {
@@ -96,6 +98,12 @@ struct SidebarView: View {
         switch self.navigation.tab {
         case .words:
             WordsBrowser(filter: self.navigation.wordsFilter)
+                .onGeometryChange(for: Bool.self) { geometry in
+                    // Below this width the five segments spill into toolbar overflow.
+                    geometry.size.width < 700
+                } action: { compact in
+                    self.compactFilters = compact
+                }
                 .navigationTitle("")
 
         case .packs: EmptyView()

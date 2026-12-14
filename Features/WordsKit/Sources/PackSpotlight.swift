@@ -28,6 +28,8 @@ struct PackSpotlight: View {
                     Text(StarterPack.Level.description(key: self.pack.id, count: self.pack.document.cards.count))
                         .font(.caption).foregroundStyle(.secondary)
                 }
+                .lineLimit(nil)
+                .fixedSize(horizontal: false, vertical: true)
             }.padding(14)
         }
         .multilineTextAlignment(.leading)

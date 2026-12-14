@@ -23,6 +23,8 @@ struct FeaturedPack: View {
                     Text(StarterPack.Level.description(key: self.key, count: self.document.cards.count))
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
+                .lineLimit(nil)
+                .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.forward").foregroundStyle(.secondary).accessibilityHidden(true)
             }
