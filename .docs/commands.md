@@ -168,6 +168,7 @@ configuration alone. No separate rule or command is needed. Avoid reusing that n
 
 ```sh
 printf 'PACKS_KV_ID=%s\n' '<returned-id>' >> .env.local
+set -a; source .env.local; set +a
 bun run deploy
 ```
 

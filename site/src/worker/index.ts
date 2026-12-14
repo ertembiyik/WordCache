@@ -83,10 +83,18 @@ export default app
   })
   .get("/p/:file", async (c) => {
     const file = c.req.param("file");
-    const json = file.endsWith(".json");
-    const id = json ? file.slice(0, -5) : file;
+    const [id = "", extension] = file.split(".");
+    if (file !== id && ![".json", ".png", ".wordpack"].includes(file.slice(id.length))) return c.notFound();
     const stored = await findPack(c.env, id);
-    if (json) {
+    if (extension === "png") {
+      if (!stored) return c.json(missing, 404);
+      const { image } = await import("./image");
+      return c.body(await image(stored.pack), 200, {
+        "Content-Type": "image/png", "Cache-Control": "public, max-age=300", "X-Robots-Tag": "noindex",
+      });
+    }
+    if (extension === "json" || extension === "wordpack") {
+      if (extension === "wordpack" && stored) c.header("Content-Disposition", 'attachment; filename="WordCache.wordpack"');
       c.header("Access-Control-Allow-Origin", "*");
       if (!stored) return c.json(missing, 404);
       c.header("Cache-Control", "public, max-age=300");

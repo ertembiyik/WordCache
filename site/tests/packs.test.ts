@@ -154,6 +154,12 @@ test("shares only validated fields, escapes metadata and text, and requires the 
   expect(markup).toContain("a &amp; b");
   expect(markup).not.toContain("<script>");
   expect(markup).not.toContain(deleteToken);
+  expect(markup).toContain(`property="og:image" content="${url}.png"`);
+  expect(markup).toContain("German → English");
+  expect(markup).toContain(`href="/p/${id}.wordpack"`);
+  const attachment = await get(`${id}.wordpack`);
+  expect(attachment.headers.get("Content-Disposition")).toContain("WordCache.wordpack");
+  expect(await attachment.json()).toEqual(input);
   expect(markup).toContain("1 × a day");
   expect(markup).toContain(`href="wordcache://p/${id}"`);
   expect(markup).toContain("https://apps.apple.com/app/id6845969538");
@@ -162,6 +168,8 @@ test("shares only validated fields, escapes metadata and text, and requires the 
   expect((await remove(id, "")).status).toBe(403);
   expect((await remove(id, deleteToken)).status).toBe(204);
   expect(values.size).toBe(0);
+  expect((await get(`${id}.png`)).status).toBe(404);
+  expect((await get(`${id}.wordpack`)).status).toBe(404);
   expect((await remove(id, deleteToken)).status).toBe(404);
   expect((await get(id)).status).toBe(404);
   const gone = await get(`${id}.json`);
