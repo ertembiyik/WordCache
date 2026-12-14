@@ -19,10 +19,11 @@ public struct PackSnapshot: Sendable, Equatable {
     }
 
     public func document() throws -> WordPackDocument {
-        try WordPackDocument(
+        let theme = WordPack.theme(starterKey: self.pack.starterKey, title: self.pack.title)
+        return try WordPackDocument(
             title: self.pack.title,
-            color: self.pack.color,
-            icon: self.pack.icon,
+            color: self.pack.color ?? theme.0,
+            icon: self.pack.icon ?? theme.1,
             author: self.pack.author,
             learn: self.pack.learn,
             speak: self.pack.speak,

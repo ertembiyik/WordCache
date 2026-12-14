@@ -134,3 +134,40 @@ public struct WordPack: Identifiable, Hashable, Sendable {
         self.createdAt = Date()
     }
 }
+
+extension WordPack {
+    public static func theme(starterKey: String?, title: String) -> (Tint, Icon) {
+        let theme: (Tint, Icon)
+        switch starterKey {
+        case "everyday": theme = (.yellow, .sun)
+        case "food": theme = (.orange, .food)
+        case "travel": theme = (.blue, .airplane)
+        case "home": theme = (.mint, .house)
+        case "work": theme = (.purple, .work)
+        case "feelings": theme = (.pink, .heart)
+        case "plans": theme = (.teal, .coffee)
+        case "reactions": theme = (.indigo, .chat)
+        case "nuance": theme = (.orange, .leaf)
+        case "idioms": theme = (.purple, .bolt)
+        case "cafe": theme = (.orange, .coffee)
+        case "concert": theme = (.indigo, .music)
+        case "lost": theme = (.blue, .globe)
+        case "friends": theme = (.pink, .chat)
+        case "cooking": theme = (.mint, .food)
+        case "film": theme = (.purple, .star)
+        case "messages": theme = (.teal, .bolt)
+        case "market": theme = (.orange, .house)
+        case "outdoors": theme = (.mint, .leaf)
+        case "stories": theme = (.blue, .book)
+        case "boundaries": theme = (.indigo, .chat)
+        case "pitch": theme = (.purple, .work)
+        case "support": theme = (.pink, .heart)
+        case "humor": theme = (.yellow, .sun)
+        case "secondhand": theme = (.teal, .stack)
+        default:
+            let palette: [Tint] = [.indigo, .teal, .blue, .orange, .purple, .pink]
+            theme = (palette[title.utf8.reduce(0) { $0 + Int($1) } % palette.count], .stack)
+        }
+        return theme
+    }
+}

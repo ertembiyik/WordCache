@@ -161,3 +161,12 @@
 "collection.shopping" = "尋找優惠";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "探索詞包";
+
+/* Pack link upload failure. */
+"packs.linkFailed" = "無法建立連結";
+/* Pack link upload failure. */
+"packs.retry" = "再試一次";
+/* Pack link upload failure. */
+"packs.fileFallback" = "你仍可將詞包以檔案形式分享。";
+/* Pack link upload failure. */
+"packs.rateLimit" = "請稍等一分鐘再試。";

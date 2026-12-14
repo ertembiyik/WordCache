@@ -161,3 +161,12 @@
 "collection.shopping" = "A caccia di offerte";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "Esplora i pacchetti";
+
+/* Pack link upload failure. */
+"packs.linkFailed" = "Impossibile creare il link";
+/* Pack link upload failure. */
+"packs.retry" = "Riprova";
+/* Pack link upload failure. */
+"packs.fileFallback" = "Puoi condividere il pacchetto come file.";
+/* Pack link upload failure. */
+"packs.rateLimit" = "Riprova tra un minuto.";

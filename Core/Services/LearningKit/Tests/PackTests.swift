@@ -36,6 +36,21 @@ struct PackTests {
     }
 
     @Test
+    func `upload failures`() async throws {
+        let document = try self.document()
+        for status in [400, 413, 429, 503] {
+            let client = PackClient { _ in (Data(), status) }
+            await #expect(throws: PackClient.UploadFailure.rejected(status)) {
+                try await client.upload(document)
+            }
+        }
+        let client = PackClient { _ in (Data(), 201) }
+        await #expect(throws: PackClient.UploadFailure.invalidReceipt) {
+            try await client.upload(document)
+        }
+    }
+
+    @Test
     func starters() {
         let packs = StarterPack.offered(learn: self.german, speak: self.english)
         expectNoDifference(packs.map(\.id), ["everyday", "food", "travel", "home", "work", "feelings"])

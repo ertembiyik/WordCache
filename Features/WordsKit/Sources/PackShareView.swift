@@ -6,16 +6,18 @@ import WordModelKit
 
 struct PackShareView: View {
     let pack: WordPack
-    let upload: () -> Void
+    let share: () -> Void
     @Injected(\Container.vocabulary) private var vocabulary
     @State private var confirming = false
 
     var body: some View {
         Menu {
-            if let id = self.pack.shareID, let url = try? PackClient.url(id) {
-                ShareLink(item: url) { Label(WordsKitStrings.Packs.link, systemImage: "link") }
-            } else {
-                Button(WordsKitStrings.Packs.link, systemImage: "link") { self.confirming = true }
+            Button(WordsKitStrings.Packs.link, systemImage: "link") {
+                if self.pack.shareID == nil {
+                    self.confirming = true
+                } else {
+                    self.share()
+                }
             }
             ShareLink(
                 item: PackFile(pack: self.pack, vocabulary: self.vocabulary),
@@ -27,7 +29,7 @@ struct PackShareView: View {
             Label(WordsKitStrings.Packs.share, systemImage: "square.and.arrow.up")
         }
         .alert(WordsKitStrings.Packs.share, isPresented: self.$confirming) {
-            Button(WordsKitStrings.Packs.link, action: self.upload)
+            Button(WordsKitStrings.Packs.link, action: self.share)
             Button(WordsKitStrings.Packs.cancel, role: .cancel) { }
         } message: {
             Text(WordsKitStrings.Packs.upload)
@@ -35,7 +37,7 @@ struct PackShareView: View {
     }
 }
 
-private nonisolated struct PackFile: Transferable {
+nonisolated struct PackFile: Transferable {
     let pack: WordPack
     let vocabulary: Vocabulary
 

@@ -161,3 +161,12 @@
 "collection.shopping" = "W poszukiwaniu okazji";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "Odkrywaj zestawy";
+
+/* Pack link upload failure. */
+"packs.linkFailed" = "Nie udało się utworzyć linku";
+/* Pack link upload failure. */
+"packs.retry" = "Spróbuj ponownie";
+/* Pack link upload failure. */
+"packs.fileFallback" = "Możesz udostępnić zestaw jako plik.";
+/* Pack link upload failure. */
+"packs.rateLimit" = "Spróbuj ponownie za minutę.";

@@ -20,6 +20,7 @@ struct PackPage: View {
     @State private var deleting = false
     @State private var revoking = false
     @State private var error: any Error?
+    @State private var shareFailure: String?
     @State private var action: Action?
 
     enum Action: Equatable {
@@ -84,7 +85,7 @@ struct PackPage: View {
                             if self.action == .share {
                                 ProgressView()
                             } else {
-                                PackShareView(pack: pack) { self.action = .share }
+                                self.shareButton(pack)
                             }
                         }
                         ToolbarItem(placement: .barTrailing) {
@@ -162,7 +163,53 @@ struct PackPage: View {
 
                 case .revoke: try await self.vocabulary.revoke(snapshot.pack, using: self.client)
                 }
-            } catch { self.error = error }
+            } catch {
+                guard !Task.isCancelled else {
+                    return
+                }
+                if action == .share {
+                    switch error {
+                    case PackClient.UploadFailure.rejected(429): self.shareFailure = WordsKitStrings.Packs.rateLimit
+                    case let error as URLError where error.code == .notConnectedToInternet:
+                        self.shareFailure = error.localizedDescription
+                    default: self.shareFailure = WordsKitStrings.Packs.fileFallback
+                    }
+                } else {
+                    self.error = error
+                }
+            }
         }.errorAlert(self.$error)
+    }
+
+    private func shareButton(_ pack: WordPack) -> some View {
+        PackShareView(pack: pack) { self.action = .share }
+            .popover(isPresented: Binding(
+                get: { self.shareFailure != nil },
+                set: {
+                    if !$0 {
+                        self.shareFailure = nil
+                    }
+                },
+            )) {
+                VStack(spacing: 16) {
+                    Text(WordsKitStrings.Packs.linkFailed).font(.headline)
+                    Text(self.shareFailure ?? "").foregroundStyle(.secondary)
+                    Button(WordsKitStrings.Packs.retry) {
+                        self.shareFailure = nil
+                        self.action = .share
+                    }.buttonStyle(.borderedProminent)
+                    ShareLink(
+                        item: PackFile(pack: pack, vocabulary: self.vocabulary),
+                        preview: SharePreview(pack.title),
+                    ) {
+                        Label(WordsKitStrings.Packs.file, systemImage: "doc")
+                    }
+                }
+                .multilineTextAlignment(.center)
+                .padding(24)
+                .frame(maxWidth: 360)
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
+            }
     }
 }

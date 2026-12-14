@@ -2,6 +2,11 @@ public import Foundation
 public import WordModelKit
 
 public struct PackClient: Sendable {
+    public enum UploadFailure: Error, Equatable {
+        case rejected(Int)
+        case invalidReceipt
+    }
+
     public struct Receipt: Codable, Sendable {
         public let id: String
         public let url: URL
@@ -60,11 +65,16 @@ public struct PackClient: Sendable {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         let (data, status) = try await self.request(request)
         guard status == 201 else {
-            throw URLError(.badServerResponse)
+            throw UploadFailure.rejected(status)
         }
-        let receipt = try JSONDecoder().decode(Receipt.self, from: data)
-        guard try receipt.url == Self.url(receipt.id), !receipt.deleteToken.isEmpty else {
-            throw URLError(.badServerResponse)
+        let receipt: Receipt
+        do {
+            receipt = try JSONDecoder().decode(Receipt.self, from: data)
+        } catch {
+            throw UploadFailure.invalidReceipt
+        }
+        guard PackLink.valid(receipt.id), try receipt.url == Self.url(receipt.id), !receipt.deleteToken.isEmpty else {
+            throw UploadFailure.invalidReceipt
         }
         return receipt
     }

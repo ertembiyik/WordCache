@@ -161,3 +161,12 @@
 "collection.shopping" = "У пошуках знижок";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "Добірки";
+
+/* Pack link upload failure. */
+"packs.linkFailed" = "Не вдалося створити посилання";
+/* Pack link upload failure. */
+"packs.retry" = "Спробувати ще раз";
+/* Pack link upload failure. */
+"packs.fileFallback" = "Набором можна поділитися як файлом.";
+/* Pack link upload failure. */
+"packs.rateLimit" = "Спробуйте знову за хвилину.";
