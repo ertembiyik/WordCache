@@ -161,7 +161,3 @@
 "collection.shopping" = "Fırsat peşinde";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "Paketleri keşfet";
-/* Pack discovery section or its expansion control. */
-"packs.seeAll" = "Tümünü gör";
-/* Pack discovery section or its expansion control. */
-"packs.showLess" = "Daha az göster";

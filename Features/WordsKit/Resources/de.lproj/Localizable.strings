@@ -161,7 +161,3 @@
 "collection.shopping" = "Auf Schnäppchenjagd";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "Pakete entdecken";
-/* Pack discovery section or its expansion control. */
-"packs.seeAll" = "Alle anzeigen";
-/* Pack discovery section or its expansion control. */
-"packs.showLess" = "Weniger anzeigen";

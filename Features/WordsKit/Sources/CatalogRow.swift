@@ -10,7 +10,7 @@ struct CatalogRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            if !self.showsLevel {
+            if self.query.isEmpty {
                 self.pack.cover.thumbnail
             }
             VStack(alignment: .leading, spacing: 3) {

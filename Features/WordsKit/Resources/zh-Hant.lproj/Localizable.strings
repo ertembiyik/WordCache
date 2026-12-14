@@ -161,7 +161,3 @@
 "collection.shopping" = "尋找優惠";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "探索詞包";
-/* Pack discovery section or its expansion control. */
-"packs.seeAll" = "顯示全部";
-/* Pack discovery section or its expansion control. */
-"packs.showLess" = "收合";

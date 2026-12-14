@@ -161,7 +161,3 @@
 "collection.shopping" = "بحثًا عن صفقة";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "استكشف الحزم";
-/* Pack discovery section or its expansion control. */
-"packs.seeAll" = "عرض الكل";
-/* Pack discovery section or its expansion control. */
-"packs.showLess" = "عرض أقل";

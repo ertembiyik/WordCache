@@ -64,7 +64,12 @@ struct PackVisibilityTests {
         let all = catalog.map { row($0) }
         #expect(PackDiscovery(learn: learn, speak: speak, rows: all).featured.isEmpty)
         let reverse = PackDiscovery(learn: speak, speak: learn, rows: all)
+        expectNoDifference(reverse.featured.count, 3)
         expectNoDifference(reverse.featured.count + reverse.remaining.count, catalog.count)
+        expectNoDifference(Set((reverse.featured + reverse.remaining).map(\.id)), Set(catalog.map(\.id)))
+        let lastTwo = PackDiscovery(learn: learn, speak: speak, rows: Array(all.dropLast(2)))
+        expectNoDifference(lastTwo.featured.count, 2)
+        #expect(lastTwo.remaining.isEmpty)
     }
 
     @Test

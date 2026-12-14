@@ -161,7 +161,3 @@
 "collection.shopping" = "В поисках скидок";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "Подборки";
-/* Pack discovery section or its expansion control. */
-"packs.seeAll" = "Показать все";
-/* Pack discovery section or its expansion control. */
-"packs.showLess" = "Свернуть";

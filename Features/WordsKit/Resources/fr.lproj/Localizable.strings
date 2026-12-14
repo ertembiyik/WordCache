@@ -161,7 +161,3 @@
 "collection.shopping" = "À la recherche de bons plans";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "Explorer les packs";
-/* Pack discovery section or its expansion control. */
-"packs.seeAll" = "Tout voir";
-/* Pack discovery section or its expansion control. */
-"packs.showLess" = "Réduire";

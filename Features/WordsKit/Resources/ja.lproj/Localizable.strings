@@ -161,7 +161,3 @@
 "collection.shopping" = "掘り出し物を探そう";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "パックを探す";
-/* Pack discovery section or its expansion control. */
-"packs.seeAll" = "すべて表示";
-/* Pack discovery section or its expansion control. */
-"packs.showLess" = "折りたたむ";

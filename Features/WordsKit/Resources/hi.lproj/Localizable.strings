@@ -161,7 +161,3 @@
 "collection.shopping" = "अच्छे सौदे की तलाश";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "पैक खोजें";
-/* Pack discovery section or its expansion control. */
-"packs.seeAll" = "सभी देखें";
-/* Pack discovery section or its expansion control. */
-"packs.showLess" = "कम दिखाएँ";
