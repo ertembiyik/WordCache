@@ -91,13 +91,19 @@ custom packages format); the task picks it up when it exists.
 
 ## Releases: a tag is a version
 
+Before tagging, complete the [release checklist](releases/checklist.md) for the candidate,
+commit the versioned record, and run `mise run repo:check-release X.Y.Z`. The release task
+checks the record before signing. Run the same check before direct uploads and submissions,
+including Mac releases. It checks completion only. Inspect the evidence and compare each
+platform with its previous live version before marking rows complete.
+
 ```sh
 git tag v1.0.0 && git push origin v1.0.0   # Actions → release archives that commit and uploads it
 mise run ios:release                       # the same from the Mac, with the tag checked out
 ```
 
 A tag `vX.Y.Z` is the version people see (`MARKETING_VERSION`); the build number is the upload's UTC time
-(`YYYYMMDD.HHMM`), so every upload is newer than the last, and a version always names one commit. `ios:release`
+(`YYYYMMDD.HHMM`), so every upload is newer than the last, and each tag identifies one commit. If a platform needs a later patch for the same store version, record its exact revision and build separately in the release record. `ios:release`
 archives Release (`com.ertembiyik.WordCache`), exports for the App Store and uploads straight to App Store Connect
 (`destination: upload`), where the build shows in TestFlight once Apple has processed it; submitting for review is a
 step in App Store Connect. Other builds keep `1.0 (1)` from `xcconfigs/Common.xcconfig`.
