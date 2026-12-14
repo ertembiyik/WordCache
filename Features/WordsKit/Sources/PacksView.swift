@@ -276,7 +276,7 @@ public struct PacksView<Study: View>: View {
             LazyVStack(spacing: 0) {
                 ForEach(packs) { pack in
                     if pack.id != packs.first?.id {
-                        Divider().padding(.leading, query.isEmpty ? 84 : 0)
+                        Divider().padding(.leading, 84)
                     }
                     self.row(pack, query: query)
                 }
