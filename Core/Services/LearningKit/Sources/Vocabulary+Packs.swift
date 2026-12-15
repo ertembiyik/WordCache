@@ -17,7 +17,7 @@ extension Vocabulary {
                            starterKey: String? = nil,
                            shareID: String? = nil,
                            remindersEnabled: Bool = false,
-                           moving: Word? = nil,
+                           moving: [Word] = [],
                            existing: Set<UUID> = []) async throws -> PackSnapshot {
         let pack = WordPack(
             document: document,
@@ -37,9 +37,7 @@ extension Vocabulary {
                 return (found.id, [])
             }
             try WordPack.insert { pack }.execute(db)
-            if let moving {
-                try Self.assign(moving, to: pack.id, in: db)
-            }
+            try Self.assign(moving, to: pack.id, in: db)
             try Self.attach(existing, to: pack, in: db)
             return (pack.id, try Self.insert(document.cards, into: pack, in: db))
         }
@@ -145,36 +143,56 @@ extension Vocabulary {
     }
 
     public func assign(_ word: Word, to packID: UUID?) async throws {
+        try await self.assign([word], to: packID)
+    }
+
+    public func assign(_ words: [Word], to packID: UUID?) async throws {
         try await self.database.write { db in
             try Task.checkCancellation()
-            try Self.assign(word, to: packID, in: db)
+            try Self.assign(words, to: packID, in: db)
             if let packID {
                 _ = try PackSnapshot(packID, in: db).document()
             }
         }
     }
 
-    private static func assign(_ word: Word, to packID: UUID?, in db: Database) throws {
-        guard var current = try Word.find(word.id).fetchOne(db),
-              !current.isArchived,
-              current.packID == word.packID,
-              current.term == word.term,
-              current.translation == word.translation else {
+    private static func assign(_ words: [Word], to packID: UUID?, in db: Database) throws {
+        guard !words.isEmpty else {
+            return
+        }
+        let ids = words.map(\.id)
+        let rows = Word.where { $0.id.in(ids) }
+        let current = try Dictionary(uniqueKeysWithValues: rows.fetchAll(db).map { ($0.id, $0) })
+        guard words.allSatisfy({ word in
+            guard let saved = current[word.id] else {
+                return false
+            }
+            return !saved.isArchived && saved.packID == word.packID && saved.term == word.term &&
+                saved.translation == word.translation && saved.sourceLanguage == word.sourceLanguage &&
+                saved.targetLanguage == word.targetLanguage
+        }) else {
             throw WordPackDocument.Failure.changed
         }
         if let packID {
-            guard let pack = try WordPack.find(packID).fetchOne(db),
-                  current.sourceLanguage.id == Locale.Language(identifier: pack.learn).id,
-                  current.targetLanguage.id == Locale.Language(identifier: pack.speak).id,
-                  try Word.where({
-                      $0.packID.eq(packID) && $0.term.eq(word.term) && $0.translation.eq(word.translation)
-                  }).fetchCount(db) == 0 else {
-                throw WordPackDocument.Failure.invalid
+            guard let pack = try WordPack.find(packID).fetchOne(db) else {
+                throw WordPackDocument.Failure.unavailable
+            }
+            let members = try Word.where { $0.packID.eq(packID) }.fetchAll(db)
+            var seen = Set(members.map { [$0.term, $0.translation] })
+            for word in words where word.packID != packID {
+                guard word.sourceLanguage.id == Locale.Language(identifier: pack.learn).id,
+                      word.targetLanguage.id == Locale.Language(identifier: pack.speak).id,
+                      seen.insert([word.term, word.translation]).inserted else {
+                    throw WordPackDocument.Failure.invalid
+                }
             }
         }
-        current.packID = packID
-        current.updatedAt = Date()
-        try Word.update(current).execute(db)
+        let changed = words.filter { $0.packID != packID }.map(\.id)
+        let now = Date()
+        try Word.where { $0.id.in(changed) }.update {
+            $0.packID = #bind(packID)
+            $0.updatedAt = Date.SecondsRepresentation(queryOutput: now)
+        }.execute(db)
     }
 
     private static func attach(_ ids: Set<UUID>, to pack: WordPack, in db: Database) throws {
