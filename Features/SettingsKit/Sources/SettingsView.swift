@@ -210,8 +210,18 @@ public struct SettingsView<StatisticsPage: View>: View {
             if ExampleQueue.isAvailable {
                 Toggle(isOn: self.binding(settings, \.exampleSentencesEnabled)) {
                     Label {
+                        #if os(macOS)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(SettingsKitStrings.Settings.exampleSentences)
+                            Text(SettingsKitStrings.Settings.generated)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        .accessibilityElement(children: .combine)
+                        #else
                         Text(SettingsKitStrings.Settings.exampleSentences)
                         Text(SettingsKitStrings.Settings.generated)
+                        #endif
                     } icon: {
                         SettingsIcon.appleIntelligence
                     }
