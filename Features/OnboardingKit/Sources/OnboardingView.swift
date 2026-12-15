@@ -1,4 +1,5 @@
 import ComponentKit
+import LearningKit
 import SQLiteData
 public import SwiftUI
 import WordModelKit
@@ -9,6 +10,10 @@ public struct OnboardingView: View {
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
     @FetchAll private var words: [Word]
+
+    @FetchAll private var savedPacks: [WordPack]
+
+    @State private var pendingImport: [StarterPack]?
 
     @State private var model = OnboardingModel()
 
@@ -37,6 +42,14 @@ public struct OnboardingView: View {
         .animation(.smooth(duration: 0.35), value: self.model.phase.step)
         .task {
             self.model.loadLanguages()
+        }
+        .disabled(self.pendingImport != nil)
+        .task(id: self.pendingImport) {
+            guard let packs = self.pendingImport else {
+                return
+            }
+            await self.model.pickPacks(packs)
+            self.pendingImport = nil
         }
         .errorAlert(self.$model.error)
     }
@@ -78,7 +91,8 @@ public struct OnboardingView: View {
                 languages: languages,
                 preselected: preselected,
             ) { language in
-                self.model.learn(language, savedTerms: Set(self.words.map(\.term)))
+                let words = self.words.filter { StarterPack.sameLanguage($0.sourceLanguage, language) }
+                self.model.learn(language, savedTerms: Set(words.map(\.term)), savedPacks: self.savedPacks)
             }
 
         case .packs(let packs, let fallback):
@@ -86,7 +100,7 @@ public struct OnboardingView: View {
                 packs: packs,
                 canPickWord: !fallback.isEmpty,
                 onWord: self.model.pickWordInstead,
-                onPick: self.model.pickPack,
+                onPick: { self.pendingImport = $0 },
             )
 
         case .pick(let starters):

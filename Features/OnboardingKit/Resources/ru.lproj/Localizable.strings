@@ -5,45 +5,45 @@
 /* Button that ends the introduction. */
 "onboarding.start" = "Начать";
 /* Headline of the introduction. */
-"onboarding.welcome.title" = "Запоминайте слова, которые ищете";
+"onboarding.welcome.title" = "Запоминайте новые слова";
 /* Introduction: first thing the app does. */
-"onboarding.welcome.save.title" = "Сохраните слово";
+"onboarding.welcome.save.title" = "Добавьте слово";
 /* Introduction: how a word is saved. */
-"onboarding.welcome.save.description" = "Введите или произнесите его. Перевод делается прямо на устройстве.";
+"onboarding.welcome.save.description" = "Введите слово или произнесите его вслух. WordCache переведёт его прямо на устройстве.";
 /* Introduction: second thing the app does. */
-"onboarding.welcome.practice.title" = "Повторяйте свайпами";
+"onboarding.welcome.practice.title" = "Проверьте себя";
 /* Introduction: how practice works. */
-"onboarding.welcome.practice.description" = "Вправо, если знаете слово, влево, если ещё учите.";
+"onboarding.welcome.practice.description" = "Знаете слово? Смахните карточку вправо. Если нет, смахните влево.";
 /* Introduction: third thing the app does. */
-"onboarding.welcome.comeBack.title" = "Слово вернётся вовремя";
+"onboarding.welcome.comeBack.title" = "Повторяйте вовремя";
 /* Introduction: how spaced repetition works. */
-"onboarding.welcome.comeBack.description" = "Каждое слово возвращается как раз перед тем, как вы его забудете.";
+"onboarding.welcome.comeBack.description" = "WordCache подскажет, когда пора повторить слово, чтобы вы его не забыли.";
 /* Introduction: title over the wheel of languages the person may speak. */
 "onboarding.speak.title" = "На каком языке вы говорите?";
 /* Introduction: under the title over the wheel of languages the person may speak. */
-"onboarding.speak.subtitle" = "На него переводятся ваши слова. Позже это можно изменить в настройках.";
+"onboarding.speak.subtitle" = "На этот язык мы будем переводить слова. Его можно сменить в настройках.";
 /* Introduction: title over the wheel of languages to learn. */
 "onboarding.learn.title" = "Какой язык вы учите?";
 /* Introduction: under the title over the wheel of languages to learn. */
-"onboarding.learn.subtitle" = "Начните с одного. Языков можно добавить сколько угодно.";
+"onboarding.learn.subtitle" = "Позже можно будет добавить другие языки.";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "Выберите первое слово";
 /* Introduction: under the title over the words to pick from. */
-"onboarding.pick.subtitle" = "Подойдёт любое. Свои добавите позже.";
+"onboarding.pick.subtitle" = "Для начала подойдёт любое. Потом сможете добавить свои.";
 /* Introduction: title over the first flashcard. */
-"onboarding.practice.title" = "Знаете его?";
+"onboarding.practice.title" = "Знаете это слово?";
 /* Introduction: what to do with the first flashcard. */
 "onboarding.practice.flipHint" = "Нажмите на карточку, чтобы увидеть перевод.";
 /* Introduction: what to do once the flashcard shows its translation. */
-"onboarding.practice.swipeHint" = "Смахните вправо, если знаете, и влево, если ещё учите.";
+"onboarding.practice.swipeHint" = "Если знаете слово, смахните карточку вправо. Если нет, смахните влево.";
 /* Introduction: title over the dates a word comes back. */
-"onboarding.schedule.title" = "Слово вернётся как раз перед тем, как забудется";
+"onboarding.schedule.title" = "Когда повторять слово";
 /* Introduction: under the title over the dates a word comes back. */
-"onboarding.schedule.subtitle" = "Вспоминайте слово каждый раз, когда оно возвращается, и перерывы будут расти, пока оно не станет выученным.";
+"onboarding.schedule.subtitle" = "Чем лучше вы помните слово, тем реже оно появляется в карточках.";
 /* Introduction: title over the choice of reminder time. */
-"onboarding.remind.title" = "Когда напоминать вам о занятиях?";
+"onboarding.remind.title" = "Когда напоминать о занятиях?";
 /* Introduction: under the title over the choice of reminder time. */
-"onboarding.remind.subtitle" = "Одно напоминание в день и только когда есть слова для повторения.";
+"onboarding.remind.subtitle" = "Напомним раз в день, только если есть что повторить.";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "Утром";
 /* Introduction: reminder time choice, 8 in the evening. */
@@ -52,9 +52,15 @@
 "onboarding.remind.custom" = "В другое время";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "Без напоминаний";
-/* Pick the first starter pack. */
-"onboarding.packs.title" = "Выберите первый набор";
-/* Reassure learners about adding words. */
-"onboarding.packs.subtitle" = "Свои слова можно добавить в любой момент.";
+/* Heading for the pack selection step. */
+"onboarding.packs.title" = "Выберите наборы";
+/* People can select more than one pack across levels. */
+"onboarding.packs.subtitle" = "Можно выбрать сразу несколько наборов разных уровней.";
 /* Choose a single word instead of a pack. */
 "onboarding.packs.single" = "Начать с одного слова";
+/* Level filter for beginner packs. */
+"onboarding.packs.beginner" = "Начальный";
+/* Level filter for intermediate packs. */
+"onboarding.packs.intermediate" = "Средний";
+/* Level filter for advanced packs. */
+"onboarding.packs.advanced" = "Продвинутый";

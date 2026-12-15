@@ -27,20 +27,38 @@ extension Vocabulary {
             remindersEnabled: remindersEnabled,
         )
         return try await self.writePack { db in
-            if let shareID, let found = try WordPack.where({ $0.shareID.eq(shareID) }).fetchOne(db) {
-                return (found.id, [])
-            }
-            if let starterKey,
-               let found = try WordPack
-                   .where({ $0.starterKey.eq(starterKey) }).fetchAll(db)
-                   .first(where: { StarterPack.matches($0, key: starterKey, learn: pack.learn, speak: pack.speak) }) {
-                return (found.id, [])
-            }
-            try WordPack.insert { pack }.execute(db)
-            try Self.assign(moving, to: pack.id, in: db)
-            try Self.attach(existing, to: pack, in: db)
-            return (pack.id, try Self.insert(document.cards, into: pack, in: db))
+            try Self.insertPack(pack, cards: document.cards, moving: moving, existing: existing, in: db)
         }
+    }
+
+    public func importStarterPacks(_ starters: [StarterPack]) async throws -> [PackSnapshot] {
+        try await self.writePacks { db in
+            try starters.map { starter in
+                try Task.checkCancellation()
+                let pack = WordPack(document: starter.document, origin: .starter, starterKey: starter.id)
+                return try Self.insertPack(pack, cards: starter.document.cards, in: db)
+            }
+        }
+    }
+
+    private static func insertPack(_ pack: WordPack,
+                                   cards: [WordPackDocument.Card],
+                                   moving: [Word] = [],
+                                   existing: Set<UUID> = [],
+                                   in db: Database) throws -> (UUID, [UUID]) {
+        if let shareID = pack.shareID, let found = try WordPack.where({ $0.shareID.eq(shareID) }).fetchOne(db) {
+            return (found.id, [])
+        }
+        if let starterKey = pack.starterKey,
+           let found = try WordPack
+               .where({ $0.starterKey.eq(starterKey) }).fetchAll(db)
+               .first(where: { StarterPack.matches($0, key: starterKey, learn: pack.learn, speak: pack.speak) }) {
+            return (found.id, [])
+        }
+        try WordPack.insert { pack }.execute(db)
+        try Self.assign(moving, to: pack.id, in: db)
+        try Self.attach(existing, to: pack, in: db)
+        return (pack.id, try Self.insert(cards, into: pack, in: db))
     }
 
     @discardableResult
@@ -131,15 +149,27 @@ extension Vocabulary {
     }
 
     private func writePack(_ change: @Sendable (Database) throws -> (UUID, [UUID])) async throws -> PackSnapshot {
-        let (snapshot, added) = try await self.database.write { db in
+        let snapshots = try await self.writePacks { db in [try change(db)] }
+        guard let snapshot = snapshots.first else {
+            throw WordPackDocument.Failure.unavailable
+        }
+        return snapshot
+    }
+
+    private func writePacks(_ changes: @Sendable (Database) throws -> [(UUID, [UUID])]) async throws -> [PackSnapshot] {
+        let (snapshots, added) = try await self.database.write { db in
             try Task.checkCancellation()
-            let (id, added) = try change(db)
-            let result = try PackSnapshot(id, in: db)
-            _ = try result.document()
-            return (result, added)
+            let packs = try changes(db)
+            let snapshots = try packs.map { id, _ in
+                try Task.checkCancellation()
+                let snapshot = try PackSnapshot(id, in: db)
+                _ = try snapshot.document()
+                return snapshot
+            }
+            return (snapshots, packs.flatMap { $0.1 })
         }
         for id in added { self.additions.continuation.yield(id) }
-        return snapshot
+        return snapshots
     }
 
     public func assign(_ word: Word, to packID: UUID?) async throws {

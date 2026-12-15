@@ -52,9 +52,15 @@
 "onboarding.remind.custom" = "Başka bir saatte";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "Hatırlatma yok";
-/* Pick the first starter pack. */
-"onboarding.packs.title" = "İlk paketini seç";
-/* Reassure learners about adding words. */
-"onboarding.packs.subtitle" = "İstediğin zaman kendi kelimelerini ekle.";
+/* Heading for the pack selection step. */
+"onboarding.packs.title" = "Paketleri seç";
+/* People can select more than one pack across levels. */
+"onboarding.packs.subtitle" = "Farklı seviyelerden bir veya daha fazla paket seçebilirsin.";
 /* Choose a single word instead of a pack. */
 "onboarding.packs.single" = "Tek kelimeyle başla";
+/* Level filter for beginner packs. */
+"onboarding.packs.beginner" = "Başlangıç";
+/* Level filter for intermediate packs. */
+"onboarding.packs.intermediate" = "Orta";
+/* Level filter for advanced packs. */
+"onboarding.packs.advanced" = "İleri";

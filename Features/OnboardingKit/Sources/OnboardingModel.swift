@@ -98,9 +98,7 @@ final class OnboardingModel {
         self.phase = .learn(Self.including(preselected, in: languages), preselected: preselected)
     }
 
-    /// Saves the language to learn, then goes on to the starter words the person doesn't have yet, or straight to the
-    /// schedule when there are none.
-    func learn(_ language: Locale.Language, savedTerms: Set<String>) {
+    func learn(_ language: Locale.Language, savedTerms: Set<String>, savedPacks: [WordPack]) {
         do {
             try self.vocabulary.updateSettings { $0.selectedLanguage = language }
         } catch {
@@ -111,7 +109,9 @@ final class OnboardingModel {
         self.learned = language
         let starters = StarterWords.words(learned: language, translation: self.spoken)
             .filter { !savedTerms.contains($0.term) }
-        let packs = StarterPack.offered(learn: language, speak: self.spoken)
+        let packs = StarterPack.discover(learn: language, speak: self.spoken).filter { starter in
+            !savedPacks.contains { StarterPack.matches($0, key: starter.id, learn: language.id, speak: self.spoken.id) }
+        }
         if !packs.isEmpty {
             self.phase = .packs(packs, fallback: starters)
         } else if starters.isEmpty {
@@ -128,10 +128,10 @@ final class OnboardingModel {
         self.phase = .pick(fallback)
     }
 
-    func pickPack(_ starter: StarterPack) async {
+    func pickPacks(_ starters: [StarterPack]) async {
         do {
-            let snapshot = try await self.vocabulary.importPack(starter.document, origin: .starter, starterKey: starter.id)
-            guard let word = snapshot.words.first else {
+            let snapshots = try await self.vocabulary.importStarterPacks(starters)
+            guard let word = snapshots.first?.words.first else {
                 throw WordPackDocument.Failure.unavailable
             }
             self.phase = .practice(word)

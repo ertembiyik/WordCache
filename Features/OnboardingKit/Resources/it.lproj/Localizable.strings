@@ -52,9 +52,15 @@
 "onboarding.remind.custom" = "A un altro orario";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "Nessun promemoria";
-/* Pick the first starter pack. */
-"onboarding.packs.title" = "Scegli il primo pacchetto";
-/* Reassure learners about adding words. */
-"onboarding.packs.subtitle" = "Aggiungi le tue parole quando vuoi.";
+/* Heading for the pack selection step. */
+"onboarding.packs.title" = "Scegli i pacchetti";
+/* People can select more than one pack across levels. */
+"onboarding.packs.subtitle" = "Puoi scegliere più pacchetti, anche di livelli diversi.";
 /* Choose a single word instead of a pack. */
 "onboarding.packs.single" = "Inizia con una sola parola";
+/* Level filter for beginner packs. */
+"onboarding.packs.beginner" = "Principiante";
+/* Level filter for intermediate packs. */
+"onboarding.packs.intermediate" = "Intermedio";
+/* Level filter for advanced packs. */
+"onboarding.packs.advanced" = "Avanzato";

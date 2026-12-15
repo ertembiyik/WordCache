@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Add the selected packs and practice the first card. -->
+	<key>onboarding.packs.add</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Додати %1$d набір</string>
+			<key>few</key>
+			<string>Додати %1$d набори</string>
+			<key>many</key>
+			<string>Додати %1$d наборів</string>
+			<key>other</key>
+			<string>Додати %1$d набору</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

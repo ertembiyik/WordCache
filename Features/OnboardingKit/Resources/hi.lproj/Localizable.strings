@@ -52,9 +52,15 @@
 "onboarding.remind.custom" = "किसी और समय";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "कोई रिमाइंडर नहीं";
-/* Pick the first starter pack. */
-"onboarding.packs.title" = "अपना पहला पैक चुनें";
-/* Reassure learners about adding words. */
-"onboarding.packs.subtitle" = "कभी भी अपने शब्द जोड़ें।";
+/* Heading for the pack selection step. */
+"onboarding.packs.title" = "पैक चुनें";
+/* People can select more than one pack across levels. */
+"onboarding.packs.subtitle" = "आप अलग-अलग स्तरों से एक या कई पैक चुन सकते हैं।";
 /* Choose a single word instead of a pack. */
 "onboarding.packs.single" = "एक शब्द से शुरुआत करें";
+/* Level filter for beginner packs. */
+"onboarding.packs.beginner" = "शुरुआती";
+/* Level filter for intermediate packs. */
+"onboarding.packs.intermediate" = "मध्यम";
+/* Level filter for advanced packs. */
+"onboarding.packs.advanced" = "उन्नत";
