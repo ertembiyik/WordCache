@@ -1,7 +1,5 @@
 public import SwiftUI
 
-/// The container of settings rows: iOS's grouped list, and on a Mac the grouped form a settings window uses, with
-/// titles only, as a Mac's settings have no icon tiles.
 public struct SettingsForm<Content: View>: View {
 
     private let content: Content
@@ -20,7 +18,7 @@ public struct SettingsForm<Content: View>: View {
             self.content
         }
         .formStyle(.grouped)
-        .labelStyle(.titleOnly)
+        .labelStyle(.titleAndIcon)
         #endif
     }
 
