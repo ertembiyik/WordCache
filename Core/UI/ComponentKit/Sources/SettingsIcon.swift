@@ -65,6 +65,7 @@ public struct SettingsIcon: View {
                 .overlay {
                     Image(systemName: systemName)
                         .font(.system(size: side * 0.68, weight: .medium))
+                        .imageScale(.medium)
                         .foregroundStyle(gradient)
                 }
                 .overlay { shape.strokeBorder(.black.opacity(0.09), lineWidth: 1 / self.environment.displayScale) }
