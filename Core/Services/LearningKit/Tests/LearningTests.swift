@@ -25,6 +25,15 @@ struct LearningTests {
         )
     }
 
+    @Test(arguments: [0, 1, 2, 5, 10])
+    func `A first round balances both directions even when every card is new`(count: Int) {
+        let words = (0..<count).map { self.word("word \($0)") }
+        let plan = SessionPlan(due: [], unstudied: words, introducedToday: 0, settings: .default(locale: .current))
+        let reversed = plan.reversedWordIDs()
+        expectNoDifference(reversed.count, count / 2)
+        #expect(reversed.isSubset(of: Set(plan.words.map(\.id))))
+    }
+
     @Test
     func `A forgotten new word comes back within minutes`() throws {
         let (graded, review) = try Scheduler().grade(self.word("Hund"), .forgot, at: self.start)

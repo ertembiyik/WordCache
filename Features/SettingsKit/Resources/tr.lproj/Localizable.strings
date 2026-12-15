@@ -1,7 +1,7 @@
 /* Title of the Settings screen. */
 "settings.title" = "Ayarlar";
 /* Settings row: the language new words are translated into. */
-"settings.translateInto" = "Şu dile çevir";
+"settings.translateInto" = "Çeviri dili";
 /* Settings row: how many never-studied words a day's practice introduces. */
 "settings.newWordsPerDay" = "Günlük yeni kelime";
 /* Settings row: the most cards one practice session shows. */
@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud Eşzamanlama";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "Kelimeleriniz, örnekleriniz ve tekrarlarınız kendi özel iCloud'unuz üzerinden eşzamanlanır. Bunu kapatmak bu aygıttaki eşzamanlamayı durdurur; hiçbir şey silinmez.";
+"settings.iCloudSyncFooter" = "iCloud kelimelerini, paketlerini, örneklerini ve tekrar geçmişini tüm aygıtlarında eşzamanlar. Bu seçeneği kapatırsan eşzamanlama yalnızca bu aygıtta durur. Hiçbir veri silinmez.";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Tanıtımı yeniden izle";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -29,17 +29,17 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Saat";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache yalnızca oyun için hazır kelime olan günlerde anımsatır.";
+"reminders.footer" = "Yalnızca çalışacağın kelimeler olduğunda anımsatıcı alırsın.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Ayarlar'ı aç";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
-"reminders.deniedFooter" = "WordCache için bildirimler kapalı. Anımsatıcı almak için bildirimleri Ayarlar'dan açın.";
+"reminders.deniedFooter" = "WordCache bildirimleri kapalı. Anımsatıcı almak için Ayarlar’dan bildirimleri aç.";
 /* Title of the Appearance page and of its Settings row. */
 "appearance.title" = "Görünüm";
 /* Header over the choice of light or dark. */
 "appearance.colorScheme" = "Renk Düzeni";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "Koyu modu aç ya da WordCache cihazının ayarlarına uysun.";
+"appearance.colorScheme.detail" = "Açık veya koyu modu seç ya da aygıtının ayarlarını kullan.";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "Sistem";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "Çeviri";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "Bir kelime ve öbür yüzü";
+"appearance.appIcon.translation.detail" = "Bir kelime ve çevirisi";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Mavi";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "Altında turuncu var";
+"appearance.appIcon.blue.detail" = "Biraz turuncu";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Gece Yarısı";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Geç saat oyunları için";
+"appearance.appIcon.midnight.detail" = "Gece çalışmayı sevenlere";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Tabela";
 /* Under that app icon's name, a short playful line. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "Bizi destekle";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "WordCache ücretsizdir; reklam yok, kilitli özellik yok. Bahşişler ona harcanan zamanı destekler. Bahşiş tek seferlik bir satın alımdır ve hiçbir şeyin kilidini açmaz.";
+"support.message" = "WordCache ücretsiz ve reklamsız. Tüm özellikleri hemen kullanabilirsin. Tek seferlik bir bahşişle uygulamanın geliştirilmesine destek olabilirsin.";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "%@ bahşiş bırak";
 /* Alert when the purchase of a tip fails. */
@@ -91,11 +91,11 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "Onay Bekleniyor";
 /* Under that title. */
-"support.pending.message" = "Bahşiş onaylandığında tamamlanır.";
+"support.pending.message" = "Ödeme, bahşiş onaylandığında alınır.";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@, %2$@";
 /* Under the Support row after a tip, for the rest of the visit. */
-"support.thanks" = "Bahşiş için teşekkürler! WordCache’in herkes için ücretsiz kalmasına yardım ediyorsunuz.";
+"support.thanks" = "Bahşişin için teşekkürler! WordCache’in herkes için ücretsiz kalmasına yardımcı oluyorsun.";
 /* An alert when the tips couldn't be loaded for the Support sheet. */
 "support.loadFailed.title" = "Bahşişler yüklenemedi";
 /* Under that title. */
@@ -105,22 +105,22 @@
 /* Mac only. Title of the Settings tab and of its switch that lets AI apps on this Mac use WordCache through the Model Context Protocol. MCP is a name; keep it in Latin letters. */
 "mcp.title" = "MCP Sunucusu";
 /* Mac only. Explains local access and actions that require confirmation. */
-"mcp.footer" = "Bu Mac’teki uygulamalar kelimeleri okuyup ekleyebilir, tekrarları kaydedebilir ve paketlerinizi düzenleyebilir. Kart kaldırmak, paket silmek ve bağlantı paylaşmak için onayınız gerekir.";
+"mcp.footer" = "Bu Mac’teki uygulamalar kelimelerini okuyabilir, yeni kelimeler ekleyebilir, tekrarları kaydedebilir ve paketlerini düzenleyebilir. Kart kaldırmak, paket silmek ve bağlantı paylaşmak için onayın gerekir.";
 /* Mac only. Label over the web address AI apps connect to. */
 "mcp.address" = "Adres";
 /* Mac only. Label over the Terminal command that adds WordCache to Claude Code, an AI app. Claude Code is a name. */
 "mcp.connect.title" = "Claude Code’a Ekle";
 /* Mac only. Under the command that adds WordCache to Claude Code. Terminal is the Mac app. */
-"mcp.connect.footer" = "Bu komutu Terminal’de çalıştırın. Diğer yapay zekâ uygulamaları yukarıdaki adrese bağlanır.";
+"mcp.connect.footer" = "Bu komutu Terminal’de çalıştır. Diğer yapay zekâ uygulamaları yukarıdaki adrese bağlanır.";
 /* Mac only. Button that copies the address or the command. */
 "mcp.copy" = "Kopyala";
 /* Mac only. Shown when the MCP server is switched on but couldn't start. */
-"mcp.failed" = "Sunucu başlatılamadı: başka uygulamalar portlarını kullanıyor. Onları kapatıp sunucuyu yeniden açın.";
+"mcp.failed" = "Başka uygulamalar aynı bağlantı noktalarını kullandığı için sunucu başlatılamadı. Bu uygulamaları kapatıp sunucuyu yeniden başlat.";
 /* Switch that generates example sentences on this device. */
 "settings.exampleSentences" = "Örnek Cümleler";
 
 /* Language the person is learning. */
-"settings.learningLanguage" = "Öğrenilen dil";
+"settings.learningLanguage" = "Öğrendiğin dil";
 
 /* Subtitle explaining where example sentences are generated. */
-"settings.generated" = "Aygıtta oluşturuldu";
+"settings.generated" = "Aygıtında oluşturulur";

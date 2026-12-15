@@ -14,6 +14,30 @@ struct ExampleQueueTests {
     @Dependency(\.defaultDatabase) private var database
 
     @Test
+    func `a practice word outside the newest five goes first`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        let words = try ["Brot", "Milch", "Hund", "Wald", "Baum", "Buch"].map { term in
+            try vocabulary.add(
+                term: term,
+                translation: "test",
+                sourceLanguage: Locale.Language(identifier: "de"),
+                targetLanguage: Locale.Language(identifier: "en"),
+            )
+        }
+        let events = AsyncStream<String>.makeStream()
+        var iterator = events.stream.makeAsyncIterator()
+        let queue = ExampleQueue(vocabulary: Vocabulary(database: self.database), supportedCodes: { ["de"] }) { word in
+            events.continuation.yield(word.term)
+            return nil
+        }
+        queue.setState(.active)
+        queue.prioritize([words[0].id])
+        let first = await iterator.next()
+        queue.setState(.paused)
+        expectNoDifference(first, "Brot")
+    }
+
+    @Test
     func `cancellation and replacement`() async throws {
         let vocabulary = Vocabulary(database: self.database)
         let german = Locale.Language(identifier: "de")

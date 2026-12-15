@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud 同步";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "你的单词、例句和复习记录通过你自己的私人 iCloud 同步。关闭后会停止此设备上的同步，不会删除任何内容。";
+"settings.iCloudSyncFooter" = "iCloud 会在你的所有设备间同步单词、词包、例句和复习记录。关闭此选项只会停止在这台设备上同步，不会删除任何数据。";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "重新观看介绍";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "时间";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache 只会在有单词可以玩的日子提醒你。";
+"reminders.footer" = "只有在有单词需要练习时，你才会收到提醒。";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "打开设置";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -39,7 +39,7 @@
 /* Header over the choice of light or dark. */
 "appearance.colorScheme" = "配色方案";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "开启深色模式，或让 WordCache 跟随设备的设置。";
+"appearance.colorScheme.detail" = "选择浅色或深色模式，也可以跟随系统设置。";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "系统";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "翻译";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "一个词和它的另一面";
+"appearance.appIcon.translation.detail" = "单词与译文";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "蓝色";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "底下是橙色";
+"appearance.appIcon.blue.detail" = "一抹橙色";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "午夜";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "适合深夜来一局";
+"appearance.appIcon.midnight.detail" = "适合夜间学习";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "翻牌";
 /* Under that app icon's name, a short playful line. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "支持我们";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "WordCache 免费，没有广告，也没有任何锁定的功能。小费用于支持投入其中的时间。小费是一次性购买，不会解锁任何内容。";
+"support.message" = "WordCache 的所有功能均可免费使用，且没有广告。你可以通过一次性打赏支持应用开发。";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "打赏 %@";
 /* Alert when the purchase of a tip fails. */
@@ -91,7 +91,7 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "等待批准";
 /* Under that title. */
-"support.pending.message" = "批准后即可完成打赏。";
+"support.pending.message" = "打赏获批后才会扣款。";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@，%2$@";
 /* Under the Support row after a tip, for the rest of the visit. */

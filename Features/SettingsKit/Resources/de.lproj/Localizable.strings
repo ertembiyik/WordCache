@@ -1,7 +1,7 @@
 /* Title of the Settings screen. */
 "settings.title" = "Einstellungen";
 /* Settings row: the language new words are translated into. */
-"settings.translateInto" = "Übersetzen in";
+"settings.translateInto" = "Zielsprache";
 /* Settings row: how many never-studied words a day's practice introduces. */
 "settings.newWordsPerDay" = "Neue Wörter pro Tag";
 /* Settings row: the most cards one practice session shows. */
@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud-Synchronisierung";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "Deine Wörter, Beispiele und Wiederholungen werden über dein eigenes privates iCloud synchronisiert. Wenn du das ausschaltest, endet die Synchronisierung auf diesem Gerät; es wird nichts gelöscht.";
+"settings.iCloudSyncFooter" = "iCloud synchronisiert deine Wörter, Pakete, Beispiele und Wiederholungen auf allen Geräten. Wenn du die Synchronisierung hier ausschaltest, bleiben alle Daten erhalten. Andere Geräte synchronisieren weiterhin.";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Einführung wiederholen";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Uhrzeit";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache erinnert dich nur an Tagen, an denen Wörter für eine Runde bereit sind.";
+"reminders.footer" = "Du erhältst nur dann eine Erinnerung, wenn es Wörter zum Üben gibt.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Einstellungen öffnen";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -39,7 +39,7 @@
 /* Header over the choice of light or dark. */
 "appearance.colorScheme" = "Farbschema";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "Aktiviere den Dunkelmodus oder lass WordCache den Einstellungen deines Geräts folgen.";
+"appearance.colorScheme.detail" = "Wähle den hellen oder dunklen Modus oder übernimm die Systemeinstellung.";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "System";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "Übersetzung";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "Ein Wort und seine Rückseite";
+"appearance.appIcon.translation.detail" = "Ein Wort und seine Übersetzung";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Blau";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "Mit Orange darunter";
+"appearance.appIcon.blue.detail" = "Mit einem Hauch Orange";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Mitternacht";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Für späte Runden";
+"appearance.appIcon.midnight.detail" = "Für Nachtschwärmer";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Klappe";
 /* Under that app icon's name, a short playful line. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "Uns unterstützen";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "WordCache ist kostenlos, ohne Werbung und ohne gesperrte Funktionen. Trinkgeld unterstützt die Zeit, die hineinfließt. Ein Trinkgeld ist ein einmaliger Kauf und schaltet nichts frei.";
+"support.message" = "WordCache ist kostenlos und werbefrei. Mit einem einmaligen Trinkgeld unterstützt du die Weiterentwicklung. Alle Funktionen sind bereits verfügbar.";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "%@ Trinkgeld geben";
 /* Alert when the purchase of a tip fails. */
@@ -91,7 +91,7 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "Wartet auf Freigabe";
 /* Under that title. */
-"support.pending.message" = "Das Trinkgeld geht durch, sobald es freigegeben ist.";
+"support.pending.message" = "Der Betrag wird erst nach der Genehmigung abgebucht.";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@, %2$@";
 /* Under the Support row after a tip, for the rest of the visit. */

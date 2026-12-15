@@ -7,10 +7,7 @@ public struct FlashcardExample: Hashable, Sendable {
 
     public let translation: String?
 
-    public var revealed: Bool
-
-    public init(text: AttributedString, translation: String?, revealed: Bool) {
-        self.revealed = revealed
+    public init(text: AttributedString, translation: String?) {
         self.text = text
         self.translation = translation?.isEmpty == true ? nil : translation
     }
@@ -37,6 +34,8 @@ public struct FlashcardView: View {
     /// Owned by the screen: the stack's gesture reports taps, so the card has no gesture of its own.
     private let isFlipped: Bool
 
+    @State private var showsTranslation = false
+
     private let onFlip: () -> Void
 
     public init(front: String,
@@ -61,7 +60,7 @@ public struct FlashcardView: View {
         guard let example = self.example else {
             return self.back
         }
-        return [self.back, String(example.text.characters), example.revealed ? example.translation : nil]
+        return [self.back, String(example.text.characters), self.showsTranslation ? example.translation : nil]
             .compactMap { $0 }.joined(separator: "\n")
     }
 
@@ -72,7 +71,13 @@ public struct FlashcardView: View {
             back: self.back,
             tint: self.tint,
             example: self.example,
+            showsTranslation: self.$showsTranslation,
         )
+        .onChange(of: self.isFlipped) {
+            if !self.isFlipped {
+                self.showsTranslation = false
+            }
+        }
         .animation(.bouncy(duration: 0.6), value: self.isFlipped)
         .overlay {
             SwipeLabel(progress: self.dragProgress, direction: self.dragDirection)
@@ -99,6 +104,7 @@ private struct FlipView: View, Animatable {
     let tint: CardTint
 
     let example: FlashcardExample?
+    @Binding var showsTranslation: Bool
 
     var animatableData: Double {
         get { self.angle }
@@ -114,10 +120,20 @@ private struct FlipView: View, Animatable {
             .opacity(isFrontVisible ? 1 : 0)
 
             CardSideView(tint: self.tint) {
-                CardBackPage(word: self.front, answer: self.back, example: self.example)
+                CardBackPage(
+                    word: self.front,
+                    answer: self.back,
+                    example: self.example,
+                    showsTranslation: self.$showsTranslation,
+                )
             }
             .rotation3DEffect(.degrees(180), axis: (0, 1, 0))
             .opacity(isFrontVisible ? 0 : 1)
+            .transformPreference(CardButtonKey.self) { button in
+                if isFrontVisible {
+                    button = nil
+                }
+            }
         }
         .rotation3DEffect(.degrees(self.angle), axis: (0, 1, 0), perspective: 0.8)
     }
@@ -167,6 +183,7 @@ private struct CardBackPage: View {
     let word: String
     let answer: String
     let example: FlashcardExample?
+    @Binding var showsTranslation: Bool
 
     var body: some View {
         VStack(spacing: 10) {
@@ -190,14 +207,22 @@ private struct CardBackPage: View {
                         .font(.system(.body, design: .rounded))
                         .layoutPriority(1)
                     if let translation = example.translation {
-                        if example.revealed {
+                        if self.showsTranslation {
                             Text(translation)
                                 .font(.system(.callout, design: .rounded))
                                 .foregroundStyle(.secondary)
                         } else {
-                            Label(ComponentKitStrings.Flashcard.flip, systemImage: "translate")
+                            let title = ComponentKitStrings.Flashcard.showTranslation
+                            Label(title, systemImage: "translate")
                                 .font(.system(.footnote, design: .rounded, weight: .medium))
                                 .foregroundStyle(.secondary)
+                                .padding(.horizontal, 8)
+                                .frame(minHeight: 44)
+                                .anchorPreference(key: CardButtonKey.self, value: .bounds) { anchor in
+                                    CardButtonKey.Target(bounds: anchor, title: title) {
+                                        self.showsTranslation = true
+                                    }
+                                }
                         }
                     }
                 } else {

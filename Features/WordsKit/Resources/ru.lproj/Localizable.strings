@@ -5,7 +5,7 @@
 /* Swipe action that takes a word out of practice. */
 "words.archive" = "В архив";
 /* Swipe action that brings an archived word back into practice. */
-"words.restore" = "Вернуть";
+"words.restore" = "Из архива";
 /* Toolbar button that opens Settings. */
 "words.settings" = "Настройки";
 /* VoiceOver hint of a word row whose translation is hidden. */
@@ -23,15 +23,15 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "Нет новых слов";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "Добавленные слова ждут здесь первой тренировки.";
+"words.empty.new.description" = "Здесь появятся слова, которые вы ещё не повторяли.";
 /* Title shown when the Learning filter has no words. */
-"words.empty.learning.title" = "Нет слов в изучении";
+"words.empty.learning.title" = "Пока нечего повторять";
 /* Description shown when the Learning filter has no words. */
-"words.empty.learning.description" = "Слово попадает сюда после первой тренировки.";
+"words.empty.learning.description" = "После первой тренировки слова появятся здесь.";
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "Пока нет выученных слов";
 /* Description shown when the Mastered filter has no words. */
-"words.empty.mastered.description" = "Слово считается выученным, когда вы помните его около трёх недель.";
+"words.empty.mastered.description" = "Слово считается выученным, если вы помните его даже через три недели.";
 /* Title of the Mac window while it lists every word. */
 "words.title" = "Слова";
 /* Mac toolbar switch that shows every word's translation instead of hiding it. */
@@ -41,7 +41,7 @@
 /* Title shown when no words are archived. */
 "words.empty.archived.title" = "В архиве нет слов";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
-"words.empty.archived.description" = "Слова из архива хранятся здесь и не попадают в тренировки.";
+"words.empty.archived.description" = "Слова из архива не участвуют в тренировках.";
 /* Section for packs in the library. */
 "packs.yours" = "Мои наборы";
 /* Difficulty heading for packs. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "Напоминания о занятиях";
 /* Offer an additional daily time. */
-"packs.second" = "Второе время";
+"packs.second" = "Второе напоминание";
 /* New card word field. */
 "packs.word" = "Слово";
 /* Translation for the new card. */
@@ -83,13 +83,13 @@
 /* Export as a file without uploading. */
 "packs.file" = "Поделиться файлом";
 /* Remove the published copy from the server. */
-"packs.revoke" = "Удалить общую ссылку";
+"packs.revoke" = "Отключить ссылку";
 /* Delete a pack from the library. */
 "packs.delete" = "Удалить набор";
 /* Delete the pack but keep its words. */
 "packs.keep" = "Оставить слова";
 /* Also delete the words in the pack. */
-"packs.deleteWords" = "Удалить и слова";
+"packs.deleteWords" = "Удалить вместе со словами";
 /* Notification permission was declined. */
 "packs.denied" = "Разрешите уведомления в настройках.";
 
@@ -118,11 +118,11 @@
 /* Heading above suggested packs. */
 "packs.forYou" = "Для вас";
 /* Heading above suggested packs. */
-"packs.tryNext" = "Попробуйте дальше";
+"packs.tryNext" = "Что учить дальше";
 /* Language of the words to learn. */
-"packs.source" = "С языка";
+"packs.source" = "Язык слов";
 /* Language of the translations. */
-"packs.target" = "На язык";
+"packs.target" = "Язык перевода";
 /* Saved words available to add to this pack. */
 "packs.myWords" = "Мои слова";
 /* Pick a custom folder color. */
@@ -158,7 +158,7 @@
 /* Heading for a themed collection of packs. */
 "collection.relationships" = "По душам";
 /* Heading for a themed collection of packs. */
-"collection.shopping" = "В поисках скидок";
+"collection.shopping" = "За покупками";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "Подборки";
 
@@ -187,4 +187,11 @@
 "words.removeFromPack" = "Убрать из набора";
 
 /* Word source or pack action in the Words menu. */
-"words.yourPacks" = "Ваши наборы";
+"words.yourPacks" = "Мои наборы";
+
+/* Start selecting words from the row menu. */
+"words.select" = "Выбрать";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "Удалить выбранные слова навсегда?";
+/* Packs contain words for one language pair. */
+"words.samePair" = "Выберите слова с переводом на один и тот же язык.";

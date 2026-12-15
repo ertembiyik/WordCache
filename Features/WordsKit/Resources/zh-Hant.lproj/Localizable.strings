@@ -23,7 +23,7 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "沒有新單字";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "加入的單字會在這裡等待練習。";
+"words.empty.new.description" = "還沒練習過的單字會顯示在這裡。";
 /* Title shown when the Learning filter has no words. */
 "words.empty.learning.title" = "沒有學習中的單字";
 /* Description shown when the Learning filter has no words. */
@@ -31,7 +31,7 @@
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "還沒有已掌握的單字";
 /* Description shown when the Mastered filter has no words. */
-"words.empty.mastered.description" = "記住一個單字約三週後，就算掌握了。";
+"words.empty.mastered.description" = "約三週後仍能記住的單字會標示為已掌握。";
 /* Title of the Mac window while it lists every word. */
 "words.title" = "單字";
 /* Mac toolbar switch that shows every word's translation instead of hiding it. */
@@ -43,7 +43,7 @@
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
 "words.empty.archived.description" = "封存的單字會保留在這裡，不再出現在練習中。";
 /* Section for packs in the library. */
-"packs.yours" = "我的詞包";
+"packs.yours" = "我的單字包";
 /* Difficulty heading for packs. */
 "packs.beginner" = "初級";
 /* Create a pack. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "學習提醒";
 /* Offer an additional daily time. */
-"packs.second" = "第二個時間";
+"packs.second" = "第二次提醒";
 /* New card word field. */
 "packs.word" = "單字";
 /* Translation for the new card. */
@@ -160,14 +160,14 @@
 /* Heading for a themed collection of packs. */
 "collection.shopping" = "尋找優惠";
 /* Pack discovery section or its expansion control. */
-"packs.explore" = "探索詞包";
+"packs.explore" = "探索單字包";
 
 /* Pack link upload failure. */
 "packs.linkFailed" = "無法建立連結";
 /* Pack link upload failure. */
 "packs.retry" = "再試一次";
 /* Pack link upload failure. */
-"packs.fileFallback" = "你仍可將詞包以檔案形式分享。";
+"packs.fileFallback" = "你仍可將單字包以檔案形式分享。";
 /* Pack link upload failure. */
 "packs.rateLimit" = "請稍等一分鐘再試。";
 
@@ -175,16 +175,23 @@
 "words.allWords" = "所有單字";
 
 /* Word source or pack action in the Words menu. */
-"words.fromPacks" = "來自詞包";
+"words.fromPacks" = "來自單字包";
 
 /* Word source or pack action in the Words menu. */
-"words.addToPack" = "加入詞包";
+"words.addToPack" = "加入單字包";
 
 /* Word source or pack action in the Words menu. */
-"words.moveToPack" = "移至詞包";
+"words.moveToPack" = "移至單字包";
 
 /* Word source or pack action in the Words menu. */
-"words.removeFromPack" = "從詞包移除";
+"words.removeFromPack" = "從單字包移除";
 
 /* Word source or pack action in the Words menu. */
-"words.yourPacks" = "你的詞包";
+"words.yourPacks" = "你的單字包";
+
+/* Start selecting words from the row menu. */
+"words.select" = "選取";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "要永久刪除所選單字嗎？";
+/* Packs contain words for one language pair. */
+"words.samePair" = "請選取譯文語言相同的單字。";

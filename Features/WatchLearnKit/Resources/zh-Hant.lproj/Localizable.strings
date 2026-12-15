@@ -11,9 +11,9 @@
 /* VoiceOver label of the button that answers a card: the person is still learning the word. */
 "card.stillLearning" = "還在學";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "下一局：%1$@";
+"learn.nextReview" = "下次複習：%1$@";
 /* Button after a session that starts the next one. */
-"learn.playNext" = "再玩一局";
+"learn.playNext" = "繼續練習";
 /* Shown when no word is due. */
 "learn.caughtUp.title" = "全部完成";
 /* Title shown on Apple Watch when there are no words. */
@@ -26,16 +26,16 @@
 "learn.message.perfect3" = "零失誤！";
 /* Encouragement after a session with most words remembered. */
 "learn.message.good1" = "不錯！";
-"learn.message.good2" = "這局很棒！";
+"learn.message.good2" = "大部分都答對了！";
 "learn.message.good3" = "繼續保持！";
 /* Encouragement after a session with about half the words remembered. */
 "learn.message.okay1" = "很努力！";
 "learn.message.okay2" = "繼續練習！";
 "learn.message.okay3" = "快成功了！";
 /* Encouragement after a session with few words remembered. */
-"learn.message.low1" = "複習一下單字，再來挑戰！";
+"learn.message.low1" = "晚點再複習一次這些單字吧";
 "learn.message.low2" = "加油，你做得到！";
-"learn.message.low3" = "每一局都讓你更進一步！";
+"learn.message.low3" = "別急，照自己的步調學習";
 /* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
 "words.loading" = "正在從 iCloud 載入你的單字…";
 /* Stage of a word never studied. */

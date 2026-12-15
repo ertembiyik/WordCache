@@ -9,15 +9,15 @@
 /* Introduction: first thing the app does. */
 "onboarding.welcome.save.title" = "保存单词";
 /* Introduction: how a word is saved. */
-"onboarding.welcome.save.description" = "输入或说出来。翻译直接在设备上完成。";
+"onboarding.welcome.save.description" = "输入或念出单词，WordCache 就会在设备上翻译。";
 /* Introduction: second thing the app does. */
-"onboarding.welcome.practice.title" = "轻扫练习";
+"onboarding.welcome.practice.title" = "用卡片自测";
 /* Introduction: how practice works. */
-"onboarding.welcome.practice.description" = "认识就向右轻扫，还在学就向左轻扫。";
+"onboarding.welcome.practice.description" = "记得单词的意思就向右轻扫卡片，不记得就向左轻扫。";
 /* Introduction: third thing the app does. */
-"onboarding.welcome.comeBack.title" = "按时回来";
+"onboarding.welcome.comeBack.title" = "适时复习";
 /* Introduction: how spaced repetition works. */
-"onboarding.welcome.comeBack.description" = "每个单词都会在你快要忘记前回来。";
+"onboarding.welcome.comeBack.description" = "WordCache 会根据你的回答，安排每个单词的下次复习时间。";
 /* Introduction: title over the wheel of languages the person may speak. */
 "onboarding.speak.title" = "你说什么语言？";
 /* Introduction: under the title over the wheel of languages the person may speak. */
@@ -25,25 +25,25 @@
 /* Introduction: title over the wheel of languages to learn. */
 "onboarding.learn.title" = "你在学什么语言？";
 /* Introduction: under the title over the wheel of languages to learn. */
-"onboarding.learn.subtitle" = "先从一种开始。你可以添加任意多种语言。";
+"onboarding.learn.subtitle" = "之后还可以添加其他语言。";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "选择你的第一个单词";
 /* Introduction: under the title over the words to pick from. */
-"onboarding.pick.subtitle" = "任选一个都行。之后再添加你自己的单词。";
+"onboarding.pick.subtitle" = "先选一个单词试试。之后可以添加自己的单词。";
 /* Introduction: title over the first flashcard. */
-"onboarding.practice.title" = "你认识它吗？";
+"onboarding.practice.title" = "你知道这个单词的意思吗？";
 /* Introduction: what to do with the first flashcard. */
 "onboarding.practice.flipHint" = "轻点卡片查看翻译。";
 /* Introduction: what to do once the flashcard shows its translation. */
-"onboarding.practice.swipeHint" = "认识就向右轻扫，还在学就向左轻扫。";
+"onboarding.practice.swipeHint" = "记得就向右轻扫，不记得就向左轻扫。";
 /* Introduction: title over the dates a word comes back. */
-"onboarding.schedule.title" = "就在你快要忘记前回来";
+"onboarding.schedule.title" = "复习计划";
 /* Introduction: under the title over the dates a word comes back. */
-"onboarding.schedule.subtitle" = "每次单词回来时都记住它，间隔就会越来越长，直到你掌握它。";
+"onboarding.schedule.subtitle" = "单词记得越牢，两次复习之间的间隔就越长。";
 /* Introduction: title over the choice of reminder time. */
 "onboarding.remind.title" = "我们什么时候提醒你练习？";
 /* Introduction: under the title over the choice of reminder time. */
-"onboarding.remind.subtitle" = "每天一次，只在有单词待复习时提醒。";
+"onboarding.remind.subtitle" = "只在有单词需要复习时提醒你，每天一次。";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "早上";
 /* Introduction: reminder time choice, 8 in the evening. */
@@ -52,9 +52,15 @@
 "onboarding.remind.custom" = "其他时间";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "不提醒";
-/* Pick the first starter pack. */
-"onboarding.packs.title" = "选择第一个词包";
-/* Reassure learners about adding words. */
-"onboarding.packs.subtitle" = "随时添加自己的单词。";
+/* Heading for the pack selection step. */
+"onboarding.packs.title" = "选择词包";
+/* People can select more than one pack across levels. */
+"onboarding.packs.subtitle" = "可以从不同级别中选择一个或多个词包。";
 /* Choose a single word instead of a pack. */
 "onboarding.packs.single" = "从一个单词开始";
+/* Level filter for beginner packs. */
+"onboarding.packs.beginner" = "初级";
+/* Level filter for intermediate packs. */
+"onboarding.packs.intermediate" = "中级";
+/* Level filter for advanced packs. */
+"onboarding.packs.advanced" = "高级";

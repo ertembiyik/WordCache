@@ -9,15 +9,15 @@
 /* Introduction: first thing the app does. */
 "onboarding.welcome.save.title" = "Guarda una palabra";
 /* Introduction: how a word is saved. */
-"onboarding.welcome.save.description" = "Escríbela o dila. Se traduce directamente en tu dispositivo.";
+"onboarding.welcome.save.description" = "Escribe una palabra o dila en voz alta. WordCache la traduce en tu dispositivo.";
 /* Introduction: second thing the app does. */
-"onboarding.welcome.practice.title" = "Practica deslizando";
+"onboarding.welcome.practice.title" = "Ponte a prueba";
 /* Introduction: how practice works. */
-"onboarding.welcome.practice.description" = "Desliza a la derecha si sabes una palabra y a la izquierda si aún la estás aprendiendo.";
+"onboarding.welcome.practice.description" = "Desliza la tarjeta a la derecha si conoces la palabra o a la izquierda si necesitas practicar más.";
 /* Introduction: third thing the app does. */
-"onboarding.welcome.comeBack.title" = "Vuelve justo a tiempo";
+"onboarding.welcome.comeBack.title" = "Repasa a tu ritmo";
 /* Introduction: how spaced repetition works. */
-"onboarding.welcome.comeBack.description" = "Cada palabra vuelve justo antes de que la olvides.";
+"onboarding.welcome.comeBack.description" = "Según tus respuestas, WordCache decide cuándo volver a mostrarte cada palabra.";
 /* Introduction: title over the wheel of languages the person may speak. */
 "onboarding.speak.title" = "¿Qué idioma hablas?";
 /* Introduction: under the title over the wheel of languages the person may speak. */
@@ -25,25 +25,25 @@
 /* Introduction: title over the wheel of languages to learn. */
 "onboarding.learn.title" = "¿Qué idioma estás aprendiendo?";
 /* Introduction: under the title over the wheel of languages to learn. */
-"onboarding.learn.subtitle" = "Empieza con uno. Puedes añadir todos los idiomas que quieras.";
+"onboarding.learn.subtitle" = "Puedes añadir más idiomas en cualquier momento.";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "Elige tu primera palabra";
 /* Introduction: under the title over the words to pick from. */
-"onboarding.pick.subtitle" = "Cualquiera sirve. Después añadirás las tuyas.";
+"onboarding.pick.subtitle" = "Elige una palabra para probar. Podrás añadir las tuyas más adelante.";
 /* Introduction: title over the first flashcard. */
-"onboarding.practice.title" = "¿La conoces?";
+"onboarding.practice.title" = "¿Conoces esta palabra?";
 /* Introduction: what to do with the first flashcard. */
 "onboarding.practice.flipHint" = "Toca la tarjeta para ver la traducción.";
 /* Introduction: what to do once the flashcard shows its translation. */
-"onboarding.practice.swipeHint" = "Desliza a la derecha si la sabes y a la izquierda si aún la estás aprendiendo.";
+"onboarding.practice.swipeHint" = "Desliza la tarjeta a la derecha si conoces la palabra o a la izquierda si no la recuerdas.";
 /* Introduction: title over the dates a word comes back. */
-"onboarding.schedule.title" = "Vuelve justo antes de que la olvides";
+"onboarding.schedule.title" = "Tu plan de repaso";
 /* Introduction: under the title over the dates a word comes back. */
-"onboarding.schedule.subtitle" = "Recuerda la palabra cada vez que vuelva y los intervalos se alargarán hasta que la domines.";
+"onboarding.schedule.subtitle" = "Cuanto mejor recuerdes una palabra, menos veces tendrás que repasarla.";
 /* Introduction: title over the choice of reminder time. */
 "onboarding.remind.title" = "¿Cuándo quieres que te recordemos practicar?";
 /* Introduction: under the title over the choice of reminder time. */
-"onboarding.remind.subtitle" = "Un recordatorio al día, y solo si hay palabras pendientes.";
+"onboarding.remind.subtitle" = "Te avisaremos una vez al día, solo si tienes palabras que repasar.";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "Por la mañana";
 /* Introduction: reminder time choice, 8 in the evening. */
@@ -52,9 +52,15 @@
 "onboarding.remind.custom" = "A otra hora";
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "Sin recordatorios";
-/* Pick the first starter pack. */
-"onboarding.packs.title" = "Elige tu primer paquete";
-/* Reassure learners about adding words. */
-"onboarding.packs.subtitle" = "Añade tus palabras cuando quieras.";
+/* Heading for the pack selection step. */
+"onboarding.packs.title" = "Elige paquetes";
+/* People can select more than one pack across levels. */
+"onboarding.packs.subtitle" = "Puedes elegir varios paquetes de distintos niveles.";
 /* Choose a single word instead of a pack. */
 "onboarding.packs.single" = "Empezar con una sola palabra";
+/* Level filter for beginner packs. */
+"onboarding.packs.beginner" = "Principiante";
+/* Level filter for intermediate packs. */
+"onboarding.packs.intermediate" = "Intermedio";
+/* Level filter for advanced packs. */
+"onboarding.packs.advanced" = "Avanzado";

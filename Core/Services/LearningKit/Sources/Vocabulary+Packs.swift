@@ -17,7 +17,7 @@ extension Vocabulary {
                            starterKey: String? = nil,
                            shareID: String? = nil,
                            remindersEnabled: Bool = false,
-                           moving: Word? = nil,
+                           moving: [Word] = [],
                            existing: Set<UUID> = []) async throws -> PackSnapshot {
         let pack = WordPack(
             document: document,
@@ -27,22 +27,38 @@ extension Vocabulary {
             remindersEnabled: remindersEnabled,
         )
         return try await self.writePack { db in
-            if let shareID, let found = try WordPack.where({ $0.shareID.eq(shareID) }).fetchOne(db) {
-                return (found.id, [])
-            }
-            if let starterKey,
-               let found = try WordPack
-                   .where({ $0.starterKey.eq(starterKey) }).fetchAll(db)
-                   .first(where: { StarterPack.matches($0, key: starterKey, learn: pack.learn, speak: pack.speak) }) {
-                return (found.id, [])
-            }
-            try WordPack.insert { pack }.execute(db)
-            if let moving {
-                try Self.assign(moving, to: pack.id, in: db)
-            }
-            try Self.attach(existing, to: pack, in: db)
-            return (pack.id, try Self.insert(document.cards, into: pack, in: db))
+            try Self.insertPack(pack, cards: document.cards, moving: moving, existing: existing, in: db)
         }
+    }
+
+    public func importStarterPacks(_ starters: [StarterPack]) async throws -> [PackSnapshot] {
+        try await self.writePacks { db in
+            try starters.map { starter in
+                try Task.checkCancellation()
+                let pack = WordPack(document: starter.document, origin: .starter, starterKey: starter.id)
+                return try Self.insertPack(pack, cards: starter.document.cards, in: db)
+            }
+        }
+    }
+
+    private static func insertPack(_ pack: WordPack,
+                                   cards: [WordPackDocument.Card],
+                                   moving: [Word] = [],
+                                   existing: Set<UUID> = [],
+                                   in db: Database) throws -> (UUID, [UUID]) {
+        if let shareID = pack.shareID, let found = try WordPack.where({ $0.shareID.eq(shareID) }).fetchOne(db) {
+            return (found.id, [])
+        }
+        if let starterKey = pack.starterKey,
+           let found = try WordPack
+               .where({ $0.starterKey.eq(starterKey) }).fetchAll(db)
+               .first(where: { StarterPack.matches($0, key: starterKey, learn: pack.learn, speak: pack.speak) }) {
+            return (found.id, [])
+        }
+        try WordPack.insert { pack }.execute(db)
+        try Self.assign(moving, to: pack.id, in: db)
+        try Self.attach(existing, to: pack, in: db)
+        return (pack.id, try Self.insert(cards, into: pack, in: db))
     }
 
     @discardableResult
@@ -133,48 +149,80 @@ extension Vocabulary {
     }
 
     private func writePack(_ change: @Sendable (Database) throws -> (UUID, [UUID])) async throws -> PackSnapshot {
-        let (snapshot, added) = try await self.database.write { db in
-            try Task.checkCancellation()
-            let (id, added) = try change(db)
-            let result = try PackSnapshot(id, in: db)
-            _ = try result.document()
-            return (result, added)
+        let snapshots = try await self.writePacks { db in [try change(db)] }
+        guard let snapshot = snapshots.first else {
+            throw WordPackDocument.Failure.unavailable
         }
-        for id in added { self.additions.continuation.yield(id) }
         return snapshot
     }
 
+    private func writePacks(_ changes: @Sendable (Database) throws -> [(UUID, [UUID])]) async throws -> [PackSnapshot] {
+        let (snapshots, added) = try await self.database.write { db in
+            try Task.checkCancellation()
+            let packs = try changes(db)
+            let snapshots = try packs.map { id, _ in
+                try Task.checkCancellation()
+                let snapshot = try PackSnapshot(id, in: db)
+                _ = try snapshot.document()
+                return snapshot
+            }
+            return (snapshots, packs.flatMap { $0.1 })
+        }
+        for id in added { self.additions.continuation.yield(id) }
+        return snapshots
+    }
+
     public func assign(_ word: Word, to packID: UUID?) async throws {
+        try await self.assign([word], to: packID)
+    }
+
+    public func assign(_ words: [Word], to packID: UUID?) async throws {
         try await self.database.write { db in
             try Task.checkCancellation()
-            try Self.assign(word, to: packID, in: db)
+            try Self.assign(words, to: packID, in: db)
             if let packID {
                 _ = try PackSnapshot(packID, in: db).document()
             }
         }
     }
 
-    private static func assign(_ word: Word, to packID: UUID?, in db: Database) throws {
-        guard var current = try Word.find(word.id).fetchOne(db),
-              !current.isArchived,
-              current.packID == word.packID,
-              current.term == word.term,
-              current.translation == word.translation else {
+    private static func assign(_ words: [Word], to packID: UUID?, in db: Database) throws {
+        guard !words.isEmpty else {
+            return
+        }
+        let ids = words.map(\.id)
+        let rows = Word.where { $0.id.in(ids) }
+        let current = try Dictionary(uniqueKeysWithValues: rows.fetchAll(db).map { ($0.id, $0) })
+        guard words.allSatisfy({ word in
+            guard let saved = current[word.id] else {
+                return false
+            }
+            return !saved.isArchived && saved.packID == word.packID && saved.term == word.term &&
+                saved.translation == word.translation && saved.sourceLanguage == word.sourceLanguage &&
+                saved.targetLanguage == word.targetLanguage
+        }) else {
             throw WordPackDocument.Failure.changed
         }
         if let packID {
-            guard let pack = try WordPack.find(packID).fetchOne(db),
-                  current.sourceLanguage.id == Locale.Language(identifier: pack.learn).id,
-                  current.targetLanguage.id == Locale.Language(identifier: pack.speak).id,
-                  try Word.where({
-                      $0.packID.eq(packID) && $0.term.eq(word.term) && $0.translation.eq(word.translation)
-                  }).fetchCount(db) == 0 else {
-                throw WordPackDocument.Failure.invalid
+            guard let pack = try WordPack.find(packID).fetchOne(db) else {
+                throw WordPackDocument.Failure.unavailable
+            }
+            let members = try Word.where { $0.packID.eq(packID) }.fetchAll(db)
+            var seen = Set(members.map { [$0.term, $0.translation] })
+            for word in words where word.packID != packID {
+                guard word.sourceLanguage.id == Locale.Language(identifier: pack.learn).id,
+                      word.targetLanguage.id == Locale.Language(identifier: pack.speak).id,
+                      seen.insert([word.term, word.translation]).inserted else {
+                    throw WordPackDocument.Failure.invalid
+                }
             }
         }
-        current.packID = packID
-        current.updatedAt = Date()
-        try Word.update(current).execute(db)
+        let changed = words.filter { $0.packID != packID }.map(\.id)
+        let now = Date()
+        try Word.where { $0.id.in(changed) }.update {
+            $0.packID = #bind(packID)
+            $0.updatedAt = Date.SecondsRepresentation(queryOutput: now)
+        }.execute(db)
     }
 
     private static func attach(_ ids: Set<UUID>, to pack: WordPack, in db: Database) throws {

@@ -23,11 +23,11 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "Keine neuen Wörter";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "Hinzugefügte Wörter warten hier, bis du sie übst.";
+"words.empty.new.description" = "Hier findest du alle Wörter, die du noch nicht geübt hast.";
 /* Title shown when the Learning filter has no words. */
-"words.empty.learning.title" = "Nichts in Arbeit";
+"words.empty.learning.title" = "Noch keine Wörter zum Wiederholen";
 /* Description shown when the Learning filter has no words. */
-"words.empty.learning.description" = "Ein Wort landet hier nach seiner ersten Übung.";
+"words.empty.learning.description" = "Hier siehst du die Wörter, die du schon geübt hast.";
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "Noch keine gelernten Wörter";
 /* Description shown when the Mastered filter has no words. */
@@ -41,7 +41,7 @@
 /* Title shown when no words are archived. */
 "words.empty.archived.title" = "Keine archivierten Wörter";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
-"words.empty.archived.description" = "Archivierte Wörter bleiben hier und werden nicht mehr geübt.";
+"words.empty.archived.description" = "Archivierte Wörter werden beim Üben übersprungen.";
 /* Section for packs in the library. */
 "packs.yours" = "Meine Pakete";
 /* Difficulty heading for packs. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "Lernerinnerungen";
 /* Offer an additional daily time. */
-"packs.second" = "Zweite Uhrzeit";
+"packs.second" = "Zweite Erinnerung";
 /* New card word field. */
 "packs.word" = "Wort";
 /* Translation for the new card. */
@@ -120,9 +120,9 @@
 /* Heading above suggested packs. */
 "packs.tryNext" = "Als Nächstes";
 /* Language of the words to learn. */
-"packs.source" = "Von";
+"packs.source" = "Lernsprache";
 /* Language of the translations. */
-"packs.target" = "Nach";
+"packs.target" = "Zielsprache";
 /* Saved words available to add to this pack. */
 "packs.myWords" = "Meine Wörter";
 /* Pick a custom folder color. */
@@ -146,7 +146,7 @@
 /* Short topic filter in the pack catalog. */
 "topic.shopping" = "Einkaufen";
 /* Heading for a themed collection of packs. */
-"collection.chat" = "Chatten wie die Profis";
+"collection.chat" = "Im Gruppenchat";
 /* Heading for a themed collection of packs. */
 "collection.entertainment" = "Nach Feierabend";
 /* Heading for a themed collection of packs. */
@@ -188,3 +188,10 @@
 
 /* Word source or pack action in the Words menu. */
 "words.yourPacks" = "Deine Pakete";
+
+/* Start selecting words from the row menu. */
+"words.select" = "Auswählen";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "Ausgewählte Wörter endgültig löschen?";
+/* Packs contain words for one language pair. */
+"words.samePair" = "Wähle Wörter mit derselben Zielsprache aus.";

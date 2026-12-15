@@ -9312,6 +9312,10 @@
       "key": "unread-chaos",
       "topic": "chat",
       "title": "Unread chaos",
+      "localizedTitles": {
+        "ru": "Что там в чате?",
+        "de": "Was hab ich verpasst?"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9342,6 +9346,10 @@
       "key": "going-viral",
       "topic": "chat",
       "title": "Going viral",
+      "localizedTitles": {
+        "ru": "Это уже везде",
+        "de": "Das geht viral"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -9372,6 +9380,10 @@
       "key": "voice-notes",
       "topic": "chat",
       "title": "Voice notes",
+      "localizedTitles": {
+        "ru": "Голосовые сообщения",
+        "de": "Sprachnachrichten"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9402,6 +9414,10 @@
       "key": "meme-lore",
       "topic": "chat",
       "title": "Meme lore",
+      "localizedTitles": {
+        "ru": "Откуда этот мем?",
+        "de": "Memes und Insiderwitze"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -9432,6 +9448,10 @@
       "key": "leaving-on-read",
       "topic": "chat",
       "title": "Leaving on read",
+      "localizedTitles": {
+        "ru": "Прочитано, без ответа",
+        "de": "Gelesen, keine Antwort"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9462,6 +9482,10 @@
       "key": "hot-takes",
       "topic": "chat",
       "title": "Hot takes",
+      "localizedTitles": {
+        "ru": "Спорные мнения",
+        "de": "Steile Thesen"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -9492,6 +9516,10 @@
       "key": "phone-tricks",
       "topic": "chat",
       "title": "Phone tricks",
+      "localizedTitles": {
+        "ru": "Телефон завис",
+        "de": "Wenn das Handy streikt"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9522,6 +9550,10 @@
       "key": "sharing-photos",
       "topic": "chat",
       "title": "Sharing photos",
+      "localizedTitles": {
+        "ru": "Делимся фото",
+        "de": "Fotos teilen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9552,6 +9584,10 @@
       "key": "comment-wars",
       "topic": "chat",
       "title": "Comment wars",
+      "localizedTitles": {
+        "ru": "Споры в комментариях",
+        "de": "Streit in den Kommentaren"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -9582,6 +9618,10 @@
       "key": "late-again",
       "topic": "chat",
       "title": "Late again",
+      "localizedTitles": {
+        "ru": "Опять опаздываю",
+        "de": "Schon wieder zu spät"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9612,6 +9652,10 @@
       "key": "rumor-mill",
       "topic": "chat",
       "title": "Rumor mill",
+      "localizedTitles": {
+        "ru": "Ходят слухи",
+        "de": "Die Gerüchteküche"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -9642,6 +9686,10 @@
       "key": "birthday-thread",
       "topic": "chat",
       "title": "Birthday thread",
+      "localizedTitles": {
+        "ru": "С днём рождения!",
+        "de": "Geburtstagsgrüße"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9672,6 +9720,10 @@
       "key": "deadpan",
       "topic": "chat",
       "title": "Deadpan",
+      "localizedTitles": {
+        "ru": "С серьёзным лицом",
+        "de": "Trockener Humor"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -9702,6 +9754,10 @@
       "key": "video-calls",
       "topic": "chat",
       "title": "Video calls",
+      "localizedTitles": {
+        "ru": "По видеосвязи",
+        "de": "Beim Videochat"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9732,6 +9788,10 @@
       "key": "internet-slang",
       "topic": "chat",
       "title": "Internet slang",
+      "localizedTitles": {
+        "ru": "Интернет-сленг",
+        "de": "Internetslang"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -9762,6 +9822,10 @@
       "key": "offline-mode",
       "topic": "chat",
       "title": "Offline mode",
+      "localizedTitles": {
+        "ru": "Буду не в сети",
+        "de": "Mal kurz offline"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9792,6 +9856,10 @@
       "key": "mixed-signals",
       "topic": "chat",
       "title": "Mixed signals",
+      "localizedTitles": {
+        "ru": "Недопонимание в чате",
+        "de": "Missverständnisse klären"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -9822,6 +9890,10 @@
       "key": "finding-the-crew",
       "topic": "chat",
       "title": "Finding the crew",
+      "localizedTitles": {
+        "ru": "Вы где?",
+        "de": "Wo seid ihr?"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9852,6 +9924,10 @@
       "key": "game-night",
       "topic": "entertainment",
       "title": "Game night",
+      "localizedTitles": {
+        "ru": "Играем в настолки",
+        "de": "Spieleabend"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9883,6 +9959,10 @@
       "key": "plot-twists",
       "topic": "entertainment",
       "title": "Plot twists",
+      "localizedTitles": {
+        "ru": "Вот это поворот!",
+        "de": "Unerwartete Wendungen"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -9914,6 +9994,10 @@
       "key": "karaoke",
       "topic": "entertainment",
       "title": "Karaoke",
+      "localizedTitles": {
+        "ru": "В караоке",
+        "de": "Karaokeabend"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9945,6 +10029,10 @@
       "key": "online-games",
       "topic": "entertainment",
       "title": "Online games",
+      "localizedTitles": {
+        "ru": "Играем онлайн",
+        "de": "Zusammen zocken"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -9976,6 +10064,10 @@
       "key": "binge-watching",
       "topic": "entertainment",
       "title": "Binge watching",
+      "localizedTitles": {
+        "ru": "Ещё одну серию",
+        "de": "Nur noch eine Folge"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10007,6 +10099,10 @@
       "key": "at-the-museum",
       "topic": "entertainment",
       "title": "At the museum",
+      "localizedTitles": {
+        "ru": "В музее",
+        "de": "Im Museum"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10038,6 +10134,10 @@
       "key": "book-club",
       "topic": "entertainment",
       "title": "Book club",
+      "localizedTitles": {
+        "ru": "Книжный клуб",
+        "de": "Im Buchclub"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10069,6 +10169,10 @@
       "key": "dance-floor",
       "topic": "entertainment",
       "title": "Dance floor",
+      "localizedTitles": {
+        "ru": "На танцполе",
+        "de": "Auf der Tanzfläche"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10100,6 +10204,10 @@
       "key": "match-day",
       "topic": "entertainment",
       "title": "Match day",
+      "localizedTitles": {
+        "ru": "Болеем за своих",
+        "de": "Beim Spiel"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10131,6 +10239,10 @@
       "key": "music-nerds",
       "topic": "entertainment",
       "title": "Music nerds",
+      "localizedTitles": {
+        "ru": "Для меломанов",
+        "de": "Unter Musikfans"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10162,6 +10274,10 @@
       "key": "camping-out",
       "topic": "entertainment",
       "title": "Camping out",
+      "localizedTitles": {
+        "ru": "С ночёвкой в палатке",
+        "de": "Beim Zelten"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10193,6 +10309,10 @@
       "key": "beach-day",
       "topic": "entertainment",
       "title": "Beach day",
+      "localizedTitles": {
+        "ru": "День на пляже",
+        "de": "Ein Tag am Strand"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10224,6 +10344,10 @@
       "key": "live-comedy",
       "topic": "entertainment",
       "title": "Live comedy",
+      "localizedTitles": {
+        "ru": "На стендапе",
+        "de": "Beim Stand-up"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10255,6 +10379,10 @@
       "key": "pottery-class",
       "topic": "entertainment",
       "title": "Pottery class",
+      "localizedTitles": {
+        "ru": "На уроке керамики",
+        "de": "Im Töpferkurs"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10286,6 +10414,10 @@
       "key": "photo-walk",
       "topic": "entertainment",
       "title": "Photo walk",
+      "localizedTitles": {
+        "ru": "На фотопрогулке",
+        "de": "Auf Fototour"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10317,6 +10449,10 @@
       "key": "escape-room",
       "topic": "entertainment",
       "title": "Escape room",
+      "localizedTitles": {
+        "ru": "В квест-комнате",
+        "de": "Im Escape Room"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10348,6 +10484,10 @@
       "key": "movie-tickets",
       "topic": "entertainment",
       "title": "Movie tickets",
+      "localizedTitles": {
+        "ru": "Билеты в кино",
+        "de": "Kinokarten kaufen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10379,6 +10519,10 @@
       "key": "festival-survival",
       "topic": "entertainment",
       "title": "Festival survival",
+      "localizedTitles": {
+        "ru": "На фестивале",
+        "de": "Auf dem Festival"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10410,6 +10554,10 @@
       "key": "at-the-gate",
       "topic": "travel",
       "title": "At the gate",
+      "localizedTitles": {
+        "ru": "У выхода на посадку",
+        "de": "Am Gate"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10440,6 +10588,10 @@
       "key": "missed-connection",
       "topic": "travel",
       "title": "Missed connection",
+      "localizedTitles": {
+        "ru": "Не успеваю на пересадку",
+        "de": "Anschlussflug verpasst"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10470,6 +10622,10 @@
       "key": "lost-luggage",
       "topic": "travel",
       "title": "Lost luggage",
+      "localizedTitles": {
+        "ru": "Где мой багаж?",
+        "de": "Wo ist mein Gepäck?"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10500,6 +10656,10 @@
       "key": "night-train",
       "topic": "travel",
       "title": "Night train",
+      "localizedTitles": {
+        "ru": "В ночном поезде",
+        "de": "Im Nachtzug"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10530,6 +10690,10 @@
       "key": "hotel-check-in",
       "topic": "travel",
       "title": "Hotel check-in",
+      "localizedTitles": {
+        "ru": "Заселяемся в отель",
+        "de": "Im Hotel einchecken"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10560,6 +10724,10 @@
       "key": "room-trouble",
       "topic": "travel",
       "title": "Room trouble",
+      "localizedTitles": {
+        "ru": "Проблемы с номером",
+        "de": "Ärger mit dem Zimmer"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10590,6 +10758,10 @@
       "key": "cab-ride",
       "topic": "travel",
       "title": "Cab ride",
+      "localizedTitles": {
+        "ru": "В такси",
+        "de": "Im Taxi"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10620,6 +10792,10 @@
       "key": "subway-map",
       "topic": "travel",
       "title": "Subway map",
+      "localizedTitles": {
+        "ru": "В метро",
+        "de": "Mit der U-Bahn"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10650,6 +10826,10 @@
       "key": "car-rental",
       "topic": "travel",
       "title": "Car rental",
+      "localizedTitles": {
+        "ru": "Берём машину напрокат",
+        "de": "Ein Auto mieten"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10680,6 +10860,10 @@
       "key": "on-a-bike",
       "topic": "travel",
       "title": "On a bike",
+      "localizedTitles": {
+        "ru": "На велосипеде",
+        "de": "Mit dem Fahrrad"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10710,6 +10894,10 @@
       "key": "ferry-crossing",
       "topic": "travel",
       "title": "Ferry crossing",
+      "localizedTitles": {
+        "ru": "На пароме",
+        "de": "Mit der Fähre"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10740,6 +10928,10 @@
       "key": "border-questions",
       "topic": "travel",
       "title": "Border questions",
+      "localizedTitles": {
+        "ru": "На границе",
+        "de": "An der Grenze"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10770,6 +10962,10 @@
       "key": "hostel-life",
       "topic": "travel",
       "title": "Hostel life",
+      "localizedTitles": {
+        "ru": "В хостеле",
+        "de": "Im Hostel"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10800,6 +10996,10 @@
       "key": "travel-hiccups",
       "topic": "travel",
       "title": "Travel hiccups",
+      "localizedTitles": {
+        "ru": "Приключения в дороге",
+        "de": "Pannen unterwegs"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10830,6 +11030,10 @@
       "key": "weather-turns",
       "topic": "travel",
       "title": "Weather turns",
+      "localizedTitles": {
+        "ru": "Погода меняется",
+        "de": "Wetterumschwung"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10860,6 +11064,10 @@
       "key": "local-secrets",
       "topic": "travel",
       "title": "Local secrets",
+      "localizedTitles": {
+        "ru": "Советы местных",
+        "de": "Tipps von Einheimischen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10890,6 +11098,10 @@
       "key": "phone-abroad",
       "topic": "travel",
       "title": "Phone abroad",
+      "localizedTitles": {
+        "ru": "Связь за границей",
+        "de": "Mit dem Handy im Ausland"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10920,6 +11132,10 @@
       "key": "jet-lag",
       "topic": "travel",
       "title": "Jet lag",
+      "localizedTitles": {
+        "ru": "Смена часовых поясов",
+        "de": "Jetlag"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -10950,6 +11166,10 @@
       "key": "bakery-run",
       "topic": "food",
       "title": "Bakery run",
+      "localizedTitles": {
+        "ru": "В булочной",
+        "de": "Beim Bäcker"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -10981,6 +11201,10 @@
       "key": "brunch",
       "topic": "food",
       "title": "Brunch",
+      "localizedTitles": {
+        "ru": "Поздний завтрак",
+        "de": "Beim Brunch"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11012,6 +11236,10 @@
       "key": "coffee-nerds",
       "topic": "food",
       "title": "Coffee nerds",
+      "localizedTitles": {
+        "ru": "Для кофеманов",
+        "de": "Für Kaffeefans"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11043,6 +11271,10 @@
       "key": "noodle-bar",
       "topic": "food",
       "title": "Noodle bar",
+      "localizedTitles": {
+        "ru": "В лапшичной",
+        "de": "In der Nudelbar"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11074,6 +11306,10 @@
       "key": "pizza-debate",
       "topic": "food",
       "title": "Pizza debate",
+      "localizedTitles": {
+        "ru": "Какую пиццу берём?",
+        "de": "Welche Pizza nehmen wir?"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11105,6 +11341,10 @@
       "key": "street-food",
       "topic": "food",
       "title": "Street food",
+      "localizedTitles": {
+        "ru": "Уличная еда",
+        "de": "Streetfood"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11136,6 +11376,10 @@
       "key": "kitchen-disasters",
       "topic": "food",
       "title": "Kitchen disasters",
+      "localizedTitles": {
+        "ru": "На кухне всё пошло не так",
+        "de": "Küchenpannen"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11167,6 +11411,10 @@
       "key": "baking-day",
       "topic": "food",
       "title": "Baking day",
+      "localizedTitles": {
+        "ru": "Печём вместе",
+        "de": "Zusammen backen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11198,6 +11446,10 @@
       "key": "texture-talk",
       "topic": "food",
       "title": "Texture talk",
+      "localizedTitles": {
+        "ru": "Хрустит или тянется?",
+        "de": "Knusprig oder zäh?"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11229,6 +11481,10 @@
       "key": "ice-cream-stop",
       "topic": "food",
       "title": "Ice cream stop",
+      "localizedTitles": {
+        "ru": "За мороженым",
+        "de": "In der Eisdiele"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11260,6 +11516,10 @@
       "key": "table-for-two",
       "topic": "food",
       "title": "Table for two",
+      "localizedTitles": {
+        "ru": "Столик на двоих",
+        "de": "Ein Tisch für zwei"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11291,6 +11551,10 @@
       "key": "splitting-the-bill",
       "topic": "food",
       "title": "Splitting the bill",
+      "localizedTitles": {
+        "ru": "Делим счёт",
+        "de": "Die Rechnung teilen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11322,6 +11586,10 @@
       "key": "sending-it-back",
       "topic": "food",
       "title": "Sending it back",
+      "localizedTitles": {
+        "ru": "Это не мой заказ",
+        "de": "Das Essen zurückgeben"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11353,6 +11621,10 @@
       "key": "picnic-basket",
       "topic": "food",
       "title": "Picnic basket",
+      "localizedTitles": {
+        "ru": "На пикнике",
+        "de": "Beim Picknick"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11384,6 +11656,10 @@
       "key": "midnight-snacks",
       "topic": "food",
       "title": "Midnight snacks",
+      "localizedTitles": {
+        "ru": "Ночной перекус",
+        "de": "Mitternachtssnack"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11415,6 +11691,10 @@
       "key": "flavor-detective",
       "topic": "food",
       "title": "Flavor detective",
+      "localizedTitles": {
+        "ru": "Как на вкус?",
+        "de": "Wie schmeckt’s?"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11446,6 +11726,10 @@
       "key": "dinner-guests",
       "topic": "food",
       "title": "Dinner guests",
+      "localizedTitles": {
+        "ru": "Гости на ужин",
+        "de": "Gäste zum Abendessen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11477,6 +11761,10 @@
       "key": "food-delivery",
       "topic": "food",
       "title": "Food delivery",
+      "localizedTitles": {
+        "ru": "Доставка еды",
+        "de": "Essen bestellen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11508,6 +11796,10 @@
       "key": "first-day",
       "topic": "work",
       "title": "First day",
+      "localizedTitles": {
+        "ru": "Первый день на работе",
+        "de": "Der erste Arbeitstag"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11538,6 +11830,10 @@
       "key": "job-interview",
       "topic": "work",
       "title": "Job interview",
+      "localizedTitles": {
+        "ru": "На собеседовании",
+        "de": "Im Vorstellungsgespräch"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11568,6 +11864,10 @@
       "key": "salary-talk",
       "topic": "work",
       "title": "Salary talk",
+      "localizedTitles": {
+        "ru": "Разговор о зарплате",
+        "de": "Über Gehalt verhandeln"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11598,6 +11898,10 @@
       "key": "calendar-chaos",
       "topic": "work",
       "title": "Calendar chaos",
+      "localizedTitles": {
+        "ru": "Когда встретимся?",
+        "de": "Einen Termin finden"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11628,6 +11932,10 @@
       "key": "meeting-rescue",
       "topic": "work",
       "title": "Meeting rescue",
+      "localizedTitles": {
+        "ru": "Как вести совещание",
+        "de": "Ein Meeting leiten"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11658,6 +11966,10 @@
       "key": "remote-life",
       "topic": "work",
       "title": "Remote life",
+      "localizedTitles": {
+        "ru": "На удалёнке",
+        "de": "Im Homeoffice"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11688,6 +12000,10 @@
       "key": "deadline-crunch",
       "topic": "work",
       "title": "Deadline crunch",
+      "localizedTitles": {
+        "ru": "Сроки горят",
+        "de": "Unter Zeitdruck"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11718,6 +12034,10 @@
       "key": "bug-hunt",
       "topic": "work",
       "title": "Bug hunt",
+      "localizedTitles": {
+        "ru": "Ищем баг",
+        "de": "Auf Fehlersuche"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11748,6 +12068,10 @@
       "key": "design-critique",
       "topic": "work",
       "title": "Design critique",
+      "localizedTitles": {
+        "ru": "Обсуждаем дизайн",
+        "de": "Über Design sprechen"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11778,6 +12102,10 @@
       "key": "feedback-time",
       "topic": "work",
       "title": "Feedback time",
+      "localizedTitles": {
+        "ru": "Обратная связь",
+        "de": "Feedback geben"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11808,6 +12136,10 @@
       "key": "freelance-life",
       "topic": "work",
       "title": "Freelance life",
+      "localizedTitles": {
+        "ru": "На фрилансе",
+        "de": "Freiberuflich arbeiten"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11838,6 +12170,10 @@
       "key": "office-kitchen",
       "topic": "work",
       "title": "Office kitchen",
+      "localizedTitles": {
+        "ru": "На офисной кухне",
+        "de": "In der Büroküche"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11868,6 +12204,10 @@
       "key": "time-off",
       "topic": "work",
       "title": "Time off",
+      "localizedTitles": {
+        "ru": "Ухожу в отпуск",
+        "de": "Ab in den Urlaub"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -11898,6 +12238,10 @@
       "key": "brainstorm",
       "topic": "work",
       "title": "Brainstorm",
+      "localizedTitles": {
+        "ru": "Мозговой штурм",
+        "de": "Ideen sammeln"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11928,6 +12272,10 @@
       "key": "business-numbers",
       "topic": "work",
       "title": "Business numbers",
+      "localizedTitles": {
+        "ru": "Бизнес в цифрах",
+        "de": "Geschäftszahlen"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11958,6 +12306,10 @@
       "key": "handing-over",
       "topic": "work",
       "title": "Handing over",
+      "localizedTitles": {
+        "ru": "Передаём дела",
+        "de": "Die Übergabe"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -11988,6 +12340,10 @@
       "key": "study-group",
       "topic": "work",
       "title": "Study group",
+      "localizedTitles": {
+        "ru": "Готовимся к экзамену",
+        "de": "Zusammen lernen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12018,6 +12374,10 @@
       "key": "quitting-gracefully",
       "topic": "work",
       "title": "Quitting gracefully",
+      "localizedTitles": {
+        "ru": "Уходим по-хорошему",
+        "de": "Im Guten kündigen"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12048,6 +12408,10 @@
       "key": "first-date",
       "topic": "relationships",
       "title": "First date",
+      "localizedTitles": {
+        "ru": "Первое свидание",
+        "de": "Das erste Date"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12078,6 +12442,10 @@
       "key": "reading-the-room",
       "topic": "relationships",
       "title": "Reading the room",
+      "localizedTitles": {
+        "ru": "Это свидание?",
+        "de": "Hat es gefunkt?"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12108,6 +12476,10 @@
       "key": "letting-someone-down",
       "topic": "relationships",
       "title": "Letting someone down",
+      "localizedTitles": {
+        "ru": "Давай останемся друзьями",
+        "de": "Lieber Freunde bleiben"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12138,6 +12510,10 @@
       "key": "roommates",
       "topic": "relationships",
       "title": "Roommates",
+      "localizedTitles": {
+        "ru": "Снимаем квартиру вместе",
+        "de": "Leben in der WG"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12168,6 +12544,10 @@
       "key": "making-amends",
       "topic": "relationships",
       "title": "Making amends",
+      "localizedTitles": {
+        "ru": "Как извиниться",
+        "de": "Sich entschuldigen"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12198,6 +12578,10 @@
       "key": "family-dinner",
       "topic": "relationships",
       "title": "Family dinner",
+      "localizedTitles": {
+        "ru": "Семейный ужин",
+        "de": "Essen mit der Familie"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12228,6 +12612,10 @@
       "key": "awkward-silence",
       "topic": "relationships",
       "title": "Awkward silence",
+      "localizedTitles": {
+        "ru": "Неловкая пауза",
+        "de": "Peinliche Stille"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12258,6 +12646,10 @@
       "key": "new-neighbors",
       "topic": "relationships",
       "title": "New neighbors",
+      "localizedTitles": {
+        "ru": "Новые соседи",
+        "de": "Neue Nachbarn"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12288,6 +12680,10 @@
       "key": "trust-issues",
       "topic": "relationships",
       "title": "Trust issues",
+      "localizedTitles": {
+        "ru": "Можно ли тебе верить?",
+        "de": "Eine Frage des Vertrauens"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12318,6 +12714,10 @@
       "key": "long-distance",
       "topic": "relationships",
       "title": "Long distance",
+      "localizedTitles": {
+        "ru": "Любовь на расстоянии",
+        "de": "Fernbeziehung"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12348,6 +12748,10 @@
       "key": "cheering-someone-on",
       "topic": "relationships",
       "title": "Cheering someone on",
+      "localizedTitles": {
+        "ru": "У тебя получится!",
+        "de": "Du schaffst das!"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12378,6 +12782,10 @@
       "key": "dog-park",
       "topic": "relationships",
       "title": "Dog park",
+      "localizedTitles": {
+        "ru": "На прогулке с собакой",
+        "de": "Auf der Hundewiese"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12408,6 +12816,10 @@
       "key": "reunion",
       "topic": "relationships",
       "title": "Reunion",
+      "localizedTitles": {
+        "ru": "Сколько лет, сколько зим!",
+        "de": "Lange nicht gesehen!"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12438,6 +12850,10 @@
       "key": "wedding-day",
       "topic": "relationships",
       "title": "Wedding day",
+      "localizedTitles": {
+        "ru": "На свадьбе",
+        "de": "Auf der Hochzeit"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12468,6 +12884,10 @@
       "key": "calling-a-truce",
       "topic": "relationships",
       "title": "Calling a truce",
+      "localizedTitles": {
+        "ru": "Давай помиримся",
+        "de": "Sich wieder vertragen"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12498,6 +12918,10 @@
       "key": "house-party",
       "topic": "relationships",
       "title": "House party",
+      "localizedTitles": {
+        "ru": "Вечеринка дома",
+        "de": "Auf der Hausparty"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12528,6 +12952,10 @@
       "key": "compliments",
       "topic": "relationships",
       "title": "Compliments",
+      "localizedTitles": {
+        "ru": "Комплименты",
+        "de": "Komplimente"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12558,6 +12986,10 @@
       "key": "big-news",
       "topic": "relationships",
       "title": "Big news",
+      "localizedTitles": {
+        "ru": "У меня новости!",
+        "de": "Es gibt Neuigkeiten!"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12588,6 +13020,10 @@
       "key": "fitting-room",
       "topic": "shopping",
       "title": "Fitting room",
+      "localizedTitles": {
+        "ru": "В примерочной",
+        "de": "In der Umkleidekabine"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12618,6 +13054,10 @@
       "key": "sneaker-hunt",
       "topic": "shopping",
       "title": "Sneaker hunt",
+      "localizedTitles": {
+        "ru": "Выбираем кроссовки",
+        "de": "Sneaker anprobieren"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12648,6 +13088,10 @@
       "key": "return-policy",
       "topic": "shopping",
       "title": "Return policy",
+      "localizedTitles": {
+        "ru": "Как вернуть покупку",
+        "de": "Etwas zurückgeben"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12678,6 +13122,10 @@
       "key": "checkout-line",
       "topic": "shopping",
       "title": "Checkout line",
+      "localizedTitles": {
+        "ru": "На кассе",
+        "de": "An der Kasse"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12708,6 +13156,10 @@
       "key": "sale-season",
       "topic": "shopping",
       "title": "Sale season",
+      "localizedTitles": {
+        "ru": "Сезон распродаж",
+        "de": "Im Schlussverkauf"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12738,6 +13190,10 @@
       "key": "online-cart",
       "topic": "shopping",
       "title": "Online cart",
+      "localizedTitles": {
+        "ru": "Покупки в интернете",
+        "de": "Online einkaufen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12768,6 +13224,10 @@
       "key": "apartment-hunt",
       "topic": "shopping",
       "title": "Apartment hunt",
+      "localizedTitles": {
+        "ru": "Ищем квартиру",
+        "de": "Auf Wohnungssuche"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12798,6 +13258,10 @@
       "key": "furniture-store",
       "topic": "shopping",
       "title": "Furniture store",
+      "localizedTitles": {
+        "ru": "В мебельном магазине",
+        "de": "Im Möbelhaus"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12828,6 +13292,10 @@
       "key": "warranty-claim",
       "topic": "shopping",
       "title": "Warranty claim",
+      "localizedTitles": {
+        "ru": "Ремонт по гарантии",
+        "de": "Ein Garantiefall"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12858,6 +13326,10 @@
       "key": "gift-shopping",
       "topic": "shopping",
       "title": "Gift shopping",
+      "localizedTitles": {
+        "ru": "Выбираем подарок",
+        "de": "Geschenke kaufen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12888,6 +13360,10 @@
       "key": "grocery-run",
       "topic": "shopping",
       "title": "Grocery run",
+      "localizedTitles": {
+        "ru": "За продуктами",
+        "de": "Im Supermarkt"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12918,6 +13394,10 @@
       "key": "reading-reviews",
       "topic": "shopping",
       "title": "Reading reviews",
+      "localizedTitles": {
+        "ru": "Читаем отзывы",
+        "de": "Bewertungen lesen"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -12948,6 +13428,10 @@
       "key": "plant-shop",
       "topic": "shopping",
       "title": "Plant shop",
+      "localizedTitles": {
+        "ru": "Комнатные растения",
+        "de": "Zimmerpflanzen"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -12978,6 +13462,10 @@
       "key": "tailor-visit",
       "topic": "shopping",
       "title": "Tailor visit",
+      "localizedTitles": {
+        "ru": "В ателье",
+        "de": "In der Schneiderei"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -13008,6 +13496,10 @@
       "key": "at-the-barber",
       "topic": "shopping",
       "title": "At the barber",
+      "localizedTitles": {
+        "ru": "У парикмахера",
+        "de": "Beim Friseur"
+      },
       "level": "intermediate",
       "words": {
         "en": [
@@ -13038,6 +13530,10 @@
       "key": "subscriptions",
       "topic": "shopping",
       "title": "Subscriptions",
+      "localizedTitles": {
+        "ru": "Платные подписки",
+        "de": "Abos verwalten"
+      },
       "level": "advanced",
       "words": {
         "en": [
@@ -13068,6 +13564,10 @@
       "key": "post-office",
       "topic": "shopping",
       "title": "Post office",
+      "localizedTitles": {
+        "ru": "На почте",
+        "de": "Auf der Post"
+      },
       "level": "intermediate",
       "words": {
         "en": [

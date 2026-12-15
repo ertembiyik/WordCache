@@ -23,15 +23,15 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "Nessuna parola nuova";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "Le parole che aggiungi restano qui finché non le eserciti.";
+"words.empty.new.description" = "Qui trovi le parole che non hai ancora ripassato.";
 /* Title shown when the Learning filter has no words. */
 "words.empty.learning.title" = "Niente in corso";
 /* Description shown when the Learning filter has no words. */
-"words.empty.learning.description" = "Una parola arriva qui dopo il primo esercizio.";
+"words.empty.learning.description" = "Dopo il primo ripasso, le parole compaiono qui.";
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "Ancora nessuna parola imparata";
 /* Description shown when the Mastered filter has no words. */
-"words.empty.mastered.description" = "Una parola è imparata quando la ricordi per circa tre settimane.";
+"words.empty.mastered.description" = "Una parola si considera imparata se la ricordi dopo circa tre settimane.";
 /* Title of the Mac window while it lists every word. */
 "words.title" = "Parole";
 /* Mac toolbar switch that shows every word's translation instead of hiding it. */
@@ -41,7 +41,7 @@
 /* Title shown when no words are archived. */
 "words.empty.archived.title" = "Nessuna parola archiviata";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
-"words.empty.archived.description" = "Le parole che archivi restano qui, fuori dall'esercizio.";
+"words.empty.archived.description" = "Le parole archiviate non compaiono durante il ripasso.";
 /* Section for packs in the library. */
 "packs.yours" = "I miei pacchetti";
 /* Difficulty heading for packs. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "Promemoria di studio";
 /* Offer an additional daily time. */
-"packs.second" = "Secondo orario";
+"packs.second" = "Secondo promemoria";
 /* New card word field. */
 "packs.word" = "Parola";
 /* Translation for the new card. */
@@ -118,7 +118,7 @@
 /* Heading above suggested packs. */
 "packs.forYou" = "Per te";
 /* Heading above suggested packs. */
-"packs.tryNext" = "Prova ora";
+"packs.tryNext" = "Cosa studiare dopo";
 /* Language of the words to learn. */
 "packs.source" = "Da";
 /* Language of the translations. */
@@ -188,3 +188,10 @@
 
 /* Word source or pack action in the Words menu. */
 "words.yourPacks" = "I tuoi pacchetti";
+
+/* Start selecting words from the row menu. */
+"words.select" = "Seleziona";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "Eliminare definitivamente la selezione?";
+/* Packs contain words for one language pair. */
+"words.samePair" = "Seleziona parole tradotte nella stessa lingua.";

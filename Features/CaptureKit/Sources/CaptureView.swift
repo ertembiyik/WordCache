@@ -5,14 +5,17 @@ public import SwiftUI
 import Translation
 import WordModelKit
 
-/// Add a word: type it (or hold the microphone and say it), Return translates it on-device, then Add new Word.
 public struct CaptureView: View {
 
     @State private var model: CaptureModel
 
     @State private var languages = [Locale.Language]()
 
+    #if os(iOS)
+    @State private var focusedField: CaptureField?
+    #else
     @FocusState private var focusedField: CaptureField?
+    #endif
 
     @Environment(\.dismiss) private var dismiss
 
@@ -28,21 +31,14 @@ public struct CaptureView: View {
     }
 
     public var body: some View {
+        let request = self.model.draft.request
+        let typingID = self.model.draft.typingID
         NavigationStack {
             VStack(spacing: 0) {
                 Spacer()
 
                 VStack(spacing: 20) {
-                    LanguageInputRow(
-                        text: self.$model.input,
-                        placeholder: self.model.isReversed
-                            ? CaptureKitStrings.Capture.translationPlaceholder
-                            : CaptureKitStrings.Capture.wordPlaceholder,
-                        field: .input,
-                        focusedField: self.$focusedField,
-                    ) {
-                        self.model.requestTranslation()
-                    }
+                    self.row(.input)
 
                     Button {
                         self.model.swapDirection()
@@ -50,21 +46,12 @@ public struct CaptureView: View {
                         Image(systemName: "arrow.swap")
                             .font(.system(size: 18, design: .rounded))
                             .foregroundStyle(.foreground)
-                            .rotation3DEffect(.degrees(self.model.isReversed ? 180 : 0), axis: (x: 1, y: 0, z: 0))
+                            .rotation3DEffect(.degrees(self.model.draft.isReversed ? 180 : 0), axis: (x: 1, y: 0, z: 0))
                     }
                     .buttonStyle(.glass)
                     .accessibilityLabel(CaptureKitStrings.Capture.swap)
 
-                    LanguageInputRow(
-                        text: self.$model.output,
-                        placeholder: self.model.isReversed
-                            ? CaptureKitStrings.Capture.wordPlaceholder
-                            : CaptureKitStrings.Capture.translationPlaceholder,
-                        field: .output,
-                        focusedField: self.$focusedField,
-                    ) {
-                        self.model.commitOutput()
-                    }
+                    self.row(.output)
                 }
                 .shake(attempts: self.model.failedAttempts)
                 .padding(.vertical, 20)
@@ -72,8 +59,10 @@ public struct CaptureView: View {
 
                 Spacer()
             }
-            .translationTask(self.model.translationRequest) { session in
-                await self.model.translate(using: session)
+            .translationTask(request?.configuration) { session in
+                if let request, let field = await self.model.translate(request, using: session) {
+                    self.focusedField = field
+                }
             }
             .toolbar {
                 #if os(iOS)
@@ -101,7 +90,7 @@ public struct CaptureView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 HStack(spacing: 12) {
                     HoldToSpeakButton(listening: self.model.listening) {
-                        self.model.startListening()
+                        self.model.startListening(in: self.focusedField ?? .input)
                     } onFinish: {
                         self.model.stopListening()
                     } onCancel: {
@@ -112,7 +101,7 @@ public struct CaptureView: View {
                         Button {
                             self.model.add()
                         } label: {
-                            if self.model.isTranslating {
+                            if request != nil {
                                 ProgressView()
                                     .tint(Color.systemBackground)
                             } else {
@@ -137,22 +126,24 @@ public struct CaptureView: View {
             }
             .onFirstAppear {
                 if self.startsListening {
-                    self.model.startListening()
+                    self.model.startListening(in: self.focusedField ?? .input)
                 } else {
                     self.focusedField = .input
                 }
             }
-            .task(id: self.model.input) {
-                // Translate once typing pauses, not on every keystroke.
+            .task(id: typingID) {
+                guard let typingID else {
+                    return
+                }
                 do {
                     try await Task.sleep(for: .milliseconds(400))
                 } catch {
                     return
                 }
-                self.model.translateTypedText()
+                self.model.draft.typingPaused(id: typingID)
             }
-            .onChange(of: self.model.failedTranslations) {
-                self.focusedField = .output
+            .onDisappear {
+                self.model.cancelListening()
             }
             .onChange(of: self.model.lastAdded?.id) {
                 self.dismiss()
@@ -165,12 +156,29 @@ public struct CaptureView: View {
         #endif
     }
 
+    private func row(_ field: CaptureField) -> some View {
+        LanguageInputRow(
+            text: Binding(
+                get: { self.model.text(in: field) },
+                set: { self.model.edit($0, in: field) },
+            ),
+            placeholder: (field == .input) != self.model.draft.isReversed
+                ? CaptureKitStrings.Capture.wordPlaceholder
+                : CaptureKitStrings.Capture.translationPlaceholder,
+            language: self.model.draft.language(for: field),
+            field: field,
+            focusedField: self.$focusedField,
+        ) {
+            self.model.commit(field)
+        }
+    }
+
     private var languageMenu: some View {
         Menu {
             LanguagePicker(
-                languages: self.languages.filter { $0.id != self.model.outputLanguage.id },
+                languages: self.languages.filter { $0.id != self.model.draft.language(for: .output).id },
                 selection: Binding {
-                    self.model.inputLanguage
+                    self.model.draft.language(for: .input)
                 } set: { language in
                     self.model.selectInputLanguage(language)
                 },
@@ -178,7 +186,7 @@ public struct CaptureView: View {
                 EmptyView()
             }
         } label: {
-            Text(self.model.inputLanguage.titleWithFlag)
+            Text(self.model.draft.language(for: .input).titleWithFlag)
                 .font(.system(size: 18, design: .rounded))
                 .foregroundStyle(.foreground)
         }
@@ -192,9 +200,15 @@ private struct LanguageInputRow: View {
 
     let placeholder: String
 
+    let language: Locale.Language
+
     let field: CaptureField
 
+    #if os(iOS)
+    @Binding var focusedField: CaptureField?
+    #else
     @FocusState.Binding var focusedField: CaptureField?
+    #endif
 
     let onCommit: () -> Void
 
@@ -206,19 +220,7 @@ private struct LanguageInputRow: View {
     private static let smallestSize: CGFloat = 24
 
     var body: some View {
-        TextField(self.placeholder, text: self.$text, axis: .vertical)
-            .lineLimit(1...4)
-            .multilineTextAlignment(.center)
-            .font(.system(size: self.fontSize, weight: .bold, design: .rounded))
-            .foregroundStyle(.primary)
-            .tint(.primary)
-            #if os(iOS)
-            .textInputAutocapitalization(.never)
-            #else
-            .textFieldStyle(.plain)
-            #endif
-            .submitLabel(.done)
-            .focused(self.$focusedField, equals: self.field)
+        self.editor
             .containerRelativeFrame(.horizontal, alignment: .center) { length, _ in
                 length * 0.7
             }
@@ -227,16 +229,47 @@ private struct LanguageInputRow: View {
             } action: { width in
                 self.width = width
             }
+            .animation(.snappy(duration: 0.15), value: self.fontSize)
+    }
+
+    private var editor: some View {
+        #if os(iOS)
+        LanguageEditor(
+            text: self.$text,
+            focusedField: self.$focusedField,
+            field: self.field,
+            language: self.language,
+            fontSize: self.fontSize,
+            placeholder: self.placeholder,
+            onCommit: self.onCommit,
+        )
+        .overlay {
+            if self.text.isEmpty {
+                Text(self.placeholder)
+                    .font(.system(size: self.fontSize, weight: .bold, design: .rounded))
+                    .lineLimit(1)
+                    .minimumScaleFactor(Self.smallestSize / Self.largestSize)
+                    .foregroundStyle(.placeholder)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+        #else
+        TextField(self.placeholder, text: self.$text, axis: .vertical)
+            .lineLimit(1...4)
+            .multilineTextAlignment(.center)
+            .font(.system(size: self.fontSize, weight: .bold, design: .rounded))
+            .textFieldStyle(.plain)
+            .submitLabel(.done)
+            .focused(self.$focusedField, equals: self.field)
             .onChange(of: self.text) { _, text in
-                // A field that grows takes Return as a new line; here it still means done.
                 guard text.contains("\n") else {
                     return
                 }
-
                 self.text = text.replacing("\n", with: "")
                 self.onCommit()
             }
-            .animation(.snappy(duration: 0.15), value: self.fontSize)
+        #endif
     }
 
     /// The largest size at which the entry fits on one line, down to `smallestSize`.
@@ -253,9 +286,4 @@ private struct LanguageInputRow: View {
         return max(Self.smallestSize, (Self.largestSize * self.width / needed).rounded(.down))
     }
 
-}
-
-enum CaptureField: Hashable {
-    case input
-    case output
 }

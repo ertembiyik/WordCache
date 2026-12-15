@@ -12,12 +12,8 @@ public struct LearnView<SummaryAccessory: View>: View {
 
     @FetchAll(WordPack.order { $0.title }) private var packs: [WordPack]
 
-    private enum Reveal {
-        case answer
-        case translation
-    }
-
-    @State private var reveals = [Word.ID: Reveal]()
+    @FetchAll private var examples: [WordExample]
+    @State private var flipped = Set<Word.ID>()
 
     /// The Mac's keys and buttons answer through this; nothing sets it on iOS.
     @State private var command: CardSwipeCommand?
@@ -45,10 +41,7 @@ public struct LearnView<SummaryAccessory: View>: View {
 
     public var body: some View {
         if self.model.packID != nil {
-            VStack(spacing: 0) { self.content }
-                .animation(.smooth(duration: 0.3), value: self.isSummary)
-                .task { await self.model.load() }
-                .errorAlert(self.$model.error)
+            self.practice
         } else {
             NavigationStack {
                 self.practice
@@ -79,7 +72,7 @@ public struct LearnView<SummaryAccessory: View>: View {
     private var practice: some View {
         let language = self.settings?.selectedLanguage.id
         let packs = self.packs.filter { Locale.Language(identifier: $0.learn).id == language }
-        let scope = Scope(language: language, selection: self.model.selection)
+        let scope = Scope(language: self.model.packID == nil ? language : nil, selection: self.model.selection)
         return VStack(spacing: 0) { self.content }
             .animation(.smooth(duration: 0.3), value: self.isSummary)
             .toolbar {
@@ -111,12 +104,12 @@ public struct LearnView<SummaryAccessory: View>: View {
                     front: isReversed ? word.translation : word.term,
                     back: isReversed ? word.term : word.translation,
                     tint: session.tints[word.id] ?? CardTint(id: word.id),
-                    example: self.example(for: word, in: session),
+                    example: session.examples[word.id],
                     dragProgress: progress,
                     dragDirection: direction,
-                    isFlipped: self.reveals[word.id] != nil,
+                    isFlipped: self.flipped.contains(word.id),
                 ) {
-                    self.advance(word, in: session)
+                    self.flip(word)
                 }
                 .contextMenu {
                     if session.examples[word.id] != nil {
@@ -139,7 +132,7 @@ public struct LearnView<SummaryAccessory: View>: View {
             .commanded(by: self.command)
             .dealingIn(self.dealsIn)
             .onTap { word in
-                self.advance(word, in: session)
+                self.flip(word)
             }
             .onSwipeEnd { word, direction in
                 self.model.grade(word, direction == .right ? .remembered : .forgot)
@@ -159,7 +152,24 @@ public struct LearnView<SummaryAccessory: View>: View {
             #endif
             .padding(.bottom, 20)
             .onChange(of: session.id, initial: true) {
-                self.reveals = [:]
+                self.flipped.removeAll()
+            }
+            .onChange(of: session.answered, initial: true) {
+                self.model.prioritizeExamples()
+            }
+            .task(id: session.id) {
+                do {
+                    let ids = session.words.map(\.id)
+                    try await self.$examples.load(WordExample.where { $0.wordID.in(ids) })
+                    self.model.refreshExamples(self.examples, round: session.id)
+                } catch {
+                    if !Task.isCancelled {
+                        self.model.error = error
+                    }
+                }
+            }
+            .onChange(of: self.examples) {
+                self.model.refreshExamples(self.examples, round: session.id)
             }
             .id(session.id)
             .transition(.identity)
@@ -193,22 +203,9 @@ public struct LearnView<SummaryAccessory: View>: View {
         return false
     }
 
-    private func example(for word: Word, in session: LearnModel.Session) -> FlashcardExample? {
-        var example = session.examples[word.id]
-        example?.revealed = self.reveals[word.id] == .translation
-        return example
-    }
-
-    private func advance(_ word: Word, in session: LearnModel.Session) {
+    private func flip(_ word: Word) {
         Haptics.selection()
-        switch self.reveals[word.id] {
-        case nil:
-            self.reveals[word.id] = .answer
-        case .answer where session.examples[word.id]?.translation != nil:
-            self.reveals[word.id] = .translation
-        default:
-            self.reveals[word.id] = nil
-        }
+        self.flipped.formSymmetricDifference([word.id])
     }
 
 }

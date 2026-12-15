@@ -19,15 +19,14 @@ final class WatchLearnModel {
 
     struct Session {
         let words: [Word]
-        /// Words shown translation first: about half of those already studied, so recall is practised both ways.
         let reversedIDs: Set<Word.ID>
         var index = 0
         var isRevealed = false
         var score = 0
 
-        init(words: [Word]) {
-            self.words = words
-            self.reversedIDs = Set(words.filter { $0.memory.state != .new && Bool.random() }.map(\.id))
+        init(plan: SessionPlan) {
+            self.words = plan.words
+            self.reversedIDs = plan.reversedWordIDs()
         }
 
         var card: Card? {
@@ -85,7 +84,7 @@ final class WatchLearnModel {
             if plan.isEmpty {
                 self.phase = .caughtUp(try await self.vocabulary.stats())
             } else {
-                self.phase = .session(Session(words: plan.words))
+                self.phase = .session(Session(plan: plan))
             }
         } catch is CancellationError {
             // Leaving the round while it loads is no failure.

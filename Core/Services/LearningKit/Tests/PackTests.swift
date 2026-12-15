@@ -63,6 +63,35 @@ struct PackTests {
     }
 
     @Test
+    func `mixed starter levels import in selection order and replay without duplicates`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        let packs = StarterPack.discover(learn: self.german, speak: self.english)
+        let choices = try [StarterPack.Level.advanced, .starter, .intermediate].map { level in
+            try #require(packs.first { $0.level == level })
+        }
+        let imported = try await vocabulary.importStarterPacks(choices)
+        expectNoDifference(imported.compactMap { $0.pack.starterKey }, choices.map(\.id))
+        expectNoDifference(imported.map { $0.words.map(\.term) }, choices.map { $0.document.cards.map(\.word) })
+        let replay = try await vocabulary.importStarterPacks(choices)
+        expectNoDifference(replay, imported)
+    }
+
+    @Test
+    func `invalidated starter rolls back the whole selection`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        let packs = StarterPack.discover(learn: self.german, speak: self.english)
+        let existing = try #require(packs.first)
+        let fresh = try #require(packs.last)
+        let saved = try await vocabulary.importPack(existing.document, origin: .starter, starterKey: existing.id)
+        try vocabulary.delete(saved.words.map(\.id))
+        await #expect(throws: WordPackDocument.Failure.invalid) {
+            try await vocabulary.importStarterPacks([fresh, existing])
+        }
+        let ids = try await self.database.read { try WordPack.all.fetchAll($0).map(\.id) }
+        expectNoDifference(ids, [saved.pack.id])
+    }
+
+    @Test
     func `expanded catalog`() {
         for source in ["de", "en", "ru"] {
             for target in ["de", "en", "ru"] where target != source {

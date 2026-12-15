@@ -11,9 +11,9 @@
 /* VoiceOver label of the button that answers a card: the person is still learning the word. */
 "card.stillLearning" = "Ещё учу";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "Следующая игра %1$@";
+"learn.nextReview" = "Следующее повторение %1$@";
 /* Button after a session that starts the next one. */
-"learn.playNext" = "Следующая игра";
+"learn.playNext" = "Продолжить";
 /* Shown when no word is due. */
 "learn.caughtUp.title" = "Всё повторено";
 /* Title shown on Apple Watch when there are no words. */
@@ -26,16 +26,16 @@
 "learn.message.perfect3" = "Без единой ошибки!";
 /* Encouragement after a session with most words remembered. */
 "learn.message.good1" = "Хорошо!";
-"learn.message.good2" = "Сильный раунд!";
+"learn.message.good2" = "Почти всё верно!";
 "learn.message.good3" = "Так держать!";
 /* Encouragement after a session with about half the words remembered. */
 "learn.message.okay1" = "Неплохо!";
 "learn.message.okay2" = "Продолжайте тренироваться!";
 "learn.message.okay3" = "Вы на верном пути!";
 /* Encouragement after a session with few words remembered. */
-"learn.message.low1" = "Повторите слова и возвращайтесь!";
+"learn.message.low1" = "Вернитесь к этим словам чуть позже";
 "learn.message.low2" = "Продолжайте, у вас получится!";
-"learn.message.low3" = "Каждый раунд делает вас лучше!";
+"learn.message.low3" = "Не спешите, всему своё время";
 /* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
 "words.loading" = "Загружаем ваши слова из iCloud…";
 /* Stage of a word never studied. */

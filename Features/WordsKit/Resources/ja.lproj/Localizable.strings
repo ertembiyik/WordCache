@@ -13,7 +13,7 @@
 /* VoiceOver hint of a word row whose translation is shown. */
 "words.row.hideHint" = "翻訳を隠します";
 /* Context menu action that reads a word aloud. */
-"words.pronounce" = "発音";
+"words.pronounce" = "発音を聞く";
 /* Title shown when no words are saved for the language. */
 "words.empty.title" = "まだ単語がありません";
 /* Description shown when no words are saved for the language. */
@@ -23,15 +23,15 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "新しい単語はありません";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "追加した単語は、練習するまでここで待機します。";
+"words.empty.new.description" = "まだ練習していない単語がここに表示されます。";
 /* Title shown when the Learning filter has no words. */
 "words.empty.learning.title" = "学習中の単語はありません";
 /* Description shown when the Learning filter has no words. */
-"words.empty.learning.description" = "最初の練習のあと、単語はここに移ります。";
+"words.empty.learning.description" = "一度練習した単語がここに表示されます。";
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "習得済みの単語はまだありません";
 /* Description shown when the Mastered filter has no words. */
-"words.empty.mastered.description" = "約3週間覚えていられた単語は習得済みになります。";
+"words.empty.mastered.description" = "約3週間後も覚えている単語は習得済みになります。";
 /* Title of the Mac window while it lists every word. */
 "words.title" = "単語";
 /* Mac toolbar switch that shows every word's translation instead of hiding it. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "学習リマインダー";
 /* Offer an additional daily time. */
-"packs.second" = "2つ目の時間";
+"packs.second" = "2回目のリマインダー";
 /* New card word field. */
 "packs.word" = "単語";
 /* Translation for the new card. */
@@ -188,3 +188,10 @@
 
 /* Word source or pack action in the Words menu. */
 "words.yourPacks" = "あなたのパック";
+
+/* Start selecting words from the row menu. */
+"words.select" = "選択";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "選択した単語を完全に削除しますか？";
+/* Packs contain words for one language pair. */
+"words.samePair" = "翻訳先の言語が同じ単語を選んでください。";

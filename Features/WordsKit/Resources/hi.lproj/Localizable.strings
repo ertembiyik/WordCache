@@ -23,9 +23,9 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "कोई नया शब्द नहीं";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "आपके जोड़े गए शब्द अभ्यास होने तक यहाँ रहते हैं।";
+"words.empty.new.description" = "यहाँ वे शब्द दिखेंगे जिनका आपने अभी तक अभ्यास नहीं किया है।";
 /* Title shown when the Learning filter has no words. */
-"words.empty.learning.title" = "सीखने में कोई शब्द नहीं";
+"words.empty.learning.title" = "अभी कोई शब्द अभ्यास में नहीं है";
 /* Description shown when the Learning filter has no words. */
 "words.empty.learning.description" = "पहले अभ्यास के बाद शब्द यहाँ आ जाता है।";
 /* Title shown when the Mastered filter has no words. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "अध्ययन के रिमाइंडर";
 /* Offer an additional daily time. */
-"packs.second" = "दूसरा समय";
+"packs.second" = "दूसरा रिमाइंडर";
 /* New card word field. */
 "packs.word" = "शब्द";
 /* Translation for the new card. */
@@ -118,11 +118,11 @@
 /* Heading above suggested packs. */
 "packs.forYou" = "आपके लिए";
 /* Heading above suggested packs. */
-"packs.tryNext" = "अब यह आज़माएँ";
+"packs.tryNext" = "आगे क्या सीखें";
 /* Language of the words to learn. */
-"packs.source" = "से";
+"packs.source" = "शब्दों की भाषा";
 /* Language of the translations. */
-"packs.target" = "में";
+"packs.target" = "अनुवाद की भाषा";
 /* Saved words available to add to this pack. */
 "packs.myWords" = "मेरे शब्द";
 /* Pick a custom folder color. */
@@ -167,7 +167,7 @@
 /* Pack link upload failure. */
 "packs.retry" = "फिर कोशिश करें";
 /* Pack link upload failure. */
-"packs.fileFallback" = "आप पैक को फ़ाइल के रूप में साझा कर सकते हैं।";
+"packs.fileFallback" = "आप पैक को फ़ाइल के तौर पर शेयर कर सकते हैं।";
 /* Pack link upload failure. */
 "packs.rateLimit" = "एक मिनट बाद फिर कोशिश करें।";
 
@@ -188,3 +188,10 @@
 
 /* Word source or pack action in the Words menu. */
 "words.yourPacks" = "आपके पैक";
+
+/* Start selecting words from the row menu. */
+"words.select" = "चुनें";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "चुने हुए शब्द हमेशा के लिए डिलीट करें?";
+/* Packs contain words for one language pair. */
+"words.samePair" = "ऐसे शब्द चुनें जिनका अनुवाद एक ही भाषा में हो।";

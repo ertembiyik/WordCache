@@ -1,9 +1,9 @@
 /* Toolbar button that opens Settings. */
 "learn.settings" = "Ustawienia";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "Następna runda %1$@";
+"learn.nextReview" = "Następna powtórka %1$@";
 /* Button after a session that starts the next one. */
-"learn.playNext" = "Następna runda";
+"learn.playNext" = "Ćwicz dalej";
 /* Shown when no word is due. */
 "learn.caughtUp.title" = "Wszystko powtórzone";
 /* Title shown when the language has no words. */
@@ -16,16 +16,16 @@
 "learn.message.perfect3" = "Runda bez błędów!";
 /* Encouragement after a session with most words remembered. */
 "learn.message.good1" = "Dobra robota!";
-"learn.message.good2" = "Mocna runda!";
+"learn.message.good2" = "Prawie wszystko dobrze!";
 "learn.message.good3" = "Tak trzymaj!";
 /* Encouragement after a session with about half the words remembered. */
 "learn.message.okay1" = "Niezła próba!";
 "learn.message.okay2" = "Ćwicz dalej!";
 "learn.message.okay3" = "Jesteś na dobrej drodze!";
 /* Encouragement after a session with few words remembered. */
-"learn.message.low1" = "Powtórz słowa i wracaj do gry!";
+"learn.message.low1" = "Wróć do tych słów za jakiś czas";
 "learn.message.low2" = "Nie poddawaj się, dasz radę!";
-"learn.message.low3" = "Z każdą rundą idzie Ci lepiej!";
+"learn.message.low3" = "Ucz się we własnym tempie";
 /* Long-press action on a flashcard that takes the word out of practice. */
 "learn.archive" = "Archiwizuj";
 /* Long-press action on a flashcard that deletes the word. */

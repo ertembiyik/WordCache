@@ -32,6 +32,7 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
             let artwork: String?
             let icon: WordPack.Icon?
             let title: String?
+            let localizedTitles: [String: String]?
             let level: Level?
             let words: [String: [String]]
 
@@ -65,6 +66,7 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
     }()
 
     private static let byKey = Dictionary(Self.library.packs.map { ($0.key, $0) }, uniquingKeysWith: { first, _ in first })
+    private static let interfaceLanguage = Bundle.module.preferredLocalizations.first ?? "en"
 
     public static func topic(for key: String) -> Topic? {
         Self.byKey[key]?.topic
@@ -118,7 +120,7 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
         case "secondhand": (LearningKitStrings.Starter.secondhand, .intermediate)
         default:
             if let entry = Self.byKey[key], let title = entry.title, let level = entry.level {
-                (title, level)
+                (entry.localizedTitles?[Self.interfaceLanguage] ?? title, level)
             } else {
                 nil
             }

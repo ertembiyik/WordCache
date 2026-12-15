@@ -32,7 +32,6 @@ final class LearnModel {
 
         var examples: [Word.ID: FlashcardExample]
 
-        /// Words shown translation first: about half of those already studied, so recall is practised both ways.
         let reversedIDs: Set<Word.ID>
         private(set) var tints: [Word.ID: CardTint]
         var score = 0
@@ -42,14 +41,14 @@ final class LearnModel {
             self.words = plan.words
             self.examples = [:]
             for word in plan.words {
-                self.examples[word.id] = Self.example(for: word, in: plan)
+                self.examples[word.id] = Self.example(for: word, from: plan.examples[word.id])
             }
-            self.reversedIDs = Set(plan.words.filter { $0.memory.state != .new && Bool.random() }.map(\.id))
+            self.reversedIDs = plan.reversedWordIDs()
             self.tints = CardTint.spread(over: plan.words.map(\.id))
         }
 
-        private static func example(for word: Word, in plan: SessionPlan) -> FlashcardExample? {
-            guard let example = plan.examples[word.id], let sentence = example.sentence else {
+        static func example(for word: Word, from example: WordExample?) -> FlashcardExample? {
+            guard let example, let sentence = example.sentence else {
                 return nil
             }
             let matcher = WordMatcher(language: word.sourceLanguage.languageCode?.identifier ?? "", term: word.term)
@@ -60,7 +59,6 @@ final class LearnModel {
             return FlashcardExample(
                 text: text,
                 translation: example.translation,
-                revealed: false,
             )
         }
 
@@ -100,6 +98,17 @@ final class LearnModel {
 
     @ObservationIgnored
     @Injected(\Container.reminders) private var reminders
+
+    @ObservationIgnored
+    @Injected(\Container.exampleQueue) private var exampleQueue
+
+    func prioritizeExamples() {
+        guard case .session(let session) = self.phase else {
+            return
+        }
+        let upcoming = session.words.dropFirst(session.answered).prefix(3)
+        self.exampleQueue.prioritize(upcoming.filter { session.examples[$0.id] == nil }.map(\.id))
+    }
 
     func load() async {
         let request = UUID()
@@ -152,6 +161,17 @@ final class LearnModel {
                 self.error = error
             }
         })
+    }
+
+    func refreshExamples(_ examples: [WordExample], round: UUID) {
+        guard case .session(var session) = self.phase, session.id == round else {
+            return
+        }
+        let byID = Dictionary(uniqueKeysWithValues: examples.map { ($0.wordID, $0) })
+        for word in session.words {
+            session.examples[word.id] = Session.example(for: word, from: byID[word.id])
+        }
+        self.phase = .session(session)
     }
 
     func removeExample(for word: Word) {

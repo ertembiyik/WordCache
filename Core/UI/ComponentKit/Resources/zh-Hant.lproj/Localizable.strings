@@ -7,7 +7,9 @@
 /* VoiceOver hint of a flashcard. */
 "flashcard.hint" = "認識就向右滑動，還在學就向左滑動。";
 /* VoiceOver action that turns the card over. */
-"flashcard.flip" = "顯示翻譯";
+"flashcard.flip" = "翻轉卡片";
+/* Button under an example sentence that reveals its translation. */
+"flashcard.showTranslation" = "顯示翻譯";
 /* Label on a card swiped right: the person knows the word. */
 "flashcard.know" = "認識";
 /* Label on a card swiped left: the person is still learning the word. */

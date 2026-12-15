@@ -23,15 +23,15 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "Немає нових слів";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "Додані слова чекають тут на перше тренування.";
+"words.empty.new.description" = "Тут з’являться слова, які ви ще не повторювали.";
 /* Title shown when the Learning filter has no words. */
-"words.empty.learning.title" = "Немає слів у вивченні";
+"words.empty.learning.title" = "Поки немає що повторювати";
 /* Description shown when the Learning filter has no words. */
 "words.empty.learning.description" = "Слово потрапляє сюди після першого тренування.";
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "Поки немає вивчених слів";
 /* Description shown when the Mastered filter has no words. */
-"words.empty.mastered.description" = "Слово вважається вивченим, коли ви пам’ятаєте його близько трьох тижнів.";
+"words.empty.mastered.description" = "Слово вважається вивченим, якщо ви пам’ятаєте його навіть за три тижні.";
 /* Title of the Mac window while it lists every word. */
 "words.title" = "Слова";
 /* Mac toolbar switch that shows every word's translation instead of hiding it. */
@@ -41,7 +41,7 @@
 /* Title shown when no words are archived. */
 "words.empty.archived.title" = "В архіві немає слів";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
-"words.empty.archived.description" = "Слова з архіву зберігаються тут і не потрапляють у тренування.";
+"words.empty.archived.description" = "Слова з архіву не з’являються під час тренувань.";
 /* Section for packs in the library. */
 "packs.yours" = "Мої набори";
 /* Difficulty heading for packs. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "Нагадування про заняття";
 /* Offer an additional daily time. */
-"packs.second" = "Другий час";
+"packs.second" = "Друге нагадування";
 /* New card word field. */
 "packs.word" = "Слово";
 /* Translation for the new card. */
@@ -83,18 +83,18 @@
 /* Export as a file without uploading. */
 "packs.file" = "Поширити файл";
 /* Remove the published copy from the server. */
-"packs.revoke" = "Видалити спільне посилання";
+"packs.revoke" = "Вимкнути посилання";
 /* Delete a pack from the library. */
 "packs.delete" = "Видалити набір";
 /* Delete the pack but keep its words. */
 "packs.keep" = "Залишити слова";
 /* Also delete the words in the pack. */
-"packs.deleteWords" = "Видалити й слова";
+"packs.deleteWords" = "Видалити разом зі словами";
 /* Notification permission was declined. */
 "packs.denied" = "Дозвольте сповіщення в параметрах.";
 
 /* Confirmation before uploading a pack for anyone with its link. */
-"packs.upload" = "Копію набору буде завантажено на wordcache.app. Її зможе скачати кожен, хто має посилання.";
+"packs.upload" = "Копію набору буде збережено на wordcache.app. Завантажити її зможе кожен, хто має посилання.";
 /* Difficulty heading for packs. */
 "packs.intermediate" = "Середній рівень";
 /* Difficulty heading for packs. */
@@ -118,11 +118,11 @@
 /* Heading above suggested packs. */
 "packs.forYou" = "Для вас";
 /* Heading above suggested packs. */
-"packs.tryNext" = "Спробуйте далі";
+"packs.tryNext" = "Що вчити далі";
 /* Language of the words to learn. */
-"packs.source" = "З мови";
+"packs.source" = "Мова слів";
 /* Language of the translations. */
-"packs.target" = "На мову";
+"packs.target" = "Мова перекладу";
 /* Saved words available to add to this pack. */
 "packs.myWords" = "Мої слова";
 /* Pick a custom folder color. */
@@ -187,4 +187,11 @@
 "words.removeFromPack" = "Прибрати з набору";
 
 /* Word source or pack action in the Words menu. */
-"words.yourPacks" = "Ваші набори";
+"words.yourPacks" = "Мої набори";
+
+/* Start selecting words from the row menu. */
+"words.select" = "Вибрати";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "Видалити вибрані слова назавжди?";
+/* Packs contain words for one language pair. */
+"words.samePair" = "Виберіть слова з перекладом на ту саму мову.";

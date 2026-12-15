@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "Synchronizacja iCloud";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "Twoje słowa, przykłady i powtórki synchronizują się przez Twój prywatny iCloud. Wyłączenie zatrzymuje synchronizację na tym urządzeniu; nic nie zostanie usunięte.";
+"settings.iCloudSyncFooter" = "iCloud synchronizuje słowa, zestawy, przykłady i historię powtórek na wszystkich Twoich urządzeniach. Wyłączenie tej opcji zatrzyma synchronizację tylko na tym urządzeniu. Żadne dane nie zostaną usunięte.";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Pokaż wprowadzenie ponownie";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Godzina";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache przypomina tylko w dni, w które słowa czekają na rundę.";
+"reminders.footer" = "Przypomnienie otrzymasz tylko wtedy, gdy masz słowa do przećwiczenia.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Otwórz Ustawienia";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -39,7 +39,7 @@
 /* Header over the choice of light or dark. */
 "appearance.colorScheme" = "Schemat kolorów";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "Włącz tryb ciemny albo pozwól WordCache dopasować się do ustawień urządzenia.";
+"appearance.colorScheme.detail" = "Wybierz tryb jasny lub ciemny albo użyj ustawień urządzenia.";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "Systemowy";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "Tłumaczenie";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "Słowo i jego druga strona";
+"appearance.appIcon.translation.detail" = "Słowo i jego tłumaczenie";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Niebieska";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "Z pomarańczem pod spodem";
+"appearance.appIcon.blue.detail" = "Z nutą pomarańczu";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Północ";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Na późne rundy";
+"appearance.appIcon.midnight.detail" = "Na wieczorne powtórki";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Tablica";
 /* Under that app icon's name, a short playful line. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "Wesprzyj nas";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "WordCache jest darmowy, bez reklam i bez zablokowanych funkcji. Napiwki wspierają czas, który w niego wkładamy. Napiwek to jednorazowy zakup i niczego nie odblokowuje.";
+"support.message" = "WordCache jest bezpłatny i nie zawiera reklam. Wszystkie funkcje są dostępne od razu. Jednorazowym napiwkiem możesz wesprzeć rozwój aplikacji.";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "Zostaw napiwek %@";
 /* Alert when the purchase of a tip fails. */
@@ -91,7 +91,7 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "Czeka na zgodę";
 /* Under that title. */
-"support.pending.message" = "Napiwek przejdzie, gdy zostanie zatwierdzony.";
+"support.pending.message" = "Opłata zostanie pobrana po zatwierdzeniu napiwku.";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@, %2$@";
 /* Under the Support row after a tip, for the rest of the visit. */
@@ -123,4 +123,4 @@
 "settings.learningLanguage" = "Język nauki";
 
 /* Subtitle explaining where example sentences are generated. */
-"settings.generated" = "Wygenerowano na urządzeniu";
+"settings.generated" = "Tworzone na urządzeniu";

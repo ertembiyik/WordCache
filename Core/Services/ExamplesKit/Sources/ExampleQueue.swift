@@ -1,4 +1,4 @@
-import Foundation
+public import Foundation
 import FoundationModels
 import LearningKit
 import OSLog
@@ -82,6 +82,16 @@ public final class ExampleQueue {
             return
         }
         self.pending.insert(id, at: 0)
+        self.startIfNeeded()
+    }
+
+    public func prioritize(_ ids: [UUID]) {
+        guard self.state == .active, !ids.isEmpty else {
+            return
+        }
+        let priority = Set(ids)
+        self.pending.removeAll { priority.contains($0) }
+        self.pending.insert(contentsOf: ids, at: 0)
         self.startIfNeeded()
     }
 

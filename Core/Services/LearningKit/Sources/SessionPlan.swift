@@ -54,6 +54,14 @@ public struct SessionPlan: Equatable, Sendable {
         return rounds.flatMap { $0 }
     }
 
+    public func reversedWordIDs() -> Set<Word.ID> {
+        let count = self.words.count
+        guard count > 1 else {
+            return self.words.first.map { $0.memory.state != .new && Bool.random() ? [$0.id] : [] } ?? []
+        }
+        return Set(self.words.shuffled().prefix(count / 2).map(\.id))
+    }
+
     public var isEmpty: Bool {
         self.words.isEmpty
     }

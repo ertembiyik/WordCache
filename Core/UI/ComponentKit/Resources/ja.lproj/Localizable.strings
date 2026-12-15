@@ -7,7 +7,9 @@
 /* VoiceOver hint of a flashcard. */
 "flashcard.hint" = "知っていれば右に、まだ覚えている途中なら左にスワイプします。";
 /* VoiceOver action that turns the card over. */
-"flashcard.flip" = "翻訳を表示";
+"flashcard.flip" = "カードをめくる";
+/* Button under an example sentence that reveals its translation. */
+"flashcard.showTranslation" = "翻訳を表示";
 /* Label on a card swiped right: the person knows the word. */
 "flashcard.know" = "わかる";
 /* Label on a card swiped left: the person is still learning the word. */

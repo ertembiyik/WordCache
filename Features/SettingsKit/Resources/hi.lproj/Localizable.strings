@@ -1,7 +1,7 @@
 /* Title of the Settings screen. */
 "settings.title" = "सेटिंग्स";
 /* Settings row: the language new words are translated into. */
-"settings.translateInto" = "इसमें अनुवाद करें";
+"settings.translateInto" = "अनुवाद की भाषा";
 /* Settings row: how many never-studied words a day's practice introduces. */
 "settings.newWordsPerDay" = "रोज़ नए शब्द";
 /* Settings row: the most cards one practice session shows. */
@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud सिंक";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "आपके शब्द, उदाहरण और दोहराइयाँ आपके अपने निजी iCloud के ज़रिए सिंक होते हैं। इसे बंद करने पर इस डिवाइस पर सिंक रुक जाता है; कुछ भी डिलीट नहीं होता।";
+"settings.iCloudSyncFooter" = "iCloud आपके शब्दों, पैक, उदाहरणों और अभ्यास के रिकॉर्ड को आपके सभी डिवाइस पर सिंक रखता है। इसे बंद करने पर सिर्फ़ इस डिवाइस पर सिंक रुकता है। कुछ भी डिलीट नहीं होता।";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "परिचय फिर से देखें";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "समय";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache सिर्फ़ उन दिनों याद दिलाता है जब खेलने के लिए शब्द हों।";
+"reminders.footer" = "रिमाइंडर सिर्फ़ तभी मिलेगा जब अभ्यास के लिए शब्द होंगे।";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "सेटिंग्स खोलें";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -37,9 +37,9 @@
 /* Title of the Appearance page and of its Settings row. */
 "appearance.title" = "दिखावट";
 /* Header over the choice of light or dark. */
-"appearance.colorScheme" = "कलर स्कीम";
+"appearance.colorScheme" = "थीम";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "डार्क मोड चालू करें, या WordCache को अपने डिवाइस की सेटिंग्स के अनुसार चलने दें।";
+"appearance.colorScheme.detail" = "लाइट मोड, डार्क मोड या डिवाइस की सेटिंग चुनें।";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "सिस्टम";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "अनुवाद";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "एक शब्द और उसका दूसरा पहलू";
+"appearance.appIcon.translation.detail" = "एक शब्द और उसका अनुवाद";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "नीला";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "नीचे नारंगी";
+"appearance.appIcon.blue.detail" = "हल्का नारंगी रंग";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "आधी रात";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "देर रात के गेम के लिए";
+"appearance.appIcon.midnight.detail" = "देर रात अभ्यास के लिए";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "पट्ट";
 /* Under that app icon's name, a short playful line. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "हमें सपोर्ट करें";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "WordCache मुफ़्त है, बिना विज्ञापन और बिना किसी बंद सुविधा के। टिप उस समय को सहारा देती है जो इसमें लगता है। टिप एक बार की ख़रीद है और कुछ अनलॉक नहीं करती।";
+"support.message" = "WordCache मुफ़्त है और इसमें विज्ञापन नहीं हैं। सभी सुविधाएँ पहले से उपलब्ध हैं। आप एक बार टिप देकर ऐप के विकास में मदद कर सकते हैं।";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "%@ की टिप दें";
 /* Alert when the purchase of a tip fails. */
@@ -91,7 +91,7 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "मंज़ूरी का इंतज़ार है";
 /* Under that title. */
-"support.pending.message" = "मंज़ूरी मिलते ही टिप पूरी हो जाएगी।";
+"support.pending.message" = "मंज़ूरी मिलने पर ही टिप की राशि काटी जाएगी।";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@, %2$@";
 /* Under the Support row after a tip, for the rest of the visit. */
@@ -123,4 +123,4 @@
 "settings.learningLanguage" = "सीखने की भाषा";
 
 /* Subtitle explaining where example sentences are generated. */
-"settings.generated" = "डिवाइस पर बनाया गया";
+"settings.generated" = "इसी डिवाइस पर बनते हैं";

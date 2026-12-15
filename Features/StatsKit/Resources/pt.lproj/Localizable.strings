@@ -31,7 +31,7 @@
 /* All-time row: answers given in practice. */
 "statistics.allTime.reviews" = "Revisões";
 /* All-time row: the share of answers where the word was remembered. */
-"statistics.allTime.remembered" = "Lembradas";
+"statistics.allTime.remembered" = "Acertos";
 /* Title of the screen that shares a statistics card, and of the button that opens it. */
 "statistics.share.title" = "Compartilhar";
 /* Share action: post the card to an Instagram story. */

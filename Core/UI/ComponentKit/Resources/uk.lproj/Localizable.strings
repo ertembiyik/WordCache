@@ -7,7 +7,9 @@
 /* VoiceOver hint of a flashcard. */
 "flashcard.hint" = "Змахніть праворуч, якщо знаєте слово, і ліворуч, якщо ще вчите.";
 /* VoiceOver action that turns the card over. */
-"flashcard.flip" = "Показати переклад";
+"flashcard.flip" = "Перевернути картку";
+/* Button under an example sentence that reveals its translation. */
+"flashcard.showTranslation" = "Показати переклад";
 /* Label on a card swiped right: the person knows the word. */
 "flashcard.know" = "Знаю";
 /* Label on a card swiped left: the person is still learning the word. */

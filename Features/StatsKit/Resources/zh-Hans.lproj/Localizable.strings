@@ -31,7 +31,7 @@
 /* All-time row: answers given in practice. */
 "statistics.allTime.reviews" = "复习次数";
 /* All-time row: the share of answers where the word was remembered. */
-"statistics.allTime.remembered" = "记住";
+"statistics.allTime.remembered" = "正确率";
 /* Title of the screen that shares a statistics card, and of the button that opens it. */
 "statistics.share.title" = "分享";
 /* Share action: post the card to an Instagram story. */

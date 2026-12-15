@@ -122,6 +122,73 @@ struct PackVisibilityTests {
     }
 
     @Test
+    func `batch membership preserves progress and rolls back on a stale or incompatible word`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        let de = Locale.Language(identifier: "de")
+        let en = Locale.Language(identifier: "en")
+        let first = try vocabulary.add(term: "Ei", translation: "egg", sourceLanguage: de, targetLanguage: en)
+        let second = try vocabulary.add(term: "Milch", translation: "milk", sourceLanguage: de, targetLanguage: en)
+        let graded = try await vocabulary.grade(first, .remembered, at: Date(timeIntervalSince1970: 1_800_000_000))
+        let wrong = try vocabulary.add(
+            term: "Eis",
+            translation: "лёд",
+            sourceLanguage: de,
+            targetLanguage: .init(identifier: "ru"),
+        )
+        let document = try WordPackDocument(
+            title: "Food",
+            learn: "de",
+            speak: "en",
+            cards: [.init(word: "Tee", translation: "tea")],
+        )
+        let original = try await vocabulary.importPack(document)
+        let destination = original.pack.id
+        await #expect(throws: WordPackDocument.Failure.invalid) {
+            try await vocabulary.assign([first, wrong], to: destination)
+        }
+        let untouched = try await vocabulary.snapshot(destination)
+        expectNoDifference(untouched, original)
+        try await vocabulary.assign([first, second] + original.words, to: destination)
+        let assigned = try await vocabulary.snapshot(destination)
+        expectNoDifference(assigned.words.count, 3)
+        expectNoDifference(assigned.words.first { $0.id == first.id }?.memory, graded.memory)
+        await #expect(throws: WordPackDocument.Failure.changed) {
+            try await vocabulary.assign(original.words + [first], to: nil)
+        }
+        let unchanged = try await vocabulary.snapshot(destination)
+        expectNoDifference(unchanged, assigned)
+
+        let moved = try await vocabulary.importPack(document, moving: assigned.words)
+        expectNoDifference(Set(moved.words.map(\.id)), Set(assigned.words.map(\.id)))
+        try await vocabulary.assign(moved.words, to: nil)
+        let remaining = try await vocabulary.snapshot(moved.pack.id)
+        #expect(remaining.words.isEmpty)
+    }
+
+    @Test
+    func `bulk archive restore and delete affect only selected words`() async throws {
+        let vocabulary = Vocabulary(database: self.database)
+        let de = Locale.Language(identifier: "de")
+        let en = Locale.Language(identifier: "en")
+        let words = try ["eins", "zwei", "drei"].enumerated().map { index, term in
+            try vocabulary.add(term: term, translation: String(index + 1), sourceLanguage: de, targetLanguage: en)
+        }
+        let ids = words.prefix(2).map(\.id)
+        let request = WordsRequest(language: de, source: .all, stage: nil)
+        try vocabulary.setArchived(true, ids: ids)
+        let archived = try await self.database.read { try request.fetch($0) }
+        expectNoDifference(archived.archivedCount, 2)
+        expectNoDifference(archived.words.map(\.id), [words[2].id])
+        try vocabulary.setArchived(false, ids: ids)
+        let restored = try await self.database.read { try request.fetch($0) }
+        expectNoDifference(restored.words.count, 3)
+        try vocabulary.delete(ids)
+        let deleted = try await self.database.read { try request.fetch($0) }
+        expectNoDifference(deleted.words.map(\.id), [words[2].id])
+        expectNoDifference(deleted.archivedCount, 0)
+    }
+
+    @Test
     func visibility() async throws {
         let vocabulary = Vocabulary(database: self.database)
         let language = Locale.Language(identifier: "de")

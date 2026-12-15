@@ -3,7 +3,7 @@
 /* Settings row: the language new words are translated into. */
 "settings.translateInto" = "Translate Into";
 /* Settings row: how many never-studied words a day's practice introduces. */
-"settings.newWordsPerDay" = "New Words a Day";
+"settings.newWordsPerDay" = "New Words per Day";
 /* Settings row: the most cards one practice session shows. */
 "settings.cardsPerSession" = "Cards per Session";
 /* Settings row that opens the review reminder settings. */
@@ -15,7 +15,7 @@
 /* Settings toggle: sync words, examples and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "iCloud Sync";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "Your words and reviews sync through your own private iCloud. Turning this off stops syncing on this device; nothing is deleted.";
+"settings.iCloudSyncFooter" = "iCloud keeps your words, packs, examples, and review history in sync across your devices. Turning this off stops syncing on this device without deleting anything.";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Replay Introduction";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Time";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache only reminds you on days when a game is ready.";
+"reminders.footer" = "You’ll only get a reminder when you have words to practice.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Open Settings";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -39,7 +39,7 @@
 /* Header over the choice of light or dark. */
 "appearance.colorScheme" = "Color Scheme";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "Turn on dark mode, or let WordCache match your device's settings.";
+"appearance.colorScheme.detail" = "Choose light or dark mode, or use your device’s settings.";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "System";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "Translation";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "A word and its other side";
+"appearance.appIcon.translation.detail" = "A word and its translation";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Blue";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "With orange underneath";
+"appearance.appIcon.blue.detail" = "A hint of orange";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Midnight";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "For late games";
+"appearance.appIcon.midnight.detail" = "For late-night practice";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Flip";
 /* Under that app icon's name, a short playful line. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "Support Us";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "WordCache is free, with no ads and nothing locked. Tips support the time that goes into it. A tip is a one-time purchase and unlocks nothing.";
+"support.message" = "WordCache is free and has no ads. A one-time tip helps fund development. All features are already included.";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "Leave a %@ Tip";
 /* Alert when the purchase of a tip fails. */
@@ -91,7 +91,7 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "Waiting for Approval";
 /* Under that title. */
-"support.pending.message" = "The tip goes through once it's approved.";
+"support.pending.message" = "Payment will be processed once the tip is approved.";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@, %2$@";
 /* Under the Support row after a tip, for the rest of the visit. */
@@ -120,7 +120,7 @@
 "settings.exampleSentences" = "Example Sentences";
 
 /* Language the person is learning. */
-"settings.learningLanguage" = "Learning Language";
+"settings.learningLanguage" = "Language to Learn";
 
 /* Subtitle explaining where example sentences are generated. */
 "settings.generated" = "Generated on device";

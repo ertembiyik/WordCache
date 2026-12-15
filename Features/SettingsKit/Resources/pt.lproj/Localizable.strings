@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "Sincronização do iCloud";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "Suas palavras, exemplos e revisões são sincronizadas pelo seu próprio iCloud privado. Desativar interrompe a sincronização neste dispositivo; nada é apagado.";
+"settings.iCloudSyncFooter" = "O iCloud sincroniza suas palavras, pacotes, exemplos e histórico de revisões entre seus dispositivos. Se você desativar essa opção, a sincronização será interrompida apenas neste dispositivo. Nada será apagado.";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Rever a introdução";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Horário";
 /* Footer under the reminder settings. */
-"reminders.footer" = "O WordCache só lembra você nos dias com palavras para jogar.";
+"reminders.footer" = "Você só receberá um lembrete quando tiver palavras para praticar.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Abrir Ajustes";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -39,7 +39,7 @@
 /* Header over the choice of light or dark. */
 "appearance.colorScheme" = "Esquema de cores";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "Ative o modo escuro ou deixe o WordCache seguir os ajustes do seu dispositivo.";
+"appearance.colorScheme.detail" = "Escolha o modo claro ou escuro ou use os ajustes do dispositivo.";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "Sistema";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "Tradução";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "Uma palavra e o outro lado";
+"appearance.appIcon.translation.detail" = "Uma palavra e sua tradução";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Azul";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "Com laranja por baixo";
+"appearance.appIcon.blue.detail" = "Um toque de laranja";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Meia-noite";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Para rodadas tardias";
+"appearance.appIcon.midnight.detail" = "Para estudar à noite";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Painel";
 /* Under that app icon's name, a short playful line. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "Apoie-nos";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "O WordCache é gratuito, sem anúncios e sem nada bloqueado. As gorjetas apoiam o tempo dedicado a ele. Uma gorjeta é uma compra única e não desbloqueia nada.";
+"support.message" = "O WordCache é gratuito, sem anúncios e com todos os recursos incluídos. Uma gorjeta ajuda a financiar o desenvolvimento do app. O pagamento é feito uma única vez.";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "Dar uma gorjeta de %@";
 /* Alert when the purchase of a tip fails. */
@@ -91,7 +91,7 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "Aguardando aprovação";
 /* Under that title. */
-"support.pending.message" = "A gorjeta será concluída quando for aprovada.";
+"support.pending.message" = "A cobrança só será feita quando a gorjeta for aprovada.";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@, %2$@";
 /* Under the Support row after a tip, for the rest of the visit. */
@@ -123,4 +123,4 @@
 "settings.learningLanguage" = "Idioma de estudo";
 
 /* Subtitle explaining where example sentences are generated. */
-"settings.generated" = "Gerado no dispositivo";
+"settings.generated" = "Geradas no dispositivo";

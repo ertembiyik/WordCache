@@ -13,7 +13,7 @@
 /* VoiceOver hint of a word row whose translation is shown. */
 "words.row.hideHint" = "Ukrywa tłumaczenie";
 /* Context menu action that reads a word aloud. */
-"words.pronounce" = "Wymów";
+"words.pronounce" = "Posłuchaj wymowy";
 /* Title shown when no words are saved for the language. */
 "words.empty.title" = "Brak słów";
 /* Description shown when no words are saved for the language. */
@@ -25,7 +25,7 @@
 /* Description shown when the New filter has no words. */
 "words.empty.new.description" = "Dodane słowa czekają tu na pierwsze ćwiczenie.";
 /* Title shown when the Learning filter has no words. */
-"words.empty.learning.title" = "Brak słów w nauce";
+"words.empty.learning.title" = "Nie ma jeszcze słów do powtórki";
 /* Description shown when the Learning filter has no words. */
 "words.empty.learning.description" = "Słowo trafia tu po pierwszym ćwiczeniu.";
 /* Title shown when the Mastered filter has no words. */
@@ -41,7 +41,7 @@
 /* Title shown when no words are archived. */
 "words.empty.archived.title" = "Brak zarchiwizowanych słów";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
-"words.empty.archived.description" = "Zarchiwizowane słowa zostają tutaj, poza ćwiczeniami.";
+"words.empty.archived.description" = "Zarchiwizowane słowa nie pojawiają się w ćwiczeniach.";
 /* Section for packs in the library. */
 "packs.yours" = "Moje zestawy";
 /* Difficulty heading for packs. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "Przypomnienia o nauce";
 /* Offer an additional daily time. */
-"packs.second" = "Druga godzina";
+"packs.second" = "Drugie przypomnienie";
 /* New card word field. */
 "packs.word" = "Słowo";
 /* Translation for the new card. */
@@ -118,7 +118,7 @@
 /* Heading above suggested packs. */
 "packs.forYou" = "Dla Ciebie";
 /* Heading above suggested packs. */
-"packs.tryNext" = "Spróbuj teraz";
+"packs.tryNext" = "Czego uczyć się dalej";
 /* Language of the words to learn. */
 "packs.source" = "Z języka";
 /* Language of the translations. */
@@ -188,3 +188,10 @@
 
 /* Word source or pack action in the Words menu. */
 "words.yourPacks" = "Twoje zestawy";
+
+/* Start selecting words from the row menu. */
+"words.select" = "Zaznacz";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "Usunąć zaznaczone słowa na stałe?";
+/* Packs contain words for one language pair. */
+"words.samePair" = "Wybierz słowa przetłumaczone na ten sam język.";

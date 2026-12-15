@@ -125,3 +125,6 @@ p:empty, .totals { display:none; }
 .watch header[dir="rtl"], :lang(hi).watch header { letter-spacing: normal; }
 .watch .device { aspect-ratio: 422/514; }
 .watch .screen { width: 100%; border-radius: 23% / 18.88%; box-shadow: 0 0 0 5px #090909; }
+
+:is(:lang(hi), :lang(ar)) header { letter-spacing: normal; }
+:is(:lang(hi), :lang(ar)).iphone header { line-height: 1.18; }
