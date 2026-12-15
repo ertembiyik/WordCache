@@ -15,9 +15,9 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "Синхронизация с iCloud";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "Слова, примеры и повторения синхронизируются через ваш личный iCloud. Если выключить, синхронизация на этом устройстве остановится; ничего не удалится.";
+"settings.iCloudSyncFooter" = "Слова, наборы, примеры и результаты занятий хранятся в вашем iCloud. Если отключить синхронизацию на этом устройстве, все данные сохранятся.";
 /* Settings row that shows the introduction again. */
-"settings.replayIntroduction" = "Пройти знакомство снова";
+"settings.replayIntroduction" = "Посмотреть обучение ещё раз";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "Оценить WordCache";
 /* Link under Settings that opens the privacy policy. */
@@ -29,17 +29,17 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Время";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache напоминает только в те дни, когда есть слова для игры.";
+"reminders.footer" = "Напоминания приходят только в те дни, когда пора повторить слова.";
 /* Button that opens the system Settings for WordCache's notifications. */
-"reminders.openSettings" = "Открыть Настройки";
+"reminders.openSettings" = "Открыть настройки";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
-"reminders.deniedFooter" = "Уведомления для WordCache выключены. Включите их в Настройках, чтобы получать напоминания.";
+"reminders.deniedFooter" = "Чтобы получать напоминания, разрешите уведомления для WordCache в настройках устройства.";
 /* Title of the Appearance page and of its Settings row. */
 "appearance.title" = "Оформление";
 /* Header over the choice of light or dark. */
-"appearance.colorScheme" = "Цветовая схема";
+"appearance.colorScheme" = "Тема";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "Включите тёмную тему или позвольте WordCache следовать настройкам устройства.";
+"appearance.colorScheme.detail" = "Выберите светлую или тёмную тему либо используйте настройки устройства.";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "Системная";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "Перевод";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "Слово и его обратная сторона";
+"appearance.appIcon.translation.detail" = "Слово и перевод на обороте";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Синий";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "С оранжевой изнанкой";
+"appearance.appIcon.blue.detail" = "С оранжевой обратной стороной";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Полночь";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Для поздних игр";
+"appearance.appIcon.midnight.detail" = "Для вечерних занятий";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Табло";
 /* Under that app icon's name, a short playful line. */
@@ -69,7 +69,7 @@
 /* Settings row: opens the app's source code on GitHub. WordCache and GitHub stay as they are. */
 "settings.github" = "WordCache на GitHub";
 /* Alert title when the device has no mail account to send feedback from. */
-"feedback.noMail.title" = "Нет почтовой учётной записи";
+"feedback.noMail.title" = "Почта не настроена";
 /* %@ is the feedback email address. */
 "feedback.noMail.message" = "Напишите на %@ из любого почтового приложения.";
 /* The button that copies the feedback email address. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "Поддержать нас";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "WordCache бесплатный, без рекламы и закрытых функций. Чаевые поддерживают время, которое уходит на разработку. Это разовая покупка, она ничего не открывает.";
+"support.message" = "В WordCache нет рекламы, а все функции бесплатны. Если хотите поддержать разработку, можно оставить чаевые. Это разовый платёж.";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "Оставить чаевые: %@";
 /* Alert when the purchase of a tip fails. */
@@ -91,13 +91,13 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "Ожидает одобрения";
 /* Under that title. */
-"support.pending.message" = "Чаевые пройдут, как только их одобрят.";
+"support.pending.message" = "Платёж пройдёт после одобрения покупки.";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@, %2$@";
 /* Under the Support row after a tip, for the rest of the visit. */
 "support.thanks" = "Спасибо за чаевые! Вы помогаете WordCache оставаться бесплатным для всех.";
 /* An alert when the tips couldn't be loaded for the Support sheet. */
-"support.loadFailed.title" = "Не удалось загрузить чаевые";
+"support.loadFailed.title" = "Не удалось загрузить варианты оплаты";
 /* Under that title. */
 "support.loadFailed.message" = "Проверьте подключение и попробуйте ещё раз.";
 /* Title of the first tab of the Mac's Settings window, with the settings that have no tab of their own. */
@@ -117,10 +117,10 @@
 /* Mac only. Shown when the MCP server is switched on but couldn't start. */
 "mcp.failed" = "Не удалось запустить сервер: его порты заняты другими приложениями. Закройте их и включите его снова.";
 /* Switch that generates example sentences on this device. */
-"settings.exampleSentences" = "Примеры предложений";
+"settings.exampleSentences" = "Примеры употребления";
 
 /* Language the person is learning. */
 "settings.learningLanguage" = "Изучаемый язык";
 
 /* Subtitle explaining where example sentences are generated. */
-"settings.generated" = "Создано на устройстве";
+"settings.generated" = "Создаются на устройстве";

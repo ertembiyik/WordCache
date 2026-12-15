@@ -1,7 +1,7 @@
 /* Title of the Settings screen. */
 "settings.title" = "Параметри";
 /* Settings row: the language new words are translated into. */
-"settings.translateInto" = "Перекладати на";
+"settings.translateInto" = "Мова перекладу";
 /* Settings row: how many never-studied words a day's practice introduces. */
 "settings.newWordsPerDay" = "Нових слів на день";
 /* Settings row: the most cards one practice session shows. */
@@ -15,9 +15,9 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "Синхронізація з iCloud";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "Слова, приклади й повторення синхронізуються через ваш особистий iCloud. Якщо вимкнути, синхронізація на цьому пристрої зупиниться; нічого не видалиться.";
+"settings.iCloudSyncFooter" = "iCloud синхронізує слова, набори, приклади й історію повторень між вашими пристроями. Якщо вимкнути цю опцію, синхронізація зупиниться лише на цьому пристрої. Усі дані збережуться.";
 /* Settings row that shows the introduction again. */
-"settings.replayIntroduction" = "Пройти знайомство знову";
+"settings.replayIntroduction" = "Переглянути вступ ще раз";
 /* Settings row that asks the person to rate the app on the App Store. */
 "settings.rate" = "Оцінити WordCache";
 /* Link under Settings that opens the privacy policy. */
@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Час";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache нагадує лише в ті дні, коли є слова для гри.";
+"reminders.footer" = "Ви отримаєте нагадування, лише якщо є слова для практики.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Відкрити Параметри";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -37,9 +37,9 @@
 /* Title of the Appearance page and of its Settings row. */
 "appearance.title" = "Вигляд";
 /* Header over the choice of light or dark. */
-"appearance.colorScheme" = "Колірна схема";
+"appearance.colorScheme" = "Тема";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "Увімкніть темну тему або дозвольте WordCache слідувати налаштуванням пристрою.";
+"appearance.colorScheme.detail" = "Виберіть світлу або темну тему чи скористайтеся налаштуваннями пристрою.";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "Системна";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "Переклад";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "Слово і його зворотний бік";
+"appearance.appIcon.translation.detail" = "Слово та його переклад";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Синій";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "З помаранчевим споду";
+"appearance.appIcon.blue.detail" = "З краплею помаранчевого";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Північ";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Для пізніх ігор";
+"appearance.appIcon.midnight.detail" = "Для вечірніх повторень";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Табло";
 /* Under that app icon's name, a short playful line. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "Підтримати нас";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "WordCache безкоштовний, без реклами й закритих функцій. Чайові підтримують час, який іде на розробку. Це разова покупка, вона нічого не відкриває.";
+"support.message" = "У WordCache немає реклами, а всі функції безкоштовні. Підтримати розробку можна чайовими. Це разовий платіж.";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "Залишити чайові: %@";
 /* Alert when the purchase of a tip fails. */
@@ -91,7 +91,7 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "Очікує схвалення";
 /* Under that title. */
-"support.pending.message" = "Чайові пройдуть, щойно їх схвалять.";
+"support.pending.message" = "Кошти спишуться після схвалення платежу.";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@, %2$@";
 /* Under the Support row after a tip, for the rest of the visit. */
@@ -120,7 +120,7 @@
 "settings.exampleSentences" = "Приклади речень";
 
 /* Language the person is learning. */
-"settings.learningLanguage" = "Мова вивчення";
+"settings.learningLanguage" = "Мова, яку ви вивчаєте";
 
 /* Subtitle explaining where example sentences are generated. */
-"settings.generated" = "Створено на пристрої";
+"settings.generated" = "Створюються на пристрої";

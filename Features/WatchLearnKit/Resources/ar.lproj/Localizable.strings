@@ -11,9 +11,9 @@
 /* VoiceOver label of the button that answers a card: the person is still learning the word. */
 "card.stillLearning" = "ما زلت أتعلّمها";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "الجولة التالية %1$@";
+"learn.nextReview" = "المراجعة التالية %1$@";
 /* Button after a session that starts the next one. */
-"learn.playNext" = "الجولة التالية";
+"learn.playNext" = "متابعة التمرين";
 /* Shown when no word is due. */
 "learn.caughtUp.title" = "أنهيت كل شيء";
 /* Title shown on Apple Watch when there are no words. */
@@ -26,16 +26,16 @@
 "learn.message.perfect3" = "جولة بلا أخطاء!";
 /* Encouragement after a session with most words remembered. */
 "learn.message.good1" = "أحسنت!";
-"learn.message.good2" = "جولة قوية!";
+"learn.message.good2" = "تذكّرت معظم الكلمات!";
 "learn.message.good3" = "استمر هكذا!";
 /* Encouragement after a session with about half the words remembered. */
 "learn.message.okay1" = "محاولة جيدة!";
 "learn.message.okay2" = "واصل التدريب!";
 "learn.message.okay3" = "أنت تقترب!";
 /* Encouragement after a session with few words remembered. */
-"learn.message.low1" = "راجع الكلمات ثم عُد وانطلق!";
+"learn.message.low1" = "جرّب مراجعة هذه الكلمات لاحقًا";
 "learn.message.low2" = "واصل، يمكنك فعلها!";
-"learn.message.low3" = "كل جولة تجعلك أفضل!";
+"learn.message.low3" = "خذ وقتك في التعلّم";
 /* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
 "words.loading" = "جارٍ تحميل كلماتك من iCloud…";
 /* Stage of a word never studied. */

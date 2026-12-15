@@ -51,10 +51,10 @@ const watch: Frame[] = [
 ];
 
 const mac: Frame[] = [
-  ["words", "Look it up once.", "Keep it for good.", "blue", 94, 4, -1.5, "Free. No ads. No subscription."],
+  ["words", title, subtitle, "blue", 94, 4, -1.5, support],
   ["packs", topic, packs, "blue", 77, 18, -1],
-  ["learn", "Practise", "one card at a time.", "orange", 80, 17, 1],
-  ["statistics", "See what", "sticks.", "green", 78, 17, -1],
+  ["learn", "Practice", "one card at a time", "orange", 80, 17, 1],
+  ["statistics", statistics[0], statistics[1], "green", 78, 17, -1],
 ];
 
 const platforms = {
@@ -108,18 +108,20 @@ try {
         else rim?.remove();
         await Promise.all([...document.images].map(image => image.decode()));
         const heading = document.querySelector("header")!;
-        if (name === "duo" || name === "ipad" || name === "watch" || slug === "packs") {
-          heading.style.removeProperty("font-size");
-          const lines = heading.querySelectorAll(name === "duo" ? "h1" : "span, strong");
-          const widest = Math.max(...Array.from(lines, line => {
+        const sideBySide = name === "duo" || (name === "mac" && slug !== "words");
+        const limit = innerWidth * (name === "mac" && slug === "words" ? 0.44 : 0.9);
+        function fit(parent: HTMLElement, selector: string) {
+          parent.style.removeProperty("font-size");
+          const widest = Math.max(...Array.from(selector ? parent.querySelectorAll(selector) : [parent], line => {
             const range = document.createRange();
             range.selectNodeContents(line);
             return range.getBoundingClientRect().width;
           }));
-          const limit = innerWidth * 0.9;
-          const fontSize = parseFloat(getComputedStyle(heading).fontSize);
-          if (widest > limit) heading.style.fontSize = `${fontSize * limit / widest}px`;
+          const fontSize = parseFloat(getComputedStyle(parent).fontSize);
+          if (widest > limit) parent.style.fontSize = `${fontSize * limit / widest}px`;
         }
+        fit(heading, sideBySide ? "h1" : "span, strong");
+        fit(heading.querySelector("p")!, "");
         const device = document.querySelector(".device")!.getBoundingClientRect();
         if (name === "duo" && (device.bottom > innerHeight || device.left < 0 || device.right > innerWidth)) {
           throw new Error(`Duo controls outside the canvas in ${language}/${slug}`);

@@ -9,15 +9,15 @@
 /* Introduction: first thing the app does. */
 "onboarding.welcome.save.title" = "Kelime kaydedin";
 /* Introduction: how a word is saved. */
-"onboarding.welcome.save.description" = "Yazın ya da söyleyin. Çevirisi doğrudan aygıtınızda yapılır.";
+"onboarding.welcome.save.description" = "Kelimeyi yazın veya sesli söyleyin. WordCache kelimeyi doğrudan aygıtınızda çevirir.";
 /* Introduction: second thing the app does. */
-"onboarding.welcome.practice.title" = "Kaydırarak pratik yapın";
+"onboarding.welcome.practice.title" = "Kendinizi sınayın";
 /* Introduction: how practice works. */
-"onboarding.welcome.practice.description" = "Kelimeyi biliyorsanız sağa, hâlâ öğreniyorsanız sola kaydırın.";
+"onboarding.welcome.practice.description" = "Kelimeyi biliyorsanız kartı sağa, bilmiyorsanız sola kaydırın.";
 /* Introduction: third thing the app does. */
-"onboarding.welcome.comeBack.title" = "Tam zamanında geri gelir";
+"onboarding.welcome.comeBack.title" = "Zamanında tekrar edin";
 /* Introduction: how spaced repetition works. */
-"onboarding.welcome.comeBack.description" = "Her kelime, unutmak üzereyken geri gelir.";
+"onboarding.welcome.comeBack.description" = "WordCache, yanıtlarınıza göre her kelimeyi ne zaman tekrar göstereceğini belirler.";
 /* Introduction: title over the wheel of languages the person may speak. */
 "onboarding.speak.title" = "Hangi dili konuşuyorsunuz?";
 /* Introduction: under the title over the wheel of languages the person may speak. */
@@ -25,25 +25,25 @@
 /* Introduction: title over the wheel of languages to learn. */
 "onboarding.learn.title" = "Hangi dili öğreniyorsunuz?";
 /* Introduction: under the title over the wheel of languages to learn. */
-"onboarding.learn.subtitle" = "Biriyle başlayın. İstediğiniz kadar dil ekleyebilirsiniz.";
+"onboarding.learn.subtitle" = "Daha sonra başka diller de ekleyebilirsiniz.";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "İlk kelimenizi seçin";
 /* Introduction: under the title over the words to pick from. */
-"onboarding.pick.subtitle" = "Herhangi biri olur. Kendi kelimelerinizi daha sonra eklersiniz.";
+"onboarding.pick.subtitle" = "Denemek için bir kelime seçin. Kendi kelimelerinizi daha sonra ekleyebilirsiniz.";
 /* Introduction: title over the first flashcard. */
-"onboarding.practice.title" = "Biliyor musunuz?";
+"onboarding.practice.title" = "Bu kelimeyi biliyor musunuz?";
 /* Introduction: what to do with the first flashcard. */
 "onboarding.practice.flipHint" = "Çeviriyi görmek için karta dokunun.";
 /* Introduction: what to do once the flashcard shows its translation. */
-"onboarding.practice.swipeHint" = "Biliyorsanız sağa, hâlâ öğreniyorsanız sola kaydırın.";
+"onboarding.practice.swipeHint" = "Biliyorsanız kartı sağa, bilmiyorsanız sola kaydırın.";
 /* Introduction: title over the dates a word comes back. */
-"onboarding.schedule.title" = "Tam unutmak üzereyken geri gelir";
+"onboarding.schedule.title" = "Tekrar programınız";
 /* Introduction: under the title over the dates a word comes back. */
-"onboarding.schedule.subtitle" = "Kelime her geri geldiğinde onu hatırlayın; aralar, kelime öğrenilene kadar uzar.";
+"onboarding.schedule.subtitle" = "Bir kelimeyi ne kadar iyi hatırlarsanız o kadar seyrek tekrar etmeniz gerekir.";
 /* Introduction: title over the choice of reminder time. */
 "onboarding.remind.title" = "Size çalışmayı ne zaman hatırlatalım?";
 /* Introduction: under the title over the choice of reminder time. */
-"onboarding.remind.subtitle" = "Günde bir hatırlatma, yalnızca bekleyen kelimeler varsa.";
+"onboarding.remind.subtitle" = "Yalnızca tekrar edilecek kelimeler varsa günde bir kez hatırlatırız.";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "Sabah";
 /* Introduction: reminder time choice, 8 in the evening. */
@@ -53,11 +53,11 @@
 /* Introduction: reminder time choice, no daily reminder. */
 "onboarding.remind.never" = "Hatırlatma yok";
 /* Heading for the pack selection step. */
-"onboarding.packs.title" = "Paketleri seç";
+"onboarding.packs.title" = "Paketleri seçin";
 /* People can select more than one pack across levels. */
-"onboarding.packs.subtitle" = "Farklı seviyelerden bir veya daha fazla paket seçebilirsin.";
+"onboarding.packs.subtitle" = "Farklı seviyelerden birden fazla paket seçebilirsiniz.";
 /* Choose a single word instead of a pack. */
-"onboarding.packs.single" = "Tek kelimeyle başla";
+"onboarding.packs.single" = "Tek kelimeyle başlayın";
 /* Level filter for beginner packs. */
 "onboarding.packs.beginner" = "Başlangıç";
 /* Level filter for intermediate packs. */

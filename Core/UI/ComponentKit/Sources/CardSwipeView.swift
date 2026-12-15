@@ -85,6 +85,12 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
                     .opacity(geometry.opacity)
                     .zIndex(geometry.zIndex)
                     .allowsHitTesting(stackIndex == 0)
+                    .accessibilityHidden(stackIndex != 0)
+                    .transformPreference(CardButtonKey.self) { button in
+                        if stackIndex != 0 {
+                            button = nil
+                        }
+                    }
                     .transition(.identity)
                     .animation(self.dealAnimation(stackIndex: stackIndex), value: self.isDealt)
             }
@@ -100,6 +106,21 @@ public struct CardSwipeView<Item: Identifiable & Hashable, Content: View>: View 
         } onCancelled: {
             self.release()
             self.settle()
+        }
+        .overlayPreferenceValue(CardButtonKey.self) { target in
+            if let target {
+                GeometryReader { proxy in
+                    let rect = proxy[target.bounds]
+                    Button(action: target.perform) {
+                        Color.clear
+                            .frame(width: rect.width, height: rect.height)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(target.title)
+                    .position(x: rect.midX, y: rect.midY)
+                }
+            }
         }
         .onAppear {
             self.isDealt = true
@@ -347,5 +368,22 @@ public enum CardSwipeDirection: Equatable, Sendable {
         } else {
             self = .idle
         }
+    }
+}
+
+/// Keep the button outside the immediate drag recognizer so one tap can never trigger both actions.
+struct CardButtonKey: PreferenceKey {
+    struct Target {
+        let bounds: Anchor<CGRect>
+        let title: String
+        let perform: @MainActor () -> Void
+    }
+
+    static var defaultValue: Target? {
+        nil
+    }
+
+    static func reduce(value: inout Target?, nextValue: () -> Target?) {
+        value = value ?? nextValue()
     }
 }

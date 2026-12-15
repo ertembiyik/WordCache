@@ -17,31 +17,31 @@
 /* Title shown when no words are saved for the language. */
 "words.empty.title" = "Henüz kelime yok";
 /* Description shown when no words are saved for the language. */
-"words.empty.description" = "İlk kelimenizi eklemek için + simgesine dokunun.";
+"words.empty.description" = "İlk kelimeni eklemek için + simgesine dokun.";
 /* Button under the stage counts that shows words of every stage. */
 "words.all" = "Tümü";
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "Yeni kelime yok";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "Eklediğiniz kelimeler, pratik yapana kadar burada bekler.";
+"words.empty.new.description" = "Henüz çalışmadığın kelimeler burada görünür.";
 /* Title shown when the Learning filter has no words. */
-"words.empty.learning.title" = "Öğrenilmekte olan kelime yok";
+"words.empty.learning.title" = "Henüz çalışılan kelime yok";
 /* Description shown when the Learning filter has no words. */
-"words.empty.learning.description" = "Kelime, ilk pratikten sonra buraya geçer.";
+"words.empty.learning.description" = "İlk kez çalıştığın kelimeler burada görünür.";
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "Henüz öğrenilmiş kelime yok";
 /* Description shown when the Mastered filter has no words. */
-"words.empty.mastered.description" = "Yaklaşık üç hafta boyunca hatırladığınız kelime öğrenilmiş sayılır.";
+"words.empty.mastered.description" = "Yaklaşık üç hafta sonra hâlâ hatırladığın kelimeler öğrenilmiş sayılır.";
 /* Title of the Mac window while it lists every word. */
 "words.title" = "Kelimeler";
 /* Mac toolbar switch that shows every word's translation instead of hiding it. */
 "words.showTranslations" = "Çevirileri Göster";
 /* Description shown on a Mac when no words are saved for the language. + is the toolbar button that adds a word. */
-"words.empty.macDescription" = "İlk kelimenizi eklemek için + simgesine tıklayın.";
+"words.empty.macDescription" = "İlk kelimeni eklemek için + simgesine tıkla.";
 /* Title shown when no words are archived. */
 "words.empty.archived.title" = "Arşivlenmiş kelime yok";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
-"words.empty.archived.description" = "Arşivlediğiniz kelimeler burada kalır ve pratikte çıkmaz.";
+"words.empty.archived.description" = "Arşivdeki kelimeler çalışma sırasında karşına çıkmaz.";
 /* Section for packs in the library. */
 "packs.yours" = "Paketlerim";
 /* Difficulty heading for packs. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "Çalışma anımsatıcıları";
 /* Offer an additional daily time. */
-"packs.second" = "İkinci saat";
+"packs.second" = "İkinci anımsatıcı";
 /* New card word field. */
 "packs.word" = "Kelime";
 /* Translation for the new card. */
@@ -188,3 +188,10 @@
 
 /* Word source or pack action in the Words menu. */
 "words.yourPacks" = "Paketlerin";
+
+/* Start selecting words from the row menu. */
+"words.select" = "Seç";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "Seçilen kelimeler kalıcı olarak silinsin mi?";
+/* Packs contain words for one language pair. */
+"words.samePair" = "Aynı dile çevrilmiş kelimeleri seç.";

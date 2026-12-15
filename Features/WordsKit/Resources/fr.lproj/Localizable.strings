@@ -23,11 +23,11 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "Aucun nouveau mot";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "Les mots ajoutés attendent ici jusqu'à votre premier entraînement.";
+"words.empty.new.description" = "Les mots que vous n’avez pas encore révisés apparaissent ici.";
 /* Title shown when the Learning filter has no words. */
 "words.empty.learning.title" = "Rien en cours";
 /* Description shown when the Learning filter has no words. */
-"words.empty.learning.description" = "Un mot arrive ici après son premier entraînement.";
+"words.empty.learning.description" = "Les mots apparaissent ici après la première révision.";
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "Aucun mot maîtrisé pour l'instant";
 /* Description shown when the Mastered filter has no words. */
@@ -41,9 +41,9 @@
 /* Title shown when no words are archived. */
 "words.empty.archived.title" = "Aucun mot archivé";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
-"words.empty.archived.description" = "Les mots archivés restent ici, hors de l'entraînement.";
+"words.empty.archived.description" = "Les mots archivés ne sont plus proposés en révision.";
 /* Section for packs in the library. */
-"packs.yours" = "Mes packs";
+"packs.yours" = "Mes lots";
 /* Difficulty heading for packs. */
 "packs.beginner" = "Débutant";
 /* Create a pack. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "Rappels de révision";
 /* Offer an additional daily time. */
-"packs.second" = "Deuxième horaire";
+"packs.second" = "Deuxième rappel";
 /* New card word field. */
 "packs.word" = "Mot";
 /* Translation for the new card. */
@@ -146,7 +146,7 @@
 /* Short topic filter in the pack catalog. */
 "topic.shopping" = "Achats";
 /* Heading for a themed collection of packs. */
-"collection.chat" = "Entre amis par texto";
+"collection.chat" = "Textos entre amis";
 /* Heading for a themed collection of packs. */
 "collection.entertainment" = "Après le travail";
 /* Heading for a themed collection of packs. */
@@ -158,16 +158,16 @@
 /* Heading for a themed collection of packs. */
 "collection.relationships" = "À cœur ouvert";
 /* Heading for a themed collection of packs. */
-"collection.shopping" = "À la recherche de bons plans";
+"collection.shopping" = "Les bonnes affaires";
 /* Pack discovery section or its expansion control. */
-"packs.explore" = "Explorer les packs";
+"packs.explore" = "Explorer les lots";
 
 /* Pack link upload failure. */
 "packs.linkFailed" = "Impossible de créer le lien";
 /* Pack link upload failure. */
 "packs.retry" = "Réessayer";
 /* Pack link upload failure. */
-"packs.fileFallback" = "Vous pouvez partager le pack sous forme de fichier.";
+"packs.fileFallback" = "Vous pouvez partager le lot sous forme de fichier.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "Réessayez dans une minute.";
 
@@ -175,16 +175,23 @@
 "words.allWords" = "Tous les mots";
 
 /* Word source or pack action in the Words menu. */
-"words.fromPacks" = "Des packs";
+"words.fromPacks" = "Mots des lots";
 
 /* Word source or pack action in the Words menu. */
-"words.addToPack" = "Ajouter à un pack";
+"words.addToPack" = "Ajouter à un lot";
 
 /* Word source or pack action in the Words menu. */
-"words.moveToPack" = "Déplacer vers un pack";
+"words.moveToPack" = "Déplacer vers un lot";
 
 /* Word source or pack action in the Words menu. */
-"words.removeFromPack" = "Retirer du pack";
+"words.removeFromPack" = "Retirer du lot";
 
 /* Word source or pack action in the Words menu. */
-"words.yourPacks" = "Vos packs";
+"words.yourPacks" = "Vos lots";
+
+/* Start selecting words from the row menu. */
+"words.select" = "Sélectionner";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "Supprimer définitivement la sélection ?";
+/* Packs contain words for one language pair. */
+"words.samePair" = "Sélectionnez des mots traduits dans la même langue.";

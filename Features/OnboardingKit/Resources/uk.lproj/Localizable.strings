@@ -9,15 +9,15 @@
 /* Introduction: first thing the app does. */
 "onboarding.welcome.save.title" = "Збережіть слово";
 /* Introduction: how a word is saved. */
-"onboarding.welcome.save.description" = "Введіть або вимовте його. Переклад відбувається просто на пристрої.";
+"onboarding.welcome.save.description" = "Введіть слово або вимовте його вголос. WordCache перекладе його на вашому пристрої.";
 /* Introduction: second thing the app does. */
-"onboarding.welcome.practice.title" = "Повторюйте змахами";
+"onboarding.welcome.practice.title" = "Перевірте себе";
 /* Introduction: how practice works. */
-"onboarding.welcome.practice.description" = "Праворуч, якщо знаєте слово, ліворуч, якщо ще вчите.";
+"onboarding.welcome.practice.description" = "Знаєте слово? Посуньте картку праворуч. Якщо ні, посуньте ліворуч.";
 /* Introduction: third thing the app does. */
-"onboarding.welcome.comeBack.title" = "Слово повернеться вчасно";
+"onboarding.welcome.comeBack.title" = "Повторюйте вчасно";
 /* Introduction: how spaced repetition works. */
-"onboarding.welcome.comeBack.description" = "Кожне слово повертається якраз перед тим, як ви його забудете.";
+"onboarding.welcome.comeBack.description" = "За вашими відповідями WordCache визначить, коли знову показати кожне слово.";
 /* Introduction: title over the wheel of languages the person may speak. */
 "onboarding.speak.title" = "Якою мовою ви розмовляєте?";
 /* Introduction: under the title over the wheel of languages the person may speak. */
@@ -25,25 +25,25 @@
 /* Introduction: title over the wheel of languages to learn. */
 "onboarding.learn.title" = "Яку мову ви вивчаєте?";
 /* Introduction: under the title over the wheel of languages to learn. */
-"onboarding.learn.subtitle" = "Почніть з однієї. Мов можна додати скільки завгодно.";
+"onboarding.learn.subtitle" = "Інші мови можна буде додати пізніше.";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "Виберіть перше слово";
 /* Introduction: under the title over the words to pick from. */
-"onboarding.pick.subtitle" = "Підійде будь-яке. Свої додасте пізніше.";
+"onboarding.pick.subtitle" = "Для початку виберіть будь-яке слово. Пізніше зможете додати свої.";
 /* Introduction: title over the first flashcard. */
-"onboarding.practice.title" = "Знаєте його?";
+"onboarding.practice.title" = "Знаєте це слово?";
 /* Introduction: what to do with the first flashcard. */
 "onboarding.practice.flipHint" = "Торкніться картки, щоб побачити переклад.";
 /* Introduction: what to do once the flashcard shows its translation. */
-"onboarding.practice.swipeHint" = "Змахніть праворуч, якщо знаєте, і ліворуч, якщо ще вчите.";
+"onboarding.practice.swipeHint" = "Якщо знаєте слово, посуньте картку праворуч. Якщо ні, посуньте ліворуч.";
 /* Introduction: title over the dates a word comes back. */
-"onboarding.schedule.title" = "Слово повернеться якраз перед тим, як забудеться";
+"onboarding.schedule.title" = "Коли повторювати слово";
 /* Introduction: under the title over the dates a word comes back. */
-"onboarding.schedule.subtitle" = "Пригадуйте слово щоразу, коли воно повертається, і перерви ставатимуть довшими, доки воно не стане вивченим.";
+"onboarding.schedule.subtitle" = "Що краще ви пам’ятаєте слово, то рідше потрібно його повторювати.";
 /* Introduction: title over the choice of reminder time. */
 "onboarding.remind.title" = "Коли нагадувати вам про заняття?";
 /* Introduction: under the title over the choice of reminder time. */
-"onboarding.remind.subtitle" = "Одне нагадування на день і лише коли є слова для повторення.";
+"onboarding.remind.subtitle" = "Нагадаємо раз на день, лише якщо є що повторити.";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "Уранці";
 /* Introduction: reminder time choice, 8 in the evening. */

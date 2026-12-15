@@ -26,11 +26,11 @@ struct PackEditor: View {
     @State private var learn: Locale.Language
     @State private var speak: Locale.Language
     @State private var languages = [Locale.Language]()
-    let seed: Word?
+    let seed: [Word]
     let original: PackSnapshot?
     let saved: (UUID) -> Void
 
-    init(learn: String, speak: String, original: PackSnapshot? = nil, seed: Word? = nil, saved: @escaping (UUID) -> Void) {
+    init(learn: String, speak: String, original: PackSnapshot? = nil, seed: [Word] = [], saved: @escaping (UUID) -> Void) {
         self._learn = State(initialValue: Locale.Language(identifier: learn))
         self._speak = State(initialValue: Locale.Language(identifier: speak))
         self.original = original
@@ -42,7 +42,7 @@ struct PackEditor: View {
         self._title = State(initialValue: original?.pack.title ?? "")
         self._author = State(initialValue: original?.pack.author ?? "")
         self._times = State(initialValue: original?.pack.minutes.map { ReminderTime.date(minute: $0) } ?? [])
-        self._selected = State(initialValue: Set(original?.words.map(\.id) ?? seed.map { [$0.id] } ?? []))
+        self._selected = State(initialValue: Set(original?.words.map(\.id) ?? seed.map(\.id)))
         self._available = FetchAll(Self.words(learn: .init(identifier: learn), speak: .init(identifier: speak)))
     }
 
@@ -54,7 +54,7 @@ struct PackEditor: View {
     }
 
     private var matches: [Word] {
-        let moving = self.seed.flatMap { $0.packID == nil ? nil : [$0] } ?? []
+        let moving = self.seed.filter { $0.packID != nil }
         return (moving + self.available).filter { $0.sourceLanguage.id == self.learn.id && $0.targetLanguage.id == self.speak.id }
     }
 
@@ -65,11 +65,11 @@ struct PackEditor: View {
                     TextField(WordsKitStrings.Packs.title, text: self.$title)
                     TextField(WordsKitStrings.Packs.author, text: self.$author)
                 } header: {
-                    if self.original != nil || self.seed != nil {
+                    if self.original != nil || !self.seed.isEmpty {
                         PackByline(author: nil, learn: self.learn.id, speak: self.speak.id).textCase(nil)
                     }
                 }
-                if self.original == nil, self.seed == nil {
+                if self.original == nil, self.seed.isEmpty {
                     Section {
                         LanguagePicker(languages: self.languages, selection: self.language(self.$learn, other: self.$speak)) {
                             Text(WordsKitStrings.Packs.source)
@@ -109,7 +109,7 @@ struct PackEditor: View {
             }
             .disabled(self.saving)
             .task {
-                if self.original == nil, self.seed == nil {
+                if self.original == nil, self.seed.isEmpty {
                     self.languages = await SupportedLanguages.load()
                 }
             }
@@ -248,11 +248,8 @@ struct PackEditor: View {
                     reminders: times,
                     cards: cards,
                 )
-                let moving = self.seed.flatMap { $0.packID != nil && self.selected.contains($0.id) ? $0 : nil }
-                var ids = self.selected
-                if let moving {
-                    ids.remove(moving.id)
-                }
+                let moving = self.seed.filter { $0.packID != nil && self.selected.contains($0.id) }
+                let ids = self.selected.subtracting(moving.map(\.id))
                 result = try await self.vocabulary.importPack(document, moving: moving, existing: ids)
                 await self.reminders.reschedule()
             }

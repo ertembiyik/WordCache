@@ -7,7 +7,6 @@ import SQLiteData
 public import SwiftUI
 import WordModelKit
 
-/// Every word of the selected language, filtered by stage. Tap a word to hear it; turn the phone face down and up to reveal translations.
 /// Reloads the request when the language or the stage filter changes.
 private struct WordsTaskID: Hashable {
     let source: WordSource
@@ -28,10 +27,6 @@ public struct WordsView: View {
 
     @State private var isTranslationHidden = true
 
-    /// Words whose translation a tap revealed while the rest stay hidden.
-    @State private var revealedIDs = Set<Word.ID>()
-
-    @State private var newPackWord: Word?
     @State private var error: any Error?
 
     /// Height of the stage filters, so the empty state centres in what's left under them.
@@ -51,7 +46,7 @@ public struct WordsView: View {
 
     public var body: some View {
         ManagedNavigationStack {
-            List {
+            WordList(words: self.response.words, packs: self.response.packs, isTranslationHidden: self.isTranslationHidden) {
                 if self.hasFilters {
                     StagePicker(counts: self.response.counts, selection: self.$stage)
                         .padding(.bottom, 8)
@@ -77,21 +72,6 @@ public struct WordsView: View {
                         .padding(.vertical, 12)
                     }
                     .plainRow()
-                }
-
-                ForEach(self.response.words) { word in
-                    WordListRow(
-                        word: word,
-                        packs: self.response.packs,
-                        newPackWord: self.$newPackWord,
-                        isTranslationHidden: self.isTranslationHidden && !self.revealedIDs.contains(word.id),
-                        onToggleReveal: {
-                            if self.revealedIDs.remove(word.id) == nil {
-                                self.revealedIDs.insert(word.id)
-                            }
-                        },
-                        error: self.$error,
-                    )
                 }
             }
             .listStyle(.plain)
@@ -125,12 +105,8 @@ public struct WordsView: View {
             .onFaceDownAndUp {
                 withAnimation {
                     self.isTranslationHidden.toggle()
-                    self.revealedIDs = []
                 }
                 Haptics.warning()
-            }
-            .sheet(item: self.$newPackWord) { word in
-                PackEditor(learn: word.sourceLanguage.id, speak: word.targetLanguage.id, seed: word) { _ in }
             }
             .errorAlert(self.$error)
         }

@@ -7,7 +7,9 @@
 /* VoiceOver hint of a flashcard. */
 "flashcard.hint" = "Balayez vers la droite si vous le connaissez, vers la gauche si vous l'apprenez encore.";
 /* VoiceOver action that turns the card over. */
-"flashcard.flip" = "Afficher la traduction";
+"flashcard.flip" = "Retourner la carte";
+/* Button under an example sentence that reveals its translation. */
+"flashcard.showTranslation" = "Afficher la traduction";
 /* Label on a card swiped right: the person knows the word. */
 "flashcard.know" = "Je connais";
 /* Label on a card swiped left: the person is still learning the word. */

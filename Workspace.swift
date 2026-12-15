@@ -32,6 +32,7 @@ let workspace = Workspace(
             buildAction: .buildAction(targets: [app]),
             testAction: .targets(
                 [
+                    .testableTarget(target: .project(path: "Features/CaptureKit", target: "CaptureKitTests")),
                     .testableTarget(target: .project(path: "Features/StatsKit", target: "StatsKitTests")),
                     .testableTarget(target: .project(path: "Features/WordsKit", target: "WordsKitTests")),
                     .testableTarget(target: .project(path: "Core/Models/WordModelKit", target: "WordModelKitTests")),

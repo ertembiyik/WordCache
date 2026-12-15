@@ -23,11 +23,11 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "No new words";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "Words you add wait here until you practice them.";
+"words.empty.new.description" = "Words appear here until you practice them for the first time.";
 /* Title shown when the Learning filter has no words. */
 "words.empty.learning.title" = "Nothing in progress";
 /* Description shown when the Learning filter has no words. */
-"words.empty.learning.description" = "A word moves here after its first practice.";
+"words.empty.learning.description" = "Words appear here after you practice them for the first time.";
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "No mastered words yet";
 /* Description shown when the Mastered filter has no words. */
@@ -41,7 +41,7 @@
 /* Title shown when no words are archived. */
 "words.empty.archived.title" = "No archived words";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
-"words.empty.archived.description" = "Words you archive stay here, out of practice.";
+"words.empty.archived.description" = "Archived words won’t appear in practice sessions.";
 /* Section for packs in the library. */
 "packs.yours" = "My Packs";
 /* Difficulty heading for packs. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "Study reminders";
 /* Offer an additional daily time. */
-"packs.second" = "Second time";
+"packs.second" = "Second reminder";
 /* New card word field. */
 "packs.word" = "Word";
 /* Translation for the new card. */
@@ -188,3 +188,10 @@
 
 /* Word source or pack action in the Words menu. */
 "words.yourPacks" = "Your Packs";
+
+/* Start selecting words from the row menu. */
+"words.select" = "Select";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "Permanently delete selected words?";
+/* Packs contain words for one language pair. */
+"words.samePair" = "Choose words translated into the same language.";

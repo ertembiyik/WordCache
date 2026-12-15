@@ -9,15 +9,15 @@
 /* Introduction: first thing the app does. */
 "onboarding.welcome.save.title" = "शब्द सहेजें";
 /* Introduction: how a word is saved. */
-"onboarding.welcome.save.description" = "टाइप करें या बोलें। अनुवाद सीधे आपके डिवाइस पर होता है।";
+"onboarding.welcome.save.description" = "कोई शब्द टाइप करें या बोलें। WordCache आपके डिवाइस पर ही उसका अनुवाद करता है।";
 /* Introduction: second thing the app does. */
-"onboarding.welcome.practice.title" = "स्वाइप करके अभ्यास करें";
+"onboarding.welcome.practice.title" = "खुद को परखें";
 /* Introduction: how practice works. */
-"onboarding.welcome.practice.description" = "अगर आप शब्द जानते हैं तो दाईं ओर, अगर अभी सीख रहे हैं तो बाईं ओर स्वाइप करें।";
+"onboarding.welcome.practice.description" = "अगर आपको शब्द का मतलब पता है तो कार्ड दाईं ओर स्वाइप करें, नहीं तो बाईं ओर।";
 /* Introduction: third thing the app does. */
-"onboarding.welcome.comeBack.title" = "यह सही समय पर लौटता है";
+"onboarding.welcome.comeBack.title" = "सही समय पर दोहराएँ";
 /* Introduction: how spaced repetition works. */
-"onboarding.welcome.comeBack.description" = "हर शब्द ठीक उससे पहले लौटता है जब आप उसे भूलने वाले होते हैं।";
+"onboarding.welcome.comeBack.description" = "WordCache आपके जवाबों के आधार पर तय करता है कि हर शब्द दोबारा कब दिखाना है।";
 /* Introduction: title over the wheel of languages the person may speak. */
 "onboarding.speak.title" = "आप कौन-सी भाषा बोलते हैं?";
 /* Introduction: under the title over the wheel of languages the person may speak. */
@@ -25,25 +25,25 @@
 /* Introduction: title over the wheel of languages to learn. */
 "onboarding.learn.title" = "आप कौन-सी भाषा सीख रहे हैं?";
 /* Introduction: under the title over the wheel of languages to learn. */
-"onboarding.learn.subtitle" = "एक से शुरू करें। आप जितनी चाहें उतनी भाषाएँ जोड़ सकते हैं।";
+"onboarding.learn.subtitle" = "बाद में आप और भाषाएँ भी जोड़ सकते हैं।";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "अपना पहला शब्द चुनें";
 /* Introduction: under the title over the words to pick from. */
-"onboarding.pick.subtitle" = "इनमें से कोई भी चलेगा। अपने शब्द आप बाद में जोड़ेंगे।";
+"onboarding.pick.subtitle" = "शुरू करने के लिए कोई भी शब्द चुनें। बाद में आप अपने शब्द जोड़ सकते हैं।";
 /* Introduction: title over the first flashcard. */
-"onboarding.practice.title" = "क्या आप इसे जानते हैं?";
+"onboarding.practice.title" = "क्या आपको इस शब्द का मतलब पता है?";
 /* Introduction: what to do with the first flashcard. */
 "onboarding.practice.flipHint" = "अनुवाद देखने के लिए कार्ड पर टैप करें।";
 /* Introduction: what to do once the flashcard shows its translation. */
-"onboarding.practice.swipeHint" = "अगर जानते हैं तो दाईं ओर, अगर अभी सीख रहे हैं तो बाईं ओर स्वाइप करें।";
+"onboarding.practice.swipeHint" = "मतलब पता है तो कार्ड दाईं ओर स्वाइप करें, नहीं तो बाईं ओर।";
 /* Introduction: title over the dates a word comes back. */
-"onboarding.schedule.title" = "यह ठीक भूलने से पहले लौटता है";
+"onboarding.schedule.title" = "शब्द कब दोहराएँ?";
 /* Introduction: under the title over the dates a word comes back. */
-"onboarding.schedule.subtitle" = "हर बार लौटने पर शब्द याद करें, और अंतराल तब तक बढ़ते जाएँगे जब तक वह सीखा हुआ न हो जाए।";
+"onboarding.schedule.subtitle" = "शब्द जितना अच्छी तरह याद होगा, उसे उतनी ही कम बार दोहराना पड़ेगा।";
 /* Introduction: title over the choice of reminder time. */
 "onboarding.remind.title" = "हम आपको अभ्यास की याद कब दिलाएँ?";
 /* Introduction: under the title over the choice of reminder time. */
-"onboarding.remind.subtitle" = "दिन में एक रिमाइंडर, और केवल तब जब शब्द बाकी हों।";
+"onboarding.remind.subtitle" = "जिस दिन आपको शब्द दोहराने होंगे, हम उस दिन एक बार याद दिलाएँगे।";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "सुबह";
 /* Introduction: reminder time choice, 8 in the evening. */

@@ -1,9 +1,9 @@
 /* Toolbar button that opens Settings. */
 "learn.settings" = "सेटिंग्स";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "अगला गेम %1$@";
+"learn.nextReview" = "अगला अभ्यास %1$@";
 /* Button after a session that starts the next one. */
-"learn.playNext" = "अगला गेम";
+"learn.playNext" = "अभ्यास जारी रखें";
 /* Shown when no word is due. */
 "learn.caughtUp.title" = "सब पूरा हो गया";
 /* Title shown when the language has no words. */
@@ -16,16 +16,16 @@
 "learn.message.perfect3" = "बिना गलती का राउंड!";
 /* Encouragement after a session with most words remembered. */
 "learn.message.good1" = "अच्छा काम!";
-"learn.message.good2" = "शानदार राउंड!";
+"learn.message.good2" = "ज़्यादातर शब्द याद रहे!";
 "learn.message.good3" = "ऐसे ही जारी रखें!";
 /* Encouragement after a session with about half the words remembered. */
 "learn.message.okay1" = "अच्छी कोशिश!";
 "learn.message.okay2" = "अभ्यास जारी रखें!";
 "learn.message.okay3" = "आप पहुँचने वाले हैं!";
 /* Encouragement after a session with few words remembered. */
-"learn.message.low1" = "शब्द दोहराएँ और पूरे जोश से लौटें!";
+"learn.message.low1" = "इन शब्दों को थोड़ी देर बाद फिर दोहराएँ";
 "learn.message.low2" = "जारी रखें, आप कर सकते हैं!";
-"learn.message.low3" = "हर राउंड आपको बेहतर बनाता है!";
+"learn.message.low3" = "अपनी गति से सीखें";
 /* Long-press action on a flashcard that takes the word out of practice. */
 "learn.archive" = "आर्काइव करें";
 /* Long-press action on a flashcard that deletes the word. */

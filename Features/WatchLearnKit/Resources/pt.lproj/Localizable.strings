@@ -11,9 +11,9 @@
 /* VoiceOver label of the button that answers a card: the person is still learning the word. */
 "card.stillLearning" = "Ainda aprendendo";
 /* When the next review is due. %1$@ is a relative time, e.g. "tomorrow" or "in 3 hours". */
-"learn.nextReview" = "Próxima rodada %1$@";
+"learn.nextReview" = "Próxima revisão %1$@";
 /* Button after a session that starts the next one. */
-"learn.playNext" = "Próxima rodada";
+"learn.playNext" = "Continuar praticando";
 /* Shown when no word is due. */
 "learn.caughtUp.title" = "Tudo em dia";
 /* Title shown on Apple Watch when there are no words. */
@@ -26,16 +26,16 @@
 "learn.message.perfect3" = "Rodada impecável!";
 /* Encouragement after a session with most words remembered. */
 "learn.message.good1" = "Muito bem!";
-"learn.message.good2" = "Rodada forte!";
+"learn.message.good2" = "Você acertou a maioria!";
 "learn.message.good3" = "Continue assim!";
 /* Encouragement after a session with about half the words remembered. */
 "learn.message.okay1" = "Bom esforço!";
 "learn.message.okay2" = "Continue praticando!";
 "learn.message.okay3" = "Você está quase lá!";
 /* Encouragement after a session with few words remembered. */
-"learn.message.low1" = "Estude as palavras e volte com tudo!";
+"learn.message.low1" = "Tente rever essas palavras mais tarde";
 "learn.message.low2" = "Continue, você consegue!";
-"learn.message.low3" = "Cada rodada deixa você melhor!";
+"learn.message.low3" = "Aprenda no seu ritmo";
 /* Shown on Apple Watch with a spinner while the person's words are arriving from iCloud for the first time. */
 "words.loading" = "Carregando suas palavras do iCloud…";
 /* Stage of a word never studied. */

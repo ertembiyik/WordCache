@@ -9,15 +9,15 @@
 /* Introduction: first thing the app does. */
 "onboarding.welcome.save.title" = "احفظ كلمة";
 /* Introduction: how a word is saved. */
-"onboarding.welcome.save.description" = "اكتبها أو انطقها. تُترجم على جهازك مباشرةً.";
+"onboarding.welcome.save.description" = "اكتب الكلمة أو انطقها ليترجمها التطبيق على جهازك مباشرةً.";
 /* Introduction: second thing the app does. */
-"onboarding.welcome.practice.title" = "تدرّب بالسحب";
+"onboarding.welcome.practice.title" = "اختبر نفسك";
 /* Introduction: how practice works. */
-"onboarding.welcome.practice.description" = "اسحب لليمين إذا كنت تعرف الكلمة، ولليسار إذا كنت لا تزال تتعلمها.";
+"onboarding.welcome.practice.description" = "اسحب البطاقة إلى اليمين إذا كنت تعرف معنى الكلمة، وإلى اليسار إذا لم تعرفه.";
 /* Introduction: third thing the app does. */
-"onboarding.welcome.comeBack.title" = "تعود في الوقت المناسب";
+"onboarding.welcome.comeBack.title" = "راجع في الوقت المناسب";
 /* Introduction: how spaced repetition works. */
-"onboarding.welcome.comeBack.description" = "تعود كل كلمة قبيل أن تنساها مباشرةً.";
+"onboarding.welcome.comeBack.description" = "يحدّد التطبيق موعد مراجعة كل كلمة بناءً على إجاباتك.";
 /* Introduction: title over the wheel of languages the person may speak. */
 "onboarding.speak.title" = "ما اللغة التي تتحدثها؟";
 /* Introduction: under the title over the wheel of languages the person may speak. */
@@ -25,25 +25,25 @@
 /* Introduction: title over the wheel of languages to learn. */
 "onboarding.learn.title" = "ما اللغة التي تتعلمها؟";
 /* Introduction: under the title over the wheel of languages to learn. */
-"onboarding.learn.subtitle" = "ابدأ بلغة واحدة. يمكنك إضافة أي عدد من اللغات.";
+"onboarding.learn.subtitle" = "يمكنك إضافة لغات أخرى لاحقًا.";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "اختر كلمتك الأولى";
 /* Introduction: under the title over the words to pick from. */
-"onboarding.pick.subtitle" = "أي واحدة منها تفي بالغرض. ستضيف كلماتك لاحقًا.";
+"onboarding.pick.subtitle" = "اختر أي كلمة لتجربتها. يمكنك إضافة كلماتك لاحقًا.";
 /* Introduction: title over the first flashcard. */
-"onboarding.practice.title" = "هل تعرفها؟";
+"onboarding.practice.title" = "هل تعرف معنى هذه الكلمة؟";
 /* Introduction: what to do with the first flashcard. */
 "onboarding.practice.flipHint" = "اضغط على البطاقة لرؤية الترجمة.";
 /* Introduction: what to do once the flashcard shows its translation. */
-"onboarding.practice.swipeHint" = "اسحب لليمين إذا كنت تعرفها، ولليسار إذا كنت لا تزال تتعلمها.";
+"onboarding.practice.swipeHint" = "اسحب البطاقة إلى اليمين إذا كنت تعرف المعنى، وإلى اليسار إذا لم تعرفه.";
 /* Introduction: title over the dates a word comes back. */
-"onboarding.schedule.title" = "تعود قبيل أن تنساها مباشرةً";
+"onboarding.schedule.title" = "جدول المراجعة";
 /* Introduction: under the title over the dates a word comes back. */
-"onboarding.schedule.subtitle" = "تذكّر الكلمة في كل مرة تعود فيها، وستطول الفترات حتى تتقنها.";
+"onboarding.schedule.subtitle" = "كلما تذكّرت الكلمة بسهولة أكبر، قلّت حاجتك إلى مراجعتها.";
 /* Introduction: title over the choice of reminder time. */
 "onboarding.remind.title" = "متى نذكّرك بالتدريب؟";
 /* Introduction: under the title over the choice of reminder time. */
-"onboarding.remind.subtitle" = "تذكير واحد في اليوم، وفقط عندما تكون هناك كلمات بانتظارك.";
+"onboarding.remind.subtitle" = "سنذكّرك مرة واحدة في اليوم، فقط إذا كانت لديك كلمات للمراجعة.";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "في الصباح";
 /* Introduction: reminder time choice, 8 in the evening. */

@@ -23,7 +23,7 @@
 /* Title shown when the New filter has no words. */
 "words.empty.new.title" = "没有新词";
 /* Description shown when the New filter has no words. */
-"words.empty.new.description" = "添加的单词会在这里等待练习。";
+"words.empty.new.description" = "还没练习过的单词会显示在这里。";
 /* Title shown when the Learning filter has no words. */
 "words.empty.learning.title" = "没有学习中的单词";
 /* Description shown when the Learning filter has no words. */
@@ -31,7 +31,7 @@
 /* Title shown when the Mastered filter has no words. */
 "words.empty.mastered.title" = "还没有已掌握的单词";
 /* Description shown when the Mastered filter has no words. */
-"words.empty.mastered.description" = "记住一个单词约三周后，它就算掌握了。";
+"words.empty.mastered.description" = "大约三周后仍能记住的单词会标记为已掌握。";
 /* Title of the Mac window while it lists every word. */
 "words.title" = "单词";
 /* Mac toolbar switch that shows every word's translation instead of hiding it. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "学习提醒";
 /* Offer an additional daily time. */
-"packs.second" = "第二个时间";
+"packs.second" = "第二次提醒";
 /* New card word field. */
 "packs.word" = "单词";
 /* Translation for the new card. */
@@ -158,7 +158,7 @@
 /* Heading for a themed collection of packs. */
 "collection.relationships" = "说说心里话";
 /* Heading for a themed collection of packs. */
-"collection.shopping" = "淘到好价";
+"collection.shopping" = "淘好货";
 /* Pack discovery section or its expansion control. */
 "packs.explore" = "探索词包";
 
@@ -188,3 +188,10 @@
 
 /* Word source or pack action in the Words menu. */
 "words.yourPacks" = "你的词包";
+
+/* Start selecting words from the row menu. */
+"words.select" = "选择";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "永久删除所选单词？";
+/* Packs contain words for one language pair. */
+"words.samePair" = "请选择译文语言相同的单词。";

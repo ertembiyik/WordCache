@@ -14,9 +14,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d paket ekle</string>
+			<string>%1$d paket ekleyin</string>
 			<key>other</key>
-			<string>%1$d paket ekle</string>
+			<string>%1$d paket ekleyin</string>
 		</dict>
 	</dict>
 </dict>

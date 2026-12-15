@@ -31,6 +31,8 @@ public final class Dictation {
 
     private var resultsTask: Task<Void, Never>?
 
+    private var preparation: (task: Task<Void, Never>, updates: AsyncThrowingStream<Update, any Error>.Continuation)?
+
     /// `contextualStrings` biases recognition toward words the person already saved.
     public init(language: Locale.Language, contextualStrings: [String] = []) {
         self.language = language
@@ -49,19 +51,26 @@ public final class Dictation {
                 await self?.cancel()
             }
         }
-        Task {
+        let task = Task {
             do {
                 try await self.run(updates: continuation)
             } catch {
+                self.preparation = nil
+                self.resultsTask?.cancel()
                 self.stopAudio()
                 continuation.finish(throwing: error)
             }
         }
+        self.preparation = (task, continuation)
         return stream
     }
 
     /// Stops listening and lets the last words finish transcribing.
     public func finish() async {
+        guard self.preparation == nil else {
+            await self.cancel()
+            return
+        }
         self.stopAudio()
         do {
             try await self.analyzer?.finalizeAndFinishThroughEndOfInput()
@@ -71,6 +80,9 @@ public final class Dictation {
     }
 
     public func cancel() async {
+        self.preparation?.task.cancel()
+        self.preparation?.updates.finish(throwing: CancellationError())
+        self.preparation = nil
         self.stopAudio()
         self.resultsTask?.cancel()
         await self.analyzer?.cancelAndFinishNow()
@@ -79,15 +91,18 @@ public final class Dictation {
     // MARK: Running
 
     private func run(updates: AsyncThrowingStream<Update, any Error>.Continuation) async throws {
+        try Task.checkCancellation()
         try await Self.requestPermissions()
-
+        try Task.checkCancellation()
         let transcriber = try await Transcriber.make(for: self.language)
 
         if let request = try await AssetInventory.assetInstallationRequest(supporting: [transcriber.module]) {
+            try Task.checkCancellation()
             updates.yield(.preparing)
             try await request.downloadAndInstall()
         }
 
+        try Task.checkCancellation()
         let context = AnalysisContext()
         context.contextualStrings[.general] = self.contextualStrings
         let analyzer = SpeechAnalyzer(modules: [transcriber.module], options: nil)
@@ -100,6 +115,8 @@ public final class Dictation {
         }
 
         try await analyzer.prepareToAnalyze(in: format)
+        try Task.checkCancellation()
+        self.preparation = nil
 
         self.resultsTask = Task {
             var finalText = ""
@@ -192,6 +209,7 @@ public final class Dictation {
             throw DictationError.microphoneDenied
         }
 
+        try Task.checkCancellation()
         guard await Self.speechRecognitionAuthorization() == .authorized else {
             throw DictationError.speechRecognitionDenied
         }

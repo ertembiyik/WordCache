@@ -9,41 +9,41 @@
 /* Introduction: first thing the app does. */
 "onboarding.welcome.save.title" = "Save a word";
 /* Introduction: how a word is saved. */
-"onboarding.welcome.save.description" = "Type it or say it. It's translated right on your device.";
+"onboarding.welcome.save.description" = "Type a word or say it aloud. WordCache translates it on your device.";
 /* Introduction: second thing the app does. */
-"onboarding.welcome.practice.title" = "Practice in swipes";
+"onboarding.welcome.practice.title" = "Test yourself";
 /* Introduction: how practice works. */
-"onboarding.welcome.practice.description" = "Swipe right if you know a word, left if you're still learning it.";
+"onboarding.welcome.practice.description" = "Swipe right if you know the word or left if you need more practice.";
 /* Introduction: third thing the app does. */
-"onboarding.welcome.comeBack.title" = "It comes back in time";
+"onboarding.welcome.comeBack.title" = "Review at the right time";
 /* Introduction: how spaced repetition works. */
-"onboarding.welcome.comeBack.description" = "Each word returns right before you'd forget it.";
+"onboarding.welcome.comeBack.description" = "WordCache uses your answers to decide when to show each word again.";
 /* Introduction: title over the wheel of languages the person may speak. */
 "onboarding.speak.title" = "What language do you speak?";
 /* Introduction: under the title over the wheel of languages the person may speak. */
-"onboarding.speak.subtitle" = "Your words are translated into it. You can change it later in Settings.";
+"onboarding.speak.subtitle" = "We’ll translate words into this language. You can change it in Settings.";
 /* Introduction: title over the wheel of languages to learn. */
 "onboarding.learn.title" = "What language are you learning?";
 /* Introduction: under the title over the wheel of languages to learn. */
-"onboarding.learn.subtitle" = "Start with one. You can add as many languages as you want.";
+"onboarding.learn.subtitle" = "You can add more languages later.";
 /* Introduction: title over the words to pick from. */
 "onboarding.pick.title" = "Pick your first word";
 /* Introduction: under the title over the words to pick from. */
-"onboarding.pick.subtitle" = "Any of these will do. You'll add your own later.";
+"onboarding.pick.subtitle" = "Choose any word to try. You can add your own later.";
 /* Introduction: title over the first flashcard. */
-"onboarding.practice.title" = "Do you know it?";
+"onboarding.practice.title" = "Do you know this word?";
 /* Introduction: what to do with the first flashcard. */
 "onboarding.practice.flipHint" = "Tap the card to see the translation.";
 /* Introduction: what to do once the flashcard shows its translation. */
-"onboarding.practice.swipeHint" = "Swipe right if you know it, left if you're still learning.";
+"onboarding.practice.swipeHint" = "Swipe right if you know it or left to practice it again soon.";
 /* Introduction: title over the dates a word comes back. */
-"onboarding.schedule.title" = "It comes back right before you'd forget";
+"onboarding.schedule.title" = "Your review schedule";
 /* Introduction: under the title over the dates a word comes back. */
-"onboarding.schedule.subtitle" = "Remember a word each time it returns and the breaks get longer, until it's mastered.";
+"onboarding.schedule.subtitle" = "The better you remember a word, the less often you’ll need to review it.";
 /* Introduction: title over the choice of reminder time. */
 "onboarding.remind.title" = "When should we remind you to practice?";
 /* Introduction: under the title over the choice of reminder time. */
-"onboarding.remind.subtitle" = "One reminder a day, and only when words are waiting.";
+"onboarding.remind.subtitle" = "One reminder a day, only when you have words to review.";
 /* Introduction: reminder time choice, 9 in the morning. */
 "onboarding.remind.morning" = "In the morning";
 /* Introduction: reminder time choice, 8 in the evening. */

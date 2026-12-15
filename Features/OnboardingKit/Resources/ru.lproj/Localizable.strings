@@ -9,7 +9,7 @@
 /* Introduction: first thing the app does. */
 "onboarding.welcome.save.title" = "Добавьте слово";
 /* Introduction: how a word is saved. */
-"onboarding.welcome.save.description" = "Введите слово или произнесите его вслух. WordCache переведёт его прямо на устройстве.";
+"onboarding.welcome.save.description" = "Введите слово или произнесите его вслух. WordCache переведёт его на устройстве.";
 /* Introduction: second thing the app does. */
 "onboarding.welcome.practice.title" = "Проверьте себя";
 /* Introduction: how practice works. */
@@ -17,7 +17,7 @@
 /* Introduction: third thing the app does. */
 "onboarding.welcome.comeBack.title" = "Повторяйте вовремя";
 /* Introduction: how spaced repetition works. */
-"onboarding.welcome.comeBack.description" = "WordCache подскажет, когда пора повторить слово, чтобы вы его не забыли.";
+"onboarding.welcome.comeBack.description" = "По вашим ответам WordCache определит, когда пора повторить каждое слово.";
 /* Introduction: title over the wheel of languages the person may speak. */
 "onboarding.speak.title" = "На каком языке вы говорите?";
 /* Introduction: under the title over the wheel of languages the person may speak. */
@@ -39,7 +39,7 @@
 /* Introduction: title over the dates a word comes back. */
 "onboarding.schedule.title" = "Когда повторять слово";
 /* Introduction: under the title over the dates a word comes back. */
-"onboarding.schedule.subtitle" = "Чем лучше вы помните слово, тем реже оно появляется в карточках.";
+"onboarding.schedule.subtitle" = "Чем лучше вы знаете слово, тем реже нужно его повторять.";
 /* Introduction: title over the choice of reminder time. */
 "onboarding.remind.title" = "Когда напоминать о занятиях?";
 /* Introduction: under the title over the choice of reminder time. */

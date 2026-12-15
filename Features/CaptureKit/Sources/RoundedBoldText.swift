@@ -12,10 +12,15 @@ enum RoundedBoldText {
         let font = NSFont.systemFont(ofSize: size, weight: .bold)
         let rounded = font.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: size) } ?? font
         #else
-        let font = UIFont.systemFont(ofSize: size, weight: .bold)
-        let rounded = font.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: size) } ?? font
+        let rounded = Self.font(size: size)
         #endif
         return (text as NSString).size(withAttributes: [.font: rounded]).width
     }
 
+    #if os(iOS)
+    static func font(size: CGFloat) -> UIFont {
+        let font = UIFont.systemFont(ofSize: size, weight: .bold)
+        return font.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: size) } ?? font
+    }
+    #endif
 }

@@ -31,7 +31,7 @@
 /* All-time row: answers given in practice. */
 "statistics.allTime.reviews" = "Повторення";
 /* All-time row: the share of answers where the word was remembered. */
-"statistics.allTime.remembered" = "Пригадано";
+"statistics.allTime.remembered" = "Правильних відповідей";
 /* Title of the screen that shares a statistics card, and of the button that opens it. */
 "statistics.share.title" = "Поділитися";
 /* Share action: post the card to an Instagram story. */

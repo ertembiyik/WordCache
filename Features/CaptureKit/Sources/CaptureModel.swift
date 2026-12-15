@@ -19,16 +19,9 @@ final class CaptureModel {
         case listening
     }
 
-    /// The language of the word being learned and the one it's translated into; `isReversed` types the translation instead.
-    private(set) var learnedLanguage: Locale.Language
+    var draft: CaptureDraft
 
-    private(set) var translationLanguage: Locale.Language
-
-    private(set) var isReversed = false
-
-    var input = ""
-
-    var output = ""
+    private var transcript: (field: CaptureField, text: String)?
 
     private(set) var listening = Listening.idle
 
@@ -36,17 +29,9 @@ final class CaptureModel {
     /// the bar keeps moving from the moment voice mode starts.
     private(set) var voice = VoiceLevels()
 
-    private(set) var isTranslating = false
-
-    /// Set to ask `.translationTask` for a translation; invalidated to ask again with the same languages.
-    var translationRequest: TranslationSession.Configuration?
-
     private(set) var lastAdded: Word?
 
     private(set) var failedAttempts = 0
-
-    /// Counts translations that didn't come back, so the view can move to the translation field for typing it in.
-    private(set) var failedTranslations = 0
 
     var error: any Error?
 
@@ -64,90 +49,89 @@ final class CaptureModel {
 
     @ObservationIgnored private var loudestSinceTick: Float = 0
 
-    /// The input the current translation belongs to, so typing only translates text that changed.
-    @ObservationIgnored private var translatedInput = ""
-
-    /// Whether the translation under way was asked for by typing; those fail quietly.
-    @ObservationIgnored private var isTranslatingTypedText = false
-
     init(learnedLanguage: Locale.Language, translationLanguage: Locale.Language) {
-        self.learnedLanguage = learnedLanguage
-        self.translationLanguage = translationLanguage
-    }
-
-    var inputLanguage: Locale.Language {
-        self.isReversed ? self.translationLanguage : self.learnedLanguage
-    }
-
-    var outputLanguage: Locale.Language {
-        self.isReversed ? self.learnedLanguage : self.translationLanguage
+        self.draft = CaptureDraft(learnedLanguage: learnedLanguage, translationLanguage: translationLanguage)
     }
 
     var canAdd: Bool {
-        !self.input.trimmed.isEmpty && !self.output.trimmed.isEmpty && !self.isTranslating && self.listening == .idle
+        self.draft.canAdd && self.listening == .idle
     }
 
-    // MARK: Languages
+    func text(in field: CaptureField) -> String {
+        guard let transcript = self.transcript else {
+            return self.draft[field]
+        }
+
+        return transcript.field == field ? transcript.text : ""
+    }
+
+    func edit(_ text: String, in field: CaptureField) {
+        self.cancelListening()
+        self.draft.edit(text, in: field)
+    }
 
     func selectInputLanguage(_ language: Locale.Language) {
-        if self.isReversed {
-            self.translationLanguage = language
-        } else {
-            self.learnedLanguage = language
-        }
-        if !self.input.trimmed.isEmpty {
-            self.requestTranslation()
-        }
+        self.cancelListening()
+        self.draft.selectInputLanguage(language)
     }
 
     func swapDirection() {
+        self.cancelListening()
         Haptics.selection()
-        self.isReversed.toggle()
-        swap(&self.input, &self.output)
-        self.translatedInput = self.input.trimmed
+        self.draft.swapDirection()
     }
 
     // MARK: Listening
 
-    func startListening() {
+    func startListening(in field: CaptureField = .input) {
         guard self.listening == .idle else {
             return
         }
 
         Haptics.impact(.light)
         self.pronouncer.stop()
-        self.input = ""
-        self.output = ""
         self.listening = .listening
         self.startLevels()
 
-        let dictation = Dictation(language: self.inputLanguage)
+        let dictation = Dictation(language: self.draft.language(for: field))
         self.dictation = dictation
+        let updates = dictation.start()
         self.dictationTask = Task {
+            guard !Task.isCancelled else {
+                return
+            }
+
+            defer {
+                if self.dictation === dictation {
+                    self.clearListening()
+                }
+            }
             do {
-                for try await update in dictation.start() {
+                for try await update in updates {
+                    try Task.checkCancellation()
                     switch update {
                     case .preparing:
                         self.listening = .preparing
                     case .listening:
                         self.listening = .listening
                     case .transcript(let text):
-                        self.input = text.trimmed.trimmingCharacters(in: .punctuationCharacters)
+                        self.transcript = (field, text.trimmed.trimmingCharacters(in: .punctuationCharacters))
                     case .level(let level):
                         self.loudestSinceTick = max(self.loudestSinceTick, level)
                     }
                 }
+                try Task.checkCancellation()
+                if let transcript = self.transcript, !transcript.text.isEmpty {
+                    self.draft.edit(transcript.text, in: field, automatic: false)
+                }
             } catch is CancellationError {
                 return
             } catch {
+                guard !Task.isCancelled else {
+                    return
+                }
                 self.error = error
                 Haptics.error()
-            }
-            self.listening = .idle
-            self.levelTask?.cancel()
-            self.dictation = nil
-            if !self.input.trimmed.isEmpty {
-                self.requestTranslation()
             }
         }
     }
@@ -186,91 +170,55 @@ final class CaptureModel {
         }
 
         self.dictationTask?.cancel()
-        self.levelTask?.cancel()
-        self.dictation = nil
-        self.listening = .idle
-        self.input = ""
+        self.clearListening()
         Task {
             await dictation.cancel()
         }
     }
 
-    // MARK: Translating
-
-    /// Typing paused: translates what's there now, without complaints when it's empty or the translation fails.
-    func translateTypedText() {
-        let text = self.input.trimmed
-        guard self.listening == .idle, text != self.translatedInput else {
-            return
-        }
-        guard !text.isEmpty else {
-            self.translatedInput = ""
-            self.output = ""
-            return
-        }
-
-        self.requestTranslation(isTyped: true)
+    private func clearListening() {
+        self.levelTask?.cancel()
+        self.dictationTask = nil
+        self.dictation = nil
+        self.transcript = nil
+        self.listening = .idle
     }
 
-    func requestTranslation(isTyped: Bool = false) {
-        guard !self.input.trimmed.isEmpty else {
+    // MARK: Translating
+
+    func commit(_ field: CaptureField) {
+        self.cancelListening()
+        guard !self.draft[field].trimmed.isEmpty else {
             self.failedAttempts += 1
             Haptics.error()
             return
         }
-
-        self.isTranslatingTypedText = isTyped
-
-        let configuration = TranslationSession.Configuration(source: self.inputLanguage, target: self.outputLanguage)
-        if self.translationRequest?.source == configuration.source, self.translationRequest?.target == configuration.target {
-            self.translationRequest?.invalidate()
-        } else {
-            self.translationRequest = configuration
-        }
+        self.draft.translate(from: field)
     }
 
-    func translate(using session: sending TranslationSession) async {
-        let text = self.input.trimmed
-        guard !text.isEmpty else {
-            return
+    func translate(_ request: CaptureDraft.Request, using session: sending TranslationSession) async -> CaptureField? {
+        guard self.draft.request?.id == request.id else {
+            return nil
         }
-
-        self.isTranslating = true
-        defer {
-            self.isTranslating = false
-        }
-
         do {
-            let response = try await session.translate(text)
-            guard text == self.input.trimmed else {
-                return
-            }
-
-            self.output = response.targetText
-            self.translatedInput = text
-        } catch is CancellationError {
-            return
+            let response = try await session.translate(request.text)
+            try Task.checkCancellation()
+            self.draft.finish(request, translation: response.targetText)
         } catch {
-            guard !self.isTranslatingTypedText else {
-                Logger.capture.notice("Translation while typing failed: \(error, privacy: .public)")
-                return
+            guard self.draft.request?.id == request.id else {
+                return nil
             }
-
-            // The system's own sheet already explained why (no download, unsupported pair); typing it in is the way on.
+            self.draft.finish(request, translation: nil)
+            guard !Task.isCancelled, !(error is CancellationError) else {
+                return nil
+            }
             Logger.capture.notice("Translation failed: \(error, privacy: .public)")
-            self.failedTranslations += 1
-            Haptics.error()
+            if !request.isAutomatic, self.listening == .idle {
+                Haptics.error()
+                return request.field.other
+            }
         }
-    }
-
-    /// Return in the translation field: shakes when it's empty.
-    func commitOutput() {
-        guard self.output.trimmed.isEmpty else {
-            return
-        }
-
-        self.failedAttempts += 1
-        Haptics.error()
+        return nil
     }
 
     // MARK: Saving
@@ -282,14 +230,12 @@ final class CaptureModel {
             return
         }
 
-        let term = self.isReversed ? self.output : self.input
-        let translation = self.isReversed ? self.input : self.output
         do {
             self.lastAdded = try self.vocabulary.add(
-                term: term,
-                translation: translation,
-                sourceLanguage: self.learnedLanguage,
-                targetLanguage: self.translationLanguage,
+                term: self.draft.term,
+                translation: self.draft.translation,
+                sourceLanguage: self.draft.learnedLanguage,
+                targetLanguage: self.draft.translationLanguage,
             )
             Haptics.success()
         } catch {

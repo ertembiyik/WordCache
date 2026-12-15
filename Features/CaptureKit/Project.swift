@@ -14,4 +14,6 @@ let project = moduleProject(
     ],
     mainActorByDefault: true,
     buildableFolders: ["Sources", "Resources"],
+    hasTests: true,
+    testDependencies: [.external(name: "CustomDump")],
 )

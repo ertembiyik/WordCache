@@ -20,10 +20,6 @@ public struct WordsBrowser: View {
 
     @State private var isTranslationHidden = true
 
-    /// Words whose translation a click revealed while the rest stay hidden.
-    @State private var revealedIDs = Set<Word.ID>()
-
-    @State private var newPackWord: Word?
     @State private var error: any Error?
 
     private let filter: WordsFilter
@@ -47,44 +43,26 @@ public struct WordsBrowser: View {
     }
 
     private var list: some View {
-        List {
-            ForEach(self.response.words) { word in
-                WordListRow(
-                    word: word,
-                    packs: self.response.packs,
-                    newPackWord: self.$newPackWord,
-                    isTranslationHidden: self.isTranslationHidden && !self.revealedIDs.contains(word.id),
-                    onToggleReveal: {
-                        if self.revealedIDs.remove(word.id) == nil {
-                            self.revealedIDs.insert(word.id)
-                        }
-                    },
-                    error: self.$error,
-                )
-            }
-        }
-        .listStyle(.plain)
-        .overlay {
-            if self.response.words.isEmpty, !self.$response.isLoading {
-                EmptyWordsView(stage: self.response.stage)
-                    .id(self.response.stage)
-            }
-        }
-        .toolbar {
-            ToolbarItem {
-                Toggle(isOn: self.areTranslationsShown) {
-                    Label(WordsKitStrings.Words.showTranslations, systemImage: "eye")
+        WordList(words: self.response.words, packs: self.response.packs, isTranslationHidden: self.isTranslationHidden) { }
+            .listStyle(.plain)
+            .overlay {
+                if self.response.words.isEmpty, !self.$response.isLoading {
+                    EmptyWordsView(stage: self.response.stage)
+                        .id(self.response.stage)
                 }
-                .help(WordsKitStrings.Words.showTranslations)
             }
-        }
-        .task(id: WordsBrowserTaskID(source: self.source, language: self.settings?.selectedLanguage, filter: self.filter)) {
-            await self.load()
-        }
-        .sheet(item: self.$newPackWord) { word in
-            PackEditor(learn: word.sourceLanguage.id, speak: word.targetLanguage.id, seed: word) { _ in }
-        }
-        .errorAlert(self.$error)
+            .toolbar {
+                ToolbarItem {
+                    Toggle(isOn: self.areTranslationsShown) {
+                        Label(WordsKitStrings.Words.showTranslations, systemImage: "eye")
+                    }
+                    .help(WordsKitStrings.Words.showTranslations)
+                }
+            }
+            .task(id: WordsBrowserTaskID(source: self.source, language: self.settings?.selectedLanguage, filter: self.filter)) {
+                await self.load()
+            }
+            .errorAlert(self.$error)
     }
 
     private var areTranslationsShown: Binding<Bool> {
@@ -93,7 +71,6 @@ public struct WordsBrowser: View {
         } set: { isShown in
             withAnimation {
                 self.isTranslationHidden = !isShown
-                self.revealedIDs = []
             }
         }
     }

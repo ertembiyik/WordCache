@@ -15,7 +15,7 @@
 /* Settings toggle: sync words and reviews through the person's own iCloud. */
 "settings.iCloudSync" = "Sincronizzazione iCloud";
 /* Footer under the iCloud Sync toggle: what syncs, and what turning it off does. */
-"settings.iCloudSyncFooter" = "Le tue parole, gli esempi e i ripassi si sincronizzano tramite il tuo iCloud privato. Se la disattivi, la sincronizzazione si interrompe su questo dispositivo; non viene eliminato nulla.";
+"settings.iCloudSyncFooter" = "iCloud sincronizza parole, pacchetti, esempi e cronologia dei ripassi tra i tuoi dispositivi. Se disattivi questa opzione, la sincronizzazione si interrompe solo su questo dispositivo. Nessun dato viene eliminato.";
 /* Settings row that shows the introduction again. */
 "settings.replayIntroduction" = "Rivedi l'introduzione";
 /* Settings row that asks the person to rate the app on the App Store. */
@@ -29,7 +29,7 @@
 /* Reminder settings: the time of day the reminder comes. */
 "reminders.time" = "Ora";
 /* Footer under the reminder settings. */
-"reminders.footer" = "WordCache ti avvisa solo nei giorni in cui ci sono parole pronte per una partita.";
+"reminders.footer" = "Riceverai un promemoria solo quando avrai parole da ripassare.";
 /* Button that opens the system Settings for WordCache's notifications. */
 "reminders.openSettings" = "Apri Impostazioni";
 /* Footer shown when notifications are turned off for WordCache in the system Settings. */
@@ -39,7 +39,7 @@
 /* Header over the choice of light or dark. */
 "appearance.colorScheme" = "Schema colori";
 /* Under the Color Scheme header. */
-"appearance.colorScheme.detail" = "Attiva la modalità scura o lascia che WordCache segua le impostazioni del tuo dispositivo.";
+"appearance.colorScheme.detail" = "Scegli la modalità chiara o scura oppure usa le impostazioni del dispositivo.";
 /* Color scheme choice: follow the device. */
 "appearance.system" = "Sistema";
 /* Color scheme choice: always light. */
@@ -51,15 +51,15 @@
 /* App icon name: the default, a card peeling from one script to another. */
 "appearance.appIcon.translation" = "Traduzione";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.translation.detail" = "Una parola e il suo retro";
+"appearance.appIcon.translation.detail" = "Una parola e la sua traduzione";
 /* App icon name: a blue card with orange under it. */
 "appearance.appIcon.blue" = "Blu";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.blue.detail" = "Con l’arancione sotto";
+"appearance.appIcon.blue.detail" = "Un tocco di arancione";
 /* App icon name: a dark card over orange and blue. */
 "appearance.appIcon.midnight" = "Mezzanotte";
 /* Under that app icon's name, a short playful line. */
-"appearance.appIcon.midnight.detail" = "Per le partite a tarda sera";
+"appearance.appIcon.midnight.detail" = "Per ripassare la sera";
 /* App icon name: a split-flap card. */
 "appearance.appIcon.flip" = "Tabellone";
 /* Under that app icon's name, a short playful line. */
@@ -83,7 +83,7 @@
 /* The Support sheet's shorter title (one line beside the close button). */
 "support.sheetTitle" = "Sostienici";
 /* What a tip is, at the top of the Support sheet. */
-"support.message" = "WordCache è gratis, senza pubblicità e senza nulla di bloccato. Le mance sostengono il tempo che richiede. Una mancia è un acquisto una tantum e non sblocca nulla.";
+"support.message" = "WordCache è gratis, senza pubblicità e con tutte le funzioni incluse. Puoi sostenere lo sviluppo dell’app con una mancia una tantum.";
 /* The button that buys the chosen tip; %@ is its price. */
 "support.confirm" = "Lascia una mancia di %@";
 /* Alert when the purchase of a tip fails. */
@@ -91,7 +91,7 @@
 /* Alert title when a tip waits for a parent's approval (Ask to Buy). */
 "support.pending.title" = "In attesa di approvazione";
 /* Under that title. */
-"support.pending.message" = "La mancia andrà a buon fine una volta approvata.";
+"support.pending.message" = "L’importo sarà addebitato dopo l’approvazione della mancia.";
 /* VoiceOver name of one tip: its name, then its price. */
 "support.tip.a11y" = "%1$@, %2$@";
 /* Under the Support row after a tip, for the rest of the visit. */
@@ -123,4 +123,4 @@
 "settings.learningLanguage" = "Lingua da imparare";
 
 /* Subtitle explaining where example sentences are generated. */
-"settings.generated" = "Generato sul dispositivo";
+"settings.generated" = "Generate sul dispositivo";

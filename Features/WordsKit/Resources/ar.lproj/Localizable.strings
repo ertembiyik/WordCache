@@ -25,7 +25,7 @@
 /* Description shown when the New filter has no words. */
 "words.empty.new.description" = "تنتظر الكلمات التي تضيفها هنا حتى تتدرّب عليها.";
 /* Title shown when the Learning filter has no words. */
-"words.empty.learning.title" = "لا شيء قيد التعلّم";
+"words.empty.learning.title" = "لا توجد كلمات قيد التعلّم";
 /* Description shown when the Learning filter has no words. */
 "words.empty.learning.description" = "تنتقل الكلمة إلى هنا بعد أول تدريب عليها.";
 /* Title shown when the Mastered filter has no words. */
@@ -41,9 +41,9 @@
 /* Title shown when no words are archived. */
 "words.empty.archived.title" = "لا توجد كلمات مؤرشفة";
 /* Description shown when no words are archived. Archived words are kept but no longer practiced. */
-"words.empty.archived.description" = "تبقى الكلمات التي تؤرشفها هنا خارج التدريب.";
+"words.empty.archived.description" = "لا تظهر الكلمات المؤرشفة في التدريبات.";
 /* Section for packs in the library. */
-"packs.yours" = "حزمي";
+"packs.yours" = "مجموعاتي";
 /* Difficulty heading for packs. */
 "packs.beginner" = "مبتدئ";
 /* Create a pack. */
@@ -69,7 +69,7 @@
 /* Enable reminders for this pack only. */
 "packs.reminders" = "تذكيرات الدراسة";
 /* Offer an additional daily time. */
-"packs.second" = "وقت ثانٍ";
+"packs.second" = "تذكير ثانٍ";
 /* New card word field. */
 "packs.word" = "الكلمة";
 /* Translation for the new card. */
@@ -118,7 +118,7 @@
 /* Heading above suggested packs. */
 "packs.forYou" = "لك";
 /* Heading above suggested packs. */
-"packs.tryNext" = "جرّب الآن";
+"packs.tryNext" = "ماذا تتعلّم بعد ذلك؟";
 /* Language of the words to learn. */
 "packs.source" = "من";
 /* Language of the translations. */
@@ -156,18 +156,18 @@
 /* Heading for a themed collection of packs. */
 "collection.work" = "في العمل";
 /* Heading for a themed collection of packs. */
-"collection.relationships" = "من القلب إلى القلب";
+"collection.relationships" = "حديث من القلب";
 /* Heading for a themed collection of packs. */
-"collection.shopping" = "بحثًا عن صفقة";
+"collection.shopping" = "البحث عن عروض";
 /* Pack discovery section or its expansion control. */
-"packs.explore" = "استكشف الحزم";
+"packs.explore" = "استكشف المجموعات";
 
 /* Pack link upload failure. */
 "packs.linkFailed" = "تعذّر إنشاء الرابط";
 /* Pack link upload failure. */
 "packs.retry" = "إعادة المحاولة";
 /* Pack link upload failure. */
-"packs.fileFallback" = "يمكنك مشاركة الحزمة كملف.";
+"packs.fileFallback" = "يمكنك مشاركة المجموعة كملف.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "حاول مجددًا بعد دقيقة.";
 
@@ -175,16 +175,23 @@
 "words.allWords" = "كل الكلمات";
 
 /* Word source or pack action in the Words menu. */
-"words.fromPacks" = "من الحزم";
+"words.fromPacks" = "من المجموعات";
 
 /* Word source or pack action in the Words menu. */
-"words.addToPack" = "إضافة إلى حزمة";
+"words.addToPack" = "إضافة إلى مجموعة";
 
 /* Word source or pack action in the Words menu. */
-"words.moveToPack" = "نقل إلى حزمة";
+"words.moveToPack" = "نقل إلى مجموعة";
 
 /* Word source or pack action in the Words menu. */
-"words.removeFromPack" = "إزالة من الحزمة";
+"words.removeFromPack" = "إزالة من المجموعة";
 
 /* Word source or pack action in the Words menu. */
-"words.yourPacks" = "حزمك";
+"words.yourPacks" = "مجموعاتك";
+
+/* Start selecting words from the row menu. */
+"words.select" = "تحديد";
+/* Confirmation before permanently deleting selected words. */
+"words.deleteSelection" = "هل تريد حذف الكلمات المحددة نهائيًا؟";
+/* Packs contain words for one language pair. */
+"words.samePair" = "اختر كلمات لها لغة الترجمة نفسها.";

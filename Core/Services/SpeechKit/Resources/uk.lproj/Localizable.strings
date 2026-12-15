@@ -1,8 +1,8 @@
 /* Dictation can't start: the person turned off microphone access for WordCache. */
-"dictation.error.microphoneDenied" = "Дозвольте WordCache доступ до мікрофона в Параметрах, щоб вимовляти слова.";
+"dictation.error.microphoneDenied" = "Щоб диктувати слова, надайте WordCache доступ до мікрофона в Параметрах.";
 /* Dictation can't start: the person turned off speech recognition for WordCache. */
-"dictation.error.speechRecognitionDenied" = "Дозвольте WordCache розпізнавання мовлення в Параметрах, щоб вимовляти слова.";
+"dictation.error.speechRecognitionDenied" = "Щоб диктувати слова, увімкніть розпізнавання мовлення для WordCache у Параметрах.";
 /* Dictation can't start because the device has no speech model for this language. %1$@ is a language name, e.g. "Georgian". */
-"dictation.error.unsupportedLanguage" = "Вимовляти слова мовою «%1$@» на цьому iPhone поки не можна. Введіть слово вручну.";
+"dictation.error.unsupportedLanguage" = "На цьому пристрої диктування вибраною мовою (%1$@) недоступне. Введіть слово вручну.";
 /* Dictation can't start: no microphone input is available. */
 "dictation.error.noAudioInput" = "Мікрофон зараз недоступний.";

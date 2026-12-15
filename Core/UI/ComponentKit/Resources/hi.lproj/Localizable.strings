@@ -7,7 +7,9 @@
 /* VoiceOver hint of a flashcard. */
 "flashcard.hint" = "अगर आप इसे जानते हैं तो दाईं ओर स्वाइप करें, अगर अभी सीख रहे हैं तो बाईं ओर।";
 /* VoiceOver action that turns the card over. */
-"flashcard.flip" = "अनुवाद दिखाएँ";
+"flashcard.flip" = "कार्ड पलटें";
+/* Button under an example sentence that reveals its translation. */
+"flashcard.showTranslation" = "अनुवाद दिखाएँ";
 /* Label on a card swiped right: the person knows the word. */
 "flashcard.know" = "पता है";
 /* Label on a card swiped left: the person is still learning the word. */
