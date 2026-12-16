@@ -95,7 +95,8 @@ Before tagging, complete the [release checklist](releases/checklist.md) for the 
 commit the versioned record, and run `mise run repo:check-release X.Y.Z`. The release task
 checks the record before signing. Run the same check before direct uploads and submissions,
 including Mac releases. It checks completion only. Inspect the evidence and compare each
-platform with its previous live version before marking rows complete.
+platform with its previous live version. Test affected flows on each applicable platform
+and document why unchanged areas need no additional run.
 
 ```sh
 git tag v1.0.0 && git push origin v1.0.0   # Actions → release archives that commit and uploads it

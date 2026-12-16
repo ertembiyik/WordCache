@@ -1,12 +1,7 @@
 # WordCache VERSION
 
-Copy this file to `releases/X.Y.Z.md` and replace VERSION. For every row, replace
-`[ ]` with `[x]` and append evidence after the dash. Give the OS, device or window size,
-result and a capture or test report reference. Use sample data only. A build alone does
-not prove the feature works. Leave failures and untested rows unchecked. Recheck changed
-flows if the candidate changes. Record intentional differences and who approved them.
-
-## Before tagging
+Copy this to `releases/X.Y.Z.md` and replace VERSION. Compare each platform with its
+last public version. Include changes carried forward by platforms that skipped a release.
 
 - [ ] Changes —
 - [ ] iPhone —
@@ -21,24 +16,29 @@ flows if the candidate changes. Record intentional differences and who approved 
 - [ ] Store media —
 - [ ] Release scope —
 
-Compare with the last live build on **each** platform. Under Changes list every changed
-feature and its expected behavior on each device. Include links to the coverage matrix
-or record the outcomes directly in each device row. Explain any intentional exception.
+## What to check
 
-| Surface | Verify on the release candidate |
-| --- | --- |
-| iPhone, both Duo layouts, both iPad orientations, Mac | Start fresh and upgrade. Capture a word by typing and speech. Filter Words by source and stage. Add to a pack, search, create, share and import. Study one and multiple packs, flip, grade, check progress, reminders and statistics. |
-| Duo | Open and close mid-session and while editing. Keep the card, draft, selection and navigation path. Check safe areas and keyboard. |
-| iPad | Rotate with a sheet open. Check split widths, top tabs, popovers, card sizes and scrolling. |
-| Mac | Sidebar, shortcuts, filters and counts, narrow and wide windows, settings, file and link opening, local tools. |
-| Watch | Install the companion, sync words and packs, check visibility, turn pages with the crown, grade with the buttons and Double Tap, check totals, reminders and complication refresh. Record which phone features have no Watch equivalent. |
-| Upgrade and sync | Preserve existing words, examples, reviews and schedules. Check offline edits and two-way sync. Verify production schema, signing, app groups, universal links and a shared pack round trip. |
-| Automation | Record lint, format, translation and pack checks, relevant tests, and builds for iOS, watchOS and macOS. |
-| Store media | Compare every listing with current navigation and features. Review localized contact sheets, RTL, clipping, device frames, header and search artwork, release notes, privacy and support links. Record refreshed or retained sets and why. |
-| Release scope | List versions and builds planned for iPhone/iPad/Duo with embedded Watch, and the separate Mac upload. Explain any platform held back. |
+Review every platform for missing behavior, including shared code, resources and
+platform-specific entry points. Test the flows affected by this release wherever
+they run. For each row, record what you checked, the result and evidence after the
+dash. Mark it `[x]` once verified. For an unaffected row, cite the comparison or
+existing result that establishes why no new test is needed. Leave failures and
+untested changes unchecked.
 
-## After upload
+A change to a shared screen calls for checking that screen on each supported
+layout. For example, verify a new practice action from Learn and Packs, including
+the Mac keyboard path and any Watch equivalent. Check folding and rotation if
+layout or state can change. A copy correction can be checked in the affected
+locales using the rendered screens. Reuse relevant evidence when the code and
+inputs it covers are unchanged. No blanket rebuild or full regression run is required.
 
-Record actual build IDs, processing, submission and release state separately for iOS and
-macOS. Verify the Watch companion in the uploaded build. Check live listings and smoke
-test installs after release. Never infer another platform's status from the iOS submission.
+Test upgrades and two-way sync when changes affect stored or shared data.
+Record relevant automated checks. Compare listing text, artwork and screenshots
+with the features being shipped. For updated images inspect the localized sheets
+for clipping, direction and correct device frames. Use sample data.
+
+## Distribution
+
+Record the versions, builds and platforms shipping or held back. After upload,
+verify processing, submission and release separately for iOS and Mac. Check the
+embedded Watch companion and confirm published versions on the live storefront.
