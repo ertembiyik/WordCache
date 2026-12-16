@@ -63,7 +63,7 @@ img { position:absolute; }
 }
 .ipad .screen { width:100%; border-radius: 2vw; }
 .mac header { top: 4.3%; font-size: 5.25vw; }
-.mac strong { display: inline; margin-left: .2em; }
+.mac strong { display: inline; margin-inline-start: .2em; }
 .mac .device { aspect-ratio: 16/10; }
 .mac .screen {
   width: 100%;
@@ -128,3 +128,9 @@ p:empty, .totals { display:none; }
 
 :is(:lang(hi), :lang(ar)) header { letter-spacing: normal; }
 :is(:lang(hi), :lang(ar)).iphone header { line-height: 1.18; }
+
+.mac header[dir="rtl"], :lang(hi).mac header { letter-spacing: normal; line-height: 1.2; }
+:is(:lang(ja), :lang(zh)).mac strong { margin-inline-start: 0; }
+:is(:lang(hi), :lang(ar)).mac.words header { top: 12%; }
+.mac.words header[dir="rtl"] { left: auto; right: 5%; text-align: right; }
+:lang(ar).mac.words .device { left: auto; right: 59%; transform: rotate(1.5deg); }

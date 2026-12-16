@@ -59,6 +59,12 @@
       "ar/duo/01-words.png",
       "ar/duo/02-packs.png",
       "ar/duo/03-learn.png"
+    ],
+    "mac": [
+      "ar/mac/01-words.png",
+      "ar/mac/02-packs.png",
+      "ar/mac/03-learn.png",
+      "ar/mac/04-statistics.png"
     ]
   },
   "zh-Hans": {
@@ -87,6 +93,12 @@
       "zh-Hans/duo/01-words.png",
       "zh-Hans/duo/02-packs.png",
       "zh-Hans/duo/03-learn.png"
+    ],
+    "mac": [
+      "zh-Hans/mac/01-words.png",
+      "zh-Hans/mac/02-packs.png",
+      "zh-Hans/mac/03-learn.png",
+      "zh-Hans/mac/04-statistics.png"
     ]
   },
   "zh-Hant": {
@@ -115,6 +127,12 @@
       "zh-Hant/duo/01-words.png",
       "zh-Hant/duo/02-packs.png",
       "zh-Hant/duo/03-learn.png"
+    ],
+    "mac": [
+      "zh-Hant/mac/01-words.png",
+      "zh-Hant/mac/02-packs.png",
+      "zh-Hant/mac/03-learn.png",
+      "zh-Hant/mac/04-statistics.png"
     ]
   },
   "fr": {
@@ -143,6 +161,12 @@
       "fr/duo/01-words.png",
       "fr/duo/02-packs.png",
       "fr/duo/03-learn.png"
+    ],
+    "mac": [
+      "fr/mac/01-words.png",
+      "fr/mac/02-packs.png",
+      "fr/mac/03-learn.png",
+      "fr/mac/04-statistics.png"
     ]
   },
   "de": {
@@ -171,6 +195,12 @@
       "de/duo/01-words.png",
       "de/duo/02-packs.png",
       "de/duo/03-learn.png"
+    ],
+    "mac": [
+      "de/mac/01-words.png",
+      "de/mac/02-packs.png",
+      "de/mac/03-learn.png",
+      "de/mac/04-statistics.png"
     ]
   },
   "hi": {
@@ -199,6 +229,12 @@
       "hi/duo/01-words.png",
       "hi/duo/02-packs.png",
       "hi/duo/03-learn.png"
+    ],
+    "mac": [
+      "hi/mac/01-words.png",
+      "hi/mac/02-packs.png",
+      "hi/mac/03-learn.png",
+      "hi/mac/04-statistics.png"
     ]
   },
   "it": {
@@ -227,6 +263,12 @@
       "it/duo/01-words.png",
       "it/duo/02-packs.png",
       "it/duo/03-learn.png"
+    ],
+    "mac": [
+      "it/mac/01-words.png",
+      "it/mac/02-packs.png",
+      "it/mac/03-learn.png",
+      "it/mac/04-statistics.png"
     ]
   },
   "ja": {
@@ -255,6 +297,12 @@
       "ja/duo/01-words.png",
       "ja/duo/02-packs.png",
       "ja/duo/03-learn.png"
+    ],
+    "mac": [
+      "ja/mac/01-words.png",
+      "ja/mac/02-packs.png",
+      "ja/mac/03-learn.png",
+      "ja/mac/04-statistics.png"
     ]
   },
   "pl": {
@@ -283,6 +331,12 @@
       "pl/duo/01-words.png",
       "pl/duo/02-packs.png",
       "pl/duo/03-learn.png"
+    ],
+    "mac": [
+      "pl/mac/01-words.png",
+      "pl/mac/02-packs.png",
+      "pl/mac/03-learn.png",
+      "pl/mac/04-statistics.png"
     ]
   },
   "pt": {
@@ -311,6 +365,12 @@
       "pt/duo/01-words.png",
       "pt/duo/02-packs.png",
       "pt/duo/03-learn.png"
+    ],
+    "mac": [
+      "pt/mac/01-words.png",
+      "pt/mac/02-packs.png",
+      "pt/mac/03-learn.png",
+      "pt/mac/04-statistics.png"
     ]
   },
   "ru": {
@@ -339,6 +399,12 @@
       "ru/duo/01-words.png",
       "ru/duo/02-packs.png",
       "ru/duo/03-learn.png"
+    ],
+    "mac": [
+      "ru/mac/01-words.png",
+      "ru/mac/02-packs.png",
+      "ru/mac/03-learn.png",
+      "ru/mac/04-statistics.png"
     ]
   },
   "es": {
@@ -367,6 +433,12 @@
       "es/duo/01-words.png",
       "es/duo/02-packs.png",
       "es/duo/03-learn.png"
+    ],
+    "mac": [
+      "es/mac/01-words.png",
+      "es/mac/02-packs.png",
+      "es/mac/03-learn.png",
+      "es/mac/04-statistics.png"
     ]
   },
   "tr": {
@@ -395,6 +467,12 @@
       "tr/duo/01-words.png",
       "tr/duo/02-packs.png",
       "tr/duo/03-learn.png"
+    ],
+    "mac": [
+      "tr/mac/01-words.png",
+      "tr/mac/02-packs.png",
+      "tr/mac/03-learn.png",
+      "tr/mac/04-statistics.png"
     ]
   },
   "uk": {
@@ -423,6 +501,12 @@
       "uk/duo/01-words.png",
       "uk/duo/02-packs.png",
       "uk/duo/03-learn.png"
+    ],
+    "mac": [
+      "uk/mac/01-words.png",
+      "uk/mac/02-packs.png",
+      "uk/mac/03-learn.png",
+      "uk/mac/04-statistics.png"
     ]
   }
 }
