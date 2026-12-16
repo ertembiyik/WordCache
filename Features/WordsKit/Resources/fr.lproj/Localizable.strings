@@ -195,3 +195,5 @@
 "words.deleteSelection" = "Supprimer définitivement la sélection ?";
 /* Packs contain words for one language pair. */
 "words.samePair" = "Sélectionnez des mots traduits dans la même langue.";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "Aucun lot trouvé pour « %@ »";

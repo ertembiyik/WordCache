@@ -9,7 +9,7 @@
 /* Title shown when the language has no words. */
 "learn.empty.title" = "まだ単語がありません";
 /* Description shown when the language has no words. */
-"learn.empty.description" = "下のボタンをタップして単語を追加しましょう";
+"learn.empty.description" = "「+」をタップして単語を追加しましょう";
 /* Encouragement after a session with every word remembered. */
 "learn.message.perfect1" = "よくできました！";
 "learn.message.perfect2" = "満点です！";

@@ -195,3 +195,5 @@
 "words.deleteSelection" = "Удалить выбранные слова навсегда?";
 /* Packs contain words for one language pair. */
 "words.samePair" = "Выберите слова с переводом на один и тот же язык.";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "По запросу «%@» наборов нет";

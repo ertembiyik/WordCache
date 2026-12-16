@@ -51,13 +51,13 @@ struct WatchSessionView: View {
             ProgressView()
 
         case .caughtUp(let stats):
-            ContentUnavailableView {
-                Label(WatchLearnKitStrings.Learn.CaughtUp.title, systemImage: "checkmark.seal")
-            } description: {
-                if let next = stats.nextReviewAt {
-                    Text(WatchLearnKitStrings.Learn.nextReview(next.formatted(.relative(presentation: .named))))
-                }
-            }
+            PlaceholderView(
+                .caughtUp,
+                title: WatchLearnKitStrings.Learn.CaughtUp.title,
+                description: stats.nextReviewAt.map {
+                    WatchLearnKitStrings.Learn.nextReview($0.formatted(.relative(presentation: .named)))
+                },
+            )
 
         case .session(let session):
             if let card = session.card {

@@ -195,3 +195,5 @@
 "words.deleteSelection" = "Видалити вибрані слова назавжди?";
 /* Packs contain words for one language pair. */
 "words.samePair" = "Виберіть слова з перекладом на ту саму мову.";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "За запитом «%@» наборів не знайдено";

@@ -9,7 +9,7 @@
 /* Title shown when the language has no words. */
 "learn.empty.title" = "Henüz kelime yok";
 /* Description shown when the language has no words. */
-"learn.empty.description" = "Aşağıdaki düğmeye dokunarak bir kelime ekleyin";
+"learn.empty.description" = "Kelime eklemek için + simgesine dokun";
 /* Encouragement after a session with every word remembered. */
 "learn.message.perfect1" = "Harika iş!";
 "learn.message.perfect2" = "Kusursuz skor!";

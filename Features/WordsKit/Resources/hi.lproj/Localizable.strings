@@ -195,3 +195,5 @@
 "words.deleteSelection" = "चुने हुए शब्द हमेशा के लिए डिलीट करें?";
 /* Packs contain words for one language pair. */
 "words.samePair" = "ऐसे शब्द चुनें जिनका अनुवाद एक ही भाषा में हो।";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "“%@” के लिए कोई पैक नहीं मिला";

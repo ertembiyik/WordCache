@@ -224,7 +224,8 @@ public struct PacksView<Study: View>: View {
             self.library(saved)
             self.topicRows(Array(matches.dropFirst(3)))
             if matches.isEmpty, saved.isEmpty {
-                ContentUnavailableView(topic.title, systemImage: topic.symbol)
+                PlaceholderView(.empty, title: topic.title)
+                    .frame(maxWidth: .infinity)
             }
         } else {
             self.featured(discovery.featured, heading: WordsKitStrings.Packs.forYou)

@@ -26,7 +26,7 @@ struct EmptyWordsView: View {
     }
 
     var body: some View {
-        PlaceholderView(image: self.image, title: self.title, description: self.description)
+        PlaceholderView(self.illustration, title: self.title, description: self.description)
             .padding(.horizontal, 24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .bottomTrailing) {
@@ -81,16 +81,16 @@ struct EmptyWordsView: View {
         }
     }
 
-    private var image: Image {
+    private var illustration: PlaceholderView.Illustration {
         switch self.stage {
         case nil:
-            WordsKitAsset.emptyAll.swiftUIImage
+            .add
         case .new:
-            WordsKitAsset.emptyNew.swiftUIImage
+            .empty
         case .learning:
-            WordsKitAsset.emptyLearning.swiftUIImage
+            .learning
         case .mastered:
-            WordsKitAsset.emptyMastered.swiftUIImage
+            .caughtUp
         }
     }
 

@@ -9,7 +9,7 @@
 /* Title shown when the language has no words. */
 "learn.empty.title" = "Aucun mot pour l'instant";
 /* Description shown when the language has no words. */
-"learn.empty.description" = "Ajoutez un mot avec le bouton ci-dessous";
+"learn.empty.description" = "Touchez + pour ajouter un mot";
 /* Encouragement after a session with every word remembered. */
 "learn.message.perfect1" = "Bravo !";
 "learn.message.perfect2" = "Score parfait !";

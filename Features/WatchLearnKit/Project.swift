@@ -12,5 +12,5 @@ let project = moduleProject(
         .external(name: "FactoryKit"),
     ],
     mainActorByDefault: true,
-    buildableFolders: ["Sources", "Resources"],
+    buildableFolders: ["Sources", "Resources", "../../Core/UI/ComponentKit/Placeholders"],
 )

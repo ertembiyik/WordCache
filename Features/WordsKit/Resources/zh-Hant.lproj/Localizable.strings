@@ -195,3 +195,5 @@
 "words.deleteSelection" = "要永久刪除所選單字嗎？";
 /* Packs contain words for one language pair. */
 "words.samePair" = "請選取譯文語言相同的單字。";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "找不到符合「%@」的單字包";

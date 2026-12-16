@@ -9,7 +9,7 @@
 /* Title shown when the language has no words. */
 "learn.empty.title" = "لا توجد كلمات بعد";
 /* Description shown when the language has no words. */
-"learn.empty.description" = "أضف كلمة بالضغط على الزر أدناه";
+"learn.empty.description" = "اضغط على + لإضافة كلمة";
 /* Encouragement after a session with every word remembered. */
 "learn.message.perfect1" = "عمل رائع!";
 "learn.message.perfect2" = "نتيجة مثالية!";
