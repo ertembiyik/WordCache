@@ -191,3 +191,21 @@ export const packHeadlines: Record<string, Lines> = {
   tr: ["İlgini çeken", "bir konu seç"],
   uk: ["Вибери набір", "за темою"],
 };
+
+export const macPractice: Record<string, Lines> = {
+  en: ["Practice", "one card at a time"],
+  ar: ["راجع", "بطاقة تلو الأخرى"],
+  "zh-Hans": ["按空格键", "翻看答案"],
+  "zh-Hant": ["按空白鍵", "翻面看答案"],
+  fr: ["Révisez", "une carte à la fois"],
+  de: ["Übe", "Karte für Karte"],
+  hi: ["स्पेस बार दबाकर", "जवाब देखें"],
+  it: ["Ripassa", "una scheda alla volta"],
+  ja: ["スペースキーで", "答え合わせ"],
+  pl: ["Naciśnij spację,", "by sprawdzić odpowiedź"],
+  pt: ["Revise", "um cartão por vez"],
+  ru: ["Нажми пробел,", "чтобы проверить себя"],
+  es: ["Repasa", "una tarjeta a la vez"],
+  tr: ["Kartları", "tek tek gözden geçir"],
+  uk: ["Натисни пробіл,", "щоб перевірити себе"],
+};

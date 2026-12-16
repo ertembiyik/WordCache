@@ -1,4 +1,4 @@
-import { listings, packHeadlines, watchHeadlines } from "./copy";
+import { listings, macPractice, packHeadlines, watchHeadlines } from "./copy";
 import { chromium } from "playwright-core";
 import { $ } from "bun";
 import { pathToFileURL } from "node:url";
@@ -53,7 +53,7 @@ const watch: Frame[] = [
 const mac: Frame[] = [
   ["words", title, subtitle, "blue", 94, 4, -1.5, support],
   ["packs", topic, packs, "blue", 77, 18, -1],
-  ["learn", "Practice", "one card at a time", "orange", 80, 17, 1],
+  ["learn", macPractice[language][0], macPractice[language][1], "orange", 80, 17, 1],
   ["statistics", statistics[0], statistics[1], "green", 78, 17, -1],
 ];
 
@@ -69,7 +69,6 @@ process.chdir(import.meta.dir + "/..");
 const browser = await chromium.launch({ channel: "chrome", args: ["--disable-gpu"] });
 try {
   for (const [name, { width, height, frames, bezel }] of Object.entries(platforms)) {
-    if (language !== "en" && name === "mac") continue;
     if (process.argv[2] && process.argv[2] !== name) continue;
     for (const slug of selected) {
       if (!frames.some(frame => frame[0] === slug)) throw new Error(`Unknown frame ${name}/${slug}`);
@@ -101,7 +100,7 @@ try {
         for (const image of document.querySelectorAll<HTMLImageElement>(".screen")) {
           const scrolled = name === "ipad" && slug === "statistics" &&
             (language === "ar" || language === "hi") && image.closest(".totals");
-          image.src = `../raw/${name !== "mac" ? language + "/" : ""}${name}/${scrolled ? "totals" : slug}.png`;
+          image.src = `../raw/${name !== "mac" || language !== "en" ? language + "/" : ""}${name}/${scrolled ? "totals" : slug}.png`;
         }
         const rim = document.querySelector<HTMLImageElement>(".rim");
         if (rim && bezel) rim.src = `../../../site/src/assets/apple/${bezel}.webp`;
@@ -127,7 +126,7 @@ try {
           throw new Error(`Duo controls outside the canvas in ${language}/${slug}`);
         }
         const bounds = heading.getBoundingClientRect();
-        if (bounds.left + heading.scrollWidth > innerWidth || (bounds.bottom >= device.top && bounds.right >= device.left)) {
+        if (bounds.left + heading.scrollWidth > innerWidth || (bounds.bottom >= device.top && bounds.right >= device.left && bounds.left <= device.right)) {
           throw new Error(`Headline clipped or overlapping the device in ${name}/${slug}`);
         }
       }, { language, name, slug, first, second, size, top, tilt, support, color, ink, bezel, index });
