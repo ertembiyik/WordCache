@@ -8,5 +8,5 @@ let project = moduleProject(
         .project(target: "WordModelKit", path: "../../Models/WordModelKit")
     ],
     mainActorByDefault: true,
-    buildableFolders: ["Sources", "Resources"],
+    buildableFolders: ["Sources", "Resources", "Placeholders"],
 )

@@ -96,6 +96,8 @@ public struct LearnView<SummaryAccessory: View>: View {
 
         case .caughtUp(let stats):
             CaughtUpView(stats: stats)
+                .padding(.horizontal, 24)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
 
         case .session(let session):
             CardSwipeView(items: session.words) { word, progress, direction in
@@ -224,19 +226,15 @@ private struct CaughtUpView: View {
 
     var body: some View {
         if self.stats.wordCount == 0 {
-            ContentUnavailableView(
-                LearnKitStrings.Learn.Empty.title,
-                systemImage: "doc.append",
-                description: Text(Self.emptyDescription),
-            )
+            PlaceholderView(.add, title: LearnKitStrings.Learn.Empty.title, description: Self.emptyDescription)
         } else {
-            ContentUnavailableView {
-                Label(LearnKitStrings.Learn.CaughtUp.title, systemImage: "checkmark.seal")
-            } description: {
-                if let next = self.stats.nextReviewAt {
-                    Text(LearnKitStrings.Learn.nextReview(next.formatted(.relative(presentation: .named))))
-                }
-            }
+            PlaceholderView(
+                .caughtUp,
+                title: LearnKitStrings.Learn.CaughtUp.title,
+                description: self.stats.nextReviewAt.map {
+                    LearnKitStrings.Learn.nextReview($0.formatted(.relative(presentation: .named)))
+                },
+            )
         }
     }
 

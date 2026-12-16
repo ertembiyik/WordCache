@@ -195,3 +195,5 @@
 "words.deleteSelection" = "Ausgewählte Wörter endgültig löschen?";
 /* Packs contain words for one language pair. */
 "words.samePair" = "Wähle Wörter mit derselben Zielsprache aus.";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "Keine Pakete für „%@“ gefunden";

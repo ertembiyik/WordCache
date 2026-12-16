@@ -195,3 +195,5 @@
 "words.deleteSelection" = "Apagar permanentemente as palavras selecionadas?";
 /* Packs contain words for one language pair. */
 "words.samePair" = "Selecione palavras traduzidas para o mesmo idioma.";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "Nenhum pacote encontrado para “%@”";

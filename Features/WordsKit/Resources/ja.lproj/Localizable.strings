@@ -195,3 +195,5 @@
 "words.deleteSelection" = "選択した単語を完全に削除しますか？";
 /* Packs contain words for one language pair. */
 "words.samePair" = "翻訳先の言語が同じ単語を選んでください。";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "「%@」に一致するパックはありません";

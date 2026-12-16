@@ -195,3 +195,5 @@
 "words.deleteSelection" = "هل تريد حذف الكلمات المحددة نهائيًا؟";
 /* Packs contain words for one language pair. */
 "words.samePair" = "اختر كلمات لها لغة الترجمة نفسها.";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "لم نعثر على مجموعات تطابق «%@»";

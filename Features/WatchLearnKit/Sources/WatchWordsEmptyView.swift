@@ -16,10 +16,10 @@ struct WatchWordsEmptyView: View {
             }
             .padding(.horizontal)
         } else {
-            ContentUnavailableView(
-                WatchLearnKitStrings.Learn.Empty.title,
-                systemImage: "doc.append",
-                description: Text(WatchLearnKitStrings.Learn.Empty.description),
+            PlaceholderView(
+                .add,
+                title: WatchLearnKitStrings.Learn.Empty.title,
+                description: WatchLearnKitStrings.Learn.Empty.description,
             )
         }
     }

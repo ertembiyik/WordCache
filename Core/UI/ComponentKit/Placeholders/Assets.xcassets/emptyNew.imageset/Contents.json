@@ -1,9 +1,8 @@
 {
   "images" : [
     {
-      "filename" : "empty-new@3x.png",
-      "idiom" : "universal",
-      "scale" : "3x"
+      "filename" : "empty-new.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

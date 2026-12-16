@@ -9,7 +9,7 @@
 /* Title shown when the language has no words. */
 "learn.empty.title" = "還沒有單字";
 /* Description shown when the language has no words. */
-"learn.empty.description" = "點一下下方按鈕加入單字";
+"learn.empty.description" = "點一下 + 加入單字";
 /* Encouragement after a session with every word remembered. */
 "learn.message.perfect1" = "做得好！";
 "learn.message.perfect2" = "滿分！";

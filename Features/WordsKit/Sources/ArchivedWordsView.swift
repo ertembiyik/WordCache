@@ -19,7 +19,7 @@ struct ArchivedWordsView: View {
             .overlay {
                 if self.words.isEmpty, !self.$words.isLoading {
                     PlaceholderView(
-                        image: Image(systemName: "archivebox"),
+                        .empty,
                         title: WordsKitStrings.Words.Empty.Archived.title,
                         description: WordsKitStrings.Words.Empty.Archived.description,
                     )

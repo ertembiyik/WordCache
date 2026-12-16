@@ -1,9 +1,8 @@
 {
   "images" : [
     {
-      "filename" : "empty-learning@3x.png",
-      "idiom" : "universal",
-      "scale" : "3x"
+      "filename" : "empty-learning.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

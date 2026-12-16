@@ -9,7 +9,7 @@
 /* Title shown when the language has no words. */
 "learn.empty.title" = "अभी कोई शब्द नहीं";
 /* Description shown when the language has no words. */
-"learn.empty.description" = "नीचे दिए बटन पर टैप करके शब्द जोड़ें";
+"learn.empty.description" = "शब्द जोड़ने के लिए + पर टैप करें";
 /* Encouragement after a session with every word remembered. */
 "learn.message.perfect1" = "बहुत बढ़िया!";
 "learn.message.perfect2" = "पूरे अंक!";

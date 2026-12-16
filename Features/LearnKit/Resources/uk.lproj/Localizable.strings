@@ -9,7 +9,7 @@
 /* Title shown when the language has no words. */
 "learn.empty.title" = "Поки немає слів";
 /* Description shown when the language has no words. */
-"learn.empty.description" = "Додайте слово кнопкою внизу";
+"learn.empty.description" = "Торкніться +, щоб додати слово";
 /* Encouragement after a session with every word remembered. */
 "learn.message.perfect1" = "Чудова робота!";
 "learn.message.perfect2" = "Ідеальний результат!";

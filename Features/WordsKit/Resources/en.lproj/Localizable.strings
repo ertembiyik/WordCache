@@ -195,3 +195,5 @@
 "words.deleteSelection" = "Permanently delete selected words?";
 /* Packs contain words for one language pair. */
 "words.samePair" = "Choose words translated into the same language.";
+/* Empty pack search, including the search term. */
+"packs.noResults" = "No packs found for “%@”";

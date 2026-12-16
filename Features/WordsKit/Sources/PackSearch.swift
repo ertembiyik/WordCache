@@ -1,3 +1,4 @@
+import ComponentKit
 import LearningKit
 import SQLiteData
 import SwiftUI
@@ -37,7 +38,9 @@ struct PackSearch<Content: View>: View {
         }
         let matches = (self.discovery.featured + self.discovery.remaining).filter { $0.matches(self.query) }
         if rows.isEmpty, matches.isEmpty {
-            ContentUnavailableView.search(text: self.query)
+            PlaceholderView(.empty, title: WordsKitStrings.Packs.noResults(self.query))
+                .padding(.horizontal, 24)
+                .frame(maxWidth: .infinity)
         } else {
             self.content(rows, matches)
         }
