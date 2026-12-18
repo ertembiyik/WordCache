@@ -197,3 +197,9 @@
 "words.samePair" = "Wähle Wörter mit derselben Zielsprache aus.";
 /* Empty pack search, including the search term. */
 "packs.noResults" = "Keine Pakete für „%@“ gefunden";
+/* Toolbar action that selects every visible word. */
+"words.selectAll" = "Alle auswählen";
+/* Toolbar action that clears the current word selection. */
+"words.deselectAll" = "Auswahl aufheben";
+/* Toolbar button that exits word selection mode. */
+"words.done" = "Fertig";

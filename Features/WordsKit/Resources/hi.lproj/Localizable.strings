@@ -197,3 +197,9 @@
 "words.samePair" = "ऐसे शब्द चुनें जिनका अनुवाद एक ही भाषा में हो।";
 /* Empty pack search, including the search term. */
 "packs.noResults" = "“%@” के लिए कोई पैक नहीं मिला";
+/* Toolbar action that selects every visible word. */
+"words.selectAll" = "सभी चुनें";
+/* Toolbar action that clears the current word selection. */
+"words.deselectAll" = "चयन हटाएँ";
+/* Toolbar button that exits word selection mode. */
+"words.done" = "हो गया";

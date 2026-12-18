@@ -197,3 +197,9 @@
 "words.samePair" = "اختر كلمات لها لغة الترجمة نفسها.";
 /* Empty pack search, including the search term. */
 "packs.noResults" = "لم نعثر على مجموعات تطابق «%@»";
+/* Toolbar action that selects every visible word. */
+"words.selectAll" = "تحديد الكل";
+/* Toolbar action that clears the current word selection. */
+"words.deselectAll" = "إلغاء التحديد";
+/* Toolbar button that exits word selection mode. */
+"words.done" = "تم";

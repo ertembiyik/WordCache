@@ -20,6 +20,8 @@ public struct WordsBrowser: View {
 
     @State private var isTranslationHidden = true
 
+    @State private var isSelecting = false
+
     @State private var error: any Error?
 
     private let filter: WordsFilter
@@ -32,18 +34,28 @@ public struct WordsBrowser: View {
         Group {
             if self.filter == .archived {
                 if let language = self.settings?.selectedLanguage {
-                    ArchivedWordsView(language: language, source: self.source)
+                    ArchivedWordsView(language: language, source: self.source, isSelecting: self.$isSelecting)
                         .id(self.source)
                 }
             } else {
                 self.list
             }
         }
-        .toolbar { ToolbarItem { WordSourceMenu(source: self.$source, language: self.settings?.selectedLanguage) } }
+        .onChange(of: self.filter) { self.isSelecting = false }
+        .toolbar {
+            if !self.isSelecting {
+                ToolbarItem { WordSourceMenu(source: self.$source, language: self.settings?.selectedLanguage) }
+            }
+        }
     }
 
     private var list: some View {
-        WordList(words: self.response.words, packs: self.response.packs, isTranslationHidden: self.isTranslationHidden) { }
+        WordList(
+            words: self.response.words,
+            packs: self.response.packs,
+            isTranslationHidden: self.isTranslationHidden,
+            isSelecting: self.$isSelecting,
+        ) { }
             .listStyle(.plain)
             .overlay {
                 if self.response.words.isEmpty, !self.$response.isLoading {
@@ -52,11 +64,13 @@ public struct WordsBrowser: View {
                 }
             }
             .toolbar {
-                ToolbarItem {
-                    Toggle(isOn: self.areTranslationsShown) {
-                        Label(WordsKitStrings.Words.showTranslations, systemImage: "eye")
+                if !self.isSelecting {
+                    ToolbarItem {
+                        Toggle(isOn: self.areTranslationsShown) {
+                            Label(WordsKitStrings.Words.showTranslations, systemImage: "eye")
+                        }
+                        .help(WordsKitStrings.Words.showTranslations)
                     }
-                    .help(WordsKitStrings.Words.showTranslations)
                 }
             }
             .task(id: WordsBrowserTaskID(source: self.source, language: self.settings?.selectedLanguage, filter: self.filter)) {

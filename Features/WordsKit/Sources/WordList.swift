@@ -10,10 +10,15 @@ struct WordList<Header: View>: View {
     var packs = [WordPack]()
     var isTranslationHidden = false
     var archived = false
+    @Binding var isSelecting: Bool
     @ViewBuilder let header: () -> Header
 
     @State private var revealedIDs = Set<Word.ID>()
-    @State private var selection: Set<Word.ID>?
+    @State private var selection = Set<Word.ID>()
+    #if os(iOS)
+    @State private var editMode = EditMode.inactive
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
     @State private var newPack: PackSeed?
     @State private var assignment: Assignment?
     @State private var confirmingDelete = false
@@ -32,22 +37,45 @@ struct WordList<Header: View>: View {
         let packID: UUID?
     }
 
+    private var selectedWords: [Word] {
+        guard !self.selection.isEmpty else {
+            return []
+        }
+        return self.words.filter { self.selection.contains($0.id) }
+    }
+
+    private var allSelected: Bool {
+        !self.words.isEmpty && self.selection.count == self.words.count
+    }
+
+    private var selectionTitle: String {
+        self.selection.isEmpty
+            ? WordsKitStrings.Words.select
+            : ComponentKitStrings.Pack.words(self.selection.count)
+    }
+
+    #if os(iOS)
+    private var usesBottomBar: Bool {
+        self.horizontalSizeClass == .compact
+    }
+    #endif
+
     var body: some View {
-        List(selection: Binding(self.$selection)) {
+        List(selection: self.$selection) {
             self.header()
                 .selectionDisabled()
-                .disabled(self.selection != nil)
+                .disabled(self.isSelecting)
             ForEach(self.words) { word in
                 WordListRow(
                     word: word,
-                    selecting: self.selection != nil,
+                    selecting: self.isSelecting,
                     isTranslationHidden: self.isTranslationHidden && !self.revealedIDs.contains(word.id),
                     onToggleReveal: {
                         if self.revealedIDs.remove(word.id) == nil {
                             self.revealedIDs.insert(word.id)
                         }
                     },
-                    onSelect: { withAnimation { self.selection = [word.id] } },
+                    onSelect: { self.startSelection(with: word.id) },
                     onArchive: { self.archive([word.id]) },
                     onDelete: { self.delete([word.id]) },
                     packMenu: { self.packMenu([word]) },
@@ -56,25 +84,68 @@ struct WordList<Header: View>: View {
             }
         }
         #if os(iOS)
-        .environment(\.editMode, .constant(self.selection == nil ? .inactive : .active))
+        .environment(\.editMode, self.$editMode)
+        .tabBarHidden(self.isSelecting)
         #endif
-        .safeAreaBar(edge: .bottom) {
-            if let selection {
-                self.actions(self.words.filter { selection.contains($0.id) })
+        .toolbar {
+            if self.isSelecting {
+                self.selectionToolbar
             }
+        }
+        .confirmationDialog(
+            WordsKitStrings.Words.deleteSelection,
+            isPresented: self.$confirmingDelete,
+            titleVisibility: .visible,
+        ) {
+            Button(WordsKitStrings.Words.delete, role: .destructive) {
+                self.delete(self.selectedWords.map(\.id))
+            }
+            Button(WordsKitStrings.Packs.cancel, role: .cancel) { }
+        } message: {
+            Text(ComponentKitStrings.Pack.words(self.selection.count))
         }
         .onChange(of: self.isTranslationHidden) { self.revealedIDs.removeAll() }
-        .onChange(of: self.words.map(\.id)) { _, ids in
-            guard let selection else {
+        .onChange(of: self.words) { _, words in
+            guard self.isSelecting else {
                 return
             }
-            let remaining = selection.intersection(ids)
-            self.selection = remaining.isEmpty ? nil : remaining
+            let ids = Set(words.map(\.id))
+            let remaining = self.selection.intersection(ids)
+            if remaining.isEmpty {
+                self.endSelection()
+            } else if remaining != self.selection {
+                self.selection = remaining
+            }
         }
+        .onChange(of: self.isSelecting) { _, selecting in
+            if !selecting {
+                self.selection.removeAll()
+                #if os(iOS)
+                self.editMode = .inactive
+                #endif
+            }
+        }
+        #if os(iOS)
+        .onChange(of: self.editMode) { _, mode in
+            if mode == .inactive, self.isSelecting {
+                self.selection.removeAll()
+                self.isSelecting = false
+            }
+        }
+        #else
+        .onChange(of: self.selection) { _, selection in
+            let selecting = !selection.isEmpty
+            if self.isSelecting != selecting {
+                withAnimation {
+                    self.isSelecting = selecting
+                }
+            }
+        }
+        #endif
         .sheet(item: self.$newPack) { seed in
             if let word = seed.words.first {
                 PackEditor(learn: word.sourceLanguage.id, speak: word.targetLanguage.id, seed: seed.words) { _ in
-                    self.selection = nil
+                    self.endSelection()
                 }
             }
         }
@@ -86,7 +157,7 @@ struct WordList<Header: View>: View {
             defer { self.assignment = nil }
             do {
                 try await self.vocabulary.assign(assignment.words, to: assignment.packID)
-                self.selection = nil
+                self.endSelection()
                 Haptics.selection()
                 await self.reminders.reschedule()
             } catch is CancellationError { return }
@@ -98,44 +169,110 @@ struct WordList<Header: View>: View {
         .errorAlert(self.$error)
     }
 
-    private func actions(_ selected: [Word]) -> some View {
-        let ids = selected.map(\.id)
-        let count = ComponentKitStrings.Pack.words(selected.count)
-        return HStack(spacing: 8) {
-            Button(WordsKitStrings.Packs.cancel, systemImage: "xmark") {
-                withAnimation { self.selection = nil }
+    @ToolbarContentBuilder
+    private var selectionToolbar: some ToolbarContent {
+        #if os(iOS)
+        ToolbarItem(placement: .topBarLeading) {
+            Button(self.allSelected ? WordsKitStrings.Words.deselectAll : WordsKitStrings.Words.selectAll) {
+                withAnimation {
+                    self.selection = self.allSelected ? [] : Set(self.words.map(\.id))
+                }
+            }
+            .disabled(self.words.isEmpty)
+        }
+        ToolbarItem(placement: .principal) {
+            Text(self.selectionTitle)
+                .font(.headline)
+                .lineLimit(1)
+        }
+        if !self.usesBottomBar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                self.selectionActionButtons
+            }
+            ToolbarSpacer(.fixed, placement: .topBarTrailing)
+        }
+        ToolbarItem(placement: .confirmationAction) {
+            Button(WordsKitStrings.Words.done, systemImage: "checkmark", role: .confirm) {
+                self.endSelection()
             }
             .keyboardShortcut(.cancelAction)
-            Text(count).font(.subheadline.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
-            Spacer(minLength: 0)
-            Group {
-                if !self.archived {
-                    self.packMenu(selected)
-                }
-                Button(
-                    self.archived ? WordsKitStrings.Words.restore : WordsKitStrings.Words.archive,
-                    systemImage: self.archived ? "arrow.uturn.backward" : "archivebox",
-                ) { self.archive(ids) }
-                Button(WordsKitStrings.Words.delete, systemImage: "trash", role: .destructive) {
-                    self.confirmingDelete = true
-                }
-                .confirmationDialog(
-                    WordsKitStrings.Words.deleteSelection,
-                    isPresented: self.$confirmingDelete,
-                    titleVisibility: .visible,
-                ) {
-                    Button(WordsKitStrings.Words.delete, role: .destructive) { self.delete(ids) }
-                    Button(WordsKitStrings.Packs.cancel, role: .cancel) { }
-                } message: { Text(count) }
-            }
-            .disabled(selected.isEmpty)
         }
-        .labelStyle(.iconOnly)
-        .buttonStyle(.glass)
-        .controlSize(.large)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
-        .readableWidth()
+        if self.usesBottomBar {
+            ToolbarItemGroup(placement: .bottomBar) {
+                if !self.archived {
+                    self.packMenu(self.selectedWords)
+                        .disabled(self.selection.isEmpty)
+                }
+                self.archiveSelectionButton
+            }
+            ToolbarSpacer(.flexible, placement: .bottomBar)
+            ToolbarItem(placement: .bottomBar) {
+                self.deleteSelectionButton
+            }
+        }
+        #else
+        ToolbarItem(placement: .status) {
+            Text(self.selectionTitle)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
+        }
+        ToolbarItemGroup(placement: .primaryAction) {
+            self.selectionActionButtons
+        }
+        ToolbarItem(placement: .cancellationAction) {
+            Button(WordsKitStrings.Words.done, systemImage: "xmark") {
+                self.endSelection()
+            }
+            .keyboardShortcut(.cancelAction)
+        }
+        #endif
+    }
+
+    @ViewBuilder
+    private var selectionActionButtons: some View {
+        if !self.archived {
+            self.packMenu(self.selectedWords)
+                .disabled(self.selection.isEmpty)
+        }
+        self.archiveSelectionButton
+        self.deleteSelectionButton
+    }
+
+    private var archiveSelectionButton: some View {
+        Button(
+            self.archived ? WordsKitStrings.Words.restore : WordsKitStrings.Words.archive,
+            systemImage: self.archived ? "arrow.uturn.backward" : "archivebox",
+        ) {
+            self.archive(self.selectedWords.map(\.id))
+        }
+        .disabled(self.selection.isEmpty)
+    }
+
+    private var deleteSelectionButton: some View {
+        Button(WordsKitStrings.Words.delete, systemImage: "trash", role: .destructive) {
+            self.confirmingDelete = true
+        }
+        .disabled(self.selection.isEmpty)
+    }
+
+    private func startSelection(with id: Word.ID) {
+        withAnimation {
+            self.selection = [id]
+            #if os(iOS)
+            self.editMode = .active
+            #endif
+            self.isSelecting = true
+        }
+    }
+
+    private func endSelection() {
+        withAnimation {
+            self.selection.removeAll()
+            #if os(iOS)
+            self.editMode = .inactive
+            #endif
+            self.isSelecting = false
+        }
     }
 
     private func packMenu(_ words: [Word]) -> some View {
@@ -184,7 +321,7 @@ struct WordList<Header: View>: View {
     private func perform(_ change: () throws -> Void) {
         do {
             try change()
-            self.selection = nil
+            self.endSelection()
         } catch {
             self.error = error
             Haptics.error()

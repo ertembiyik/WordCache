@@ -197,3 +197,9 @@
 "words.samePair" = "請選取譯文語言相同的單字。";
 /* Empty pack search, including the search term. */
 "packs.noResults" = "找不到符合「%@」的單字包";
+/* Toolbar action that selects every visible word. */
+"words.selectAll" = "全選";
+/* Toolbar action that clears the current word selection. */
+"words.deselectAll" = "取消全選";
+/* Toolbar button that exits word selection mode. */
+"words.done" = "完成";

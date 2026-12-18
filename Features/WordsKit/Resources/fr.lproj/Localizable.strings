@@ -197,3 +197,9 @@
 "words.samePair" = "Sélectionnez des mots traduits dans la même langue.";
 /* Empty pack search, including the search term. */
 "packs.noResults" = "Aucun lot trouvé pour « %@ »";
+/* Toolbar action that selects every visible word. */
+"words.selectAll" = "Tout sélectionner";
+/* Toolbar action that clears the current word selection. */
+"words.deselectAll" = "Tout désélectionner";
+/* Toolbar button that exits word selection mode. */
+"words.done" = "Terminé";
