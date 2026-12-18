@@ -13,13 +13,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Сегодня на повторение %1$d слово</string>
+			<string>На сегодня %1$d слово</string>
 			<key>few</key>
-			<string>Сегодня на повторение %1$d слова</string>
+			<string>На сегодня %1$d слова</string>
 			<key>many</key>
-			<string>Сегодня на повторение %1$d слов</string>
+			<string>На сегодня %1$d слов</string>
 			<key>other</key>
-			<string>Сегодня на повторение %1$d слова</string>
+			<string>На сегодня %1$d слова</string>
 		</dict>
 	</dict>
 </dict>

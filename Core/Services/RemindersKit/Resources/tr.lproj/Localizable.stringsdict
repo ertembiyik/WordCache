@@ -13,9 +13,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d kelime oyun için hazır.</string>
+			<string>Bugün çalışılacak %1$d kelime var</string>
 			<key>other</key>
-			<string>%1$d kelime oyun için hazır.</string>
+			<string>Bugün çalışılacak %1$d kelime var</string>
 		</dict>
 	</dict>
 </dict>

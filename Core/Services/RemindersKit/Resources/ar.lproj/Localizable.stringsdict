@@ -13,17 +13,17 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>zero</key>
-			<string>لا توجد كلمات جاهزة للعب.</string>
+			<string>لا توجد كلمات للمراجعة</string>
 			<key>one</key>
-			<string>كلمة واحدة جاهزة للعب.</string>
+			<string>لديك كلمة واحدة للمراجعة</string>
 			<key>two</key>
-			<string>كلمتان جاهزتان للعب.</string>
+			<string>لديك كلمتان للمراجعة</string>
 			<key>few</key>
-			<string>%1$d كلمات جاهزة للعب.</string>
+			<string>لديك %1$d كلمات للمراجعة</string>
 			<key>many</key>
-			<string>%1$d كلمة جاهزة للعب.</string>
+			<string>لديك %1$d كلمة للمراجعة</string>
 			<key>other</key>
-			<string>%1$d كلمة جاهزة للعب.</string>
+			<string>لديك %1$d كلمة للمراجعة</string>
 		</dict>
 	</dict>
 </dict>
