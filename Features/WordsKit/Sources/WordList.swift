@@ -81,6 +81,10 @@ struct WordList<Header: View>: View {
                     packMenu: { self.packMenu([word]) },
                 )
                 .tag(word.id)
+                #if os(iOS)
+                .listRowBackground(self
+                    .isSelecting ? (self.archived ? Color.secondarySystemGroupedBackground : Color.clear) : nil)
+                #endif
             }
         }
         #if os(iOS)
