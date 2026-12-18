@@ -124,3 +124,6 @@
 
 /* Subtitle explaining where example sentences are generated. */
 "settings.generated" = "Generate sul dispositivo";
+
+/* Settings row that opens the archived words. */
+"settings.archived" = "Archiviate";
