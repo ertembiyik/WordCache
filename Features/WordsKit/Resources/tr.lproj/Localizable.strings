@@ -197,3 +197,9 @@
 "words.samePair" = "Aynı dile çevrilmiş kelimeleri seç.";
 /* Empty pack search, including the search term. */
 "packs.noResults" = "“%@” için paket bulunamadı";
+/* Toolbar action that selects every visible word. */
+"words.selectAll" = "Tümünü Seç";
+/* Toolbar action that clears the current word selection. */
+"words.deselectAll" = "Seçimi Kaldır";
+/* Toolbar button that exits word selection mode. */
+"words.done" = "Bitti";

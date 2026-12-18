@@ -197,3 +197,9 @@
 "words.samePair" = "翻訳先の言語が同じ単語を選んでください。";
 /* Empty pack search, including the search term. */
 "packs.noResults" = "「%@」に一致するパックはありません";
+/* Toolbar action that selects every visible word. */
+"words.selectAll" = "すべて選択";
+/* Toolbar action that clears the current word selection. */
+"words.deselectAll" = "選択を解除";
+/* Toolbar button that exits word selection mode. */
+"words.done" = "完了";

@@ -27,6 +27,8 @@ public struct WordsView: View {
 
     @State private var isTranslationHidden = true
 
+    @State private var isSelecting = false
+
     @State private var error: any Error?
 
     /// Height of the stage filters, so the empty state centres in what's left under them.
@@ -46,7 +48,12 @@ public struct WordsView: View {
 
     public var body: some View {
         ManagedNavigationStack {
-            WordList(words: self.response.words, packs: self.response.packs, isTranslationHidden: self.isTranslationHidden) {
+            WordList(
+                words: self.response.words,
+                packs: self.response.packs,
+                isTranslationHidden: self.isTranslationHidden,
+                isSelecting: self.$isSelecting,
+            ) {
                 if self.hasFilters {
                     StagePicker(counts: self.response.counts, selection: self.$stage)
                         .padding(.bottom, 8)
@@ -86,13 +93,15 @@ public struct WordsView: View {
             .softEdges()
             .inlineNavigationTitle()
             .toolbar {
-                LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
-                ToolbarItem(placement: .barTrailing) { WordSourceMenu(
-                    source: self.$source,
-                    language: self.settings?.selectedLanguage,
-                ) }
-                ToolbarItem(placement: .barTrailing) {
-                    Button(WordsKitStrings.Words.settings, systemImage: "gear", action: self.onOpenSettings)
+                if !self.isSelecting {
+                    LanguageTitleMenu(languages: self.languages, selection: self.languageBinding)
+                    ToolbarItem(placement: .barTrailing) { WordSourceMenu(
+                        source: self.$source,
+                        language: self.settings?.selectedLanguage,
+                    ) }
+                    ToolbarItem(placement: .barTrailing) {
+                        Button(WordsKitStrings.Words.settings, systemImage: "gear", action: self.onOpenSettings)
+                    }
                 }
             }
             .task(id: WordsTaskID(source: self.source, language: self.settings?.selectedLanguage, stage: self.stage)) {

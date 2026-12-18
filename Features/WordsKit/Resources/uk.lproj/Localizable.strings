@@ -197,3 +197,9 @@
 "words.samePair" = "Виберіть слова з перекладом на ту саму мову.";
 /* Empty pack search, including the search term. */
 "packs.noResults" = "За запитом «%@» наборів не знайдено";
+/* Toolbar action that selects every visible word. */
+"words.selectAll" = "Вибрати все";
+/* Toolbar action that clears the current word selection. */
+"words.deselectAll" = "Зняти вибір";
+/* Toolbar button that exits word selection mode. */
+"words.done" = "Готово";

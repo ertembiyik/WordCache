@@ -7,15 +7,23 @@ import WordModelKit
 struct ArchivedWordsView: View {
 
     @FetchAll private var words: [Word]
+    @State private var localSelecting = false
+    private let externalSelecting: Binding<Bool>?
 
-    init(language: Locale.Language, source: WordSource) {
+    init(language: Locale.Language, source: WordSource, isSelecting: Binding<Bool>? = nil) {
         self
             ._words = FetchAll(source.words(in: language).where { $0.isArchived }
                 .order { $0.updatedAt.desc() })
+        self.externalSelecting = isSelecting
+    }
+
+    private var isSelecting: Binding<Bool> {
+        self.externalSelecting ?? self.$localSelecting
     }
 
     var body: some View {
-        WordList(words: self.words, archived: true) { }
+        let selecting = self.isSelecting.wrappedValue
+        WordList(words: self.words, archived: true, isSelecting: self.isSelecting) { }
             .overlay {
                 if self.words.isEmpty, !self.$words.isLoading {
                     PlaceholderView(
@@ -27,7 +35,10 @@ struct ArchivedWordsView: View {
                 }
             }
             .softEdges()
-            .navigationTitle(WordsKitStrings.Words.archived)
+            .navigationTitle(selecting ? "" : WordsKitStrings.Words.archived)
             .inlineNavigationTitle()
+            #if os(iOS)
+            .navigationBarBackButtonHidden(selecting)
+            #endif
     }
 }
