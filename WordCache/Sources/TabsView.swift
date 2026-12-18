@@ -59,6 +59,11 @@ struct TabsView: View {
             case .settings:
                 SettingsView {
                     StatisticsView()
+                } archivedPage: {
+                    if let settings = self.settings {
+                        ArchivedWordsView(language: settings.selectedLanguage)
+                            .id(settings.selectedLanguage)
+                    }
                 }
             }
         }

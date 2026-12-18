@@ -10,9 +10,13 @@ public import SwiftUI
 import TipJarKit
 import WordModelKit
 
-public struct SettingsView<StatisticsPage: View>: View {
+public struct SettingsView<StatisticsPage: View, ArchivedPage: View>: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
+
+    #if os(iOS)
+    @Fetch private var archivedCount = 0
+    #endif
 
     @State private var languages = [Locale.Language]()
 
@@ -53,8 +57,12 @@ public struct SettingsView<StatisticsPage: View>: View {
 
     private let statisticsPage: () -> StatisticsPage
 
-    public init(@ViewBuilder statisticsPage: @escaping () -> StatisticsPage) {
+    private let archivedPage: () -> ArchivedPage
+
+    public init(@ViewBuilder statisticsPage: @escaping () -> StatisticsPage,
+                @ViewBuilder archivedPage: @escaping () -> ArchivedPage) {
         self.statisticsPage = statisticsPage
+        self.archivedPage = archivedPage
     }
 
     #if os(iOS)
@@ -78,11 +86,24 @@ public struct SettingsView<StatisticsPage: View>: View {
                 case .statistics:
                     self.statisticsPage()
 
+                case .archived:
+                    self.archivedPage()
+
                 case .reminders:
                     ReminderSettingsView()
 
                 case .appearance:
                     AppearanceSettingsView(appIcon: self.$appIcon)
+                }
+            }
+            .task(id: self.settings?.selectedLanguage) {
+                guard let language = self.settings?.selectedLanguage else {
+                    return
+                }
+                do {
+                    try await self.$archivedCount.load(ArchivedCountRequest(language: language))
+                } catch {
+                    Logger.settings.notice("Couldn't count archived words: \(error, privacy: .public)")
                 }
             }
             .task {
@@ -147,6 +168,16 @@ public struct SettingsView<StatisticsPage: View>: View {
         Section {
             NavigationLink(value: SettingsDestination.statistics) {
                 Label(SettingsKitStrings.Settings.statistics, tile: "chart.bar.fill", color: .systemGreen)
+            }
+
+            NavigationLink(value: SettingsDestination.archived) {
+                LabeledContent {
+                    if self.archivedCount > 0 {
+                        Text(self.archivedCount, format: .number)
+                    }
+                } label: {
+                    Label(SettingsKitStrings.Settings.archived, tile: "archivebox.fill", color: .systemIndigo)
+                }
             }
         }
         #endif
@@ -443,11 +474,13 @@ public struct SettingsView<StatisticsPage: View>: View {
 }
 
 #if os(macOS)
-extension SettingsView where StatisticsPage == EmptyView {
+extension SettingsView where StatisticsPage == EmptyView, ArchivedPage == EmptyView {
 
-    /// The Mac's Settings window; statistics have their own place in the main window's sidebar.
+    /// The Mac's Settings window; statistics and archived words have their own place in the main window.
     public init() {
         self.init {
+            EmptyView()
+        } archivedPage: {
             EmptyView()
         }
     }
@@ -481,9 +514,20 @@ extension SettingsIcon {
 
 enum SettingsDestination: Hashable {
     case statistics
+    case archived
     case reminders
     case appearance
 }
+
+#if os(iOS)
+private struct ArchivedCountRequest: FetchKeyRequest, Hashable {
+    let language: Locale.Language
+
+    func fetch(_ db: Database) throws -> Int {
+        try Word.where { $0.sourceLanguage.eq(self.language) && $0.isArchived }.fetchCount(db)
+    }
+}
+#endif
 
 /// The tips one opening of the Support sheet offers.
 struct TipChoices: Identifiable {

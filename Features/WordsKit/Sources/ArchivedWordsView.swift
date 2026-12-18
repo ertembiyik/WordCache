@@ -1,14 +1,18 @@
 import ComponentKit
 import SQLiteData
-import SwiftUI
-import WordModelKit
+public import SwiftUI
+public import WordModelKit
 
 /// Words taken out of practice. Restoring one starts it over as new.
-struct ArchivedWordsView: View {
+public struct ArchivedWordsView: View {
 
     @FetchAll private var words: [Word]
     @State private var localSelecting = false
     private let externalSelecting: Binding<Bool>?
+
+    public init(language: Locale.Language) {
+        self.init(language: language, source: .all)
+    }
 
     init(language: Locale.Language, source: WordSource, isSelecting: Binding<Bool>? = nil) {
         self
@@ -21,7 +25,7 @@ struct ArchivedWordsView: View {
         self.externalSelecting ?? self.$localSelecting
     }
 
-    var body: some View {
+    public var body: some View {
         let selecting = self.isSelecting.wrappedValue
         WordList(words: self.words, archived: true, isSelecting: self.isSelecting) { }
             .overlay {

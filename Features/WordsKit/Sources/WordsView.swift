@@ -64,22 +64,6 @@ public struct WordsView: View {
                         }
                         .plainRow(hasDivider: false)
                 }
-
-                if self.response.archivedCount > 0, let language = self.settings?.selectedLanguage {
-                    NavigationLink {
-                        ArchivedWordsView(language: language, source: self.source)
-                            .id(self.source)
-                    } label: {
-                        LabeledContent {
-                            Text(self.response.archivedCount, format: .number)
-                        } label: {
-                            Label(WordsKitStrings.Words.archived, systemImage: "archivebox")
-                                .foregroundStyle(.secondary)
-                        }
-                        .padding(.vertical, 12)
-                    }
-                    .plainRow()
-                }
             }
             .listStyle(.plain)
             .readableContentMargins()
