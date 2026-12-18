@@ -13,9 +13,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d Wort ist bereit für eine Runde.</string>
+			<string>%1$d Wort zum Wiederholen</string>
 			<key>other</key>
-			<string>%1$d Wörter sind bereit für eine Runde.</string>
+			<string>%1$d Wörter zum Wiederholen</string>
 		</dict>
 	</dict>
 </dict>

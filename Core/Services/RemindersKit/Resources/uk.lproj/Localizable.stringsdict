@@ -13,13 +13,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d слово чекає на гру.</string>
+			<string>На сьогодні %1$d слово</string>
 			<key>few</key>
-			<string>%1$d слова чекають на гру.</string>
+			<string>На сьогодні %1$d слова</string>
 			<key>many</key>
-			<string>%1$d слів чекають на гру.</string>
+			<string>На сьогодні %1$d слів</string>
 			<key>other</key>
-			<string>%1$d слова чекають на гру.</string>
+			<string>На сьогодні %1$d слова</string>
 		</dict>
 	</dict>
 </dict>

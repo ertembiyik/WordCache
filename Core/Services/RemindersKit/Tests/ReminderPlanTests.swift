@@ -1,6 +1,9 @@
 import CustomDump
+import Dependencies
 import Foundation
+import SQLiteData
 import Testing
+import UserNotifications
 import WordModelKit
 @testable import RemindersKit
 
@@ -109,5 +112,63 @@ struct ReminderPlanTests {
         expectNoDifference(plan().reminders.first?.date, self.now.addingTimeInterval(35 * 3600))
         expectNoDifference(Reminders.packID(for: "review.\(pack.id).123"), pack.id)
         #expect(Reminders.packID(for: "review.123") == nil)
+    }
+
+    @Test
+    func `Daily reminders omit the language subtitle while pack reminders keep the pack title`() async throws {
+        try await withDependencies {
+            try $0.bootstrapDatabase()
+        } operation: {
+            @Dependency(\.defaultDatabase) var database
+            let document = try WordPackDocument(
+                title: "Food",
+                learn: "de",
+                speak: "en",
+                reminders: ["10:00"],
+                cards: [.init(word: "Ei", translation: "egg")],
+            )
+            var pack = WordPack(document: document, origin: .shared)
+            pack.remindersEnabled = true
+            let savedPack = pack
+            try await database.write { db in
+                let settings = self.settings(newWordsPerDay: 5)
+                try AppSettings.upsert { settings }.execute(db)
+                try WordPack.insert { savedPack }.execute(db)
+                let dailyWord = Word(
+                    term: "Hund",
+                    translation: "dog",
+                    sourceLanguage: Locale.Language(identifier: "de"),
+                    targetLanguage: Locale.Language(identifier: "en"),
+                    createdAt: self.now,
+                    updatedAt: self.now,
+                )
+                var packWord = Word(
+                    term: "Ei",
+                    translation: "egg",
+                    sourceLanguage: Locale.Language(identifier: "de"),
+                    targetLanguage: Locale.Language(identifier: "en"),
+                    createdAt: self.now,
+                    updatedAt: self.now,
+                )
+                packWord.packID = savedPack.id
+                let savedPackWord = packWord
+                try Word.insert { dailyWord }.execute(db)
+                try Word.insert { savedPackWord }.execute(db)
+            }
+
+            let entries = try await Reminders(database: database).plannedEntries(now: self.now, calendar: self.calendar)
+            let dailyEntry = try #require(entries.first { $0.prefix == Reminders.identifierPrefix })
+            let packEntry = try #require(entries.first { $0.prefix == "\(Reminders.identifierPrefix)\(savedPack.id)." })
+
+            let dailyContent = Reminders.content(for: dailyEntry)
+            expectNoDifference(dailyContent.title, "Time to practice")
+            expectNoDifference(dailyContent.subtitle, "")
+            expectNoDifference(dailyContent.body, "2 words ready to review")
+
+            let packContent = Reminders.content(for: packEntry)
+            expectNoDifference(packContent.title, "Time to practice")
+            expectNoDifference(packContent.subtitle, "Food")
+            expectNoDifference(packContent.body, "1 word ready to review")
+        }
     }
 }

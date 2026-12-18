@@ -13,11 +13,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d palabra por jugar</string>
+			<string>%1$d palabra por repasar</string>
 			<key>many</key>
-			<string>%1$d palabras por jugar</string>
+			<string>%1$d palabras por repasar</string>
 			<key>other</key>
-			<string>%1$d palabras por jugar</string>
+			<string>%1$d palabras por repasar</string>
 		</dict>
 	</dict>
 </dict>

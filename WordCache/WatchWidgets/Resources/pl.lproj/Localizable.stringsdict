@@ -13,13 +13,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d słowo do rundy</string>
+			<string>%1$d słowo do powtórki</string>
 			<key>few</key>
-			<string>%1$d słowa do rundy</string>
+			<string>%1$d słowa do powtórki</string>
 			<key>many</key>
-			<string>%1$d słów do rundy</string>
+			<string>%1$d słów do powtórki</string>
 			<key>other</key>
-			<string>%1$d słowa do rundy</string>
+			<string>%1$d słowa do powtórki</string>
 		</dict>
 	</dict>
 </dict>

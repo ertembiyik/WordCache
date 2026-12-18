@@ -13,11 +13,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d mot est prêt pour une partie.</string>
+			<string>%1$d mot à réviser</string>
 			<key>many</key>
-			<string>%1$d mots sont prêts pour une partie.</string>
+			<string>%1$d mots à réviser</string>
 			<key>other</key>
-			<string>%1$d mots sont prêts pour une partie.</string>
+			<string>%1$d mots à réviser</string>
 		</dict>
 	</dict>
 </dict>

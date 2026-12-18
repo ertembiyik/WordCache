@@ -13,9 +13,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%1$d शब्द खेलने के लिए तैयार है।</string>
+			<string>आज अभ्यास के लिए %1$d शब्द है</string>
 			<key>other</key>
-			<string>%1$d शब्द खेलने के लिए तैयार हैं।</string>
+			<string>आज अभ्यास के लिए %1$d शब्द हैं</string>
 		</dict>
 	</dict>
 </dict>
