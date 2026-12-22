@@ -44,5 +44,8 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-collections", "1.7.6"..<"1.7.7"),
 
         .package(url: "https://github.com/pointfreeco/swift-custom-dump", from: "1.7.3"),
+
+        // Compile-time string obfuscation (`#Obfuscate`) has no tagged releases.
+        .package(url: "https://github.com/Aeastr/SwiftMacros", revision: "a603ec87d17cf6dd7d9d0c1a4289784ca6cae63e"),
     ],
 )

@@ -12,3 +12,5 @@
 "capture.stopListening" = "Interrompi dettatura";
 /* VoiceOver label of the voice bar shown while the microphone listens. */
 "capture.listening" = "In ascolto";
+/* Button that translates the entered word on demand. */
+"capture.translate" = "Traduci";

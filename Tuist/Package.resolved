@@ -1,5 +1,5 @@
 {
-  "originHash" : "34270cb03c81b3e0554d31c4f38412aef9dca6eebe516f7a6ee9119af07c24fa",
+  "originHash" : "1d47c5ceb5a5aaabbd5feebb4e75518b260ae3ae97c09b8b1fcc41440e35049b",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -213,8 +213,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-syntax",
       "state" : {
-        "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
-        "version" : "604.0.0"
+        "revision" : "0687f71944021d616d34d922343dcef086855920",
+        "version" : "600.0.1"
       }
     },
     {
@@ -224,6 +224,14 @@
       "state" : {
         "revision" : "640e5755b5826f4437eaeedd366fd776737db62c",
         "version" : "1.9.0"
+      }
+    },
+    {
+      "identity" : "swiftmacros",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Aeastr/SwiftMacros",
+      "state" : {
+        "revision" : "a603ec87d17cf6dd7d9d0c1a4289784ca6cae63e"
       }
     }
   ],

@@ -12,3 +12,5 @@
 "capture.stopListening" = "Parar ditado";
 /* VoiceOver label of the voice bar shown while the microphone listens. */
 "capture.listening" = "Ouvindo";
+/* Button that translates the entered word on demand. */
+"capture.translate" = "Traduzir";

@@ -12,3 +12,5 @@
 "capture.stopListening" = "Diktat beenden";
 /* VoiceOver label of the voice bar shown while the microphone listens. */
 "capture.listening" = "Ich höre zu";
+/* Button that translates the entered word on demand. */
+"capture.translate" = "Übersetzen";
