@@ -12,6 +12,12 @@ enum CaptureField {
 
 struct CaptureDraft {
 
+    enum PrimaryAction: Equatable {
+        case add(enabled: Bool)
+        case translate(field: CaptureField)
+        case translating
+    }
+
     struct Request {
         let id = UUID()
         let field: CaptureField
@@ -47,12 +53,35 @@ struct CaptureDraft {
         self.isReversed ? self.input : self.output
     }
 
-    var canAdd: Bool {
-        guard case .idle = self.phase else {
-            return false
+    var primaryAction: PrimaryAction {
+        switch self.phase {
+        case .translating:
+            return .translating
+        case .typing(let request):
+            return .translate(field: request.field)
+        case .idle:
+            let hasInput = !self.input.trimmed.isEmpty
+            let hasOutput = !self.output.trimmed.isEmpty
+            return switch (hasInput, hasOutput) {
+            case (true, true):
+                .add(enabled: true)
+            case (true, false):
+                .translate(field: .input)
+            case (false, true):
+                .translate(field: .output)
+            case (false, false):
+                .add(enabled: false)
+            }
         }
+    }
 
-        return !self.input.trimmed.isEmpty && !self.output.trimmed.isEmpty
+    var canAdd: Bool {
+        self.primaryAction == .add(enabled: true)
+    }
+
+    /// True when both fields hold user-authored text (so auto-translate won't overwrite them, but the user may retranslate on demand).
+    var canRetranslate: Bool {
+        self.canAdd && self.generatedField == nil
     }
 
     var typingID: UUID? {
@@ -107,7 +136,9 @@ struct CaptureDraft {
             self[generatedField] = ""
             self.generatedField = nil
         }
-        self.translate(from: source)
+        if self[source.other].trimmed.isEmpty {
+            self.translate(from: source)
+        }
     }
 
     mutating func swapDirection() {
@@ -124,11 +155,22 @@ struct CaptureDraft {
 
     mutating func edit(_ text: String, in field: CaptureField, automatic: Bool = true) {
         self[field] = text
-        if self.generatedField == field.other {
+        let otherIsEmpty = self[field.other].trimmed.isEmpty
+        let otherWasGenerated = self.generatedField == field.other
+
+        if otherWasGenerated {
             self[field.other] = ""
+            self.generatedField = nil
+        } else if self.generatedField == field {
+            // Customizing the auto-translated field preserves the original word without re-translating.
+            self.generatedField = nil
         }
-        self.generatedField = nil
-        self.translate(from: field, automatic: automatic)
+
+        if otherIsEmpty || otherWasGenerated {
+            self.translate(from: field, automatic: automatic)
+        } else {
+            self.phase = .idle
+        }
     }
 
     mutating func translate(from field: CaptureField, automatic: Bool = false) {

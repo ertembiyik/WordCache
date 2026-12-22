@@ -12,3 +12,5 @@
 "capture.stopListening" = "停止聽寫";
 /* VoiceOver label of the voice bar shown while the microphone listens. */
 "capture.listening" = "正在聆聽";
+/* Button that translates the entered word on demand. */
+"capture.translate" = "翻譯";

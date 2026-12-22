@@ -11,6 +11,7 @@ let project = moduleProject(
         .project(target: "ComponentKit", path: "../../Core/UI/ComponentKit"),
         .external(name: "SQLiteData"),
         .external(name: "FactoryKit"),
+        .external(name: "SwiftMacros", condition: .when([.ios])),
     ],
     mainActorByDefault: true,
     buildableFolders: ["Sources", "Resources"],

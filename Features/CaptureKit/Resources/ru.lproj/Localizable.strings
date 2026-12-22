@@ -12,3 +12,5 @@
 "capture.stopListening" = "Остановить диктовку";
 /* VoiceOver label of the voice bar shown while the microphone listens. */
 "capture.listening" = "Слушаю";
+/* Button that translates the entered word on demand. */
+"capture.translate" = "Перевести";

@@ -40,16 +40,34 @@ public struct CaptureView: View {
                 VStack(spacing: 20) {
                     self.row(.input)
 
-                    Button {
-                        self.model.swapDirection()
-                    } label: {
-                        Image(systemName: "arrow.swap")
-                            .font(.system(size: 18, design: .rounded))
-                            .foregroundStyle(.foreground)
-                            .rotation3DEffect(.degrees(self.model.draft.isReversed ? 180 : 0), axis: (x: 1, y: 0, z: 0))
+                    GlassEffectContainer(spacing: 12) {
+                        HStack(spacing: 12) {
+                            Button {
+                                self.model.swapDirection()
+                            } label: {
+                                Image(systemName: "arrow.swap")
+                                    .font(.system(size: 18, design: .rounded))
+                                    .foregroundStyle(.foreground)
+                                    .rotation3DEffect(.degrees(self.model.draft.isReversed ? 180 : 0), axis: (x: 1, y: 0, z: 0))
+                            }
+                            .buttonStyle(.glass)
+                            .accessibilityLabel(CaptureKitStrings.Capture.swap)
+
+                            if self.model.canRetranslate {
+                                Button {
+                                    self.model.retranslate(from: self.focusedField ?? .input)
+                                } label: {
+                                    Image(systemName: "translate")
+                                        .font(.system(size: 18, design: .rounded))
+                                        .foregroundStyle(.foreground)
+                                }
+                                .buttonStyle(.glass)
+                                .accessibilityLabel(CaptureKitStrings.Capture.translate)
+                                .transition(.blurReplace)
+                            }
+                        }
                     }
-                    .buttonStyle(.glass)
-                    .accessibilityLabel(CaptureKitStrings.Capture.swap)
+                    .animation(.spring(duration: 0.25, bounce: 0), value: self.model.canRetranslate)
 
                     self.row(.output)
                 }
@@ -98,18 +116,24 @@ public struct CaptureView: View {
                     }
 
                     if self.model.listening == .idle {
+                        let action = self.model.primaryAction
                         Button {
-                            self.model.add()
+                            self.model.performPrimaryAction()
                         } label: {
-                            if request != nil {
+                            switch action {
+                            case .translating:
                                 ProgressView()
                                     .tint(Color.systemBackground)
-                            } else {
+
+                            case .translate:
+                                Text(CaptureKitStrings.Capture.translate)
+
+                            case .add:
                                 Text(CaptureKitStrings.Capture.add)
                             }
                         }
                         .buttonStyle(.primary)
-                        .disabled(!self.model.canAdd)
+                        .disabled(action == .add(enabled: false) || action == .translating)
                         .transition(.blurReplace)
                     } else {
                         VoiceBar(model: self.model)

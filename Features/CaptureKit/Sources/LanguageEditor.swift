@@ -1,6 +1,9 @@
 #if os(iOS)
+import ObjectiveC
+import SwiftMacros
 import SwiftUI
 import UIKit
+import WordModelKit
 
 struct LanguageEditor: UIViewRepresentable {
     @Binding var text: String
@@ -51,12 +54,34 @@ struct LanguageEditor: UIViewRepresentable {
     }
 
     final class TextView: UITextView {
+        private static let installAdditionalLocales: Void = {
+            KeyboardInputMode.installAdditionalLocalesOverride(on: TextView.self)
+        }()
+
         private var language: Locale.Language?
         private var wantsFocus = false
+
+        var preferredLocale: Locale? {
+            self.language?.locale
+        }
+
+        override init(frame: CGRect, textContainer: NSTextContainer?) {
+            _ = Self.installAdditionalLocales
+            super.init(frame: frame, textContainer: textContainer)
+        }
+
+        @available(*, unavailable)
+        required init?(coder _: NSCoder) {
+            fatalError("init(coder:) has not been implemented")
+        }
 
         override var textInputMode: UITextInputMode? {
             guard let language = self.language else {
                 return super.textInputMode
+            }
+
+            if let suggested = KeyboardInputMode.suggestedMode(for: language.locale) {
+                return suggested
             }
 
             let modes = UITextInputMode.activeInputModes
@@ -75,18 +100,14 @@ struct LanguageEditor: UIViewRepresentable {
             let changed = self.language != language
             self.language = language
             self.wantsFocus = focused
-            guard focused, self.window != nil, changed || !self.isFirstResponder else {
+            if changed, self.isFirstResponder {
+                self.reloadInputViews()
+            }
+            guard focused, self.window != nil, !self.isFirstResponder else {
                 return
             }
 
-            // UIKit selects the responder's preferred input mode on focus, including after a language swap.
-            let delegate = self.delegate
-            self.delegate = nil
-            if self.isFirstResponder {
-                self.resignFirstResponder()
-            }
             self.becomeFirstResponder()
-            self.delegate = delegate
         }
     }
 
@@ -121,6 +142,49 @@ struct LanguageEditor: UIViewRepresentable {
             self.editor.onCommit()
             return false
         }
+    }
+}
+
+/// Resolves a keyboard input mode for any locale even when that keyboard isn't enabled in Settings,
+/// falling back gracefully if UIKit changes these private selectors.
+enum KeyboardInputMode {
+    private static let controllerClassName = #Obfuscate("UIKeyboardInputModeController")
+    private static let sharedSelectorName = #Obfuscate("sharedInputModeController")
+    private static let suggestedSelectorName = #Obfuscate("suggestedInputModesForLocales:")
+    private static let additionalLocalesSelectorName = #Obfuscate("_additionalTextInputLocales")
+    private static let getterEncoding = #Obfuscate("@@:")
+
+    static func installAdditionalLocalesOverride(on responderClass: AnyClass) {
+        let selector = NSSelectorFromString(Self.additionalLocalesSelectorName)
+        guard UIResponder.instancesRespond(to: selector) else {
+            return
+        }
+        let block: @convention(block) (AnyObject) -> NSArray = { object in
+            guard let textView = object as? LanguageEditor.TextView, let locale = textView.preferredLocale else {
+                return []
+            }
+            return [locale as NSLocale]
+        }
+        let imp = imp_implementationWithBlock(block)
+        _ = class_addMethod(responderClass, selector, imp, Self.getterEncoding)
+    }
+
+    static func suggestedMode(for locale: Locale) -> UITextInputMode? {
+        guard let controllerClass = NSClassFromString(Self.controllerClassName) as? NSObject.Type else {
+            return nil
+        }
+        let sharedSelector = NSSelectorFromString(Self.sharedSelectorName)
+        guard controllerClass.responds(to: sharedSelector),
+              let controller = controllerClass.perform(sharedSelector)?.takeUnretainedValue() as? NSObject else {
+            return nil
+        }
+        let suggestedSelector = NSSelectorFromString(Self.suggestedSelectorName)
+        guard controller.responds(to: suggestedSelector),
+              let modes = controller.perform(suggestedSelector, with: [locale as NSLocale])?
+                  .takeUnretainedValue() as? [UITextInputMode] else {
+            return nil
+        }
+        return modes.first
     }
 }
 

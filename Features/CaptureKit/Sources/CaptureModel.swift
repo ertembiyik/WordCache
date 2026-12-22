@@ -53,8 +53,19 @@ final class CaptureModel {
         self.draft = CaptureDraft(learnedLanguage: learnedLanguage, translationLanguage: translationLanguage)
     }
 
+    var primaryAction: CaptureDraft.PrimaryAction {
+        guard self.listening == .idle else {
+            return .add(enabled: false)
+        }
+        return self.draft.primaryAction
+    }
+
     var canAdd: Bool {
         self.draft.canAdd && self.listening == .idle
+    }
+
+    var canRetranslate: Bool {
+        self.draft.canRetranslate && self.listening == .idle
     }
 
     func text(in field: CaptureField) -> String {
@@ -193,6 +204,32 @@ final class CaptureModel {
             Haptics.error()
             return
         }
+        if self.draft.canAdd {
+            self.add()
+        } else {
+            self.draft.translate(from: field)
+        }
+    }
+
+    func performPrimaryAction() {
+        switch self.primaryAction {
+        case .add(enabled: true):
+            self.add()
+
+        case .translate(let field):
+            self.cancelListening()
+            Haptics.selection()
+            self.draft.translate(from: field)
+
+        case .add(enabled: false), .translating:
+            self.failedAttempts += 1
+            Haptics.error()
+        }
+    }
+
+    func retranslate(from field: CaptureField) {
+        self.cancelListening()
+        Haptics.selection()
         self.draft.translate(from: field)
     }
 
