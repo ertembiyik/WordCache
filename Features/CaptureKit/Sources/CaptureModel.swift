@@ -19,7 +19,7 @@ final class CaptureModel {
         case listening
     }
 
-    var draft: CaptureDraft
+    private(set) var draft: CaptureDraft
 
     private var transcript: (field: CaptureField, text: String)?
 
@@ -64,8 +64,8 @@ final class CaptureModel {
         self.draft.canAdd && self.listening == .idle
     }
 
-    var canRetranslate: Bool {
-        self.draft.canRetranslate && self.listening == .idle
+    var suggestion: CaptureDraft.Suggestion? {
+        self.listening == .idle ? self.draft.suggestion : nil
     }
 
     func text(in field: CaptureField) -> String {
@@ -227,10 +227,16 @@ final class CaptureModel {
         }
     }
 
-    func retranslate(from field: CaptureField) {
+    func applySuggestion() {
         self.cancelListening()
+        guard self.draft.applySuggestion() else {
+            return
+        }
         Haptics.selection()
-        self.draft.translate(from: field)
+    }
+
+    func typingPaused(id: UUID) {
+        self.draft.typingPaused(id: id)
     }
 
     func translate(_ request: CaptureDraft.Request, using session: sending TranslationSession) async -> CaptureField? {
@@ -250,7 +256,7 @@ final class CaptureModel {
                 return nil
             }
             Logger.capture.notice("Translation failed: \(error, privacy: .public)")
-            if !request.isAutomatic, self.listening == .idle {
+            if request.mode == .fill, !request.isAutomatic, self.listening == .idle {
                 Haptics.error()
                 return request.field.other
             }

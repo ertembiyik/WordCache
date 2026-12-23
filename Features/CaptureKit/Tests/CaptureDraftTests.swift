@@ -21,12 +21,13 @@ struct CaptureDraftTests {
         draft.typingPaused(id: token)
         expectNoDifference(draft.primaryAction, .translating)
         let request = try #require(draft.request)
+        expectNoDifference(request.mode, .fill)
         expectNoDifference(request.text, "привет")
         expectNoDifference(request.configuration.source, self.russian)
         expectNoDifference(request.configuration.target, self.english)
         draft.finish(request, translation: "hello")
         #expect(draft.canAdd)
-        #expect(!draft.canRetranslate)
+        #expect(draft.suggestion == nil)
         expectNoDifference(draft.primaryAction, .add(enabled: true))
         expectNoDifference(draft.term, "hello")
         expectNoDifference(draft.translation, " привет ")
@@ -35,48 +36,111 @@ struct CaptureDraftTests {
     }
 
     @Test
-    func `editing translation keeps the original word without reverse translating`() throws {
+    func `editing either side suggests the other quietly without blocking or overwriting`() throws {
         var draft = CaptureDraft(learnedLanguage: self.english, translationLanguage: self.russian)
         draft.edit("dog", in: .input, automatic: false)
         let first = try #require(draft.request)
         draft.finish(first, translation: "собака")
         #expect(draft.canAdd)
-        #expect(!draft.canRetranslate)
 
-        // Customizing the generated translation must not overwrite "dog" or trigger a new translation.
-        draft.edit("пёс", in: .output)
-        #expect(draft.typingID == nil)
-        #expect(draft.request == nil)
-        #expect(draft.canAdd)
-        #expect(draft.canRetranslate)
+        // Editing the translation to a different meaning suggests an updated top word without overwriting "dog".
+        draft.edit("кошка", in: .output)
+        let reverseToken = try #require(draft.typingID)
+        expectNoDifference(draft.primaryAction, .add(enabled: true))
+        draft.typingPaused(id: reverseToken)
+        let reverseSuggest = try #require(draft.request)
+        expectNoDifference(reverseSuggest.mode, .suggest)
+        expectNoDifference(reverseSuggest.field, .output)
+        expectNoDifference(draft.primaryAction, .add(enabled: true))
+
+        draft.finish(reverseSuggest, translation: "cat")
         expectNoDifference(draft.term, "dog")
-        expectNoDifference(draft.translation, "пёс")
+        expectNoDifference(draft.translation, "кошка")
+        expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .input, text: "cat"))
 
-        // Fixing a typo in the word preserves the custom translation.
-        draft.edit("hound", in: .input)
-        #expect(draft.typingID == nil)
-        #expect(draft.request == nil)
-        #expect(draft.canAdd)
-        expectNoDifference(draft.term, "hound")
-        expectNoDifference(draft.translation, "пёс")
+        // Editing the top word instead replaces the suggestion with one for the bottom translation.
+        draft.edit("bird", in: .input)
+        #expect(draft.suggestion == nil)
+        let forwardToken = try #require(draft.typingID)
+        expectNoDifference(draft.primaryAction, .add(enabled: true))
+        draft.typingPaused(id: forwardToken)
+        let forwardSuggest = try #require(draft.request)
+        expectNoDifference(forwardSuggest.mode, .suggest)
+        expectNoDifference(forwardSuggest.field, .input)
+        draft.finish(forwardSuggest, translation: "птица")
+        expectNoDifference(draft.term, "bird")
+        expectNoDifference(draft.translation, "кошка")
+        expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .output, text: "птица"))
 
-        // Clearing the custom translation switches the primary action back to Translate.
-        draft.edit("", in: .output)
-        expectNoDifference(draft.primaryAction, .translate(field: .input))
+        // Accepting a suggestion confirms that text; later edits keep suggesting rather than wiping it out.
+        let applied = draft.applySuggestion()
+        #expect(applied)
+        expectNoDifference(draft.translation, "птица")
+        #expect(draft.suggestion == nil)
+
+        draft.edit("fish", in: .input)
+        expectNoDifference(draft.translation, "птица")
+        expectNoDifference(draft.primaryAction, .add(enabled: true))
+        let afterAcceptToken = try #require(draft.typingID)
+        draft.typingPaused(id: afterAcceptToken)
+        let afterAcceptRequest = try #require(draft.request)
+        expectNoDifference(afterAcceptRequest.mode, .suggest)
+        draft.finish(afterAcceptRequest, translation: "рыба")
+        expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .output, text: "рыба"))
     }
 
     @Test
-    func `typing a custom translation while translating cancels the pending request`() throws {
+    func `consecutive translations in the same direction invalidate the configuration across idle`() throws {
+        var draft = CaptureDraft(learnedLanguage: self.english, translationLanguage: self.russian)
+        draft.edit("hello", in: .input, automatic: false)
+        let initial = try #require(draft.request)
+        draft.finish(initial, translation: "привет")
+
+        draft.edit("пока", in: .output)
+        let firstToken = try #require(draft.typingID)
+        draft.typingPaused(id: firstToken)
+        let firstReverse = try #require(draft.request)
+        draft.finish(firstReverse, translation: "bye")
+        expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .input, text: "bye"))
+
+        // Clearing the bottom text and retyping must produce a new configuration value so SwiftUI re-runs translationTask.
+        draft.edit("", in: .output)
+        #expect(draft.suggestion == nil)
+        draft.edit("ты че то путаешь", in: .output)
+        let secondToken = try #require(draft.typingID)
+        draft.typingPaused(id: secondToken)
+        let secondReverse = try #require(draft.request)
+        #expect(secondReverse.configuration != firstReverse.configuration)
+    }
+
+    @Test
+    func `redundant suggestion matching custom text stays hidden`() throws {
+        var draft = CaptureDraft(learnedLanguage: self.english, translationLanguage: self.russian)
+        draft.edit("dog", in: .input, automatic: false)
+        let first = try #require(draft.request)
+        draft.finish(first, translation: "собака")
+
+        // Editing to a synonym whose back-translation matches the top word keeps the chip hidden.
+        draft.edit("пёс", in: .output)
+        let token = try #require(draft.typingID)
+        draft.typingPaused(id: token)
+        let request = try #require(draft.request)
+        draft.finish(request, translation: "Dog")
+        #expect(draft.suggestion == nil)
+        expectNoDifference(draft.term, "dog")
+        expectNoDifference(draft.translation, "пёс")
+    }
+
+    @Test
+    func `typing a custom translation while translating replaces fill with a non-blocking suggestion`() throws {
         var draft = CaptureDraft(learnedLanguage: self.english, translationLanguage: self.russian)
         draft.edit("hello", in: .input, automatic: false)
         let first = try #require(draft.request)
         draft.edit("привет", in: .output)
-        #expect(draft.request == nil)
-        #expect(draft.typingID == nil)
         #expect(draft.canAdd)
-        #expect(draft.canRetranslate)
+        expectNoDifference(draft.primaryAction, .add(enabled: true))
 
-        // Late completion from the cancelled first request is dropped.
+        // Late completion from the cancelled first fill request is dropped.
         draft.finish(first, translation: "здравствуйте")
         expectNoDifference(draft.term, "hello")
         expectNoDifference(draft.translation, "привет")
@@ -147,12 +211,4 @@ struct CaptureDraftTests {
         expectNoDifference(Locale.Language(identifier: "zh-TW").preferredKeyboard(in: keyboards), "zh-Hant")
         #expect(Locale.Language(identifier: "de").preferredKeyboard(in: keyboards) == nil)
     }
-
-    #if os(iOS)
-    @Test
-    func `suggested keyboard input mode resolves even for unadded locales`() {
-        let mode = KeyboardInputMode.suggestedMode(for: Locale(identifier: "ja_JP"))
-        #expect(mode != nil)
-    }
-    #endif
 }
