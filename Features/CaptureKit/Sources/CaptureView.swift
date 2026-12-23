@@ -40,34 +40,16 @@ public struct CaptureView: View {
                 VStack(spacing: 20) {
                     self.row(.input)
 
-                    GlassEffectContainer(spacing: 12) {
-                        HStack(spacing: 12) {
-                            Button {
-                                self.model.swapDirection()
-                            } label: {
-                                Image(systemName: "arrow.swap")
-                                    .font(.system(size: 18, design: .rounded))
-                                    .foregroundStyle(.foreground)
-                                    .rotation3DEffect(.degrees(self.model.draft.isReversed ? 180 : 0), axis: (x: 1, y: 0, z: 0))
-                            }
-                            .buttonStyle(.glass)
-                            .accessibilityLabel(CaptureKitStrings.Capture.swap)
-
-                            if self.model.canRetranslate {
-                                Button {
-                                    self.model.retranslate(from: self.focusedField ?? .input)
-                                } label: {
-                                    Image(systemName: "translate")
-                                        .font(.system(size: 18, design: .rounded))
-                                        .foregroundStyle(.foreground)
-                                }
-                                .buttonStyle(.glass)
-                                .accessibilityLabel(CaptureKitStrings.Capture.translate)
-                                .transition(.blurReplace)
-                            }
-                        }
+                    Button {
+                        self.model.swapDirection()
+                    } label: {
+                        Image(systemName: "arrow.swap")
+                            .font(.system(size: 18, design: .rounded))
+                            .foregroundStyle(.foreground)
+                            .rotation3DEffect(.degrees(self.model.draft.isReversed ? 180 : 0), axis: (x: 1, y: 0, z: 0))
                     }
-                    .animation(.spring(duration: 0.25, bounce: 0), value: self.model.canRetranslate)
+                    .buttonStyle(.glass)
+                    .accessibilityLabel(CaptureKitStrings.Capture.swap)
 
                     self.row(.output)
                 }
@@ -77,6 +59,7 @@ public struct CaptureView: View {
 
                 Spacer()
             }
+            .animation(.spring(duration: 0.25, bounce: 0), value: self.model.suggestion)
             .translationTask(request?.configuration) { session in
                 if let request, let field = await self.model.translate(request, using: session) {
                     self.focusedField = field
@@ -181,19 +164,41 @@ public struct CaptureView: View {
     }
 
     private func row(_ field: CaptureField) -> some View {
-        LanguageInputRow(
-            text: Binding(
-                get: { self.model.text(in: field) },
-                set: { self.model.edit($0, in: field) },
-            ),
-            placeholder: (field == .input) != self.model.draft.isReversed
-                ? CaptureKitStrings.Capture.wordPlaceholder
-                : CaptureKitStrings.Capture.translationPlaceholder,
-            language: self.model.draft.language(for: field),
-            field: field,
-            focusedField: self.$focusedField,
-        ) {
-            self.model.commit(field)
+        let suggestion = self.model.suggestion?.field == field ? self.model.suggestion : nil
+        return VStack(spacing: 10) {
+            LanguageInputRow(
+                text: Binding(
+                    get: { self.model.text(in: field) },
+                    set: { self.model.edit($0, in: field) },
+                ),
+                placeholder: (field == .input) != self.model.draft.isReversed
+                    ? CaptureKitStrings.Capture.wordPlaceholder
+                    : CaptureKitStrings.Capture.translationPlaceholder,
+                language: self.model.draft.language(for: field),
+                field: field,
+                focusedField: self.$focusedField,
+            ) {
+                self.model.commit(field)
+            }
+
+            if let suggestion {
+                Button {
+                    self.model.applySuggestion()
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "translate")
+                            .foregroundStyle(.tint)
+                        Text(suggestion.text)
+                            .lineLimit(1)
+                    }
+                    .font(.system(.subheadline, design: .rounded, weight: .medium))
+                }
+                .buttonStyle(.glass)
+                .controlSize(.small)
+                .accessibilityLabel(CaptureKitStrings.Capture.translate)
+                .accessibilityValue(suggestion.text)
+                .transition(.blurReplace)
+            }
         }
     }
 
