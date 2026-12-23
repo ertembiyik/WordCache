@@ -25,7 +25,8 @@ struct WatchSessionView: View {
             .containerBackground(self.tint.gradient.opacity(0.3), for: .tabView)
             .toolbar {
                 WatchPageTitle(title: WatchLearnKitStrings.Learn.title)
-                if let card = self.activeCard {
+                // On a card that shows the translation first, saying the word would give the answer away.
+                if let card = self.activeCard, self.isRevealed || !card.isReversed {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button {
                             self.pronouncer.speak(card.word.term, language: card.word.sourceLanguage)
