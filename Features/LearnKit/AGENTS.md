@@ -2,7 +2,7 @@
 
 **Purpose:** the Learn tab.
 **Tier:** Feature
-**Entry points:** `LearnView(onOpenSettings:)`; `LearnModel` with phases `loading → caughtUp | session → summary`.
+**Entry points:** `LearnView(onOpenSettings:)`; LearningKit's `PracticeModel`, made with `PracticeModel.app(packID:)`, which reschedules reminders after a round. `PracticeModel+LearnKit.swift` adds only this module's strings and flashcard examples.
 
 ## Rules
 

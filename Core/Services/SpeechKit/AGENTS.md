@@ -1,7 +1,7 @@
 # SpeechKit
 
 **Purpose:** hearing and saying words, on device.
-**Tier:** Services
+**Tier:** Services. `Pronouncer` builds for every platform; dictation (`Transcriber`, `Dictation`) is left out on Apple Watch.
 **Project deps:** WordModelKit, FactoryKit
 **Public Factory keys:** `Container.pronouncer` (`@MainActor`)
 **Entry points:**
