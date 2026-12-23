@@ -10,6 +10,8 @@
 - `OnDeviceTranslator` translates with installed language pairs only, without a download prompt.
 - `DueForecastRequest` — the selected language's `DueForecast`, fetched again by `@Fetch` whenever words, reviews or settings change; the Watch app hands it to its complication.
 - `CloudSync` — `setEnabled(_:)` saves `AppSettings.iCloudSyncEnabled` and stops or starts the sync engine; off keeps what is on the device and in iCloud, on again uploads and downloads what changed meanwhile. `isAvailable` is false without the iCloud entitlement.
+- `PracticeModel` (`@MainActor`) — one practice round for iPhone, iPad, Mac and Apple Watch, phases `loading → caughtUp | session → summary`: loading (a newer request drops an older one), grading, examples, removal, and whether another round is available. LearnKit and WatchLearnKit only draw it; platform side effects go through `onFinish`.
+- `WordMatcher` — finds a word, inflected or not, in an example sentence; `highlighted(in:)` emphasizes it the same way on every platform.
 - `Scheduler` — FSRS-6, default weights, 90% retention, learning steps 1m/10m, relearning 10m, fuzz on. `.remembered` is FSRS Good, `.forgot` is Again. It sets `Word.masteredAt` when a word becomes mastered and clears it when it lapses; `pathToMastered(for:from:)` is when a word comes back if it is remembered every time.
 - `Streak.days(reviewedAt:)` — days in a row with a review, counted back from today, or from yesterday while today is still open.
 - `SessionPlan` — interleaves overdue reviews with new words (about a quarter of a full round), alternating recent personal additions with the oldest unseen words. Daily limits apply to the selected language or explicit pack selection.

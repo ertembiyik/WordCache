@@ -1,3 +1,4 @@
+#if !os(watchOS)
 import Foundation
 import OSLog
 import Speech
@@ -50,3 +51,4 @@ struct Transcriber {
     }
 
 }
+#endif

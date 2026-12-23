@@ -1,4 +1,4 @@
-import Foundation
+public import Foundation
 
 public struct WordMatcher: Sendable {
     public init(language: String, term: String) {
@@ -22,7 +22,7 @@ public struct WordMatcher: Sendable {
         "sv": ["att"],
     ]
 
-    func containsWord(in sentence: String) -> Bool {
+    public func containsWord(in sentence: String) -> Bool {
         let target = self.normalize(self.term)
         let text = self.normalize(sentence)
         guard !target.isEmpty,
@@ -31,6 +31,15 @@ public struct WordMatcher: Sendable {
             return false
         }
         return self.range(in: sentence) != nil
+    }
+
+    /// Returns `sentence` with the matched occurrence of `term` strongly emphasized, used identically on iOS, macOS and watchOS.
+    public func highlighted(in sentence: String) -> AttributedString {
+        var text = AttributedString(sentence)
+        if let match = self.range(in: sentence), let range = Range(match, in: text) {
+            text[range].inlinePresentationIntent = .stronglyEmphasized
+        }
+        return text
     }
 
     public func range(in sentence: String) -> Range<String.Index>? {

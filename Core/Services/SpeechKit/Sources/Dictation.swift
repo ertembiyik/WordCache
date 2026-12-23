@@ -1,3 +1,4 @@
+#if !os(watchOS)
 import Accelerate
 @preconcurrency import AVFoundation
 public import Foundation
@@ -270,3 +271,4 @@ private final class BufferConverter: @unchecked Sendable {
     }
 
 }
+#endif

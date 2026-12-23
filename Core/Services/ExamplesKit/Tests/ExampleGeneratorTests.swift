@@ -1,5 +1,6 @@
 import CustomDump
 import Foundation
+import LearningKit
 import Testing
 @testable import ExamplesKit
 

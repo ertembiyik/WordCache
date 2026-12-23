@@ -56,3 +56,7 @@
 "statistics.title" = "Estadísticas";
 /* Title of the Apple Watch page with the game. Keep it short: it shares a line with the time. */
 "learn.title" = "Aprender";
+/* Swipe action on a word row on Apple Watch that takes the word out of practice. */
+"words.archive" = "Archivar";
+/* VoiceOver label of the button that reads a word aloud on Apple Watch. */
+"words.pronounce" = "Pronunciar";

@@ -1,3 +1,4 @@
+import LearningKit
 import SwiftUI
 import WordModelKit
 
@@ -5,7 +6,7 @@ import WordModelKit
 /// card, then answers "know".
 struct WatchCardView: View {
 
-    let card: WatchLearnModel.Card
+    let card: PracticeModel.Card
 
     let isRevealed: Bool
 
@@ -19,6 +20,12 @@ struct WatchCardView: View {
         VStack(spacing: 6) {
             Button(action: self.onFlip) {
                 VStack(spacing: 4) {
+                    if self.card.total > 1 {
+                        Text(verbatim: "\(self.card.position)/\(self.card.total)")
+                            .font(.caption2.weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
                     if self.isRevealed {
                         Text(self.card.front)
                             .font(.footnote)
@@ -27,10 +34,16 @@ struct WatchCardView: View {
                     }
                     Text(self.isRevealed ? self.card.back : self.card.front)
                         .font(.title2.weight(.bold))
-                        .lineLimit(4)
+                        .lineLimit(3)
                         .minimumScaleFactor(0.5)
                         .contentTransition(.opacity)
-                    if !self.isRevealed {
+                    if self.isRevealed, let example = self.card.highlightedExample {
+                        Text(example)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.85)
+                    } else if !self.isRevealed {
                         Text(WatchLearnKitStrings.Card.flip)
                             .font(.footnote)
                             .foregroundStyle(.secondary)

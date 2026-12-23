@@ -1,8 +1,9 @@
+import LearningKit
 import SwiftUI
 
 struct LearnSessionSummaryView<Accessory: View>: View {
 
-    let summary: LearnModel.Summary
+    let summary: PracticeModel.Summary
     let isPack: Bool
 
     let onPlayAgain: () -> Void

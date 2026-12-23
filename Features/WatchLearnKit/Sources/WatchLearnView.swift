@@ -11,14 +11,10 @@ import WordModelKit
 /// the empty screen.
 public struct WatchLearnView: View {
 
-    private enum Tab: Hashable {
-        case statistics
-        case game
-        case words
-    }
-
     /// How long a first launch waits for iCloud to start bringing words before saying there are none.
     private static let firstSyncPatience = Duration.seconds(15)
+
+    @Bindable private var navigation: WatchNavigation
 
     @FetchAll(
         Word.where { !$0.isArchived }
@@ -36,8 +32,6 @@ public struct WatchLearnView: View {
 
     @State private var error: any Error?
 
-    @State private var tab = Tab.statistics
-
     /// Whether the statistics ring has drawn itself since the app was opened.
     @State private var isRingDrawn = false
 
@@ -50,7 +44,9 @@ public struct WatchLearnView: View {
 
     @Injected(\Container.syncEngine) private var syncEngine
 
-    public init() { }
+    public init(navigation: WatchNavigation = WatchNavigation()) {
+        self._navigation = Bindable(navigation)
+    }
 
     public var body: some View {
         Group {
@@ -59,24 +55,39 @@ public struct WatchLearnView: View {
             } else {
                 // One stack around the pages: each page gives it its title, its corner buttons and its background.
                 NavigationStack {
-                    TabView(selection: self.$tab) {
-                        WatchRingsView(counts: self.response.counts, isDrawn: self.$isRingDrawn)
-                            .tag(Tab.statistics)
-                        WatchSessionView(isSelected: self.tab == .game)
-                            .tag(Tab.game)
+                    TabView(selection: self.$navigation.tab) {
+                        WatchRingsView(
+                            counts: self.response.counts,
+                            dueCount: self.forecast.count(at: Date()),
+                            streak: self.response.streak,
+                            isDrawn: self.$isRingDrawn,
+                        ) {
+                            self.navigation.openLearn()
+                        }
+                        .tag(WatchNavigation.Tab.statistics)
+                        WatchSessionView(
+                            isSelected: self.navigation.tab == .game,
+                            language: self.settings?.selectedLanguage,
+                        )
+                        .tag(WatchNavigation.Tab.game)
                         WatchWordsView(
                             languages: self.languages,
                             response: self.response,
                             stage: self.$stage,
                             error: self.$error,
                         )
-                        .tag(Tab.words)
+                        .tag(WatchNavigation.Tab.words)
                     }
                     .tabViewStyle(.verticalPage)
                 }
             }
         }
         .fontDesign(.rounded)
+        .onOpenURL { url in
+            if url.scheme == "wordcache", url.host() == "learn" {
+                self.navigation.openLearn()
+            }
+        }
         .task(id: WordsTrigger(language: self.settings?.selectedLanguage, stage: self.stage, hasWords: !self.languages.isEmpty)) {
             await self.load()
         }
