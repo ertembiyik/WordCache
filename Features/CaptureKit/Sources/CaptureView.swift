@@ -147,7 +147,7 @@ public struct CaptureView: View {
                 } catch {
                     return
                 }
-                self.model.draft.typingPaused(id: typingID)
+                self.model.typingPaused(id: typingID)
             }
             .onDisappear {
                 self.model.cancelListening()

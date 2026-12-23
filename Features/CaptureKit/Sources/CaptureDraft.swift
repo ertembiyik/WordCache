@@ -23,7 +23,7 @@ struct CaptureDraft {
         let text: String
     }
 
-    struct Request {
+    struct Request: Equatable {
         enum Mode: Equatable {
             /// Writes the translated result directly into `field.other`.
             case fill
@@ -44,10 +44,13 @@ struct CaptureDraft {
         let target: Locale.Language
     }
 
-    private enum Phase {
+    private enum TranslationState: Equatable {
         case idle
+        /// That field holds an untouched auto-translated result from its opposite field.
+        case filled(CaptureField)
         case typing(Request)
         case translating(Request)
+        case suggested(Suggestion)
     }
 
     private(set) var learnedLanguage: Locale.Language
@@ -55,10 +58,8 @@ struct CaptureDraft {
     private(set) var isReversed = false
     private var input = ""
     private var output = ""
-    private var generatedField: CaptureField?
-    private(set) var suggestion: Suggestion?
     private var configurations = [LanguagePair: TranslationSession.Configuration]()
-    private var phase = Phase.idle
+    private var state = TranslationState.idle
 
     init(learnedLanguage: Locale.Language, translationLanguage: Locale.Language) {
         self.learnedLanguage = learnedLanguage
@@ -73,13 +74,21 @@ struct CaptureDraft {
         self.isReversed ? self.input : self.output
     }
 
+    var suggestion: Suggestion? {
+        guard case .suggested(let suggestion) = self.state else {
+            return nil
+        }
+
+        return suggestion
+    }
+
     var primaryAction: PrimaryAction {
-        switch self.phase {
+        switch self.state {
         case .translating(let request) where request.mode == .fill:
             return .translating
         case .typing(let request) where request.mode == .fill:
             return .translate(field: request.field)
-        case .idle, .typing, .translating:
+        case .idle, .filled, .typing, .translating, .suggested:
             let hasInput = !self.input.trimmed.isEmpty
             let hasOutput = !self.output.trimmed.isEmpty
             return switch (hasInput, hasOutput) {
@@ -100,7 +109,7 @@ struct CaptureDraft {
     }
 
     var typingID: UUID? {
-        guard case .typing(let request) = self.phase else {
+        guard case .typing(let request) = self.state else {
             return nil
         }
 
@@ -108,7 +117,7 @@ struct CaptureDraft {
     }
 
     var request: Request? {
-        guard case .translating(let request) = self.phase else {
+        guard case .translating(let request) = self.state else {
             return nil
         }
 
@@ -140,18 +149,20 @@ struct CaptureDraft {
         } else {
             self.learnedLanguage = language
         }
-        self.suggestion = nil
-        let source: CaptureField =
-            switch self.phase {
-            case .typing(let request), .translating(let request):
-                request.field
-            case .idle:
-                self.generatedField?.other ?? (self.input.trimmed.isEmpty ? .output : .input)
-            }
-        if let generatedField = self.generatedField {
-            self[generatedField] = ""
-            self.generatedField = nil
+
+        let source: CaptureField
+        switch self.state {
+        case .typing(let request), .translating(let request):
+            source = request.field
+
+        case .filled(let generated):
+            self[generated] = ""
+            source = generated.other
+
+        case .idle, .suggested:
+            source = self.input.trimmed.isEmpty ? .output : .input
         }
+
         if self[source.other].trimmed.isEmpty {
             self.translate(from: source, mode: .fill)
         } else {
@@ -162,13 +173,13 @@ struct CaptureDraft {
     mutating func swapDirection() {
         self.isReversed.toggle()
         swap(&self.input, &self.output)
-        self.generatedField = self.generatedField?.other
-        if let suggestion = self.suggestion {
-            self.suggestion = Suggestion(field: suggestion.field.other, text: suggestion.text)
-        }
-        switch self.phase {
+        switch self.state {
         case .idle:
             break
+        case .filled(let generated):
+            self.state = .filled(generated.other)
+        case .suggested(let suggestion):
+            self.state = .suggested(Suggestion(field: suggestion.field.other, text: suggestion.text))
         case .typing(let request), .translating(let request):
             self.translate(from: request.field.other, automatic: request.isAutomatic, mode: request.mode)
         }
@@ -176,44 +187,32 @@ struct CaptureDraft {
 
     mutating func edit(_ text: String, in field: CaptureField, automatic: Bool = true) {
         self[field] = text
-        self.suggestion = nil
-
-        let isNowEmpty = text.trimmed.isEmpty
-        let otherIsEmpty = self[field.other].trimmed.isEmpty
-        let otherWasGenerated = self.generatedField == field.other
-
-        if otherWasGenerated {
+        if self.state == .filled(field.other) {
             self[field.other] = ""
-            self.generatedField = nil
-        } else if self.generatedField == field {
-            self.generatedField = nil
         }
 
-        if otherIsEmpty || otherWasGenerated {
+        if self[field.other].trimmed.isEmpty {
             self.translate(from: field, automatic: automatic, mode: .fill)
-        } else if !isNowEmpty {
-            // Both fields hold user-authored text: suggest the other side quietly without blocking or overwriting.
+        } else if !text.trimmed.isEmpty {
             self.translate(from: field, automatic: automatic, mode: .suggest)
         } else {
-            self.phase = .idle
+            self.state = .idle
         }
     }
 
     mutating func applySuggestion() -> Bool {
-        guard let suggestion = self.suggestion else {
+        guard case .suggested(let suggestion) = self.state else {
             return false
         }
         self[suggestion.field] = suggestion.text
-        self.generatedField = nil
-        self.suggestion = nil
-        self.phase = .idle
+        self.state = .idle
         return true
     }
 
     mutating func translate(from field: CaptureField, automatic: Bool = false, mode: Request.Mode = .fill) {
         let text = self[field].trimmed
         guard !text.isEmpty else {
-            self.phase = .idle
+            self.state = .idle
             return
         }
 
@@ -221,7 +220,7 @@ struct CaptureDraft {
         let target = self.language(for: field.other)
         let configuration = self.nextConfiguration(source: source, target: target)
         let request = Request(field: field, text: text, isAutomatic: automatic, mode: mode, configuration: configuration)
-        self.phase = automatic ? .typing(request) : .translating(request)
+        self.state = automatic ? .typing(request) : .translating(request)
     }
 
     private mutating func nextConfiguration(source: Locale.Language,
@@ -238,33 +237,32 @@ struct CaptureDraft {
     }
 
     mutating func typingPaused(id: UUID) {
-        guard case .typing(let request) = self.phase, request.id == id else {
+        guard case .typing(let request) = self.state, request.id == id else {
             return
         }
-        self.phase = .translating(request)
+        self.state = .translating(request)
     }
 
     mutating func finish(_ request: Request, translation: String?) {
         guard self.request?.id == request.id else {
             return
         }
-        self.phase = .idle
         guard let translation else {
+            self.state = .idle
             return
         }
         switch request.mode {
         case .fill:
             self[request.field.other] = translation
-            self.generatedField = request.field.other
-            self.suggestion = nil
+            self.state = .filled(request.field.other)
 
         case .suggest:
             let candidate = translation.trimmed
             let existing = self[request.field.other].trimmed
             if !candidate.isEmpty, candidate.caseInsensitiveCompare(existing) != .orderedSame {
-                self.suggestion = Suggestion(field: request.field.other, text: translation)
+                self.state = .suggested(Suggestion(field: request.field.other, text: translation))
             } else {
-                self.suggestion = nil
+                self.state = .idle
             }
         }
     }

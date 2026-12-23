@@ -19,7 +19,7 @@ final class CaptureModel {
         case listening
     }
 
-    var draft: CaptureDraft
+    private(set) var draft: CaptureDraft
 
     private var transcript: (field: CaptureField, text: String)?
 
@@ -233,6 +233,10 @@ final class CaptureModel {
             return
         }
         Haptics.selection()
+    }
+
+    func typingPaused(id: UUID) {
+        self.draft.typingPaused(id: id)
     }
 
     func translate(_ request: CaptureDraft.Request, using session: sending TranslationSession) async -> CaptureField? {
