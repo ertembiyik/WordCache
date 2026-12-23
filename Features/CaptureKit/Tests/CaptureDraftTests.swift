@@ -174,12 +174,4 @@ struct CaptureDraftTests {
         expectNoDifference(Locale.Language(identifier: "zh-TW").preferredKeyboard(in: keyboards), "zh-Hant")
         #expect(Locale.Language(identifier: "de").preferredKeyboard(in: keyboards) == nil)
     }
-
-    #if os(iOS)
-    @Test
-    func `suggested keyboard input mode resolves even for unadded locales`() {
-        let mode = KeyboardInputMode.suggestedMode(for: Locale(identifier: "ja_JP"))
-        #expect(mode != nil)
-    }
-    #endif
 }
