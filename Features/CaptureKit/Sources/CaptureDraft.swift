@@ -204,7 +204,7 @@ struct CaptureDraft {
             return false
         }
         self[suggestion.field] = suggestion.text
-        self.generatedField = suggestion.field
+        self.generatedField = nil
         self.suggestion = nil
         self.phase = .idle
         return true

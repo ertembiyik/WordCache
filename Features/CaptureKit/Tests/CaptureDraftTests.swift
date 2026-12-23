@@ -72,15 +72,21 @@ struct CaptureDraftTests {
         expectNoDifference(draft.translation, "кошка")
         expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .output, text: "птица"))
 
-        // Tapping the suggestion applies it and restores normal auto-translation for future source edits.
+        // Accepting a suggestion confirms that text; later edits keep suggesting rather than wiping it out.
         let applied = draft.applySuggestion()
         #expect(applied)
         expectNoDifference(draft.translation, "птица")
         #expect(draft.suggestion == nil)
 
         draft.edit("fish", in: .input)
-        expectNoDifference(draft.translation, "")
-        expectNoDifference(draft.primaryAction, .translate(field: .input))
+        expectNoDifference(draft.translation, "птица")
+        expectNoDifference(draft.primaryAction, .add(enabled: true))
+        let afterAcceptToken = try #require(draft.typingID)
+        draft.typingPaused(id: afterAcceptToken)
+        let afterAcceptRequest = try #require(draft.request)
+        expectNoDifference(afterAcceptRequest.mode, .suggest)
+        draft.finish(afterAcceptRequest, translation: "рыба")
+        expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .output, text: "рыба"))
     }
 
     @Test
