@@ -21,50 +21,53 @@ struct WatchSessionView: View {
     @Injected(\Container.pronouncer) private var pronouncer
 
     var body: some View {
-        self.content
-            .containerBackground(self.tint.gradient.opacity(0.3), for: .tabView)
-            .toolbar {
-                WatchPageTitle(title: WatchLearnKitStrings.Learn.title)
-                // On a card that shows the translation first, saying the word would give the answer away.
-                if let card = self.activeCard, self.isRevealed || !card.isReversed {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            self.pronouncer.speak(card.word.term, language: card.word.sourceLanguage)
-                        } label: {
-                            Image(systemName: "speaker.wave.2")
-                        }
-                        .accessibilityLabel(WatchLearnKitStrings.Words.pronounce)
+        // One container for every phase: on the switch itself, each phase change would run the loading task again, forever.
+        ZStack {
+            self.content
+        }
+        .containerBackground(self.tint.gradient.opacity(0.3), for: .tabView)
+        .toolbar {
+            WatchPageTitle(title: WatchLearnKitStrings.Learn.title)
+            // On a card that shows the translation first, saying the word would give the answer away.
+            if let card = self.activeCard, self.isRevealed || !card.isReversed {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        self.pronouncer.speak(card.word.term, language: card.word.sourceLanguage)
+                    } label: {
+                        Image(systemName: "speaker.wave.2")
                     }
+                    .accessibilityLabel(WatchLearnKitStrings.Words.pronounce)
                 }
             }
-            // Reloads whenever the selected language changes, or when returning to an untouched round.
-            .task(id: SessionTrigger(isSelected: self.isSelected, language: self.language)) {
-                let languageChanged = self.language != self.loadedLanguage
-                if languageChanged {
-                    self.loadedLanguage = self.language
-                    self.isRevealed = false
-                    self.pronouncer.stop()
-                    await self.model.load()
-                } else if self.isSelected, self.model.canStartOver, !self.isRevealed {
-                    await self.model.load()
-                }
+        }
+        // Reloads whenever the selected language changes, or when returning to an untouched round.
+        .task(id: SessionTrigger(isSelected: self.isSelected, language: self.language)) {
+            let languageChanged = self.language != self.loadedLanguage
+            if languageChanged {
+                self.loadedLanguage = self.language
+                self.isRevealed = false
+                self.pronouncer.stop()
+                await self.model.load()
+            } else if self.isSelected, self.model.canStartOver, !self.isRevealed {
+                await self.model.load()
             }
-            .onChange(of: self.isSelected) {
-                if !self.isSelected {
-                    self.pronouncer.stop()
-                }
-            }
-            .onDisappear {
+        }
+        .onChange(of: self.isSelected) {
+            if !self.isSelected {
                 self.pronouncer.stop()
             }
-            .alert(
-                WatchLearnKitStrings.Common.error,
-                isPresented: Binding { self.model.error != nil } set: { _ in self.model.error = nil },
-            ) {
-                Button(WatchLearnKitStrings.Common.ok) { }
-            } message: {
-                Text(self.model.error?.localizedDescription ?? "")
-            }
+        }
+        .onDisappear {
+            self.pronouncer.stop()
+        }
+        .alert(
+            WatchLearnKitStrings.Common.error,
+            isPresented: Binding { self.model.error != nil } set: { _ in self.model.error = nil },
+        ) {
+            Button(WatchLearnKitStrings.Common.ok) { }
+        } message: {
+            Text(self.model.error?.localizedDescription ?? "")
+        }
     }
 
     private var activeCard: PracticeModel.Card? {
