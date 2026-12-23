@@ -17,6 +17,9 @@ public struct CaptureView: View {
     @FocusState private var focusedField: CaptureField?
     #endif
 
+    /// The height between the bars; the fields centre in it and scroll when they need more.
+    @State private var fieldsHeight: CGFloat = 0
+
     @Environment(\.dismiss) private var dismiss
 
     private let startsListening: Bool
@@ -34,30 +37,42 @@ public struct CaptureView: View {
         let request = self.model.draft.request
         let typingID = self.model.draft.typingID
         NavigationStack {
-            VStack(spacing: 0) {
-                Spacer()
+            ScrollView {
+                VStack(spacing: 0) {
+                    Spacer(minLength: 0)
 
-                VStack(spacing: 20) {
-                    self.row(.input)
+                    VStack(spacing: 20) {
+                        self.row(.input)
 
-                    Button {
-                        self.model.swapDirection()
-                    } label: {
-                        Image(systemName: "arrow.swap")
-                            .font(.system(size: 18, design: .rounded))
-                            .foregroundStyle(.foreground)
-                            .rotation3DEffect(.degrees(self.model.draft.isReversed ? 180 : 0), axis: (x: 1, y: 0, z: 0))
+                        Button {
+                            self.model.swapDirection()
+                        } label: {
+                            Image(systemName: "arrow.swap")
+                                .font(.system(size: 18, design: .rounded))
+                                .foregroundStyle(.foreground)
+                                .rotation3DEffect(.degrees(self.model.draft.isReversed ? 180 : 0), axis: (x: 1, y: 0, z: 0))
+                        }
+                        .buttonStyle(.glass)
+                        .accessibilityLabel(CaptureKitStrings.Capture.swap)
+
+                        self.row(.output)
                     }
-                    .buttonStyle(.glass)
-                    .accessibilityLabel(CaptureKitStrings.Capture.swap)
+                    .shake(attempts: self.model.failedAttempts)
 
-                    self.row(.output)
+                    // Lifts the fields above the middle, and gives way first when the keyboard leaves little height.
+                    Spacer(minLength: 0)
+                        .frame(maxHeight: 52)
+                        .layoutPriority(1)
+
+                    Spacer(minLength: 0)
                 }
-                .shake(attempts: self.model.failedAttempts)
-                .padding(.vertical, 20)
-                .padding(.bottom, 52)
-
-                Spacer()
+                .frame(maxWidth: .infinity, minHeight: self.fieldsHeight)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.height
+            } action: { height in
+                self.fieldsHeight = height
             }
             .animation(.spring(duration: 0.25, bounce: 0), value: self.model.suggestion)
             .translationTask(request?.configuration) { session in
