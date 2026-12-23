@@ -84,6 +84,30 @@ struct CaptureDraftTests {
     }
 
     @Test
+    func `consecutive translations in the same direction invalidate the configuration across idle`() throws {
+        var draft = CaptureDraft(learnedLanguage: self.english, translationLanguage: self.russian)
+        draft.edit("hello", in: .input, automatic: false)
+        let initial = try #require(draft.request)
+        draft.finish(initial, translation: "привет")
+
+        draft.edit("пока", in: .output)
+        let firstToken = try #require(draft.typingID)
+        draft.typingPaused(id: firstToken)
+        let firstReverse = try #require(draft.request)
+        draft.finish(firstReverse, translation: "bye")
+        expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .input, text: "bye"))
+
+        // Clearing the bottom text and retyping must produce a new configuration value so SwiftUI re-runs translationTask.
+        draft.edit("", in: .output)
+        #expect(draft.suggestion == nil)
+        draft.edit("ты че то путаешь", in: .output)
+        let secondToken = try #require(draft.typingID)
+        draft.typingPaused(id: secondToken)
+        let secondReverse = try #require(draft.request)
+        #expect(secondReverse.configuration != firstReverse.configuration)
+    }
+
+    @Test
     func `redundant suggestion matching custom text stays hidden`() throws {
         var draft = CaptureDraft(learnedLanguage: self.english, translationLanguage: self.russian)
         draft.edit("dog", in: .input, automatic: false)

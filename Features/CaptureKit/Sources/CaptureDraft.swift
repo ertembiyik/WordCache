@@ -39,6 +39,11 @@ struct CaptureDraft {
         let configuration: TranslationSession.Configuration
     }
 
+    private struct LanguagePair: Hashable {
+        let source: Locale.Language
+        let target: Locale.Language
+    }
+
     private enum Phase {
         case idle
         case typing(Request)
@@ -52,6 +57,7 @@ struct CaptureDraft {
     private var output = ""
     private var generatedField: CaptureField?
     private(set) var suggestion: Suggestion?
+    private var configurations = [LanguagePair: TranslationSession.Configuration]()
     private var phase = Phase.idle
 
     init(learnedLanguage: Locale.Language, translationLanguage: Locale.Language) {
@@ -213,13 +219,22 @@ struct CaptureDraft {
 
         let source = self.language(for: field)
         let target = self.language(for: field.other)
-        var configuration = TranslationSession.Configuration(source: source, target: target)
-        if let current = self.request?.configuration, current.source == source, current.target == target {
-            configuration = current
-            configuration.invalidate()
-        }
+        let configuration = self.nextConfiguration(source: source, target: target)
         let request = Request(field: field, text: text, isAutomatic: automatic, mode: mode, configuration: configuration)
         self.phase = automatic ? .typing(request) : .translating(request)
+    }
+
+    private mutating func nextConfiguration(source: Locale.Language,
+                                            target: Locale.Language) -> TranslationSession.Configuration {
+        let pair = LanguagePair(source: source, target: target)
+        if var existing = self.configurations[pair] {
+            existing.invalidate()
+            self.configurations[pair] = existing
+            return existing
+        }
+        let fresh = TranslationSession.Configuration(source: source, target: target)
+        self.configurations[pair] = fresh
+        return fresh
     }
 
     mutating func typingPaused(id: UUID) {
