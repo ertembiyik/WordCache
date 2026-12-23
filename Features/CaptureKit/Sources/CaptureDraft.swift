@@ -51,7 +51,6 @@ struct CaptureDraft {
     private var input = ""
     private var output = ""
     private var generatedField: CaptureField?
-    private var customizedField: CaptureField?
     private(set) var suggestion: Suggestion?
     private var phase = Phase.idle
 
@@ -141,7 +140,7 @@ struct CaptureDraft {
             case .typing(let request), .translating(let request):
                 request.field
             case .idle:
-                self.generatedField?.other ?? self.customizedField?.other ?? (self.input.trimmed.isEmpty ? .output : .input)
+                self.generatedField?.other ?? (self.input.trimmed.isEmpty ? .output : .input)
             }
         if let generatedField = self.generatedField {
             self[generatedField] = ""
@@ -158,7 +157,6 @@ struct CaptureDraft {
         self.isReversed.toggle()
         swap(&self.input, &self.output)
         self.generatedField = self.generatedField?.other
-        self.customizedField = self.customizedField?.other
         if let suggestion = self.suggestion {
             self.suggestion = Suggestion(field: suggestion.field.other, text: suggestion.text)
         }
@@ -183,20 +181,12 @@ struct CaptureDraft {
             self.generatedField = nil
         } else if self.generatedField == field {
             self.generatedField = nil
-            self.customizedField = isNowEmpty ? nil : field
-        } else if isNowEmpty {
-            if self.customizedField == field {
-                self.customizedField = nil
-            }
-        } else if !otherIsEmpty, self.customizedField != field.other {
-            // Typing into the second field while the first already has text marks this side as custom.
-            self.customizedField = field
         }
 
         if otherIsEmpty || otherWasGenerated {
             self.translate(from: field, automatic: automatic, mode: .fill)
-        } else if self.customizedField == field.other, !isNowEmpty {
-            // Editing the source word after customizing the translation offers a quiet suggestion instead of overwriting.
+        } else if !isNowEmpty {
+            // Both fields hold user-authored text: suggest the other side quietly without blocking or overwriting.
             self.translate(from: field, automatic: automatic, mode: .suggest)
         } else {
             self.phase = .idle
@@ -209,7 +199,6 @@ struct CaptureDraft {
         }
         self[suggestion.field] = suggestion.text
         self.generatedField = suggestion.field
-        self.customizedField = nil
         self.suggestion = nil
         self.phase = .idle
         return true
@@ -252,7 +241,6 @@ struct CaptureDraft {
         case .fill:
             self[request.field.other] = translation
             self.generatedField = request.field.other
-            self.customizedField = nil
             self.suggestion = nil
 
         case .suggest:

@@ -36,43 +36,49 @@ struct CaptureDraftTests {
     }
 
     @Test
-    func `editing translation locks custom text and later source edits offer a non-blocking suggestion`() throws {
+    func `editing either side suggests the other quietly without blocking or overwriting`() throws {
         var draft = CaptureDraft(learnedLanguage: self.english, translationLanguage: self.russian)
         draft.edit("dog", in: .input, automatic: false)
         let first = try #require(draft.request)
         draft.finish(first, translation: "собака")
         #expect(draft.canAdd)
 
-        // Customizing the generated translation must not overwrite "dog" or trigger a translation.
-        draft.edit("пёс", in: .output)
-        #expect(draft.typingID == nil)
-        #expect(draft.request == nil)
-        #expect(draft.suggestion == nil)
-        #expect(draft.canAdd)
+        // Editing the translation to a different meaning suggests an updated top word without overwriting "dog".
+        draft.edit("кошка", in: .output)
+        let reverseToken = try #require(draft.typingID)
+        expectNoDifference(draft.primaryAction, .add(enabled: true))
+        draft.typingPaused(id: reverseToken)
+        let reverseSuggest = try #require(draft.request)
+        expectNoDifference(reverseSuggest.mode, .suggest)
+        expectNoDifference(reverseSuggest.field, .output)
+        expectNoDifference(draft.primaryAction, .add(enabled: true))
+
+        draft.finish(reverseSuggest, translation: "cat")
         expectNoDifference(draft.term, "dog")
-        expectNoDifference(draft.translation, "пёс")
+        expectNoDifference(draft.translation, "кошка")
+        expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .input, text: "cat"))
 
-        // Editing the top word runs a quiet background suggestion without blocking Add Word or overwriting "пёс".
-        draft.edit("cat", in: .input)
-        let typingToken = try #require(draft.typingID)
+        // Editing the top word instead replaces the suggestion with one for the bottom translation.
+        draft.edit("bird", in: .input)
+        #expect(draft.suggestion == nil)
+        let forwardToken = try #require(draft.typingID)
         expectNoDifference(draft.primaryAction, .add(enabled: true))
-        draft.typingPaused(id: typingToken)
-        let suggestRequest = try #require(draft.request)
-        expectNoDifference(suggestRequest.mode, .suggest)
-        expectNoDifference(draft.primaryAction, .add(enabled: true))
-
-        draft.finish(suggestRequest, translation: "кот")
-        expectNoDifference(draft.term, "cat")
-        expectNoDifference(draft.translation, "пёс")
-        expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .output, text: "кот"))
+        draft.typingPaused(id: forwardToken)
+        let forwardSuggest = try #require(draft.request)
+        expectNoDifference(forwardSuggest.mode, .suggest)
+        expectNoDifference(forwardSuggest.field, .input)
+        draft.finish(forwardSuggest, translation: "птица")
+        expectNoDifference(draft.term, "bird")
+        expectNoDifference(draft.translation, "кошка")
+        expectNoDifference(draft.suggestion, CaptureDraft.Suggestion(field: .output, text: "птица"))
 
         // Tapping the suggestion applies it and restores normal auto-translation for future source edits.
         let applied = draft.applySuggestion()
         #expect(applied)
-        expectNoDifference(draft.translation, "кот")
+        expectNoDifference(draft.translation, "птица")
         #expect(draft.suggestion == nil)
 
-        draft.edit("bird", in: .input)
+        draft.edit("fish", in: .input)
         expectNoDifference(draft.translation, "")
         expectNoDifference(draft.primaryAction, .translate(field: .input))
     }
@@ -80,30 +86,31 @@ struct CaptureDraftTests {
     @Test
     func `redundant suggestion matching custom text stays hidden`() throws {
         var draft = CaptureDraft(learnedLanguage: self.english, translationLanguage: self.russian)
-        draft.edit("dgo", in: .input)
-        draft.edit("собака", in: .output)
-        #expect(draft.canAdd)
+        draft.edit("dog", in: .input, automatic: false)
+        let first = try #require(draft.request)
+        draft.finish(first, translation: "собака")
 
-        draft.edit("dog", in: .input)
+        // Editing to a synonym whose back-translation matches the top word keeps the chip hidden.
+        draft.edit("пёс", in: .output)
         let token = try #require(draft.typingID)
         draft.typingPaused(id: token)
         let request = try #require(draft.request)
-        draft.finish(request, translation: "Собака")
+        draft.finish(request, translation: "Dog")
         #expect(draft.suggestion == nil)
-        expectNoDifference(draft.translation, "собака")
+        expectNoDifference(draft.term, "dog")
+        expectNoDifference(draft.translation, "пёс")
     }
 
     @Test
-    func `typing a custom translation while translating cancels the pending request`() throws {
+    func `typing a custom translation while translating replaces fill with a non-blocking suggestion`() throws {
         var draft = CaptureDraft(learnedLanguage: self.english, translationLanguage: self.russian)
         draft.edit("hello", in: .input, automatic: false)
         let first = try #require(draft.request)
         draft.edit("привет", in: .output)
-        #expect(draft.request == nil)
-        #expect(draft.typingID == nil)
         #expect(draft.canAdd)
+        expectNoDifference(draft.primaryAction, .add(enabled: true))
 
-        // Late completion from the cancelled first request is dropped.
+        // Late completion from the cancelled first fill request is dropped.
         draft.finish(first, translation: "здравствуйте")
         expectNoDifference(draft.term, "hello")
         expectNoDifference(draft.translation, "привет")

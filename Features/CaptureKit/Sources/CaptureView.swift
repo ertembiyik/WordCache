@@ -166,6 +166,10 @@ public struct CaptureView: View {
     private func row(_ field: CaptureField) -> some View {
         let suggestion = self.model.suggestion?.field == field ? self.model.suggestion : nil
         return VStack(spacing: 10) {
+            if field == .input, let suggestion {
+                self.suggestionChip(suggestion)
+            }
+
             LanguageInputRow(
                 text: Binding(
                     get: { self.model.text(in: field) },
@@ -181,25 +185,29 @@ public struct CaptureView: View {
                 self.model.commit(field)
             }
 
-            if let suggestion {
-                Button {
-                    self.model.applySuggestion()
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: "translate")
-                            .foregroundStyle(.tint)
-                        Text(suggestion.text)
-                            .lineLimit(1)
-                    }
-                    .font(.system(.subheadline, design: .rounded, weight: .medium))
-                }
-                .buttonStyle(.glass)
-                .controlSize(.small)
-                .accessibilityLabel(CaptureKitStrings.Capture.translate)
-                .accessibilityValue(suggestion.text)
-                .transition(.blurReplace)
+            if field == .output, let suggestion {
+                self.suggestionChip(suggestion)
             }
         }
+    }
+
+    private func suggestionChip(_ suggestion: CaptureDraft.Suggestion) -> some View {
+        Button {
+            self.model.applySuggestion()
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "translate")
+                    .foregroundStyle(.tint)
+                Text(suggestion.text)
+                    .lineLimit(1)
+            }
+            .font(.system(.subheadline, design: .rounded, weight: .medium))
+        }
+        .buttonStyle(.glass)
+        .controlSize(.small)
+        .accessibilityLabel(CaptureKitStrings.Capture.translate)
+        .accessibilityValue(suggestion.text)
+        .transition(.blurReplace)
     }
 
     private var languageMenu: some View {
