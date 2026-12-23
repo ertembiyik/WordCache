@@ -34,6 +34,18 @@ struct WatchWordsView: View {
                         self.revealedIDs.insert(word.id)
                     }
                 }
+                .swipeActions(allowsFullSwipe: true) {
+                    Button {
+                        do {
+                            try self.vocabulary.setArchived(true, ids: [word.id])
+                        } catch {
+                            self.error = error
+                        }
+                    } label: {
+                        Label(WatchLearnKitStrings.Words.archive, systemImage: "archivebox")
+                    }
+                    .tint(.indigo)
+                }
             }
         }
         .toolbar {

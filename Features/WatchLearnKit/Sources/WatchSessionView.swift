@@ -1,4 +1,6 @@
+import FactoryKit
 import LearningKit
+import SpeechKit
 import SwiftUI
 import WordModelKit
 
@@ -8,19 +10,51 @@ struct WatchSessionView: View {
     /// Whether this page is the one on screen. Double Tap answers only then.
     let isSelected: Bool
 
-    @State private var model = WatchLearnModel()
+    let language: Locale.Language?
+
+    @State private var model = PracticeModel()
+
+    @State private var isRevealed = false
+
+    @State private var loadedLanguage: Locale.Language?
+
+    @Injected(\Container.pronouncer) private var pronouncer
 
     var body: some View {
         self.content
             .containerBackground(self.tint.gradient.opacity(0.3), for: .tabView)
             .toolbar {
                 WatchPageTitle(title: WatchLearnKitStrings.Learn.title)
+                if let card = self.activeCard {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            self.pronouncer.speak(card.word.term, language: card.word.sourceLanguage)
+                        } label: {
+                            Image(systemName: "speaker.wave.2")
+                        }
+                        .accessibilityLabel(WatchLearnKitStrings.Words.pronounce)
+                    }
+                }
             }
-            // Swiping here starts from today's plan, unless a round is under way or its score is still up.
-            .task(id: self.isSelected) {
-                if self.isSelected, self.model.canStartOver {
+            // Reloads whenever the selected language changes, or when returning to an untouched round.
+            .task(id: SessionTrigger(isSelected: self.isSelected, language: self.language)) {
+                let languageChanged = self.language != self.loadedLanguage
+                if languageChanged {
+                    self.loadedLanguage = self.language
+                    self.isRevealed = false
+                    self.pronouncer.stop()
+                    await self.model.load()
+                } else if self.isSelected, self.model.canStartOver, !self.isRevealed {
                     await self.model.load()
                 }
+            }
+            .onChange(of: self.isSelected) {
+                if !self.isSelected {
+                    self.pronouncer.stop()
+                }
+            }
+            .onDisappear {
+                self.pronouncer.stop()
             }
             .alert(
                 WatchLearnKitStrings.Common.error,
@@ -32,13 +66,20 @@ struct WatchSessionView: View {
             }
     }
 
+    private var activeCard: PracticeModel.Card? {
+        guard case .session(let session) = self.model.phase else {
+            return nil
+        }
+        return session.currentCard
+    }
+
     /// The page takes the card's stage colour, and green once there is nothing left to answer.
     private var tint: Color {
         switch self.model.phase {
         case .loading:
             .clear
         case .session(let session):
-            session.card?.word.stage.color ?? .clear
+            session.currentCard?.word.stage.color ?? .clear
         case .caughtUp, .summary:
             Stage.mastered.color
         }
@@ -60,18 +101,21 @@ struct WatchSessionView: View {
             )
 
         case .session(let session):
-            if let card = session.card {
-                WatchCardView(card: card, isRevealed: session.isRevealed, isSelected: self.isSelected) {
-                    self.model.flip()
+            if let card = session.currentCard {
+                WatchCardView(card: card, isRevealed: self.isRevealed, isSelected: self.isSelected) {
+                    self.isRevealed.toggle()
                 } onGrade: { grade in
+                    self.isRevealed = false
+                    self.pronouncer.stop()
                     Task {
-                        await self.model.grade(grade)
+                        await self.model.gradeCurrent(grade)
                     }
                 }
             }
 
         case .summary(let summary):
             WatchSummaryView(summary: summary, isSelected: self.isSelected) {
+                self.isRevealed = false
                 Task {
                     await self.model.load()
                 }
@@ -79,4 +123,9 @@ struct WatchSessionView: View {
         }
     }
 
+}
+
+private struct SessionTrigger: Hashable {
+    let isSelected: Bool
+    let language: Locale.Language?
 }

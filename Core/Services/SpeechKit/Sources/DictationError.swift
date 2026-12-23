@@ -1,3 +1,4 @@
+#if !os(watchOS)
 public import Foundation
 import WordModelKit
 
@@ -26,3 +27,4 @@ public enum DictationError: LocalizedError, Equatable {
     }
 
 }
+#endif

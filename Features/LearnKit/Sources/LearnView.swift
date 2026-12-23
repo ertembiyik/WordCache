@@ -8,7 +8,7 @@ public struct LearnView<SummaryAccessory: View>: View {
 
     @FetchOne(AppSettings.find()) private var settings: AppSettings?
 
-    @State private var model = LearnModel()
+    @State private var model = PracticeModel.app()
 
     @FetchAll(WordPack.order { $0.title }) private var packs: [WordPack]
 
@@ -24,7 +24,7 @@ public struct LearnView<SummaryAccessory: View>: View {
     private let summaryAccessory: () -> SummaryAccessory
 
     public init(packID: UUID, @ViewBuilder summaryAccessory: @escaping () -> SummaryAccessory) {
-        self._model = State(initialValue: LearnModel(packID: packID))
+        self._model = State(initialValue: PracticeModel.app(packID: packID))
         self.summaryAccessory = summaryAccessory
         #if os(iOS)
         self.onOpenSettings = { }
@@ -100,13 +100,14 @@ public struct LearnView<SummaryAccessory: View>: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
         case .session(let session):
+            let tints = CardTint.spread(over: session.words.map(\.id))
             CardSwipeView(items: session.words) { word, progress, direction in
                 let isReversed = session.reversedIDs.contains(word.id)
                 FlashcardView(
                     front: isReversed ? word.translation : word.term,
                     back: isReversed ? word.term : word.translation,
-                    tint: session.tints[word.id] ?? CardTint(id: word.id),
-                    example: session.examples[word.id],
+                    tint: tints[word.id] ?? CardTint(id: word.id),
+                    example: session.flashcardExample(for: word),
                     dragProgress: progress,
                     dragDirection: direction,
                     isFlipped: self.flipped.contains(word.id),

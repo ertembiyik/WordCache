@@ -8,40 +8,43 @@ struct DueWordsView: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        switch self.family {
-        case .accessoryCircular:
-            ZStack {
-                AccessoryWidgetBackground()
-                self.mark
-            }
-            .widgetLabel(self.sentence)
-
-        case .accessoryCorner:
-            self.mark
+        Group {
+            switch self.family {
+            case .accessoryCircular:
+                ZStack {
+                    AccessoryWidgetBackground()
+                    self.mark
+                }
                 .widgetLabel(self.sentence)
 
-        case .accessoryInline:
-            Label(self.sentence, systemImage: self.symbol)
+            case .accessoryCorner:
+                self.mark
+                    .widgetLabel(self.sentence)
 
-        default:
-            VStack(alignment: .leading, spacing: 2) {
-                Label {
-                    Text(verbatim: "WordCache")
-                } icon: {
-                    Image(systemName: self.symbol)
+            case .accessoryInline:
+                Label(self.sentence, systemImage: self.symbol)
+
+            default:
+                VStack(alignment: .leading, spacing: 2) {
+                    Label {
+                        Text(verbatim: "WordCache")
+                    } icon: {
+                        Image(systemName: self.symbol)
+                    }
+                    .font(.headline)
+                    .foregroundStyle(self.tint)
+                    .widgetAccentable()
+                    Text(self.sentence)
+                    if self.entry.count == 0, let next = self.entry.nextReviewAt {
+                        Text(WordCacheWatchWidgetsStrings.Widget.nextReview(next.formatted(.relative(presentation: .named))))
+                            .foregroundStyle(.secondary)
+                    }
                 }
-                .font(.headline)
-                .foregroundStyle(self.tint)
-                .widgetAccentable()
-                Text(self.sentence)
-                if self.entry.count == 0, let next = self.entry.nextReviewAt {
-                    Text(WordCacheWatchWidgetsStrings.Widget.nextReview(next.formatted(.relative(presentation: .named))))
-                        .foregroundStyle(.secondary)
-                }
+                .fontDesign(.rounded)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .fontDesign(.rounded)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .widgetURL(URL(string: "wordcache://learn"))
     }
 
     /// The number while words wait, a tick when none does.

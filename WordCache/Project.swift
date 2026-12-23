@@ -124,6 +124,8 @@ let project = Project(
             dependencies: [
                 .project(target: "WordModelKit", path: "../Core/Models/WordModelKit"),
                 .project(target: "LearningKit", path: "../Core/Services/LearningKit"),
+                .project(target: "RemindersKit", path: "../Core/Services/RemindersKit"),
+                .project(target: "SpeechKit", path: "../Core/Services/SpeechKit"),
                 .project(target: "WatchLearnKit", path: "../Features/WatchLearnKit"),
                 .external(name: "SQLiteData"),
                 .external(name: "FactoryKit"),

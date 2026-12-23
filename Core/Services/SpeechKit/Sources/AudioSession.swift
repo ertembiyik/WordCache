@@ -18,7 +18,7 @@ enum AudioSession {
     }
 
     static func startSpeaking() throws {
-        #if os(iOS)
+        #if os(iOS) || os(watchOS)
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try session.setActive(true)

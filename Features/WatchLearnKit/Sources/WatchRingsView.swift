@@ -7,8 +7,14 @@ struct WatchRingsView: View {
 
     let counts: [Stage: Int]
 
+    let dueCount: Int
+
+    let streak: Int
+
     /// Owned by the app's root, so the ring is drawn once each time the app is opened, not each time this page is.
     @Binding var isDrawn: Bool
+
+    let onOpenLearn: () -> Void
 
     @Environment(\.scenePhase) private var scenePhase
 
@@ -24,6 +30,33 @@ struct WatchRingsView: View {
         .padding(.horizontal, 10)
         .toolbar {
             WatchPageTitle(title: WatchLearnKitStrings.Statistics.title)
+            if self.dueCount > 0 {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: self.onOpenLearn) {
+                        HStack(spacing: 3) {
+                            Image(systemName: "rectangle.portrait.on.rectangle.portrait.angled")
+                                .font(.caption2.weight(.semibold))
+                            Text(self.dueCount, format: .number)
+                                .font(.footnote.weight(.bold))
+                                .monospacedDigit()
+                        }
+                        .foregroundStyle(Stage.learning.color)
+                    }
+                    .accessibilityLabel(WatchLearnKitStrings.Learn.title)
+                    .accessibilityValue(Text(self.dueCount, format: .number))
+                }
+            } else if self.streak > 0 {
+                ToolbarItem(placement: .topBarTrailing) {
+                    HStack(spacing: 2) {
+                        Image(systemName: "flame.fill")
+                            .font(.caption2.weight(.semibold))
+                        Text(self.streak, format: .number)
+                            .font(.footnote.weight(.bold))
+                            .monospacedDigit()
+                    }
+                    .foregroundStyle(Stage.learning.color)
+                }
+            }
         }
         // After the frame that has the words, or the ring would start out drawn.
         .onAppear {

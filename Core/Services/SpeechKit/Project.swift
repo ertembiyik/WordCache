@@ -3,7 +3,7 @@ import ProjectDescriptionHelpers
 
 let project = moduleProject(
     name: "SpeechKit",
-    destinations: appDestinations,
+    destinations: allDestinations,
     dependencies: [
         .project(target: "WordModelKit", path: "../../Models/WordModelKit"),
         .external(name: "FactoryKit"),

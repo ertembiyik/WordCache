@@ -1,6 +1,7 @@
 import Evaluations
 import Foundation
 import FoundationModels
+import LearningKit
 import TabularData
 import Testing
 @testable import ExamplesKit
