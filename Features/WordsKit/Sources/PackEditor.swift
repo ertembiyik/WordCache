@@ -218,7 +218,7 @@ struct PackEditor: View {
             let minute = ReminderTime.minute(of: date)
             return String(format: "%02d:%02d", minute / 60, minute % 60)
         }
-        let author = self.author.isEmpty ? nil : self.author
+        let author = WordPack.author(typed: self.author)
         do {
             let result: PackSnapshot
             if let original {

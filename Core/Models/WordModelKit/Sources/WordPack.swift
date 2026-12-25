@@ -113,6 +113,11 @@ public struct WordPack: Identifiable, Hashable, Sendable {
         }
     }
 
+    /// The author as typed in a form: a field left blank means the pack has none.
+    public static func author(typed text: String) -> String? {
+        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : text
+    }
+
     public init(document: WordPackDocument,
                 origin: Origin,
                 starterKey: String? = nil,
