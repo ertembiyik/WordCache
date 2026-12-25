@@ -6,11 +6,6 @@ import UniformTypeIdentifiers
 /// Pick a card design, then send it: to the clipboard, a file, or anything the Mac's share menu offers.
 struct StatsShareView: View {
 
-    private enum Confirmation {
-        case copied
-        case saved
-    }
-
     let cards: [StatsCard]
 
     @State private var selection: StatsCard.ID?
@@ -18,7 +13,7 @@ struct StatsShareView: View {
     /// The selected card, rendered when it's picked: the share menu and the save panel need it before they open.
     @State private var image: CardImage?
 
-    @State private var confirmation: Confirmation?
+    @State private var confirmation = ShareConfirmation()
 
     @State private var isSaving = false
 
@@ -70,7 +65,7 @@ struct StatsShareView: View {
             ) { result in
                 switch result {
                 case .success:
-                    self.confirm(.saved)
+                    self.confirmation.show(.saved)
                 case .failure(let error):
                     self.error = error
                 }
@@ -105,10 +100,10 @@ struct StatsShareView: View {
     private var actions: some View {
         HStack(alignment: .top, spacing: 0) {
             ShareActionButton(
-                title: self.confirmation == .copied
+                title: self.confirmation.action == .copied
                     ? StatsKitStrings.Statistics.Share.copied
                     : StatsKitStrings.Statistics.Share.copy,
-                systemImage: self.confirmation == .copied ? "checkmark" : "doc.on.doc",
+                systemImage: self.confirmation.action == .copied ? "checkmark" : "doc.on.doc",
             ) {
                 guard let image = self.image else {
                     return
@@ -116,13 +111,13 @@ struct StatsShareView: View {
 
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setData(image.png, forType: .png)
-                self.confirm(.copied)
+                self.confirmation.show(.copied)
             }
             ShareActionButton(
-                title: self.confirmation == .saved
+                title: self.confirmation.action == .saved
                     ? StatsKitStrings.Statistics.Share.saved
                     : StatsKitStrings.Statistics.Share.save,
-                systemImage: self.confirmation == .saved ? "checkmark" : "square.and.arrow.down",
+                systemImage: self.confirmation.action == .saved ? "checkmark" : "square.and.arrow.down",
             ) {
                 self.isSaving = self.image != nil
             }
@@ -131,18 +126,6 @@ struct StatsShareView: View {
                     ShareActionLabel(title: StatsKitStrings.Statistics.Share.more, systemImage: "square.and.arrow.up")
                 }
                 .buttonStyle(.plain)
-            }
-        }
-    }
-
-    private func confirm(_ confirmation: Confirmation) {
-        withAnimation(.snappy) {
-            self.confirmation = confirmation
-        }
-        Task {
-            try? await Task.sleep(for: .seconds(1.5))
-            withAnimation(.snappy) {
-                self.confirmation = nil
             }
         }
     }
