@@ -66,7 +66,9 @@ xcodebuild -workspace WordCache.xcworkspace -scheme WordCacheWatch \
 
 **iOS Gate** (`.github/workflows/ios.yml`) is the check `main` requires: the checks above, then a build and every
 test of the `WordCache` scheme on a simulator. It runs on GitHub's hosted Xcode 27 image (`runs-on: xcode-27`) with
-the image's default Xcode.
+the image's default Xcode. A change that touches only the site, the store artwork, release records or docs can't affect
+the app (`mise run repo:affects-app <base>` decides, and any other file means it can), so its gate checks the docs alone
+on Linux.
 
 The build goes through `.github/actions/build-and-test`. It restores DerivedData by a key that starts with the Xcode
 build, then its install, then the Tuist manifests and `Package.resolved`, so one Xcode never builds on another's
