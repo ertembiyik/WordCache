@@ -60,14 +60,18 @@ public struct ShareProgressButton: View {
             return
         }
 
+        let today = Calendar.current.startOfDay(for: Date()).timeIntervalSinceReferenceDate
+        guard self.isOffering || self.lastOfferedDay != today else {
+            return
+        }
+
         do {
             try await self.$response.load(StatisticsRequest(language: language, period: .week))
         } catch {
             return
         }
 
-        let today = Calendar.current.startOfDay(for: Date()).timeIntervalSinceReferenceDate
-        guard !self.cards.isEmpty, self.lastOfferedDay != today else {
+        guard !self.cards.isEmpty else {
             return
         }
 
