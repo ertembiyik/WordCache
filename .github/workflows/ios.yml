@@ -27,11 +27,14 @@ jobs:
       - name: Can this change affect the app?
         id: scope
         env:
-          # A pull request is checked out merged into its base, the first parent.
-          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+          BASE: ${{ github.base_ref }}
         run: |
-          [[ "$BASE" =~ ^[0-9a-f]{40}$ ]] && git fetch --quiet --depth=1 origin "$BASE"
-          app="$(.mise/tasks/repo/affects-app "$BASE")" || app=true
+          app=true
+          # Only a pull request into main: a push may follow a cancelled run, and another base may hold unbuilt changes.
+          if [ "$BASE" = main ]; then
+            # Checked out merged into its base, the first parent.
+            app="$(.mise/tasks/repo/affects-app HEAD^1)" || app=true
+          fi
           echo "app=$app" | tee -a "$GITHUB_OUTPUT"
 
   gate:
