@@ -21,7 +21,7 @@ public final class ExampleQueue {
         #endif
     }
 
-    private static let logger = Logger(subsystem: "WordCache", category: "Examples")
+    private static let logger = Logger(subsystem: "com.ertembiyik.WordCache", category: "Examples")
     private let vocabulary: Vocabulary
     private let supportedCodes: () -> Set<String>
     private let generate: @Sendable (Word) async throws -> String?

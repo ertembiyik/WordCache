@@ -5,16 +5,11 @@ import SwiftUI
 /// Pick a card design by swiping, then send it: to a story, a message, the clipboard, Photos, or anywhere else.
 struct StatsShareView: View {
 
-    private enum Confirmation {
-        case copied
-        case saved
-    }
-
     let cards: [StatsCard]
 
     @State private var selection: StatsCard.ID?
 
-    @State private var confirmation: Confirmation?
+    @State private var confirmation = ShareConfirmation()
 
     @State private var message: CardImage?
 
@@ -86,10 +81,10 @@ struct StatsShareView: View {
                 }
             }
             ShareActionButton(
-                title: self.confirmation == .copied
+                title: self.confirmation.action == .copied
                     ? StatsKitStrings.Statistics.Share.copied
                     : StatsKitStrings.Statistics.Share.copy,
-                systemImage: self.confirmation == .copied ? "checkmark" : "doc.on.doc",
+                systemImage: self.confirmation.action == .copied ? "checkmark" : "doc.on.doc",
             ) {
                 self.withImage { image in
                     UIPasteboard.general.setData(image.png, forPasteboardType: "public.png")
@@ -97,10 +92,10 @@ struct StatsShareView: View {
                 }
             }
             ShareActionButton(
-                title: self.confirmation == .saved
+                title: self.confirmation.action == .saved
                     ? StatsKitStrings.Statistics.Share.saved
                     : StatsKitStrings.Statistics.Share.save,
-                systemImage: self.confirmation == .saved ? "checkmark" : "square.and.arrow.down",
+                systemImage: self.confirmation.action == .saved ? "checkmark" : "square.and.arrow.down",
             ) {
                 self.withImage { image in
                     Task {
@@ -131,17 +126,9 @@ struct StatsShareView: View {
         action(image)
     }
 
-    private func confirm(_ confirmation: Confirmation) {
+    private func confirm(_ action: ShareConfirmation.Action) {
         Haptics.success()
-        withAnimation(.snappy) {
-            self.confirmation = confirmation
-        }
-        Task {
-            try? await Task.sleep(for: .seconds(1.5))
-            withAnimation(.snappy) {
-                self.confirmation = nil
-            }
-        }
+        self.confirmation.show(action)
     }
 
 }

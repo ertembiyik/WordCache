@@ -65,4 +65,17 @@ struct WordPackDocumentTests {
             try WordPackDocument(title: "a", learn: "de", speak: "en", cards: Array(repeating: max, count: 500))
         }
     }
+
+    @Test(arguments: ["", " ", "\n \t", "Anna", " Anna B "])
+    func `Whatever is typed as the author makes a valid pack`(text: String) throws {
+        let author = WordPack.author(typed: text)
+        let document = try WordPackDocument(
+            title: "Food",
+            author: author,
+            learn: "de",
+            speak: "en",
+            cards: [.init(word: "Ei", translation: "egg")],
+        )
+        expectNoDifference(document.author, text.contains("Anna") ? text : nil)
+    }
 }
