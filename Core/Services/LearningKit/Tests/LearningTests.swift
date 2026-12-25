@@ -325,4 +325,60 @@ struct LearningTests {
         }
     }
 
+    @Test
+    func `Only today's first reviews of the practised words count as introduced`() async throws {
+        let german = Locale.Language(identifier: "de")
+        var archived = self.word("Archiv")
+        archived.isArchived = true
+        var french = self.word("chien")
+        french.sourceLanguage = Locale.Language(identifier: "fr")
+        let words = [self.word("Hund"), self.word("Katze"), archived, french]
+        let midnight = Calendar.current.startOfDay(for: self.start)
+        let reviews: [(Int, MemoryState, TimeInterval)] = [
+            (0, .new, 0),
+            (0, .new, 60),
+            (0, .review, 60),
+            (1, .new, -1),
+            (2, .new, 60),
+            (3, .new, 60),
+        ]
+        let counts = try await self.database.write { db in
+            try Word.insert { words }.execute(db)
+            try Review.insert {
+                reviews.map { index, state, offset in
+                    Review(
+                        wordID: words[index].id,
+                        grade: .remembered,
+                        stateBefore: state,
+                        reviewedAt: midnight.addingTimeInterval(offset),
+                        elapsedDays: 0,
+                        scheduledDays: 1,
+                    )
+                }
+            }.execute(db)
+            return try [Word.practiceScope(in: german), Word.find(words[1].id)].map {
+                try Review.introductions(of: $0, since: midnight).fetchCount(db)
+            }
+        }
+        expectNoDifference(counts, [3, 0])
+    }
+
+    @Test
+    func `Practice reads go through the indexes that keep them fast`() async throws {
+        let german = Locale.Language(identifier: "de")
+        let (introductions, due) = try await self.database.read { db in
+            func plan(_ query: some Statement) throws -> String {
+                var explained: QueryFragment = "EXPLAIN QUERY PLAN "
+                explained.append(query.query)
+                return try SQLQueryExpression(explained, as: (Int, Int, Int, String).self).fetchAll(db).map(\.3).joined()
+            }
+            return (
+                try plan(Review.introductions(of: Word.practiceScope(in: german), since: self.start).select(\.id)),
+                try plan(Word.due(in: german, by: self.start).select(\.id)),
+            )
+        }
+        #expect(introductions.contains("reviews_reviewedAt"))
+        #expect(due.contains("isArchived=?"))
+    }
+
 }
