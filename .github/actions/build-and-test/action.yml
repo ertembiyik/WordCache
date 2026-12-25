@@ -19,7 +19,10 @@ runs:
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       id: packages
       with:
-        path: Tuist/.build
+        # The manifests too: without them `tuist generate` compiles every package's again, which takes as long.
+        path: |
+          Tuist/.build
+          ~/.cache/tuist/Manifests
         key: packages-${{ steps.keys.outputs.xcode }}-${{ hashFiles('.mise.toml', 'Tuist/Package.swift', 'Tuist/Package.resolved') }}
     - name: Resolve the packages
       if: steps.packages.outputs.cache-hit != 'true'
