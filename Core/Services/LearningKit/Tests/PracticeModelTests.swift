@@ -119,8 +119,10 @@ struct PracticeModelTests {
             await model.load()
             await model.gradeCurrent(.remembered)
             model.startRound()
+            model.startRound()
         }
         let requests = model.roundRequest
+        expectNoDifference(requests, afterSummary ? 1 : 0)
 
         try await self.renameReviews("reviews", to: "hidden")
         await model.load()
@@ -149,7 +151,8 @@ struct PracticeModelTests {
     func `A load cancelled with its screen shows no failure`() async throws {
         let model = PracticeModel(vocabulary: try self.vocabulary())
         try await self.renameReviews("reviews", to: "hidden")
-        let load = Task { await model.load() }
+        // Runs up to the read before it is cancelled.
+        let load = Task.immediate { await model.load() }
         load.cancel()
         await load.value
         guard case .loading = model.phase else {
