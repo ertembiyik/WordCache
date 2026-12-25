@@ -24,12 +24,15 @@ struct PackVisibilityTests {
         )
         let snapshot = try await vocabulary.importPack(document)
         try await vocabulary.grade(try #require(snapshot.words.first), .remembered)
+        try await vocabulary.grade(try #require(snapshot.words.last), .forgot, at: Date().addingTimeInterval(-86400 * 10))
         for visible in [true, false] {
             try vocabulary.updateSettings { $0.showPackWords = visible }
             try await self.database.read { db in
                 let stats = try StatisticsRequest(language: language, period: .week).fetch(db)
                 expectNoDifference(stats.wordCount, 2)
-                expectNoDifference(stats.reviewCount, 1)
+                expectNoDifference(stats.reviewCount, 2)
+                expectNoDifference(stats.rememberedCount, 1)
+                expectNoDifference(stats.statistics.total(.reviewed), 1)
                 expectNoDifference(stats.streak, 1)
                 expectNoDifference(stats.recentWords.count, 2)
             }
