@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+#MISE description="CI only: run the built test bundles without booting the simulator (DerivedData path, simulator UDID, log folder)"
+"""Runs every test bundle of a finished `build-for-testing` straight through Xcode's test agent, against the
+simulator's runtime but without booting it: on GitHub's runners the boot and xcodebuild's own session take minutes, the
+tests seconds. The bundles, their libraries and environment come from the .xctestrun file, so the scheme still decides
+what runs. A bundle passes only when it exits 0 and reports at least one test."""
+import os
+import pathlib
+import plistlib
+import re
+import subprocess
+import sys
+
+TIMEOUT = 180
+
+if len(sys.argv) != 4:
+    sys.exit("usage: ios:ci-test <DerivedData> <simulator UDID> <log folder>")
+
+products = pathlib.Path(sys.argv[1]).resolve() / "Build/Products"
+simulator = sys.argv[2]
+logs = pathlib.Path(sys.argv[3])
+logs.mkdir(parents=True, exist_ok=True)
+developer = os.environ.get("DEVELOPER_DIR") or subprocess.run(
+    ["xcode-select", "-p"], capture_output=True, text=True, check=True,
+).stdout.strip()
+
+runs = list(products.glob("*.xctestrun"))
+if len(runs) != 1:
+    sys.exit(f"Expected one .xctestrun in {products}, found {len(runs)}")
+targets = {name: value for name, value in plistlib.loads(runs[0].read_bytes()).items() if not name.startswith("__")}
+if not targets:
+    sys.exit(f"No test targets in {runs[0].name}")
+
+
+def resolved(value, host=""):
+    for placeholder, path in (
+        ("__TESTROOT__", str(products)), ("__PLATFORMS__", f"{developer}/Platforms"), ("__TESTHOST__", host),
+    ):
+        value = value.replace(placeholder, path)
+    return value
+
+
+# The test agent takes no language arguments, so the scheme's language and region go into the simulator's preferences.
+arguments = next(iter(targets.values()))["CommandLineArguments"]
+languages = arguments[arguments.index("-AppleLanguages") + 1].strip("()").split(",")
+region = arguments[arguments.index("-AppleLocale") + 1]
+devices = pathlib.Path.home() / "Library/Developer/CoreSimulator/Devices"
+preferences = devices / simulator / "data/Library/Preferences/.GlobalPreferences.plist"
+values = plistlib.loads(preferences.read_bytes()) if preferences.exists() else {}
+values |= {"AppleLanguages": languages, "AppleLocale": region}
+preferences.parent.mkdir(parents=True, exist_ok=True)
+preferences.write_bytes(plistlib.dumps(values))
+
+failed = []
+for name, target in sorted(targets.items()):
+    agent = resolved(target["TestHostPath"])
+    bundle = resolved(target["TestBundlePath"], host=agent)
+    environment = target.get("EnvironmentVariables", {}) | target.get("TestingEnvironmentVariables", {})
+    child = {f"SIMCTL_CHILD_{key}": resolved(value, host=agent) for key, value in environment.items()}
+    command = ["xcrun", "simctl", "spawn", "--standalone", simulator, agent, bundle]
+    log = logs / f"{name}.log"
+    with log.open("w") as output:
+        try:
+            status = subprocess.run(
+                command, env=os.environ | child, stdout=output, stderr=subprocess.STDOUT, timeout=TIMEOUT,
+            ).returncode
+        except subprocess.TimeoutExpired:
+            status = f"timed out after {TIMEOUT} s"
+    text = log.read_text(errors="replace")
+    summary = re.search(r"Test run with (\d+) tests? .*passed.*", text)
+    if status == 0 and summary and int(summary[1]) > 0:
+        print(f"{name}: {summary[0]}", flush=True)
+        continue
+    failed.append(name)
+    print(f"::group::{name} failed (exit: {status})\n{text}\n::endgroup::", flush=True)
+
+if failed:
+    sys.exit(f"Failed: {', '.join(failed)}")
+print(f"{len(targets)} test bundles passed.")

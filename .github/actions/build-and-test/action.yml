@@ -1,10 +1,5 @@
 name: Build and test
 description: Generates the workspace, builds on the cached DerivedData (keyed by the Xcode build and the manifests) and runs the WordCache scheme's tests.
-inputs:
-  tests:
-    description: Extra xcodebuild test arguments, such as `-only-testing:LearningKitTests`
-    required: false
-    default: ""
 runs:
   using: composite
   steps:
@@ -59,23 +54,13 @@ runs:
           ${{ runner.temp }}/DerivedData
           !${{ runner.temp }}/DerivedData/Logs
         key: ${{ steps.derived-data.outputs.cache-primary-key }}
-    # After the build: booting beside the cache restore slows unpacking it.
-    - name: Boot the simulator
-      shell: bash
-      run: xcrun simctl bootstatus "$SIMULATOR_ID" -b
     - name: Test
       shell: bash
-      env:
-        TESTS: ${{ inputs.tests }}
-      run: |
-        set -o pipefail
-        # Word splitting is wanted: TESTS holds xcodebuild arguments.
-        xcodebuild -workspace WordCache.xcworkspace -scheme WordCache -destination "id=$SIMULATOR_ID" \
-          -derivedDataPath "$DERIVED_DATA" -resultBundlePath "$RUNNER_TEMP/Tests.xcresult" -quiet test-without-building $TESTS
-    - name: The test results
+      run: mise run ios:ci-test "$DERIVED_DATA" "$SIMULATOR_ID" "$RUNNER_TEMP/test-logs"
+    - name: The test logs
       if: failure()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: test-results-${{ github.job }}
-        path: ${{ runner.temp }}/Tests.xcresult
+        name: test-logs-${{ github.job }}
+        path: ${{ runner.temp }}/test-logs
         if-no-files-found: ignore
