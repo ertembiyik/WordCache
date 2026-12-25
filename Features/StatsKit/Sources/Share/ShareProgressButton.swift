@@ -47,6 +47,10 @@ public struct ShareProgressButton: View {
         }
     }
 
+    private static var today: Double {
+        Calendar.current.startOfDay(for: Date()).timeIntervalSinceReferenceDate
+    }
+
     private var cards: [StatsCard] {
         guard let language = self.settings?.selectedLanguage else {
             return []
@@ -60,8 +64,7 @@ public struct ShareProgressButton: View {
             return
         }
 
-        let today = Calendar.current.startOfDay(for: Date()).timeIntervalSinceReferenceDate
-        guard self.isOffering || self.lastOfferedDay != today else {
+        guard self.isOffering || self.lastOfferedDay != Self.today else {
             return
         }
 
@@ -71,7 +74,8 @@ public struct ShareProgressButton: View {
             return
         }
 
-        guard !self.cards.isEmpty else {
+        let today = Self.today
+        guard !self.cards.isEmpty, self.lastOfferedDay != today else {
             return
         }
 
