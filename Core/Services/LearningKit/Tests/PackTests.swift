@@ -299,4 +299,31 @@ struct PackTests {
         try await vocabulary.revoke(published, using: client)
         #expect(try await vocabulary.sharedPack(id) == nil)
     }
+
+    @Test
+    func `A link published while its page closes can still be revoked`() async throws {
+        let (uploads, uploaded) = AsyncStream<Void>.makeStream()
+        let (closings, closed) = AsyncStream<Void>.makeStream()
+        let client = PackClient { request in
+            guard request.httpMethod == "POST" else {
+                try Task.checkCancellation()
+                return (Data(), 204)
+            }
+            // The server has the pack; the page closes before its answer arrives.
+            uploaded.finish()
+            for await _ in closings { }
+            try Task.checkCancellation()
+            return (Data(#"{"id":"01234abcDE","url":"https://wordcache.app/p/01234abcDE","deleteToken":"secret"}"#.utf8), 201)
+        }
+        let vocabulary = Vocabulary(database: self.database)
+        let pack = try await vocabulary.importPack(self.document())
+        let sharing = Task { try await vocabulary.share(pack, using: client) }
+        for await _ in uploads { }
+        sharing.cancel()
+        closed.finish()
+        _ = await sharing.result
+
+        let published = try #require(try await vocabulary.sharedPack("01234abcDE"))
+        expectNoDifference(published.deleteToken, "secret")
+    }
 }

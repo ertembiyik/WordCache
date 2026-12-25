@@ -3,7 +3,13 @@ import SQLiteData
 public import WordModelKit
 
 extension Vocabulary {
+    /// Finishes even if the caller is cancelled: only a saved token can take a published link down.
     public func share(_ snapshot: PackSnapshot, using client: PackClient) async throws -> URL {
+        try Task.checkCancellation()
+        return try await Task { try await self.publish(snapshot, using: client) }.value
+    }
+
+    private func publish(_ snapshot: PackSnapshot, using client: PackClient) async throws -> URL {
         if let id = snapshot.pack.shareID {
             return try PackClient.url(id)
         }
