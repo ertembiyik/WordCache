@@ -22,6 +22,7 @@ struct PackPage: View {
     @State private var error: any Error?
     @State private var shareFailure: String?
     @State private var action: Action?
+    @State private var upload: Task<URL, any Error>?
 
     enum Action: Equatable {
         case edit
@@ -149,12 +150,22 @@ struct PackPage: View {
             }
             defer { self.action = nil }
             do {
+                // An upload goes on after its action is replaced, and changes the pack when it ends.
+                if action == .edit || action == .share {
+                    _ = try? await self.upload?.value
+                    try Task.checkCancellation()
+                }
                 let snapshot = try await self.vocabulary.snapshot(self.id)
                 try Task.checkCancellation()
                 switch action {
                 case .edit: self.sheet = .editor(snapshot)
 
-                case .share: self.sheet = .sharing(try await self.vocabulary.share(snapshot, using: self.client))
+                case .share:
+                    let upload = Task { try await self.vocabulary.share(snapshot, using: self.client) }
+                    self.upload = upload
+                    let url = try await upload.value
+                    try Task.checkCancellation()
+                    self.sheet = .sharing(url)
 
                 case .delete(let words):
                     try await self.vocabulary.deletePack(snapshot, deleteWords: words)
