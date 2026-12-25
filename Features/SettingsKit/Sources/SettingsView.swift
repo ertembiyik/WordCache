@@ -524,7 +524,7 @@ private struct ArchivedCountRequest: FetchKeyRequest, Hashable {
     let language: Locale.Language
 
     func fetch(_ db: Database) throws -> Int {
-        try Word.where { $0.sourceLanguage.eq(self.language) && $0.isArchived }.fetchCount(db)
+        try Word.where { $0.sourceLanguage.eq(self.language) && $0.isArchived.eq(true) }.fetchCount(db)
     }
 }
 #endif
