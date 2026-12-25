@@ -74,7 +74,7 @@ products. Pushes to `main` save DerivedData; a pull request saves it only when i
 evict `main`'s. A fresh checkout gives every file a new inode and time, so `mise run ios:ci-reuse-build` (CI only)
 stamps each file with a time derived from its content and has the build system ignore inode changes: only what
 changed rebuilds. The build runs under `env -i`, since GitHub's per-run variables would otherwise reach every task as
-build settings. The packages `tuist install` resolves are cached by `Package.resolved`. `mise run ios:ci-test` (CI only)
+build settings. `mise run ios:ci-test` (CI only)
 then runs the scheme's test bundles against the simulator's runtime without booting it, since on the hosted image the
 boot takes minutes and the tests seconds. A failed run keeps its output as the `test-logs-<job>` artifact.
 

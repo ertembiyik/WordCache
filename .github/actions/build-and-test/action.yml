@@ -16,21 +16,11 @@ runs:
         echo "DEVELOPER_DIR=$developer_dir" >> "$GITHUB_ENV"
         echo "DERIVED_DATA=$RUNNER_TEMP/DerivedData" >> "$GITHUB_ENV"
         echo "SIMULATOR_ID=$(mise run -q ios:simulator-id)" >> "$GITHUB_ENV"
-    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      id: packages
-      with:
-        # The manifests too: without them `tuist generate` compiles every package's again, which takes as long.
-        path: |
-          Tuist/.build
-          ~/.cache/tuist/Manifests
-        key: packages-${{ steps.keys.outputs.xcode }}-${{ hashFiles('.mise.toml', 'Tuist/Package.swift', 'Tuist/Package.resolved') }}
-    - name: Resolve the packages
-      if: steps.packages.outputs.cache-hit != 'true'
-      shell: bash
-      run: tuist install
     - name: Generate the workspace
       shell: bash
-      run: tuist generate --no-open
+      run: |
+        tuist install
+        tuist generate --no-open
     # Every key starts with the Xcode build, so one Xcode never builds on another's products. Then its install: each
     # runner image installs Xcode anew, and a build on another install's file times rebuilds most of what it holds.
     - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
