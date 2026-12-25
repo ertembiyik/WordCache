@@ -28,6 +28,10 @@ public struct Reminders: Sendable {
         let reminder: ReminderPlan.Reminder
         let subtitle: String?
         let prefix: String
+
+        var identifier: String {
+            "\(self.prefix)\(Int(self.reminder.date.timeIntervalSince1970))"
+        }
     }
 
     static func content(for entry: Entry) -> UNMutableNotificationContent {
@@ -43,11 +47,22 @@ public struct Reminders: Sendable {
 
     private let database: any DatabaseWriter
 
+    private let center: ReminderCenter
+
     public init(database: any DatabaseWriter) {
+        self.init(database: database, center: .system)
+    }
+
+    init(database: any DatabaseWriter, center: ReminderCenter) {
         self.database = database
+        self.center = center
     }
 
     public func permission() async -> Permission {
+        await self.center.permission()
+    }
+
+    static func systemPermission() async -> Permission {
         switch await UNUserNotificationCenter.current().notificationSettings().authorizationStatus {
         case .notDetermined:
             .notAsked
@@ -70,15 +85,15 @@ public struct Reminders: Sendable {
         return await self.permission()
     }
 
-    /// Replaces the pending reminders with the plan for the coming week.
+    /// Replaces the pending reminders with the plan for the coming week. Finishes even if the caller is cancelled: the
+    /// screen that changed the plan may be closing.
     public func reschedule(now: Date = Date(), calendar: Calendar = .current) async {
-        let center = UNUserNotificationCenter.current()
-        let pending = await center.pendingNotificationRequests()
-            .map(\.identifier)
-            .filter { $0.hasPrefix(Self.identifierPrefix) }
-        center.removePendingNotificationRequests(withIdentifiers: pending)
+        await Task { await self.replacePending(now: now, calendar: calendar) }.value
+    }
 
+    private func replacePending(now: Date, calendar: Calendar) async {
         guard await self.permission() == .allowed else {
+            await self.removePending(except: [])
             return
         }
 
@@ -90,20 +105,27 @@ public struct Reminders: Sendable {
             return
         }
 
+        await self.removePending(except: Set(entries.map(\.identifier)))
+        // Adding a request that is already pending replaces it.
         for entry in entries {
             let content = Self.content(for: entry)
             let components = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: entry.reminder.date)
             let request = UNNotificationRequest(
-                identifier: "\(entry.prefix)\(Int(entry.reminder.date.timeIntervalSince1970))",
+                identifier: entry.identifier,
                 content: content,
                 trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: false),
             )
             do {
-                try await center.add(request)
+                try await self.center.add(request)
             } catch {
                 Logger.reminders.error("Couldn't schedule a reminder: \(error, privacy: .public)")
             }
         }
+    }
+
+    private func removePending(except planned: Set<String>) async {
+        let pending = await self.center.pendingIDs().filter { $0.hasPrefix(Self.identifierPrefix) }
+        self.center.remove(pending.filter { !planned.contains($0) })
     }
 
     func plannedEntries(now: Date = Date(), calendar: Calendar = .current) async throws -> [Entry] {
