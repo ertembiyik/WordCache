@@ -21,7 +21,7 @@ struct WordsRequest: FetchKeyRequest, Hashable {
 
     func fetch(_ db: Database) throws -> Value {
         let counts = try WordCountsRequest(language: self.language, source: self.source).fetch(db)
-        let active = self.source.words(in: self.language).where { !$0.isArchived }
+        let active = self.source.words(in: self.language).where { $0.isArchived.eq(false) }
         let words = Word.filtered(active, stage: self.stage)
         return Value(
             packs: try WordPack.order { $0.createdAt.desc() }.fetchAll(db),

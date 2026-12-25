@@ -10,8 +10,9 @@ extension Word {
         return Self.where { $0.packID.in(ids) }
     }
 
+    /// `eq(false)`, as everywhere a language's words are read: SQLite can't use `words_due` for `NOT "isArchived"`.
     public static func practice(in language: Locale.Language, packIDs: Set<UUID> = []) -> Where<Word> {
-        Self.practiceScope(in: language, packIDs: packIDs).where { !$0.isArchived }
+        Self.practiceScope(in: language, packIDs: packIDs).where { $0.isArchived.eq(false) }
     }
 
     public static func filtered(_ active: Where<Word>, stage: Stage?) -> Where<Word> {
@@ -37,7 +38,7 @@ extension Word {
 
     /// Words being learned in a language (not archived), newest first.
     public static func active(in language: Locale.Language) -> Where<Word> {
-        Self.where { $0.sourceLanguage.eq(language) && !$0.isArchived }
+        Self.where { $0.sourceLanguage.eq(language) && $0.isArchived.eq(false) }
     }
 
     /// Active words of one stage, as `Memory.stage` defines it, filtered in SQL.
@@ -46,7 +47,7 @@ extension Word {
     }
 
     public static func archived(in language: Locale.Language) -> Where<Word> {
-        Self.where { $0.sourceLanguage.eq(language) && $0.isArchived }
+        Self.where { $0.sourceLanguage.eq(language) && $0.isArchived.eq(true) }
     }
 
     /// Studied words whose review is due by `date`, most overdue first.
@@ -65,10 +66,13 @@ extension Word {
 
 extension Review {
 
-    /// Reviews of words that were new at the time: how many new words were introduced since `date`.
-    public static func introductions(since date: Date) -> Where<Review> {
-        Self.where {
-            $0.stateBefore.eq(MemoryState.new) && $0.reviewedAt.gte(Date.SecondsRepresentation(queryOutput: date))
+    /// Reviews of `words` that were new at the time: how many of them were introduced since `date`.
+    /// `exists` lets SQLite start from the few recent reviews; `in` would read every review the words ever had.
+    public static func introductions(of words: Where<Word>, since date: Date) -> Where<Review> {
+        Self.where { review in
+            review.stateBefore.eq(MemoryState.new)
+                && review.reviewedAt.gte(Date.SecondsRepresentation(queryOutput: date))
+                && words.where { $0.id.eq(review.wordID) }.exists()
         }
     }
 
