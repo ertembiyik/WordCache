@@ -278,4 +278,107 @@ struct LearningTests {
         expectNoDifference(Streak.days(reviewedAt: [], now: now, calendar: calendar), 0)
     }
 
+    /// Berlin changes its clocks around these days; Santiago skips the midnight of 6 September 2026.
+    @Test(arguments: [
+        ("UTC", 1_800_000_000),
+        ("Europe/Berlin", 1_774_900_000),
+        ("Europe/Berlin", 1_793_000_000),
+        ("America/Santiago", 1_788_900_000),
+    ])
+    func `The database counts the same streak as the dates`(zone: String, seconds: Int) async throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: zone))
+        let now = Date(timeIntervalSince1970: TimeInterval(seconds))
+        let today = calendar.startOfDay(for: now)
+        let word = self.word("Hund")
+        var other = self.word("chien")
+        other.sourceLanguage = Locale.Language(identifier: "fr")
+        try await self.database.write { [other] db in try Word.insert { [word, other] }.execute(db) }
+        let german = Word.practiceScope(in: word.sourceLanguage)
+
+        func day(_ offset: Int) throws -> Date {
+            calendar.startOfDay(for: try #require(calendar.date(byAdding: .day, value: -offset, to: today)))
+        }
+        let histories: [[Date]] = try [
+            [],
+            [now],
+            [day(1)],
+            [day(2)],
+            (0..<8).map(day),
+            (1..<8).map { try day($0).addingTimeInterval(-1) },
+            [0, 1, 2, 4].map(day) + [now.addingTimeInterval(86400 * 2)],
+        ]
+        for dates in histories {
+            let streak = try await self.database.write { [other, calendar] db in
+                try Review.delete().execute(db)
+                func review(_ word: Word, _ date: Date) -> Review {
+                    Review(wordID: word.id, grade: .forgot, stateBefore: .new, reviewedAt: date, elapsedDays: 0, scheduledDays: 1)
+                }
+                try Review.insert { dates.map { review(word, $0) } + (0..<9).map { review(
+                    other,
+                    now.addingTimeInterval(-86400 * Double($0)),
+                ) } }
+                .execute(db)
+                return try Streak.days(reviewing: german, in: db, now: now, calendar: calendar)
+            }
+            expectNoDifference(streak, Streak.days(reviewedAt: dates, now: now, calendar: calendar))
+        }
+    }
+
+    @Test
+    func `Only today's first reviews of the practised words count as introduced`() async throws {
+        let german = Locale.Language(identifier: "de")
+        var archived = self.word("Archiv")
+        archived.isArchived = true
+        var french = self.word("chien")
+        french.sourceLanguage = Locale.Language(identifier: "fr")
+        let words = [self.word("Hund"), self.word("Katze"), archived, french]
+        let midnight = Calendar.current.startOfDay(for: self.start)
+        let reviews: [(Int, MemoryState, TimeInterval)] = [
+            (0, .new, 0),
+            (0, .new, 60),
+            (0, .review, 60),
+            (1, .new, -1),
+            (2, .new, 60),
+            (3, .new, 60),
+        ]
+        let counts = try await self.database.write { db in
+            try Word.insert { words }.execute(db)
+            try Review.insert {
+                reviews.map { index, state, offset in
+                    Review(
+                        wordID: words[index].id,
+                        grade: .remembered,
+                        stateBefore: state,
+                        reviewedAt: midnight.addingTimeInterval(offset),
+                        elapsedDays: 0,
+                        scheduledDays: 1,
+                    )
+                }
+            }.execute(db)
+            return try [Word.practiceScope(in: german), Word.find(words[1].id)].map {
+                try Review.introductions(of: $0, since: midnight).fetchCount(db)
+            }
+        }
+        expectNoDifference(counts, [3, 0])
+    }
+
+    @Test
+    func `Practice reads go through the indexes that keep them fast`() async throws {
+        let german = Locale.Language(identifier: "de")
+        let (introductions, due) = try await self.database.read { db in
+            func plan(_ query: some Statement) throws -> String {
+                var explained: QueryFragment = "EXPLAIN QUERY PLAN "
+                explained.append(query.query)
+                return try SQLQueryExpression(explained, as: (Int, Int, Int, String).self).fetchAll(db).map(\.3).joined()
+            }
+            return (
+                try plan(Review.introductions(of: Word.practiceScope(in: german), since: self.start).select(\.id)),
+                try plan(Word.due(in: german, by: self.start).select(\.id)),
+            )
+        }
+        #expect(introductions.contains("reviews_reviewedAt"))
+        #expect(due.contains("isArchived=?"))
+    }
+
 }

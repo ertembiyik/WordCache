@@ -248,11 +248,7 @@ struct WordTools: Sendable {
                 dueNow: try Word.due(in: language, by: now).fetchCount(db),
                 reviewsAllTime: reviewCount,
                 rememberedRate: reviewCount > 0 ? Double(rememberedCount) / Double(reviewCount) : nil,
-                streakDays: Streak.days(
-                    reviewedAt: try reviews.select { review, _ in review.reviewedAt }.fetchAll(db),
-                    now: now,
-                    calendar: calendar,
-                ),
+                streakDays: try Streak.days(reviewing: words, in: db, now: now, calendar: calendar),
             )
         }
     }

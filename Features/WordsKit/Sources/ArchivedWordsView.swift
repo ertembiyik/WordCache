@@ -16,7 +16,7 @@ public struct ArchivedWordsView: View {
 
     init(language: Locale.Language, source: WordSource, isSelecting: Binding<Bool>? = nil) {
         self
-            ._words = FetchAll(source.words(in: language).where { $0.isArchived }
+            ._words = FetchAll(source.words(in: language).where { $0.isArchived.eq(true) }
                 .order { $0.updatedAt.desc() })
         self.externalSelecting = isSelecting
     }
