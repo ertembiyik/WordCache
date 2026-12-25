@@ -67,7 +67,7 @@ for name, target in sorted(targets.items()):
         except subprocess.TimeoutExpired:
             status = f"timed out after {TIMEOUT} s"
     text = log.read_text(errors="replace")
-    summary = re.search(r"Test run with (\d+) tests? .*", text)
+    summary = re.search(r"Test run with (\d+) tests? .*passed.*", text)
     if status == 0 and summary and int(summary[1]) > 0:
         print(f"{name}: {summary[0]}", flush=True)
         continue
