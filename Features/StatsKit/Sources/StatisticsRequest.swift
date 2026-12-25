@@ -30,19 +30,19 @@ struct StatisticsRequest: FetchKeyRequest, Hashable {
 
     func fetch(_ db: Database) throws -> Value {
         let now = Date()
-        let start = Date.SecondsRepresentation(queryOutput: self.period.start(now: now, calendar: .current))
+        let periodStart = self.period.start(now: now, calendar: .current)
+        let start = Date.SecondsRepresentation(queryOutput: periodStart)
         let words = Word.where { $0.sourceLanguage.eq(self.language) }
-        let reviews = Review
-            .join(Word.all) { $0.wordID.eq($1.id) }
-            .where { review, _ in review.wordID.in(words.select(\.id)) }
+        // Read once and counted here: finding a language's reviews is the slow part.
+        let reviews = try Review.where { $0.wordID.in(words.select(\.id)) }
+            .select { ($0.reviewedAt, $0.grade) }
+            .fetchAll(db)
         return Value(
             statistics: Statistics(
                 period: self.period,
                 dates: [
                     .added: try words.where { $0.createdAt.gte(start) }.select(\.createdAt).fetchAll(db),
-                    .reviewed: try reviews.where { review, _ in review.reviewedAt.gte(start) }
-                        .select { review, _ in review.reviewedAt }
-                        .fetchAll(db),
+                    .reviewed: reviews.map(\.0).filter { $0 >= periodStart },
                     .mastered: try words.where { $0.masteredAt.gte(Optional(start)) }.select(\.masteredAt).fetchAll(db)
                         .compactMap(\.self),
                 ],
@@ -50,10 +50,8 @@ struct StatisticsRequest: FetchKeyRequest, Hashable {
             ),
             wordCount: try words.fetchCount(db),
             masteredCount: try words.where { $0.masteredAt.isNot(nil) }.fetchCount(db),
-            reviewCount: try reviews.select { review, _ in review.id.count() }.fetchOne(db) ?? 0,
-            rememberedCount: try reviews.where { review, _ in review.grade.eq(Grade.remembered) }
-                .select { review, _ in review.id.count() }
-                .fetchOne(db) ?? 0,
+            reviewCount: reviews.count,
+            rememberedCount: reviews.count { $0.1 == .remembered },
             newWords: try words.where { $0.createdAt.gte(start) }
                 .order { $0.createdAt.desc() }
                 .limit(Self.cardWordLimit)
@@ -63,10 +61,7 @@ struct StatisticsRequest: FetchKeyRequest, Hashable {
                 .limit(Self.cardWordLimit)
                 .fetchAll(db),
             recentWords: try words.order { $0.createdAt.desc() }.limit(Self.cardWordLimit).fetchAll(db),
-            streak: Streak.days(
-                reviewedAt: try reviews.select { review, _ in review.reviewedAt }.fetchAll(db),
-                now: now,
-            ),
+            streak: try Streak.days(reviewing: words, in: db, now: now),
         )
     }
 
