@@ -66,9 +66,9 @@ xcodebuild -workspace WordCache.xcworkspace -scheme WordCacheWatch \
 
 **iOS Gate** (`.github/workflows/ios.yml`) is the check `main` requires: the checks above, then a build and every
 test of the `WordCache` scheme on a simulator. It runs on GitHub's hosted Xcode 27 image (`runs-on: xcode-27`) with
-the image's default Xcode. A pull request into `main` that touches only the site, the store artwork, release records or docs can't affect
-the app (`mise run repo:affects-app <base>` decides, and any other file means it can), so its gate checks the docs alone
-on Linux.
+the image's default Xcode. A pull request into `main` that touches only the site, the store artwork, release records or
+docs can't affect the app (`mise run repo:affects-app <base>` decides, and any other file means it can), so its gate
+checks the docs alone on Linux.
 
 The build goes through `.github/actions/build-and-test`. It restores DerivedData by a key that starts with the Xcode
 build, then its install, then the Tuist manifests and `Package.resolved`, so one Xcode never builds on another's
@@ -76,9 +76,9 @@ products. Pushes to `main` save DerivedData; a pull request saves it only when i
 evict `main`'s. A fresh checkout gives every file a new inode and time, so `mise run ios:ci-reuse-build` (CI only)
 stamps each file with a time derived from its content and has the build system ignore inode changes: only what
 changed rebuilds. The build runs under `env -i`, since GitHub's per-run variables would otherwise reach every task as
-build settings. `mise run ios:ci-test` (CI only)
-then runs the scheme's test bundles against the simulator's runtime without booting it, since on the hosted image the
-boot takes minutes and the tests seconds. A failed run keeps its output as the `test-logs-<job>` artifact.
+build settings. `mise run ios:ci-test` (CI only) then runs the scheme's test bundles against the simulator's runtime
+without booting it, since on the hosted image the boot takes minutes and the tests seconds. A failed run keeps its
+output as the `test-logs-<job>` artifact.
 
 ## Acknowledgements
 
