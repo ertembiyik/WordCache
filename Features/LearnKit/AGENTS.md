@@ -17,6 +17,7 @@
 - The end screen shows the score and message. In a pack, offer another round only if one is available and show the suggested pack below the score once every active card has been practiced.
 - Sessions come from `Vocabulary.sessionPlan()` (due words, then new ones); each swipe is an FSRS grade.
 - Nothing due: "All Caught Up" with the next review time; no words at all: "No words yet".
+- A round that can't be read, the first or a later one, shows `LoadFailedView`; Try Again shows the spinner and loads once.
 - The title is the language menu (`LanguageTitleMenu`), always large.
 - A round and its summary fade into each other (blur-replace, 0.3 s). After Play next game the next round's cards deal in from below; the first round of a visit is simply there.
 - The general practice summary shows whatever the app hands `LearnView` as `summaryAccessory` beside its button, or under it when the two don't fit in a row (the app gives it StatsKit's share offer).

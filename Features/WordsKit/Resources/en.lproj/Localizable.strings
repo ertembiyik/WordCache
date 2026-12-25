@@ -165,8 +165,6 @@
 /* Pack link upload failure. */
 "packs.linkFailed" = "Couldn’t Create Link";
 /* Pack link upload failure. */
-"packs.retry" = "Try Again";
-/* Pack link upload failure. */
 "packs.fileFallback" = "You can still share this pack as a file.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "Please wait a minute before trying again.";

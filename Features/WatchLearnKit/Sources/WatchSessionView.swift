@@ -40,8 +40,8 @@ struct WatchSessionView: View {
                 }
             }
         }
-        // Reloads whenever the selected language changes, or when returning to an untouched round.
-        .task(id: SessionTrigger(isSelected: self.isSelected, language: self.language)) {
+        // Reloads when the selected language changes, when a button asks for a round, or on returning to an untouched one.
+        .task(id: SessionTrigger(isSelected: self.isSelected, language: self.language, request: self.model.roundRequest)) {
             let languageChanged = self.language != self.loadedLanguage
             if languageChanged {
                 self.loadedLanguage = self.language
@@ -80,7 +80,7 @@ struct WatchSessionView: View {
     /// The page takes the card's stage colour, and green once there is nothing left to answer.
     private var tint: Color {
         switch self.model.phase {
-        case .loading:
+        case .loading, .failed:
             .clear
         case .session(let session):
             session.currentCard?.word.stage.color ?? .clear
@@ -120,9 +120,12 @@ struct WatchSessionView: View {
         case .summary(let summary):
             WatchSummaryView(summary: summary, isSelected: self.isSelected) {
                 self.isRevealed = false
-                Task {
-                    await self.model.load()
-                }
+                self.model.startRound()
+            }
+
+        case .failed:
+            LoadFailedView {
+                self.model.startRound()
             }
         }
     }
@@ -132,4 +135,5 @@ struct WatchSessionView: View {
 private struct SessionTrigger: Hashable {
     let isSelected: Bool
     let language: Locale.Language?
+    let request: Int
 }

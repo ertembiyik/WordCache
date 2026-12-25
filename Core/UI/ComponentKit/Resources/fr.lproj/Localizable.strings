@@ -2,6 +2,8 @@
 "common.error" = "Une erreur s'est produite";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Button that tries again after something failed to load or upload. */
+"common.retry" = "Réessayer";
 /* VoiceOver label of the toolbar button that picks the language being learned. */
 "languageMenu.accessibilityLabel" = "Langue";
 /* VoiceOver hint of a flashcard. */

@@ -165,8 +165,6 @@
 /* Pack link upload failure. */
 "packs.linkFailed" = "リンクを作成できませんでした";
 /* Pack link upload failure. */
-"packs.retry" = "再試行";
-/* Pack link upload failure. */
 "packs.fileFallback" = "パックをファイルとして共有できます。";
 /* Pack link upload failure. */
 "packs.rateLimit" = "1分後にもう一度お試しください。";

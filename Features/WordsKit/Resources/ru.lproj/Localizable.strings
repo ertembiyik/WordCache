@@ -165,8 +165,6 @@
 /* Pack link upload failure. */
 "packs.linkFailed" = "Не удалось создать ссылку";
 /* Pack link upload failure. */
-"packs.retry" = "Повторить";
-/* Pack link upload failure. */
 "packs.fileFallback" = "Можно отправить набор файлом.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "Попробуйте снова через минуту.";

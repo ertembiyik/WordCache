@@ -165,8 +165,6 @@
 /* Pack link upload failure. */
 "packs.linkFailed" = "تعذّر إنشاء الرابط";
 /* Pack link upload failure. */
-"packs.retry" = "إعادة المحاولة";
-/* Pack link upload failure. */
 "packs.fileFallback" = "يمكنك مشاركة المجموعة كملف.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "حاول مجددًا بعد دقيقة.";

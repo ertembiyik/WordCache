@@ -165,8 +165,6 @@
 /* Pack link upload failure. */
 "packs.linkFailed" = "लिंक नहीं बन सका";
 /* Pack link upload failure. */
-"packs.retry" = "फिर कोशिश करें";
-/* Pack link upload failure. */
 "packs.fileFallback" = "आप पैक को फ़ाइल के तौर पर शेयर कर सकते हैं।";
 /* Pack link upload failure. */
 "packs.rateLimit" = "एक मिनट बाद फिर कोशिश करें।";

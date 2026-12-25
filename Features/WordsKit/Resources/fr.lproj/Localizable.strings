@@ -165,8 +165,6 @@
 /* Pack link upload failure. */
 "packs.linkFailed" = "Impossible de créer le lien";
 /* Pack link upload failure. */
-"packs.retry" = "Réessayer";
-/* Pack link upload failure. */
 "packs.fileFallback" = "Vous pouvez partager le lot sous forme de fichier.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "Réessayez dans une minute.";

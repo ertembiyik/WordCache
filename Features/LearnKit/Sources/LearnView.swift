@@ -67,12 +67,17 @@ public struct LearnView<SummaryAccessory: View>: View {
     private struct Scope: Equatable {
         let language: String?
         let selection: Set<UUID>
+        let request: Int
     }
 
     private var practice: some View {
         let language = self.settings?.selectedLanguage.id
         let packs = self.packs.filter { Locale.Language(identifier: $0.learn).id == language }
-        let scope = Scope(language: self.model.packID == nil ? language : nil, selection: self.model.selection)
+        let scope = Scope(
+            language: self.model.packID == nil ? language : nil,
+            selection: self.model.selection,
+            request: self.model.roundRequest,
+        )
         return VStack(spacing: 0) { self.content }
             .animation(.smooth(duration: 0.3), value: self.isSummary)
             .toolbar {
@@ -187,13 +192,17 @@ public struct LearnView<SummaryAccessory: View>: View {
         case .summary(let summary):
             LearnSessionSummaryView(summary: summary, isPack: self.model.packID != nil) {
                 self.dealsIn = true
-                Task {
-                    await self.model.load()
-                }
+                self.model.startRound()
             } accessory: {
                 self.summaryAccessory()
             }
             .transition(.blurReplace)
+
+        case .failed:
+            LoadFailedView {
+                self.model.startRound()
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 

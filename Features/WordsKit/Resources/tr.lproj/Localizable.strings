@@ -165,8 +165,6 @@
 /* Pack link upload failure. */
 "packs.linkFailed" = "Bağlantı oluşturulamadı";
 /* Pack link upload failure. */
-"packs.retry" = "Tekrar Dene";
-/* Pack link upload failure. */
 "packs.fileFallback" = "Paketi dosya olarak paylaşabilirsin.";
 /* Pack link upload failure. */
 "packs.rateLimit" = "Bir dakika sonra tekrar dene.";
