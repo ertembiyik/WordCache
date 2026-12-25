@@ -108,4 +108,21 @@ struct PracticeModelTests {
         expectNoDifference(stats.wordCount, 0)
     }
 
+    @Test
+    func `A next round that fails to load goes back to the summary`() async throws {
+        let vocabulary = try self.vocabulary()
+        try vocabulary.add(term: "Hund", translation: "dog", sourceLanguage: self.german, targetLanguage: self.english)
+        let model = PracticeModel(vocabulary: vocabulary)
+        await model.load()
+        await model.gradeCurrent(.remembered)
+        try await self.database.write { try $0.execute(sql: #"DROP TABLE "reviews""#) }
+
+        await model.load()
+        #expect(model.error != nil)
+        guard case .summary(let summary) = model.phase else {
+            Issue.record("Expected the finished round's summary")
+            return
+        }
+        expectNoDifference(summary.total, 1)
+    }
 }

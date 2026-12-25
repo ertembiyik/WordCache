@@ -154,6 +154,7 @@ public final class PracticeModel {
         let request = UUID()
         self.request = request
         let ids = self.packIDs
+        let previous = self.phase
         self.phase = .loading
         for task in self.savingGrades {
             await task.value
@@ -181,6 +182,10 @@ public final class PracticeModel {
                 return
             }
             self.error = error
+            // Only a finished round's summary is still true when the next one can't load.
+            if case .summary = previous {
+                self.phase = previous
+            }
         }
     }
 
