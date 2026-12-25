@@ -24,7 +24,11 @@ public final class Dictation {
 
     private let contextualStrings: [String]
 
+    private let session: RecordingSession
+
     private let engine = AVAudioEngine()
+
+    private var holdsSession = false
 
     private var analyzer: SpeechAnalyzer?
 
@@ -35,9 +39,14 @@ public final class Dictation {
     private var preparation: (task: Task<Void, Never>, updates: AsyncThrowingStream<Update, any Error>.Continuation)?
 
     /// `contextualStrings` biases recognition toward words the person already saved.
-    public init(language: Locale.Language, contextualStrings: [String] = []) {
+    public convenience init(language: Locale.Language, contextualStrings: [String] = []) {
+        self.init(language: language, contextualStrings: contextualStrings, session: .system)
+    }
+
+    init(language: Locale.Language, contextualStrings: [String], session: RecordingSession) {
         self.language = language
         self.contextualStrings = contextualStrings
+        self.session = session
     }
 
     /// Starts listening. The stream ends after `finish()` once the last words are final, or with the error that stopped it.
@@ -145,10 +154,11 @@ public final class Dictation {
         updates.yield(.listening)
     }
 
-    private func startAudio(format: AVAudioFormat,
-                            inputs: AsyncStream<AnalyzerInput>.Continuation,
-                            levels: @escaping @Sendable (Float) -> Void) throws {
-        try AudioSession.startRecording()
+    func startAudio(format: AVAudioFormat,
+                    inputs: AsyncStream<AnalyzerInput>.Continuation,
+                    levels: @escaping @Sendable (Float) -> Void) throws {
+        try self.session.start()
+        self.holdsSession = true
 
         let input = self.engine.inputNode
         let inputFormat = input.outputFormat(forBus: 0)
@@ -189,17 +199,18 @@ public final class Dictation {
         return min(max((decibels + 50) / 40, 0), 1)
     }
 
-    private func stopAudio() {
-        guard self.engine.isRunning else {
-            self.inputContinuation?.finish()
+    func stopAudio() {
+        defer { self.inputContinuation?.finish() }
+        // Held from before the engine starts, so a start that fails halfway is undone too.
+        guard self.holdsSession else {
             return
         }
 
+        self.holdsSession = false
         self.engine.inputNode.removeTap(onBus: 0)
         self.engine.stop()
-        self.inputContinuation?.finish()
         do {
-            try AudioSession.stopRecording()
+            try self.session.stop()
         } catch {
             Logger.speech.notice("Couldn't release the audio session: \(error, privacy: .public)")
         }
