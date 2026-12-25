@@ -127,11 +127,29 @@ public struct StarterPack: Identifiable, Hashable, Sendable {
         }
     }
 
+    private struct Catalog {
+        let learn: Locale.Language
+        let speak: Locale.Language
+        let packs: [StarterPack]
+    }
+
+    /// The last pair's packs: the Packs tab asks on every redraw, and the bundled library never changes.
+    private static let catalog = OSAllocatedUnfairLock<Catalog?>(initialState: nil)
+
     public static func discover(learn: Locale.Language, speak: Locale.Language) -> [Self] {
         guard !Self.sameLanguage(learn, speak) else {
             return []
         }
-        return Self.library.packs.compactMap { entry in
+        if let known = Self.catalog.withLock({ $0 }), known.learn == learn, known.speak == speak {
+            return known.packs
+        }
+        let packs = Self.packs(learn: learn, speak: speak)
+        Self.catalog.withLock { $0 = Catalog(learn: learn, speak: speak, packs: packs) }
+        return packs
+    }
+
+    private static func packs(learn: Locale.Language, speak: Locale.Language) -> [Self] {
+        Self.library.packs.compactMap { entry in
             guard let (title, level) = Self.metadata(for: entry.key),
                   let words = entry.words[entry.languageKey(learn)],
                   let translations = entry.words[entry.languageKey(speak)],
