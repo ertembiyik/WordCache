@@ -26,3 +26,14 @@ enum AudioSession {
     }
 
 }
+
+/// Taking and giving back the audio session around one dictation.
+struct RecordingSession: Sendable {
+
+    static let system = Self(start: AudioSession.startRecording, stop: AudioSession.stopRecording)
+
+    let start: @MainActor @Sendable () throws -> Void
+
+    let stop: @MainActor @Sendable () throws -> Void
+
+}
