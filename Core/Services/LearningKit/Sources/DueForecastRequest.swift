@@ -21,8 +21,9 @@ public struct DueForecastRequest: FetchKeyRequest {
                 .fetchAll(db),
             unstudiedCount: try Word.filtered(Word.practice(in: language), stage: .new).fetchCount(db),
             newWordsPerDay: settings.newWordsPerDay,
-            introducedToday: try Review.introductions(since: calendar.startOfDay(for: now))
-                .where { $0.wordID.in(Word.practiceScope(in: language).select(\.id)) }.fetchCount(db),
+            introducedToday: try Review
+                .introductions(of: Word.practiceScope(in: language), since: calendar.startOfDay(for: now))
+                .fetchCount(db),
             now: now,
             calendar: calendar,
         )

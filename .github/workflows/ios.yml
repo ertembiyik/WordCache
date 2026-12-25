@@ -13,27 +13,61 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: Scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      app: ${{ steps.scope.outputs.app }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Can this change affect the app?
+        id: scope
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          app=true
+          # Only a pull request into main: a push may follow a cancelled run, and another base may hold unbuilt changes.
+          if [ "$BASE" = main ]; then
+            # Checked out merged into its base, the first parent.
+            app="$(.mise/tasks/repo/affects-app HEAD^1)" || app=true
+          fi
+          echo "app=$app" | tee -a "$GITHUB_OUTPUT"
+
   gate:
-    # The required check.
+    # The required check. Anything but a clear "false" from Scope, its failure included, runs the whole gate.
     name: iOS Gate
+    needs: scope
+    if: ${{ !cancelled() }}
     # GitHub's hosted Xcode 27 image (a preview as of 2026-10); tests run on its default Xcode's iOS runtime.
-    runs-on: xcode-27
+    runs-on: ${{ needs.scope.outputs.app == 'false' && 'ubuntu-latest' || 'xcode-27' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Docs, symlinks and the AGENTS.md index
+        env:
+          MISE_PROJECT_ROOT: ${{ github.workspace }}
+        run: .mise/tasks/repo/verify-docs
       - uses: jdx/mise-action@7a4e45a543138629540c9a1616d08632b893e492 # v5.0.1
+        if: needs.scope.outputs.app != 'false'
         with:
           version: 2026.10.8 # pinned: the same mise everywhere, not whatever is newest
       - name: Validate pack catalog
+        if: needs.scope.outputs.app != 'false'
         run: mise run ios:check-packs
       - name: Lint (custom rules, proven against their fixtures)
+        if: needs.scope.outputs.app != 'false'
         run: mise run ios:lint
       - name: Format
+        if: needs.scope.outputs.app != 'false'
         run: mise run ios:format -- --lint
-      - name: Docs, symlinks and the AGENTS.md index
-        run: mise run repo:verify-docs
       - name: Every language has every string
+        if: needs.scope.outputs.app != 'false'
         run: mise run ios:check-translations
       - uses: ./.github/actions/build-and-test
+        if: needs.scope.outputs.app != 'false'

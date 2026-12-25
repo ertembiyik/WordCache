@@ -108,8 +108,7 @@ public struct Vocabulary: Sendable {
             unstudied = SessionPlan.interleaved(unstudied)
         }
         let scope = Word.practiceScope(in: language, packIDs: packIDs)
-        let introducedToday = try Review.introductions(since: calendar.startOfDay(for: date))
-            .where { $0.wordID.in(scope.select(\.id)) }.fetchCount(db)
+        let introducedToday = try Review.introductions(of: scope, since: calendar.startOfDay(for: date)).fetchCount(db)
         var plan = SessionPlan(due: due, unstudied: unstudied, introducedToday: introducedToday, settings: settings)
         let ids = plan.words.map(\.id)
         let examples = try WordExample.where { $0.wordID.in(ids) && $0.sentence.isNot(nil) }.fetchAll(db)

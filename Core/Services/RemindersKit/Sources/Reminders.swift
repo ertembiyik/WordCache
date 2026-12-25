@@ -131,13 +131,13 @@ public struct Reminders: Sendable {
             for pack in try WordPack.where({ $0.remindersEnabled }).fetchAll(db) {
                 let words = Word.where { $0.packID.eq(pack.id) }
                 let active = words.where { !$0.isArchived }
-                let introductions = Review.introductions(since: calendar.startOfDay(for: now))
+                let introductions = Review.introductions(of: words, since: calendar.startOfDay(for: now))
                 let schedule = try PackReminderPlan(
                     pack: pack,
                     settings: settings,
                     dueDates: active.where { $0.memory.state.neq(MemoryState.new) }.select { $0.memory.dueAt }.fetchAll(db),
                     unstudiedCount: Word.filtered(active, stage: .new).fetchCount(db),
-                    introducedToday: introductions.where { $0.wordID.in(words.select(\.id)) }.fetchCount(db),
+                    introducedToday: introductions.fetchCount(db),
                     now: now,
                     calendar: calendar,
                 )

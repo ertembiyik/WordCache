@@ -92,6 +92,26 @@ struct PackTests {
     }
 
     @Test
+    func `The catalog follows the languages asked for`() {
+        let simplified = Locale.Language(identifier: "zh")
+        let traditional = Locale.Language(identifier: "zh-Hant")
+        for _ in 0..<2 {
+            for (learn, speak) in [
+                (self.german, self.english),
+                (self.english, self.german),
+                (simplified, self.english),
+                (traditional, self.english),
+            ] {
+                let document = StarterPack.discover(learn: learn, speak: speak).first?.document
+                expectNoDifference(document?.learn, learn.id)
+                expectNoDifference(document?.speak, speak.id)
+            }
+        }
+        let word = { StarterPack.discover(learn: $0, speak: self.english).flatMap(\.document.cards).map(\.word) }
+        #expect(word(simplified) != word(traditional))
+    }
+
+    @Test
     func `expanded catalog`() {
         for source in ["de", "en", "ru"] {
             for target in ["de", "en", "ru"] where target != source {
