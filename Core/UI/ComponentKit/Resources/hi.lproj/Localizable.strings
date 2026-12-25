@@ -2,6 +2,8 @@
 "common.error" = "कुछ गड़बड़ हो गई";
 /* Button that closes an alert. */
 "common.ok" = "ठीक है";
+/* Button that tries again after something failed to load or upload. */
+"common.retry" = "फिर कोशिश करें";
 /* VoiceOver label of the toolbar button that picks the language being learned. */
 "languageMenu.accessibilityLabel" = "भाषा";
 /* VoiceOver hint of a flashcard. */

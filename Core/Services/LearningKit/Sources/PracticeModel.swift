@@ -1,6 +1,7 @@
 import FactoryKit
 public import Foundation
 public import Observation
+import OSLog
 public import WordModelKit
 
 /// One practice round over today's plan: grade each card, then a summary; the database stays the source of truth.
@@ -15,6 +16,8 @@ public final class PracticeModel {
         case caughtUp(LearningStats)
         case session(Session)
         case summary(Summary)
+        /// The round couldn't be read; `startRound()` tries again.
+        case failed
     }
 
     public struct Card: Equatable {
@@ -114,10 +117,13 @@ public final class PracticeModel {
     public private(set) var phase = Phase.loading
     public var error: any Error?
 
+    /// Part of the screen's loading task id, so a round started by a button is loaded once and cancelled with the screen.
+    public private(set) var roundRequest = 0
+
     /// False while a round has answers or its summary is on screen: reloading would discard progress.
     public var canStartOver: Bool {
         switch self.phase {
-        case .loading, .caughtUp:
+        case .loading, .caughtUp, .failed:
             true
         case .session(let session):
             session.answered == 0
@@ -150,11 +156,22 @@ public final class PracticeModel {
         self.onFinish = onFinish
     }
 
+    /// Asks for another round from the summary or after a failure. Further taps find it loading and do nothing.
+    public func startRound() {
+        switch self.phase {
+        case .summary, .failed:
+            self.phase = .loading
+            self.roundRequest += 1
+
+        case .loading, .caughtUp, .session:
+            break
+        }
+    }
+
     public func load() async {
         let request = UUID()
         self.request = request
         let ids = self.packIDs
-        let previous = self.phase
         self.phase = .loading
         for task in self.savingGrades {
             await task.value
@@ -181,11 +198,8 @@ public final class PracticeModel {
             guard self.request == request, !Task.isCancelled else {
                 return
             }
-            self.error = error
-            // Only a finished round's summary is still true when the next one can't load.
-            if case .summary = previous {
-                self.phase = previous
-            }
+            Logger.practice.error("Couldn't load a round: \(error, privacy: .public)")
+            self.phase = .failed
         }
     }
 
@@ -303,5 +317,11 @@ public final class PracticeModel {
         ))
         await self.onFinish?()
     }
+
+}
+
+extension Logger {
+
+    fileprivate static let practice = Logger(subsystem: "com.ertembiyik.WordCache", category: "practice")
 
 }

@@ -108,21 +108,62 @@ struct PracticeModelTests {
         expectNoDifference(stats.wordCount, 0)
     }
 
-    @Test
-    func `A next round that fails to load goes back to the summary`() async throws {
+    @Test(arguments: [false, true])
+    func `A round that fails to load can be tried again`(afterSummary: Bool) async throws {
         let vocabulary = try self.vocabulary()
+        try vocabulary.updateSettings { $0.cardsPerSession = 1 }
         try vocabulary.add(term: "Hund", translation: "dog", sourceLanguage: self.german, targetLanguage: self.english)
+        try vocabulary.add(term: "Katze", translation: "cat", sourceLanguage: self.german, targetLanguage: self.english)
         let model = PracticeModel(vocabulary: vocabulary)
-        await model.load()
-        await model.gradeCurrent(.remembered)
-        try await self.database.write { try $0.execute(sql: #"DROP TABLE "reviews""#) }
+        if afterSummary {
+            await model.load()
+            await model.gradeCurrent(.remembered)
+            model.startRound()
+            model.startRound()
+        }
+        let requests = model.roundRequest
+        expectNoDifference(requests, afterSummary ? 1 : 0)
 
+        try await self.renameReviews("reviews", to: "hidden")
         await model.load()
-        #expect(model.error != nil)
-        guard case .summary(let summary) = model.phase else {
-            Issue.record("Expected the finished round's summary")
+        guard case .failed = model.phase else {
+            Issue.record("Expected the failure")
             return
         }
-        expectNoDifference(summary.total, 1)
+        #expect(model.error == nil)
+
+        try await self.renameReviews("hidden", to: "reviews")
+        model.startRound()
+        model.startRound()
+        expectNoDifference(model.roundRequest, requests + 1)
+        guard case .loading = model.phase else {
+            Issue.record("Expected loading right after the tap")
+            return
+        }
+        await model.load()
+        guard case .session = model.phase else {
+            Issue.record("Expected a round after the retry")
+            return
+        }
+    }
+
+    @Test
+    func `A load cancelled with its screen shows no failure`() async throws {
+        let model = PracticeModel(vocabulary: try self.vocabulary())
+        try await self.renameReviews("reviews", to: "hidden")
+        // Runs up to the read before it is cancelled.
+        let load = Task.immediate { await model.load() }
+        load.cancel()
+        await load.value
+        guard case .loading = model.phase else {
+            Issue.record("Expected loading")
+            return
+        }
+    }
+
+    private func renameReviews(_ name: String, to newName: String) async throws {
+        try await self.database.write { db in
+            try db.execute(sql: #"ALTER TABLE "\#(name)" RENAME TO "\#(newName)""#)
+        }
     }
 }

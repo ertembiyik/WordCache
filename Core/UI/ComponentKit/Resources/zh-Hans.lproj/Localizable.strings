@@ -2,6 +2,8 @@
 "common.error" = "出了点问题";
 /* Button that closes an alert. */
 "common.ok" = "好";
+/* Button that tries again after something failed to load or upload. */
+"common.retry" = "重试";
 /* VoiceOver label of the toolbar button that picks the language being learned. */
 "languageMenu.accessibilityLabel" = "语言";
 /* VoiceOver hint of a flashcard. */

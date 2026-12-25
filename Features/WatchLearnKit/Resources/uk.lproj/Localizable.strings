@@ -2,6 +2,8 @@
 "common.error" = "Щось пішло не так";
 /* Button that closes an alert. */
 "common.ok" = "OK";
+/* Button that tries again after something failed to load or upload. */
+"common.retry" = "Спробувати ще раз";
 /* Title of the list that picks the language being practised on Apple Watch, and the VoiceOver label of the button that opens it. */
 "language.title" = "Мова";
 /* Hint under a flashcard's word on Apple Watch: tapping the card shows its translation. */

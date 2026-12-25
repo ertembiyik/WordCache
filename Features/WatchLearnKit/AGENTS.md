@@ -20,6 +20,7 @@
 - The Digital Crown scrolls (the list, the summary) and turns the pages; it answers nothing.
 - The card screen's background takes the card's stage colour (blue new, orange learning, green mastered); type is rounded.
 - The end is the score, the message and, when another round is available, a blue Play next game, as on iPhone.
+- A round that can't be read shows `LoadFailedView` with Try Again, as on iPhone.
 - The Watch adds no words. `AppSettings` doesn't sync, so the Watch keeps its own selected language: `Vocabulary.selectLanguageWithWords()` moves it to the language of the newest word when the selected one has none, and with words in several languages the Words page has the selected language's flag as a button in the top trailing corner, which opens the list of languages.
 - A request replaced by a newer one (`.task(id:)`) ends in `CancellationError`, which is never shown.
 - The home view hands every new `DueForecastRequest` value to `DueForecastStore` and reloads the complication.

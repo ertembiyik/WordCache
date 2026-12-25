@@ -205,7 +205,7 @@ struct PackPage: View {
                 VStack(spacing: 16) {
                     Text(WordsKitStrings.Packs.linkFailed).font(.headline)
                     Text(self.shareFailure ?? "").foregroundStyle(.secondary)
-                    Button(WordsKitStrings.Packs.retry) {
+                    Button(ComponentKitStrings.Common.retry) {
                         self.shareFailure = nil
                         self.action = .share
                     }.buttonStyle(.borderedProminent)

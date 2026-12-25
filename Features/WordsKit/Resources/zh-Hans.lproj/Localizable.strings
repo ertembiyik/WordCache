@@ -165,8 +165,6 @@
 /* Pack link upload failure. */
 "packs.linkFailed" = "无法创建链接";
 /* Pack link upload failure. */
-"packs.retry" = "重试";
-/* Pack link upload failure. */
 "packs.fileFallback" = "你仍可将词包作为文件分享。";
 /* Pack link upload failure. */
 "packs.rateLimit" = "请稍等一分钟再试。";
